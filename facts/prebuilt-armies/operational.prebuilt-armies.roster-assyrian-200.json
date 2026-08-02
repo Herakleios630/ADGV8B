@@ -1,0 +1,18 @@
+{
+  "factId": "operational.prebuilt-armies.roster-assyrian-200",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "data",
+  "statement": "Prebuilt-Roster 'roster.09-assyrian-empire-sargonid.200' (data/prebuilt-armies/09-assyrian-empire-sargonid.200pt.json): 200 Punkte, 3 Corps, Standard-Camp (0), 27 Einheiten. Left (cmd ordinary 0): Heavy chariot impact x2 (22), Light cavalry bow x2 (12), Light camelry bow x1 (5). Centre (cmd competent/CiC 3): Heavy swordsmen x6 (48), Medium swordsmen x2 (12), Bowmen x2 (14). Right (cmd ordinary 0): Medium cavalry bow x4 (36), Heavy cavalry bow x2 (22), Light infantry bow x4 (16), Javelinmen x1 (7), Levy x1 (3). Units 197 + Commanders 3 + Camp 0 = 200. Alle sharedPools erfuellt (Chariots 2/2-4, Horsemen 6/2-8 mit Heavy-cav max 4, Cimmerians 2/0-2, Scouts 1/0-1, Line infantry 8/2-8, Egyptians 2/0-2, Light-inf-bow 4/0-4, Javelinmen 1/0-2, Levy 1/0-2).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "alle troops[].profiles[].points + sharedPool", "sourceType": "army-list" },
+    { "sourceId": "Table_Page_81_Top", "location": "Ordinary 0 / Competent 3 (200 pts)", "sourceType": "data-table", "status": "user-transcribed" },
+    { "sourceId": "army-composition", "location": "§structure, §budget", "sourceType": "operation-spec", "version": "1.0" },
+    { "sourceId": "troop-type-category-mapping", "location": "data/troop-type-category-mapping.json", "sourceType": "data" }
+  ],
+  "authorityOrder": ["army-lists/09-assyrian-empire-sargonid", "Table_Page_81_Top"],
+  "domainTags": ["prebuilt-armies", "roster", "assyrian"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

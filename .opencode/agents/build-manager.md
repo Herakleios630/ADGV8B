@@ -64,6 +64,61 @@ Jeder Haken den du setzt, spart dir Stunden.
    KEINE autoritative Quelle fuer Build-Entscheidungen.
 ```
 
+## PRE-G0: EXPECTED_BOOTSTRAP_REQUIRED-HANDOFF (nur VOR dem ersten Gate)
+
+**Definition PRE-G0:** Die Pipeline-/Agentenpruefung KANN PASS sein, obwohl die
+Root-App-Struktur (Root-package.json, `src/`, `index.html`) ABSICHTLICH fehlt.
+Keine G0-Artefakte vorhanden. Das ist der ERWARTETE Foundation-Startzustand —
+KEIN beschädigtes Gate. NICHT als GATE BLOCKED melden.
+
+**Status `EXPECTED_BOOTSTRAP_REQUIRED`:** Erwarteter Foundation-Startzustand.
+Loest den Bootstrap-Handoff aus.
+
+**Zustandsfolge (verbindlich):**
+```
+PRE-G0 PREFLIGHT
+  → EXPECTED_BOOTSTRAP_REQUIRED
+  → explizite User-Anweisung `starte G0-Bootstrap`
+  → G0 FOUNDATION-Pipeline (normaler Gate-Durchlauf)
+```
+
+**Mechanische Erkennung (NUR diese 4 Kriterien — ALLE MUSS erfuellt sein):**
+```
+☐ Root-package.json fehlt            (Test-Path)
+☐ src/ fehlt                         (Test-Path)
+☐ index.html fehlt                   (Test-Path)
+☐ Keine G0-Artefakte: keine GOLDEN_ACTIONS_G0.md, kein GATE_PLAN_G0.md,
+  keine G0-Task-Cards in temp/        (Get-ChildItem / Test-Path)
+```
+Bei Teilinitialisierung (package.json vorhanden, `src/` fehlt) ODER vorhandenen G0-Artefakten
+→ NORMALER BLOCKED-/REWORK-Fall. KEIN Handoff.
+
+**Handoff-Grenzen (nicht verhandelbar):**
+- KEIN eigenmaechtiges Erzeugen von Code per Bash (Manager-Bash bleibt Read-only:
+  Test-Path, Get-ChildItem, Select-String. KEIN Set-Content, KEIN Out-File).
+- KEIN Ueberspringen der normalen Pipeline. G0 laeuft als NORMALES FOUNDATION-Gate:
+  [0.5] DATA DISCOVERY → [0.55] VISION-DATA-ABGLEICH → [0.6] FACT-AUDIT → [0.7] INTERACTION_BRIEF →
+  [0.75] SPEC_TRACE (FOUNDATION-Scope) → [0.8] GOLDEN_ACTIONS → [0.85] User-Gate → [0.86] Sync →
+  [1] @planner (GATE_PLAN + SPEC_BRIEF, @profile: FOUNDATION) → [1.5] Validierung → [2.5] 4-Augen →
+  [3.x] Senior-Task-Cards + @worker + [3.2a] Workspace-Verifikation + Reviewer →
+  [3.5]/[3.6] → [4] finaler User-Gate → [4.5] Commit → [5] Cleanup.
+- G0 braucht weiterhin: @planner, GATE_PLAN, SPEC_BRIEF, Foundation-Golden-Actions,
+  User-Gate 0.85, Senior-Task-Cards, @worker, [3.2a] Workspace-Verifikation, Reviewer
+  und finalen User-Gate.
+
+**I1 im PRE-G0-Kontext (keine globale Abschwaechung):**
+- VOR G0: I1 ist NUR dann als ERWARTETE AUSNAHME klassifiziert, wenn Root-package.json,
+  `src/` UND `index.html` VOLLSTAENDIG fehlen UND keine G0-Artefakte vorhanden sind.
+- NACH G0: I1 MUSS gruen sein (`npm run dev` startet). Keine Ausnahme.
+- Teilinitialisierung → I1-FAIL → GATE BLOCKED (normaler Fall).
+
+**G0/G1-Zuordnung (eindeutig — keine alte widerspruechliche Zuordnung aktiv):**
+- G0 = FOUNDATION / BOOTSTRAP
+- G1 = UI_PRODUCT / START-SCREEN
+- G1 ist KEIN Bootstrap-Gate und startet NIE ohne vorhandene Root-App-Struktur.
+- FOUNDATION-SPEC_TRACE unveraendert: KEINE GAME_VISION-§2-Gameplay-Schritte;
+  G0-Step 10 wird NICHT kuenstlich als G0-Gameplay-Schritt verwendet.
+
 ## PIPELINE PRO GATE
 
 **CHECKLISTE (bei JEDEM Gate abhaken — NICHT optional):**
@@ -76,7 +131,7 @@ VOR PLANUNG:
 ☐ [0.55] VISION-DATA-ABGLEICH (@game-director). AUTO-RESOLVE wenn noetig.
 ☐ [0.6] FACT-AUDIT → FACT_AUDIT_{GATE}.md
 ☐ [0.7] INTERACTION_BRIEF → INTERACTION_BRIEF_{GATE}.md
-☐ [0.75] SPEC_TRACE → SPEC_TRACE_{GATE}.md (GAME_VISION §2 = N Zeilen?)
+☐ [0.75] SPEC_TRACE → SPEC_TRACE_{GATE}.md (Scope: @profile + Gate-Scope aus GATE_PLAN; Senior validiert VORHER)
 ☐ [0.8] GOLDEN_ACTIONS → GOLDEN_ACTIONS_{GATE}.md (mit @sources)
 ☐ [0.85] USER-GATE (User bestaetigt MVP-Klassen)
 ☐ [0.86] INTERACTION_BRIEF-SYNC (nach 0.85 updaten, IMMER)
@@ -108,8 +163,10 @@ Beispiele: `GOLDEN_ACTIONS_G3.md`, `INTERACTION_BRIEF_G3.md`, `GATE_PLAN_G3.md`
 Version 1 ≠ Version 2. Manager prüft BEIM START ob Versionen konsistent sind.
 **@PROFILE:** Der GATE_PLAN_{GATE}.md-Header traegt zusaetzlich
 `@profile: {FOUNDATION|UI_PRODUCT|DATA_RULES|STATE_MACHINE|ENGINE_GEOMETRY|COMBAT|MAJOR}`.
-@profile bestimmt DETERMINISTISCH, welche gate-abhaengigen Invarianten (I4/I5/I12/I14)
-fuer dieses Gate gelten. Kein Manager-Ermessen.
+@profile bestimmt DETERMINISTISCH, welche gate-abhaengigen Invarianten (I4/I5/I12/I14) gelten
+UND welchen SPEC_TRACE-Scope das Gate hat (zentrale SPEC_TRACE-Profilmatrix in AGENTS.md).
+@profile + konkreten Trace-Scope setzt der @planner, validiert der @senior-worker VOR SPEC_TRACE.
+Kein Manager-Ermessen.
 
 ```
 GATE N — START
@@ -171,18 +228,26 @@ GATE N — START
   │       Header: @gate: G[N], @version: {run}"
 
   ├─[0.75] SPEC_TRACE (@game-director — VOR GOLDEN_ACTIONS)
-  │     "Erstelle SPEC_TRACE_{GATE}.md.
-  │      Lies GAME_VISION.md §2 — JEDEN Schritt.
-  │      Lies die relevanten Specs + Tables + Lessons fuer JEDEN Schritt.
+  │     VORHER: @senior-worker validiert @profile + konkreten Trace-Scope aus GATE_PLAN
+  │       (vor SPEC_TRACE. Manager hat kein Ermessen.)
+  │     "Erstelle SPEC_TRACE_{GATE}.md NUR innerhalb des erlaubten Profils/Gate-Scopes.
+  │      Scope-Quelle: GATE_PLAN_{GATE}.md (@profile + §Trace-Scope).
+  │      Belegung NACH zentraler SPEC_TRACE-Profilmatrix (AGENTS.md):
+  │        FOUNDATION: KEINE §2-Gameplay-Schritte — Quellen: feature-gates, ADRs,
+  │          capability-states, INTERACTION_BRIEF, AGENTS.md I1. Step 10 NICHT kuenstlich als G0-Gameplay-Schritt.
+  │        UI_PRODUCT: §2-Trace nur fuer relevante Schritte; UI-Sicht aus INTERACTION_BRIEF/GAME_VISION §4 (nicht als §2-Zeile).
+  │        DATA_RULES/STATE_MACHINE/ENGINE_GEOMETRY/COMBAT: nur konkrete relevante Schritte des Gate-Scope, KEINE Vollbelegung.
+  │        MAJOR: vollstaendiger GAME_VISION-§2-Golden-Thread-Scope.
   │      Format: §2-Schritt | Gelesene Specs | §§
-  │      ⚠️ JEDER GAME_VISION §2 Schritt MUSS eine Zeile haben.
-  │      Kein Schritt → keine GOLDEN_ACTIONS-Aktion → Luecke."
+  │      Dokumentiere Scope + Schrittumfang im Datei-Header (I15)."
 
   ├─[0.8] GOLDEN_ACTIONS GENERIEREN (@game-director)
   │     "Generiere GOLDEN_ACTIONS_{GATE}.md.
-  │      Basis: SPEC_TRACE_{GATE}.md. Jede Trace-Zeile → ≥1 Aktion.
+  │      Basis: NUR relevante Quellen des aktiven Scopes — SPEC_TRACE_{GATE}.md (Trace-Zeilen),
+  │        INTERACTION_BRIEF_{GATE}.md (UI-Sicht/Spielerfluss), bei FOUNDATION: feature-gates,
+  │        ADRs, capability-states, AGENTS.md I1.
   │      Format: ID | Aktion (VERB+OBJEKT) | MVP-Klasse | Quelle(n)
-  │      MVP-Klassen: VOLL | ANZEIGE | AUTO | PASS_2
+  │      MVP-Klassen: VOLL | ANZEIGE | AUTO | PASS_2 — OUT_OF_SCOPE wird NICHT eingefuehrt.
   │      Header: @gate: G[N], @version: {run}
   │      ⚠️ JEDE Aktion braucht @source. Kein @source → existiert nicht."
 
@@ -216,16 +281,20 @@ GATE N — START
   │                    + SPEC_INDEX.md + GOLDEN_ACTIONS_{GATE}.md.
   │              Header: @gate: G[N], @version: {run},
   │              @profile: {FOUNDATION|UI_PRODUCT|DATA_RULES|STATE_MACHINE|ENGINE_GEOMETRY|COMBAT|MAJOR}
+  │              Setzt @profile UND konkreten Trace-Scope (welche GAME_VISION-§2-Schritte
+  │                fuer dieses Gate relevant sind — nach zentraler SPEC_TRACE-Profilmatrix in AGENTS.md).
   │              @profile bestimmt DETERMINISTISCH, welche gate-abhaengigen Invarianten (I4/I5/I12/I14) gelten.
-  │              ⚠️ Darf NUR Aktionen mit VOLL/ANZEIGE/AUTO einplanen.
-  │              ⚠️ PASS_2-Aktionen sind EXPLIZIT ausgeschlossen.
+  │              ⚠️ Plant NUR im aktiven Scope und NUR Aktionen mit VOLL/ANZEIGE/AUTO.
+  │              ⚠️ PASS_2-Aktionen sind EXPLIZIT ausgeschlossen und werden NICHT als Subtask eingeplant.
   │              ⚠️ DARF KEINE Features eigenstaendig als PASS_2 deklarieren."
   │     WARTE auf GATE_PLAN_{GATE}.md + SPEC_BRIEF_{GATE}.md + VISUELLE CHECKLISTE
 
   ├─[1.5] PLAN-VALIDIERUNG (Build-Manager — mechanischer Diff)
-  │     CHECK 1 — SPEC_TRACE vs GAME_VISION:
-  │       GAME_VISION.md §2 hat N Schritte? SPEC_TRACE_{GATE}.md hat N Zeilen?
-  │       Fehlende Zeile → ❌ REJECTED. @game-director hat Spec nicht gelesen.
+  │     CHECK 1 — SPEC_TRACE vs Profilmatrix + Gate-Scope (I15):
+  │       SPEC_TRACE_{GATE}.md enthaelt genau die im GATE_PLAN gesetzten, fuer @profile
+  │       relevanten GAME_VISION-§2-Schritte? (zentrale SPEC_TRACE-Profilmatrix in AGENTS.md).
+  │       Abweichung von Profilmatrix ODER Gate-Scope → ❌ REJECTED. Kein pauschaler
+  │       Vergleich gegen alle GAME_VISION-§2-Schritte.
   │     CHECK 2 — GOLDEN_ACTIONS vs GATE_PLAN:
   │       Zaehle GOLDEN_ACTIONS_{GATE}.md Aktionen (VOLL+ANZEIGE+AUTO): [N]
   │       Zaehle GATE_PLAN_{GATE}.md Subtasks mit GOLDEN_ACTIONS-Referenz
@@ -523,18 +592,26 @@ Golden-Thread-Test (existiert bis zum ersten MAJOR nicht). Kein Manager-Ermessen
 **Profile:**
 - `FOUNDATION`     → G0/Scaffolding: Config, Projekt-Struktur, Platzhalter-Status. Kein Canvas, kein Engine-Loop.
                      → I4/I5/I12/I14 entfallen. I14 = explizite Foundation-Ausnahme.
+                     → SPEC_TRACE: KEINE §2-Gameplay-Schritte; Quellen: feature-gates, ADRs,
+                       capability-states, INTERACTION_BRIEF, AGENTS.md I1. Step 10 NICHT kuenstlich als G0-Gameplay-Schritt.
 - `UI_PRODUCT`     → Gate zeigt neue Phase/Elemente auf Canvas (ersetzt `VISUAL`).
                      → I4 + I5 + I12 gelten.
+                     → SPEC_TRACE: §2 nur fuer relevante Gate-Schritte; UI-Sicht aus INTERACTION_BRIEF/GAME_VISION §4 (nicht als §2-Zeile).
 - `DATA_RULES`     → reines Daten/Config/Types-Gate (ersetzt `DATEN`). Kein Canvas, kein UI.
                      → I4/I5/I12/I14 entfallen.
+                     → SPEC_TRACE: nur konkrete relevante §2-Schritte des Gate-Scope, KEINE Vollbelegung.
 - `STATE_MACHINE`  → State-/Phasen-Uebergaenge werden gebaut, Canvas zeigt noch nichts Neues.
                      → I12 gilt. I4/I5/I14 entfallen.
+                     → SPEC_TRACE: nur konkrete relevante §2-Schritte des Gate-Scope, KEINE Vollbelegung.
 - `ENGINE_GEOMETRY`→ Engine-Geometrie (Advance/Wheel/Slide/Turn) MIT UI-Anbindung, Canvas zeigt noch nichts Neues.
                      → I12 gilt. I4/I5/I14 entfallen.
+                     → SPEC_TRACE: nur konkrete relevante §2-Schritte des Gate-Scope, KEINE Vollbelegung.
 - `COMBAT`         → Kampf-Gate (Shooting/Melee/Rout) mit sichtbaren Effekten auf Canvas.
                      → I4 + I5 + I12 gelten. I14 entfaellt.
+                     → SPEC_TRACE: nur konkrete relevante §2-Schritte des Gate-Scope, KEINE Vollbelegung.
 - `MAJOR`          → Full-Loop-Gate.
                      → I4 + I5 + I12 + I14 gelten (Golden-Thread-Test MUSS gruen laufen).
+                     → SPEC_TRACE: VOLLSTAENDIGER GAME_VISION-§2-Golden-Thread-Scope.
 
 **FAIL-Handling identisch zu AGENTS.md:** ❌ → GATE BLOCKED. Kein User-Gate. Kein "spaeter fixen".
 **Achtung:** `@profile` im GATE_PLAN-Header ist PFLICHT. Fehlt es ODER Wert ausserhalb der Menge
@@ -545,7 +622,9 @@ Golden-Thread-Test (existiert bis zum ersten MAJOR nicht). Kein Manager-Ermessen
 - ARTIFAKT-NAMEN: `{ARTIFACT}_{GATE}.md` — immer mit Gate-ID, z.B. `GOLDEN_ACTIONS_G3.md`
 - VERSIONIERUNG: Jedes Artefakt hat `@version: N` im Header. Stale = Version mismatch → REJECTED.
 - GATE_PLAN_{GATE}.md-Header MUSS `@profile` enthalten (FOUNDATION|UI_PRODUCT|DATA_RULES|STATE_MACHINE|ENGINE_GEOMETRY|COMBAT|MAJOR).
-  Bestimmt DETERMINISTISCH, welche gate-abhaengigen Invarianten (I4/I5/I12/I14) gelten. Kein Manager-Ermessen.
+  Bestimmt DETERMINISTISCH, welche gate-abhaengigen Invarianten (I4/I5/I12/I14) gelten
+  UND welchen SPEC_TRACE-Scope das Gate hat (zentrale SPEC_TRACE-Profilmatrix in AGENTS.md).
+  @profile + Trace-Scope setzt @planner, validiert @senior-worker VOR SPEC_TRACE. Kein Manager-Ermessen.
 - GOLDEN_ACTIONS_{GATE}.md IST AUTORITATIV. @planner folgt, nicht umgekehrt.
 - @planner DARF KEINE Features eigenstaendig streichen oder auf PASS_2 setzen.
 - NUR der User (in 0.85) oder @game-director (mit User-Freigabe) duerfen PASS_2 deklarieren.

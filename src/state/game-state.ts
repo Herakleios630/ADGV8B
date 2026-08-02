@@ -3,15 +3,16 @@ import type { Action, AppState, CapabilityManifest, CapabilityState, ScreenId } 
 
 // === CAPABILITY MANIFEST (ADR-005) ===
 /**
- * Read-only Capability-Manifest. Alle Features starten als `placeholder`.
+ * Read-only Capability-Manifest. `start` ist seit G1 playable,
+ * alle anderen Features sind `placeholder` bis zu ihrem Gate.
  * Kein `placeholder` gibt einen Phasen-Übergang frei (kein Phasen-Bypass).
  * @rule product.feature-gates.structure — Sequenzielle Gate-Struktur
- * @source architecture/adrs/ADR-005-progressive-ui-shell-and-feature-gates.md §Required Capability Manifest
+ * @source architecture/adrs/ADR-005-progressive-ui-shell-and-feature-gates.md §Required Capability Manifest | specs/04-product/capability-states.md §2
  */
 export const CAPABILITY_MANIFEST: CapabilityManifest = {
   rulesetReleaseId: 'adg-v4-standard-200-r1',
   capabilities: {
-    'start': 'placeholder',
+    'start': 'playable',
     'army-selection': 'placeholder',
     'setup.initiative': 'placeholder',
     'setup.terrain': 'placeholder',
@@ -29,9 +30,9 @@ export const CAPABILITY_MANIFEST: CapabilityManifest = {
 
 // === INITIAL STATE ===
 /**
- * Factory für den initialen App-State (Foundation: read-only Status-Ansicht).
- * @rule product.feature-gates.g1-foundation — Definiert G0-Inhalte, Key-Checkpoints
- * @source specs/01-regelwerk/feature-gates.md §1
+ * Factory für den initialen App-State (G1: START-SCREEN ist playable, readOnly: false).
+ * @rule product.feature-gates.structure — Sequenzielle Gate-Struktur
+ * @source DATA_BRIEF_G1.md §4 Implikation #7 | specs/04-product/capability-states.md §2
  */
 export function createInitialState(): AppState {
   return {
@@ -43,8 +44,8 @@ export function createInitialState(): AppState {
     },
     manifest: CAPABILITY_MANIFEST,
     ui: {
-      currentScreen: 'foundation-capability-status',
-      readOnly: true,
+      currentScreen: 'start',
+      readOnly: false,
       transientMessage: null,
     },
     players: [],
@@ -78,14 +79,21 @@ export function reduceAppState(state: AppState, action: Action): AppState {
       // Alle Capabilities sind placeholder; selbst bei `available` existiert noch keine Logik.
       return state;
     case 'NAVIGATE_TO':
-      // Nur der Foundation-Status-Screen ist erlaubt; alle anderen Screens sind placeholder.
-      if (action.screen !== 'foundation-capability-status') {
-        return state;
+      // 'start' ist playable (G1); 'foundation-capability-status' bleibt Legacy erlaubt (G0-Kompatibilitaet).
+      // 'army-selection', 'setup', 'battle', 'victory' → Identity (G2-Handoff: placeholder).
+      if (action.screen === 'start') {
+        return {
+          ...state,
+          ui: { ...state.ui, currentScreen: 'start', readOnly: false },
+        };
       }
-      return {
-        ...state,
-        ui: { ...state.ui, currentScreen: 'foundation-capability-status', readOnly: true },
-      };
+      if (action.screen === 'foundation-capability-status') {
+        return {
+          ...state,
+          ui: { ...state.ui, currentScreen: 'foundation-capability-status', readOnly: true },
+        };
+      }
+      return state;
     case 'DISMISS_TRANSIENT':
       return { ...state, ui: { ...state.ui, transientMessage: null } };
     default:

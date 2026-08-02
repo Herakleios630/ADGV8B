@@ -1,0 +1,18 @@
+{
+  "factId": "operational.prebuilt-armies.roster-construction-rules",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Konstruktionsregeln fuer Prebuilt-Roster: (1) Budget exakt 200 Punkte = units + commanders + camp (standard-200 §project-default, army-composition §budget). (2) Genau 3 Corps (left/centre/right), jedes mit Commander und >=1 Einheit (army-composition §structure, §corps-composition). (3) Genau 1 Commander-in-Chief (army-composition §commander-in-chief). (4) Pflicht-Camp, Standard-Camp kostenlos (standard-200 §project-default). (5) Commander-Kosten nach Table_Page_81_Top (200-Punkte-Spalte): Ordinary 0, Competent 3, Brilliant 6. (6) Einheiten-Zahl pro Katalog-Eintrag innerhalb sharedPool{min,max} (army-lists JSON). (7) Einheiten-Punkte 1:1 aus dem Army-List-Profil (Katalog = Autoritaet, enthaelt bereits bepreiste Optionen). (8) Kategorie je profileType aus data/troop-type-category-mapping.json.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    { "sourceId": "army-composition", "location": "§structure, §corps-composition, §commander-in-chief, §point-costs, §budget", "sourceType": "operation-spec", "version": "1.0" },
+    { "sourceId": "standard-200", "location": "§project-default", "sourceType": "operation-spec", "version": "2.0" },
+    { "sourceId": "Table_Page_81_Top", "location": "Commander and Camp Costs (200-Punkte-Spalte)", "sourceType": "data-table", "status": "user-transcribed" },
+    { "sourceId": "troop-type-category-mapping", "location": "data/troop-type-category-mapping.json", "sourceType": "data" }
+  ],
+  "authorityOrder": ["army-composition", "standard-200", "Table_Page_81_Top"],
+  "domainTags": ["prebuilt-armies", "roster-construction", "budget"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

@@ -1,0 +1,361 @@
+{
+  "mappingId": "troop-type-to-category",
+  "schemaVersion": "1.0",
+  "status": "source-locked",
+  "description": "Deterministic mapping of army-list profile type strings to the 13 TroopCategory enum values (LI, LMI, MI, HI, WWg, Art, LH, Cv, HCh, Ct, Kn, SCh, El) plus two explicitly EXCLUDED non-troop structures. Every entry carries its authority source and, where the match is not a literal 1:1 category name, the resolved interpretation and its rationale. Point-cost cross-checks against data/tables/Table_Page_81_Middle.json and Table_Page_81_Bottom.json are given per entry to confirm the interpretation.",
+  "authorities": [
+    { "sourceId": "troop-types", "location": "§category", "sourceType": "operation-spec", "version": "1.0" },
+    { "sourceId": "troop-types", "location": "§light-infantry, §loose-medium-infantry, §medium-infantry, §heavy-infantry, §light-cavalry, §cavalry, §heavy-chariots, §artillery, §elephants", "sourceType": "operation-spec", "version": "1.0" },
+    { "sourceId": "Table_Page_81_Middle", "location": "foot unit costs", "sourceType": "data-table", "status": "user-transcribed" },
+    { "sourceId": "Table_Page_81_Bottom", "location": "mounted unit costs", "sourceType": "data-table", "status": "user-transcribed" },
+    { "sourceId": "Table_Page_7", "location": "base sizes by troop category", "sourceType": "data-table", "status": "user-transcribed" }
+  ],
+  "decisionLevels": {
+    "authoritative": "Literal/1:1 category or subtype match in specs/01-regelwerk/troop-types.md",
+    "ambiguous-resolved": "No literal 1:1 category match; interpretation resolved from subtype definitions + point-cost cross-check + documented rationale",
+    "excluded": "Not a combat troop category; structure entry handled outside TroopCategory"
+  },
+  "entries": [
+    {
+      "typeString": "Heavy chariot impact",
+      "category": "HCh",
+      "combatUnit": true,
+      "decision": "authoritative",
+      "rationale": "Four-horse shock chariot with Impact ability — literal HCh. Point check: HCh ordinary 9 +2 Impact = 11 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§heavy-chariots", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Bottom", "location": "row 'Heavy Chariots' (ordinary 9, +2 if Impact)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[0] 'Chariots with 4 horses' profiles[0] (points 11)", "sourceType": "army-list" },
+        { "sourceId": "army-lists/32-phoenicians-of-cyprus", "location": "troops[6] 'Heavy chariot impact (after 900 BC)' profiles[0] (points 11)", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Light chariot bow",
+      "category": "Cv",
+      "combatUnit": true,
+      "decision": "ambiguous-resolved",
+      "rationale": "Two-horse shooting chariot is the 'Light chariots' subtype of Cavalry (not HCh, not LH). Point check: Cv ordinary 7 +2 bow = 9 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§cavalry sub-types 'Light chariots' (drawn by two horses)", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Bottom", "location": "row 'Medium Cavalry, Light Chariots' (type Cv, ordinary 7, +2 if bow)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/32-phoenicians-of-cyprus", "location": "troops[0] 'Chariots with 2 horses' profiles[0] (points 9)", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Medium cavalry bow",
+      "category": "Cv",
+      "combatUnit": true,
+      "decision": "authoritative",
+      "rationale": "Medium cavalry = Cv subtype; bow is a priced option. Point check: Cv ordinary 7 +2 bow = 9 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§cavalry sub-types 'Medium cavalry'", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Bottom", "location": "row 'Medium Cavalry, Light Chariots' (+2 if bow)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[1] 'Horsemen' profiles[0] (points 9)", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Heavy cavalry bow",
+      "category": "Cv",
+      "combatUnit": true,
+      "decision": "authoritative",
+      "rationale": "Heavy cavalry = Cv subtype; bow is a priced option. Point check: Heavy Cavalry ordinary 9 +2 bow = 11 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§cavalry sub-types 'Heavy cavalry'", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Bottom", "location": "row 'Heavy Cavalry' (ordinary 9, +2 if bow)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[1] 'Horsemen' profiles[1] (points 11)", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Medium cavalry",
+      "category": "Cv",
+      "combatUnit": true,
+      "decision": "authoritative",
+      "rationale": "Literal Cv subtype. Point check: Cv ordinary 7 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§cavalry sub-types 'Medium cavalry'", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Bottom", "location": "row 'Medium Cavalry, Light Chariots' (ordinary 7)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/32-phoenicians-of-cyprus", "location": "troops[7] 'Medium cavalry (after 900 BC)' profiles[0] (points 7)", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Light cavalry bow",
+      "category": "LH",
+      "combatUnit": true,
+      "decision": "authoritative",
+      "rationale": "Literal LH; bow is standard equipment for LH (no premium in table). Point check: LH ordinary 6 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§light-cavalry", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Bottom", "location": "row 'Light Cavalry' (ordinary 6)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[2] 'Cimmerians' profiles[0] (points 6)", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Light camelry bow",
+      "category": "LH",
+      "combatUnit": true,
+      "decision": "ambiguous-resolved",
+      "rationale": "Light camel units are explicitly included in Light Cavalry ('Also includes light units mounted on camels'). Point check: LH mediocre 4 +1 light camelry = 5 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§light-cavalry (light units mounted on camels)", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Bottom", "location": "row 'Light Cavalry' (+1 if light camelry, mediocre 4)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[3] 'Scouts on camels' profiles[0] (points 5)", "sourceType": "army-list" },
+        { "sourceId": "army-lists/17-ancient-bedouin", "location": "troops[6] 'Scouts on camels' profiles[0] (points 5)", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Medium camelry",
+      "category": "Cv",
+      "combatUnit": true,
+      "decision": "ambiguous-resolved",
+      "rationale": "Medium camelry is a listed Cavalry subtype ('Troops mounted on camels... Tuaregs, Bedouins'). NOT Ct: Cataphracts are armoured shock cavalry with Heavy armour — medium camelry is unarmoured. Point check: Cv ordinary 7 +1 medium camelry = 8 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§cavalry sub-types 'Medium camelry'", "sourceType": "operation-spec" },
+        { "sourceId": "troop-types", "location": "§cataphracts (Ct requires Heavy armour — not applicable)", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Bottom", "location": "row 'Medium Cavalry, Light Chariots' (+1 if medium camelry)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/17-ancient-bedouin", "location": "troops[5] 'Warriors on camels (after 1000 BC)' profiles[0] (points 8)", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Medium camelry bow",
+      "category": "Cv",
+      "combatUnit": true,
+      "decision": "ambiguous-resolved",
+      "rationale": "Same as Medium camelry (Cv subtype); bow is a priced option. Point check: Cv mediocre 5 +2 bow +1 medium camelry = 8 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§cavalry sub-types 'Medium camelry'", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Bottom", "location": "row 'Medium Cavalry, Light Chariots' (+2 if bow; +1 if medium camelry)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/17-ancient-bedouin", "location": "troops[5] 'Warriors on camels (after 1000 BC)' profiles[1] (points 8)", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Medium swordsmen",
+      "category": "MI",
+      "combatUnit": true,
+      "decision": "authoritative",
+      "rationale": "Literal MI subtype ('MI Medium Swordsmen'). Point check: MI ordinary 6 / elite 8 / mediocre 4 match army-list profiles.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§medium-infantry 'MI Medium Swordsmen'", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Middle", "location": "row 'Medium Swordsmen' (m4/o6/e8)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[5]/[6]/[7] (Line/Poor infantry, Foot guardsmen)", "sourceType": "army-list" },
+        { "sourceId": "army-lists/17-ancient-bedouin", "location": "troops[0] 'Warriors on foot' profiles[1]", "sourceType": "army-list" },
+        { "sourceId": "army-lists/32-phoenicians-of-cyprus", "location": "troops[1] 'Warriors' profiles[0]", "sourceType": "army-list" },
+        { "sourceId": "army-lists/34-indus-valley", "location": "troops[2] 'Core infantry' profiles[0]", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Medium swordsmen impetuous",
+      "category": "MI",
+      "combatUnit": true,
+      "decision": "ambiguous-resolved",
+      "rationale": "'Impetuous' is a behaviour ability (uncontrolled charges), NOT a separate category — base subtype stays MI. Point check: MI ordinary 6 = army-list profile points (no Impetuous premium in Table_Page_81_Middle).",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§medium-infantry 'MI Medium Swordsmen' (can have Impact or be Impetuous)", "sourceType": "operation-spec" },
+        { "sourceId": "troop-types", "location": "§type-and-combat-factor (type = fighting style/weapon within category)", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Middle", "location": "row 'Medium Swordsmen' (no Impetuous premium)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/17-ancient-bedouin", "location": "troops[1] 'Warriors with swords' profiles[0] (points 6)", "sourceType": "army-list" },
+        { "sourceId": "army-lists/32-phoenicians-of-cyprus", "location": "troops[8] 'Sardinian and Spanish mercenaries' profiles[1] (points 6)", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Medium swordsmen 2HW",
+      "category": "MI",
+      "combatUnit": true,
+      "decision": "ambiguous-resolved",
+      "rationale": "2HW = Two-Handed Weapon, a priced equipment option, NOT a separate category — base subtype stays MI. Point check: MI elite 8 +1 2HW = 9 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§medium-infantry 'MI Medium Swordsmen'", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Middle", "location": "row 'Medium Swordsmen' (+1 if 2HW, elite 8)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/34-indus-valley", "location": "troops[1] 'Guardsmen' profiles[0] (points 9)", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Heavy swordsmen",
+      "category": "HI",
+      "combatUnit": true,
+      "decision": "authoritative",
+      "rationale": "Literal HI subtype ('HI Heavy Swordsmen'). Point check: HI ordinary 8 / elite 10 / mediocre 6 match army-list profiles.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§heavy-infantry 'HI Heavy Swordsmen'", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Middle", "location": "row 'Heavy Swordsmen' (m6/o8/e10)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[5]/[6]/[7]", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Medium spearmen",
+      "category": "MI",
+      "combatUnit": true,
+      "decision": "authoritative",
+      "rationale": "Literal MI subtype ('MI Medium Spearmen'). Point check: MI ordinary 7 / elite 9 match army-list profiles.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§medium-infantry 'MI Medium Spearmen'", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Middle", "location": "row 'Medium Spearmen' (o7/e9)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/32-phoenicians-of-cyprus", "location": "troops[1] 'Warriors' profiles[1]", "sourceType": "army-list" },
+        { "sourceId": "army-lists/34-indus-valley", "location": "troops[1]/[2] 'Guardsmen'/'Core infantry'", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Heavy spearmen",
+      "category": "HI",
+      "combatUnit": true,
+      "decision": "authoritative",
+      "rationale": "Literal HI subtype ('HI Heavy Spearmen'). Point check: HI ordinary 8 / mediocre 6 match army-list profiles.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§heavy-infantry 'HI Heavy Spearmen'", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Middle", "location": "row 'Heavy Spearmen' (m6/o8)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/32-phoenicians-of-cyprus", "location": "troops[10]/[11] 'Warriors after 680 BC'/'Greek mercenaries from Egypt'", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Mixed unit (1/2 Medium swordsmen + 1/2 Bowmen)",
+      "category": "MI",
+      "combatUnit": true,
+      "decision": "ambiguous-resolved",
+      "rationale": "Mixed units follow their own formation rules (units-and-bases §mixed-units-formation); the base category is the close-combat swordsmen component = MI. Point check: MI ordinary 6 +2 mixed unit = 8 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§medium-infantry 'MI Medium Swordsmen'", "sourceType": "operation-spec" },
+        { "sourceId": "units-and-bases", "location": "§mixed-units-formation", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Middle", "location": "row 'Medium Swordsmen' (+2 if mixed unit)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[5] 'Line infantry' profiles[2] (points 8)", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Mixed unit (1/2 Heavy swordsmen + 1/2 Bowmen)",
+      "category": "HI",
+      "combatUnit": true,
+      "decision": "ambiguous-resolved",
+      "rationale": "Mixed unit; base category is the close-combat swordsmen component = HI. Point check: HI ordinary 8 +2 mixed unit = 10 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§heavy-infantry 'HI Heavy Swordsmen'", "sourceType": "operation-spec" },
+        { "sourceId": "units-and-bases", "location": "§mixed-units-formation", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Middle", "location": "row 'Heavy Swordsmen' (+2 if mixed unit)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[5] 'Line infantry' profiles[3] (points 10)", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Bowmen",
+      "combatUnit": true,
+      "category": "LMI",
+      "decision": "ambiguous-resolved",
+      "rationale": "'Bowmen' WITHOUT a 'Light' prefix are the LMI Bowmen subtype (loose formation shooters), NOT LI. Point check: LMI Bowmen ordinary 7 = army-list profile points (LI would cost 4).",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§loose-medium-infantry 'LMI Bowmen, Crossbowmen, Handgunner'", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Middle", "location": "row 'Bowmen, Crossbow, Handgunners' (type LMI, ordinary 7)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[7] 'Egyptians and Kushites' profiles[0]", "sourceType": "army-list" },
+        { "sourceId": "army-lists/17-ancient-bedouin", "location": "troops[3]/[7] 'Bowmen'/'Bowmen with tethered camels'", "sourceType": "army-list" },
+        { "sourceId": "army-lists/32-phoenicians-of-cyprus", "location": "troops[2] 'Bowmen / Light infantry bow' profiles[0]", "sourceType": "army-list" },
+        { "sourceId": "army-lists/34-indus-valley", "location": "troops[3] 'Bowmen' profiles[0]", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Light infantry bow",
+      "category": "LI",
+      "combatUnit": true,
+      "decision": "authoritative",
+      "rationale": "Literal LI subtype. Point check: LI ordinary 4 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§light-infantry", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Middle", "location": "row 'Light Infantry' (ordinary 4)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[8] 'Light infantry bow / sling' profiles[0]", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Light infantry sling",
+      "category": "LI",
+      "combatUnit": true,
+      "decision": "authoritative",
+      "rationale": "Literal LI subtype. Point check: LI ordinary 4 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§light-infantry (javelins, bows, slings, crossbows or firearms)", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Middle", "location": "row 'Light Infantry' (ordinary 4)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[8] 'Light infantry bow / sling' profiles[1]", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Light infantry javelin",
+      "category": "LI",
+      "combatUnit": true,
+      "decision": "authoritative",
+      "rationale": "Literal LI subtype (LI armed with javelins; distinct from LMI Javelinmen). Point check: LI ordinary 4 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§light-infantry (javelins)", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Middle", "location": "row 'Light Infantry' (ordinary 4)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[9] 'Javelinmen' profiles[1]", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Javelinmen",
+      "combatUnit": true,
+      "category": "LMI",
+      "decision": "ambiguous-resolved",
+      "rationale": "Javelinmen (peltasts, mountain tribesmen) are the LMI Javelinmen subtype, NOT LI — their tighter formation lets them stand against heavy troops. Point check: LMI Javelinmen ordinary 7 = army-list profile points (LI would cost 4).",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§loose-medium-infantry 'LMI Javelinmen'", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Middle", "location": "row 'Javelinmen' (type LMI, ordinary 7)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[9] 'Javelinmen' profiles[0]", "sourceType": "army-list" },
+        { "sourceId": "army-lists/17-ancient-bedouin", "location": "troops[0] 'Warriors on foot' profiles[0]", "sourceType": "army-list" },
+        { "sourceId": "army-lists/34-indus-valley", "location": "troops[4] 'Hill tribesmen' profiles[0]", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Levy",
+      "combatUnit": true,
+      "category": "HI",
+      "decision": "ambiguous-resolved",
+      "rationale": "'Levy' is the HI Levy subtype (close order, lower cohesion 3, Unmanoeuvrable) — NOT MI. Point check: Levies ordinary 3 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§heavy-infantry 'HI Levy'", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Middle", "location": "row 'Levies' (type HI, ordinary 3)", "sourceType": "data-table" },
+        { "sourceId": "Table_Page_7", "location": "row 'Levy' (base 1.0 x 0.75 UD)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[10] 'Levy' profiles[0] (points 3)", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Elephant",
+      "combatUnit": true,
+      "category": "El",
+      "decision": "authoritative",
+      "rationale": "Literal El. Point check: El ordinary 13 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§elephants", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Bottom", "location": "row 'Elephants' (ordinary 13)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/34-indus-valley", "location": "troops[0] 'Elephant' profiles[0] (points 13)", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Heavy artillery",
+      "combatUnit": true,
+      "category": "Art",
+      "decision": "authoritative",
+      "rationale": "Literal Art subtype ('Heavy artillery' - large siege engines, immobile). Point check: Heavy Artillery ordinary 10 = army-list profile points.",
+      "sources": [
+        { "sourceId": "troop-types", "location": "§artillery sub-types 'Heavy artillery'", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Middle", "location": "row 'Heavy Artillery' (type Art, ordinary 10)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/32-phoenicians-of-cyprus", "location": "troops[5] 'Heavy artillery (after 350 BC)' profiles[0] (points 10)", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Fortifications",
+      "category": null,
+      "combatUnit": false,
+      "decision": "excluded",
+      "rationale": "Fortifications are battlefield structures (bases 1 UD wide, 1-2 cm deep), not combat troop categories. Excluded from TroopCategory mapping; handled as army-level fortification lines in later setup gates. Point check: 1 point per piece = Table_Page_81_Top row 'Fortifications (per piece)'.",
+      "sources": [
+        { "sourceId": "melee", "location": "§fortifications-and-obstacles", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Top", "location": "row 'Fortifications (per piece)' (1 pt)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[11] 'Fortifications' profiles[0]", "sourceType": "army-list" }
+      ]
+    },
+    {
+      "typeString": "Fortified camp",
+      "category": null,
+      "combatUnit": false,
+      "decision": "excluded",
+      "rationale": "The fortified camp is the army camp variant, not a troop category. The army camp is mandatory (standard-200) and stored in roster.camp. Point check: 6 points at 200 pts = Table_Page_81_Top row 'Fortified Camp'.",
+      "sources": [
+        { "sourceId": "standard-200", "location": "§project-default (mandatory camp)", "sourceType": "operation-spec" },
+        { "sourceId": "Table_Page_81_Top", "location": "row 'Fortified Camp' (6 at 200 pts)", "sourceType": "data-table" },
+        { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "troops[12] 'Fortified camp' profiles[0]", "sourceType": "army-list" }
+      ]
+    }
+  ]
+}

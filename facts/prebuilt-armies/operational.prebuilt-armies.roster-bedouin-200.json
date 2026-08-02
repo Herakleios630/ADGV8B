@@ -1,0 +1,18 @@
+{
+  "factId": "operational.prebuilt-armies.roster-bedouin-200",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "data",
+  "statement": "Prebuilt-Roster 'roster.17-ancient-bedouin.200' (data/prebuilt-armies/17-ancient-bedouin.200pt.json): 200 Punkte, 3 Corps, Standard-Camp (0), 31 Einheiten (Horden-Liste; Warriors-on-foot-Pool-Minimum 8 erzwingt hohe Stueckzahl). Left (cmd ordinary 0): Javelinmen x3 (21), Light infantry javelin x4 (16), Light camelry bow x2 (10). Centre (cmd competent/CiC 3): Javelinmen x4 (28), Bowmen x4 (28), Bowmen with tethered camels x2 (14). Right (cmd ordinary 0): Javelinmen x2 (14), Medium swordsmen impetuous x4 (24), Medium camelry x4 (32), Light camelry bow x2 (10). Units 197 + Commanders 3 + Camp 0 = 200. Alle sharedPools erfuellt (Warriors on foot 9/8-32, Warriors with swords 4/0-4, Light-inf-javelin 4/0-8, Bowmen 4/0-6, Bowmen tethered 2/0-6, Warriors on camels 4/4-16, Scouts on camels 4/0-4).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    { "sourceId": "army-lists/17-ancient-bedouin", "location": "alle troops[].profiles[].points + sharedPool", "sourceType": "army-list" },
+    { "sourceId": "Table_Page_81_Top", "location": "Ordinary 0 / Competent 3 (200 pts)", "sourceType": "data-table", "status": "user-transcribed" },
+    { "sourceId": "army-composition", "location": "§structure, §budget", "sourceType": "operation-spec", "version": "1.0" },
+    { "sourceId": "troop-type-category-mapping", "location": "data/troop-type-category-mapping.json", "sourceType": "data" }
+  ],
+  "authorityOrder": ["army-lists/17-ancient-bedouin", "Table_Page_81_Top"],
+  "domainTags": ["prebuilt-armies", "roster", "bedouin"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

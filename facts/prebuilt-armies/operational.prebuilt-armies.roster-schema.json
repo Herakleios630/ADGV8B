@@ -1,0 +1,18 @@
+{
+  "factId": "operational.prebuilt-armies.roster-schema",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Prebuilt-Roster-Schema (schemas/prebuilt-roster.schema.json): Roster { rosterId, armyListId, armyName, dateRange, region, commandValue, points=200, format='standard-200', camp{type,cost}, corps[3], pointBreakdown{units,commanders,camp,total=200}, sources }. Corps { corpsId('left'|'centre'|'right'), name, commander{quality,isCic,cost}, units[] }. Unit-Zeile { entryName, profileType (exakter Army-List-String), category (TroopCategory), quality, points (per-unit, aus Army-List-Profil), count }. Genau 1 Commander MUSS isCic=true sein. count liegt innerhalb troops[].sharedPool{min,max} des referenzierten Eintrags. points ist die per-unit-Kosten aus dem Army-List-Profil (inkl. bepreister Optionen).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    { "sourceId": "army-builder", "location": "§8 Datenmodell (ArmyBuilderState, CorpsBuilder, BuilderUnit, CommanderChoice)", "sourceType": "operation-spec", "version": "1.0" },
+    { "sourceId": "army-composition", "location": "§structure, §corps-composition, §commander-in-chief, §budget", "sourceType": "operation-spec", "version": "1.0" },
+    { "sourceId": "standard-200", "location": "§project-default", "sourceType": "operation-spec", "version": "2.0" },
+    { "sourceId": "prebuilt-roster-schema", "location": "schemas/prebuilt-roster.schema.json", "sourceType": "schema" }
+  ],
+  "authorityOrder": ["army-builder", "army-composition", "standard-200"],
+  "domainTags": ["prebuilt-armies", "roster", "schema"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

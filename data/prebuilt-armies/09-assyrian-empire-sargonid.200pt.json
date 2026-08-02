@@ -1,0 +1,55 @@
+{
+  "$schema": "https://adg-online.local/schemas/prebuilt-roster.schema.json",
+  "schemaVersion": "1.0",
+  "rosterId": "roster.09-assyrian-empire-sargonid.200",
+  "armyListId": "09-assyrian-empire-sargonid",
+  "armyName": "Assyrian Empire and Sargonid",
+  "dateRange": "745 - 609 BC",
+  "region": "Ancient Period",
+  "commandValue": 6,
+  "points": 200,
+  "format": "standard-200",
+  "camp": { "type": "standard", "cost": 0 },
+  "corps": [
+    {
+      "corpsId": "left",
+      "name": "Left Wing",
+      "commander": { "quality": "ordinary", "isCic": false, "cost": 0 },
+      "units": [
+        { "entryName": "Chariots with 4 horses", "profileType": "Heavy chariot impact", "category": "HCh", "quality": "ordinary", "points": 11, "count": 2 },
+        { "entryName": "Cimmerians", "profileType": "Light cavalry bow", "category": "LH", "quality": "ordinary", "points": 6, "count": 2 },
+        { "entryName": "Scouts on camels", "profileType": "Light camelry bow", "category": "LH", "quality": "mediocre", "points": 5, "count": 1 }
+      ]
+    },
+    {
+      "corpsId": "centre",
+      "name": "Centre",
+      "commander": { "quality": "competent", "isCic": true, "cost": 3 },
+      "units": [
+        { "entryName": "Line infantry", "profileType": "Heavy swordsmen", "category": "HI", "quality": "ordinary", "points": 8, "count": 6 },
+        { "entryName": "Line infantry", "profileType": "Medium swordsmen", "category": "MI", "quality": "ordinary", "points": 6, "count": 2 },
+        { "entryName": "Egyptians and Kushites", "profileType": "Bowmen", "category": "LMI", "quality": "ordinary", "points": 7, "count": 2 }
+      ]
+    },
+    {
+      "corpsId": "right",
+      "name": "Right Wing",
+      "commander": { "quality": "ordinary", "isCic": false, "cost": 0 },
+      "units": [
+        { "entryName": "Horsemen", "profileType": "Medium cavalry bow", "category": "Cv", "quality": "ordinary", "points": 9, "count": 4 },
+        { "entryName": "Horsemen", "profileType": "Heavy cavalry bow", "category": "Cv", "quality": "ordinary", "points": 11, "count": 2 },
+        { "entryName": "Light infantry bow / sling", "profileType": "Light infantry bow", "category": "LI", "quality": "ordinary", "points": 4, "count": 4 },
+        { "entryName": "Javelinmen", "profileType": "Javelinmen", "category": "LMI", "quality": "ordinary", "points": 7, "count": 1 },
+        { "entryName": "Levy", "profileType": "Levy", "category": "HI", "quality": "ordinary", "points": 3, "count": 1 }
+      ]
+    }
+  ],
+  "pointBreakdown": { "units": 197, "commanders": 3, "camp": 0, "total": 200 },
+  "sources": [
+    { "sourceId": "army-lists/09-assyrian-empire-sargonid", "location": "all troops[].profiles[].points", "sourceType": "army-list" },
+    { "sourceId": "Table_Page_81_Top", "location": "rows 'Ordinary Commander' (0) / 'Competent Commander' (3 at 200 pts)", "sourceType": "data-table" },
+    { "sourceId": "army-composition", "location": "§structure (3 corps), §budget (200 pts), §corps-composition, §commander-in-chief", "sourceType": "operation-spec" },
+    { "sourceId": "standard-200", "location": "§project-default (200 pts, 3 corps, mandatory camp, standard camp free)", "sourceType": "operation-spec" },
+    { "sourceId": "troop-type-category-mapping", "location": "entries 'Heavy chariot impact', 'Light cavalry bow', 'Light camelry bow', 'Heavy swordsmen', 'Medium swordsmen', 'Bowmen', 'Medium cavalry bow', 'Heavy cavalry bow', 'Light infantry bow', 'Javelinmen', 'Levy'", "sourceType": "data" }
+  ]
+}
