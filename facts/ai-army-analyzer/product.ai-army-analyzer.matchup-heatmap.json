@@ -1,0 +1,20 @@
+{
+  "factId": "product.ai-army-analyzer.matchup-heatmap",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Matchup-Heatmap: 82×82 Matrix mit Farbcodierung — gruen = gute Matchups (hohe Winrate), rot = schlechte Matchups (niedrige Winrate). Jede Zelle repraesentiert die simulierte Winrate der Zeilen-Armee gegen die Spalten-Armee.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-army-analyzer",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-army-analyzer"],
+  "domainTags": ["ai-army-analyzer", "visualization"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

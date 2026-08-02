@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.war-wagon-combat",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "War Wagon Basic Combat: A WWg can never be attacked on flank or rear — all edges are considered front edge for combat; cannot suffer multiple attacks. A WWg can only be attacked by one unit at a time; the phasing player decides which contacting unit is the main unit. A WWg cannot make flank/rear attacks or provide melee support; if contacting enemy flank/rear it only provides simple support (+1). WWg Support: units with front edge against other sides of an enemy WWg provide simple support (+1 per side max); corner-to-corner or flank contact provides no support.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§war-wagons",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "special-rules"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "validator"] }
+}

@@ -1,0 +1,13 @@
+{
+  "tableId": "Table_Page_76",
+  "source": "p.76",
+  "type": "lookup",
+  "description": "Terrain Adjustment Outcomes by 1D6 Roll",
+  "data": [
+    { "rowKey": "1–2", "terrainAdjustment": "Terrain stays in place" },
+    { "rowKey": "3–4", "terrainAdjustment": "The player can move the terrain piece up to 4 UD" },
+    { "rowKey": "5", "terrainAdjustment": "The player can either move the terrain piece up to a maximum of 6 UD or rotate the piece (but not both). He can remove the terrain piece if it is impassable." },
+    { "rowKey": "6", "terrainAdjustment": "The player can either move the terrain piece up to a maximum of 6 UD or rotate the piece (but not both). He can also remove the terrain piece except if it is the compulsory one or if another terrain piece has been already removed in this manner." }
+  ],
+  "status": "user-transcribed"
+}

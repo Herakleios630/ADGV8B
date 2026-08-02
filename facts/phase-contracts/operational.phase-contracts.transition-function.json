@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.transition-function",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Die transitionPhase(state, fromPhase, toPhase)-Funktion fuehrt das 4-Schritt-Protokoll aus: (1) contract.isComplete(state) aufrufen — bei false wird ein PhaseTransitionError mit der Begruendung aus contract.getIncompleteReason(state) geworfen, (2) contract.finalize(state) aufrufen, (3) getPhaseContract(toPhase).prepare(finalizedState) aufrufen, (4) neuen State zurueckgeben mit currentPhase = toPhase und phaseEnteredAt = Date.now().",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase-Transition-Protokoll",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "transition"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "validator"] }
+}

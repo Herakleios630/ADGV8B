@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.contract-definition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Ein Phase Contract ist die definierte Schnittstelle jeder Spielphase. Er legt vier Facetten fest: Inputs (welche Daten braucht die Phase aus dem globalen State?), Outputs (welche Daten produziert die Phase und schreibt sie zurueck?), Actions (welche Aktionen kann der Spieler in dieser Phase ausfuehren?), und End Condition (wann ist die Phase abgeschlossen?). Jede Phase ist ein eigenstaendiges Modul.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Header",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "architecture"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

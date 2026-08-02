@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.spectator-no-intent.negative-1",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Negative-1 Grenzfall: Ein Spectator (viewerId='spectator') sieht oeffentliche Daten, aber intent ist KNAPP verborgen — selbst wenn der Intent nur eine minimale Aktion betrifft (z.B. eine triviale Corps-Zuweisung ohne Flank March oder Ambushes). Der canonicalState enthaelt einen minimalen Intent von player-a. Dieser Grenzfall testet die untere Schwelle: Selbst ein 'harmloser' oder trivialer Intent darf dem Spectator NICHT gezeigt werden. hiddenFields fuehrt intent; es gibt KEINEN Threshold unter dem ein Intent ploetzlich oeffentlich wird.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.two-layer-model",
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.visibility-modes",
+      "operational.hidden-info.core-private-data",
+      "operational.hidden-info.visibility-scoped-data-classes"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner",
+        "armyListId": "army-list-a-200pts"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent",
+        "armyListId": "army-list-b-200pts"
+      }
+    },
+    "visibility": {
+      "spectator": {
+        "visibleTo": ["spectator"],
+        "description": "Spectator view: public fields only. No intent, regardless of how trivial the intent content is."
+      }
+    },
+    "intent": {
+      "player-a": {
+        "action": "ASSIGN_CORPS",
+        "corpsAssignments": [
+          { "corpsId": "corps-centre-a", "position": "centre" }
+        ]
+      }
+    },
+    "battlePlan": {
+      "player-a": {
+        "corps": [
+          {
+            "corpsId": "corps-centre-a",
+            "name": "Centre Corps",
+            "position": "centre",
+            "flankMarch": false
+          }
+        ],
+        "ambushes": []
+      }
+    },
+    "terrain": {
+      "pieces": [
+        { "terrainId": "hill-1", "type": "hill", "position": { "x": 80, "y": 50 }, "size": "large" }
+      ]
+    },
+    "camps": {
+      "player-a": {
+        "campId": "camp-a",
+        "type": "standard",
+        "position": { "x": 45, "y": 8 },
+        "fortified": false
+      },
+      "player-b": {
+        "campId": "camp-b",
+        "type": "standard",
+        "position": { "x": 45, "y": 72 },
+        "fortified": false
+      }
+    },
+    "deployment": {
+      "player-a": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-a"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      },
+      "player-b": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-b", "corps-right-b", "corps-left-b"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      }
+    }
+  },
+  "viewerId": "spectator",
+  "expected": {
+    "visibleFields": [
+      "players",
+      "phase",
+      "step",
+      "rulesetReleaseId",
+      "visibility",
+      "terrain",
+      "camps",
+      "deployment"
+    ],
+    "hiddenFields": [
+      "battlePlan",
+      "intent"
+    ],
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Grenzfall negative-1: Minimaler Intent (eine Corps-Zuweisung). Spectator sieht intent NICHT — die untere Schwelle wird getestet. Auch ein trivialer Intent ist private Information und bleibt verborgen.",
+    "requiredForReplayIdentity": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.module-schema.no-innerhtml",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Keine innerHTML-Swaps (container.innerHTML = '...') — diese zerstören den DOM-State. Stattdessen: Canvas-Rendering + Pub/Sub für UI-Updates. Direkte DOM-Manipulation via innerHTML ist verboten.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "module-schema",
+      "location": "§Anti-Patterns.innerHTML-Swap",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["module-schema"],
+  "domainTags": ["module-schema", "ui", "anti-patterns"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

@@ -1,0 +1,12 @@
+{
+  "factId": "operational.movement.slide-max-distance",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A lateral slide of up to 1 UD maximum is allowed to ease movement, reducing the need for complicated wheels (e.g., avoiding a friendly unit, terrain, or aligning with a friendly unit).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [{"sourceId": "movement", "location": "§slide", "sourceType": "operation-spec", "version": "2.0"}],
+  "authorityOrder": ["movement"], "domainTags": ["movement", "slide"],
+  "taskType": {"primary": "validator", "allowed": ["validator"]}
+}

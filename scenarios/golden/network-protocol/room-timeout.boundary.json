@@ -1,0 +1,378 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "network-protocol.room-timeout.boundary",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "network-protocol",
+  "description": "Boundary scenario: Host creates a room (create_room → roomCode 'ABCD', state=waiting), then NO activity occurs for 30 minutes. Server triggers room timeout — the room is archived, ROOM_TIMEOUT diagnostic is emitted, and the room becomes read-only. Per operational.network.room-timeout: 'Room timeout: if no activity for 30 minutes in waiting or playing state, room is archived. Archived rooms are read-only (replay/save retains content). Host cannot be changed after room creation. Empty rooms (host disconnected without opponent joining) are cleaned up after 10 minutes. Spectators are excluded from v1.' Per operational.network.room-lifecycle: 'Room states: waiting (host only, awaiting opponent), ready (both players joined, game can start), playing (game active), finished (victory condition met). Room supports exactly 2 players in v1.' The boundary lies between an active room in waiting state and an archived read-only room after 30 minutes of inactivity.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.network.room-timeout",
+      "operational.network.room-lifecycle",
+      "operational.network.session-lifecycle",
+      "operational.network.message-envelope-fields",
+      "operational.network.message-types",
+      "operational.network.message-sequence"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "network-protocol-v1"
+    ],
+    "adrIds": [
+      "013"
+    ]
+  },
+  "serverState": {
+    "status": "listening",
+    "host": "localhost",
+    "protocol": "wss",
+    "tls": true,
+    "activeSessions": {},
+    "activeRooms": {},
+    "roomTimeoutMinutes": 30,
+    "description": "Pre-condition: Server is listening with no active sessions and no active rooms. The session and room will be established during messageSequence. The room timeout threshold is 30 minutes per operational.network.room-timeout: 'if no activity for 30 minutes in waiting or playing state, room is archived.'"
+  },
+  "messageSequence": [
+    {
+      "step": 1,
+      "direction": "client->server",
+      "transportEvent": "websocket-upgrade",
+      "transport": {
+        "protocol": "wss",
+        "scheme": "wss://"
+      },
+      "description": "Host initiates WebSocket upgrade over TLS-encrypted connection (wss://). Session lifecycle step 1 per operational.network.session-lifecycle: 'client connects via WebSocket.'"
+    },
+    {
+      "step": 2,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "hello",
+        "sessionId": "f1e2d3c4-b5a6-4798-8c0d-1e2f3a4b5c6d",
+        "requestId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "sequence": 0,
+        "payload": {
+          "clientId": "player-host"
+        }
+      },
+      "description": "Session lifecycle step 2 per operational.network.session-lifecycle: 'sends hello with protocolVersion + clientId'. messageType 'hello' is C->S client announcement per operational.network.message-types. protocolVersion '1.0' per operational.network.message-envelope-fields: 'protocolVersion (string, \"1.0\")'. Client-originated sequence=0 initiates the monotonically increasing sequence counter per operational.network.message-sequence: 'each session maintains a monotonically increasing sequence counter. Client-originated messages increment the counter.'"
+    },
+    {
+      "step": 3,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "f1e2d3c4-b5a6-4798-8c0d-1e2f3a4b5c6d",
+        "requestId": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-f1e2d3c4-b5a6-4798-8c0d-1e2f3a4b5c6d",
+          "projection": {},
+          "sequence": 0
+        }
+      },
+      "description": "Session lifecycle step 3 per operational.network.session-lifecycle: 'server responds welcome with sessionToken + current projection + sequence=0'. messageType 'welcome' is S->C per operational.network.message-types: 'sessionToken + projection + sequence'. Server issues sessionToken for the host session. Server response correlates via requestId per operational.network.message-sequence: 'Server responses reference the requestId for correlation, not the sequence number.'"
+    },
+    {
+      "step": 4,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "create_room",
+        "sessionId": "f1e2d3c4-b5a6-4798-8c0d-1e2f3a4b5c6d",
+        "requestId": "c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f",
+        "sequence": 1,
+        "payload": {}
+      },
+      "description": "Room lifecycle per operational.network.room-lifecycle: 'created by host via create_room message (server returns roomCode)'. messageType 'create_room' is C->S per operational.network.message-types: 'host creates room -> roomCode'. Sequence=1, monotonically increasing from previous client message (hello had sequence=0) per operational.network.message-sequence. The host creates a new room, expecting an opponent to join."
+    },
+    {
+      "step": 5,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "f1e2d3c4-b5a6-4798-8c0d-1e2f3a4b5c6d",
+        "requestId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "room-created",
+              "roomCode": "ABCD",
+              "createdBy": "player-host",
+              "roomState": "waiting"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "waiting",
+              "hostId": "player-host",
+              "players": ["player-host"],
+              "playerCount": 1
+            }
+          }
+        }
+      },
+      "description": "Per operational.network.room-lifecycle: server returns roomCode 'ABCD' via ack. Room state is 'waiting' — host only, awaiting opponent. messageType 'ack' is S->C per operational.network.message-types: 'accepted/rejected + events + projection'. Room supports exactly 2 players in v1, currently has 1 player (the host). Server correlates via requestId per operational.network.message-sequence. After this step, the room is in waiting state with 1 player."
+    },
+    {
+      "step": 6,
+      "direction": "server-internal",
+      "description": "SERVER-SIDE PROCESSING: 30 minutes elapse with NO activity in room 'ABCD'. No player joins, no messages are sent, no intents are submitted. The room remains in 'waiting' state with only the host. Per operational.network.room-timeout: 'if no activity for 30 minutes in waiting or playing state, room is archived.' The server's room timeout timer fires — the inactivity threshold of 30 minutes has been reached. The room 'ABCD' is in 'waiting' state, which is one of the timeout-eligible states (waiting or playing). The server prepares to archive the room. Per operational.network.room-timeout: 'Archived rooms are read-only (replay/save retains content).' The room transitions from active to archived. NOTE: This is NOT the 'empty room' cleanup (host disconnected without opponent joining → 10 minutes). The host session is still connected; the timeout is triggered purely by inactivity."
+    },
+    {
+      "step": 7,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "f1e2d3c4-b5a6-4798-8c0d-1e2f3a4b5c6d",
+        "requestId": "e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "room-archived",
+              "roomCode": "ABCD",
+              "reason": "inactivity-timeout",
+              "inactivityMinutes": 30,
+              "previousRoomState": "waiting",
+              "roomState": "archived"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "archived",
+              "hostId": "player-host",
+              "players": ["player-host"],
+              "playerCount": 1,
+              "readOnly": true,
+              "archivedAt": "30-minutes-inactivity"
+            }
+          },
+          "diagnostic": "ROOM_TIMEOUT"
+        }
+      },
+      "description": "Server emits room-archived event with ROOM_TIMEOUT diagnostic. Per operational.network.room-timeout: 'if no activity for 30 minutes in waiting or playing state, room is archived.' The room 'ABCD' has been in waiting state for 30 minutes with no activity. Server archives the room — it becomes read-only (replay/save retains content). The diagnostic ROOM_TIMEOUT is emitted per the contract's expected diagnostics for the room-timeout family. The host receives the notification via ack. Per operational.network.room-timeout: 'Host cannot be changed after room creation' — this constraint remains in effect; the archived room's host is preserved."
+    }
+  ],
+  "expectedResponses": [
+    {
+      "direction": "server->client",
+      "messageType": "welcome",
+      "correlatesTo": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to host hello (step 2): welcome with sessionToken 'tok-f1e2d3c4-b5a6-4798-8c0d-1e2f3a4b5c6d'. Session established for host."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to host create_room (step 4): ack with accepted status, roomCode 'ABCD', room state 'waiting'. Room created per operational.network.room-lifecycle: 'created by host via create_room message (server returns roomCode)'. Room state is 'waiting' — host only, awaiting opponent. Player count is 1."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": null,
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server-initiated notification (not correlated to any client request) after 30 minutes of inactivity. Room 'ABCD' is archived per operational.network.room-timeout: 'if no activity for 30 minutes in waiting or playing state, room is archived.' Diagnostic ROOM_TIMEOUT emitted. Room is now read-only."
+    }
+  ],
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      "ROOM_TIMEOUT"
+    ],
+    "roomCreated": true,
+    "roomState": "archived",
+    "roomArchived": true,
+    "playerCount": 1,
+    "sessionCreated": true,
+    "ackReturned": true,
+    "projectionUpdated": true,
+    "canonicalStateMutated": true,
+    "connectionRejected": false,
+    "responseMessages": [
+      {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "f1e2d3c4-b5a6-4798-8c0d-1e2f3a4b5c6d",
+        "requestId": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-f1e2d3c4-b5a6-4798-8c0d-1e2f3a4b5c6d",
+          "projection": {},
+          "sequence": 0
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "f1e2d3c4-b5a6-4798-8c0d-1e2f3a4b5c6d",
+        "requestId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "room-created",
+              "roomCode": "ABCD",
+              "createdBy": "player-host",
+              "roomState": "waiting"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "waiting",
+              "hostId": "player-host",
+              "players": ["player-host"],
+              "playerCount": 1
+            }
+          }
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "f1e2d3c4-b5a6-4798-8c0d-1e2f3a4b5c6d",
+        "requestId": "e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "room-archived",
+              "roomCode": "ABCD",
+              "reason": "inactivity-timeout",
+              "inactivityMinutes": 30,
+              "previousRoomState": "waiting",
+              "roomState": "archived"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "archived",
+              "hostId": "player-host",
+              "players": ["player-host"],
+              "playerCount": 1,
+              "readOnly": true,
+              "archivedAt": "30-minutes-inactivity"
+            }
+          },
+          "diagnostic": "ROOM_TIMEOUT"
+        }
+      }
+    ],
+    "protocolErrors": [],
+    "stateMutation": {
+      "description": "Room state transitions: created in 'waiting' → after 30 minutes of inactivity → 'archived'. Per operational.network.room-timeout: 'if no activity for 30 minutes in waiting or playing state, room is archived. Archived rooms are read-only (replay/save retains content).' The boundary crossed is from an active room (waiting) to an archived read-only room. This is distinct from the empty room cleanup (host disconnected without opponent joining, 10 minutes). Here the host session remains connected; the trigger is purely inactivity duration.",
+      "roomLifecycle": {
+        "roomCode": "ABCD",
+        "transitions": [
+          {
+            "from": null,
+            "to": "waiting",
+            "trigger": "create_room by player-host",
+            "playerCount": 1
+          },
+          {
+            "from": "waiting",
+            "to": "archived",
+            "trigger": "30-minutes-inactivity-timeout",
+            "playerCount": 1
+          }
+        ],
+        "initialState": "waiting",
+        "finalState": "archived",
+        "timeoutMinutes": 30,
+        "readOnly": true,
+        "hostUnchanged": true
+      },
+      "sessionLifecycle": {
+        "sessionId": "f1e2d3c4-b5a6-4798-8c0d-1e2f3a4b5c6d",
+        "sessionToken": "tok-f1e2d3c4-b5a6-4798-8c0d-1e2f3a4b5c6d",
+        "clientId": "player-host",
+        "establishedAtStep": 3,
+        "status": "active",
+        "note": "Host session remains active after room timeout. The session is not terminated by room timeout — only the room is archived. This distinguishes room timeout from empty room cleanup (where the host disconnects)."
+      }
+    },
+    "allTransitionsValid": true
+  },
+  "replayCheck": {
+    "description": "Room timeout after 30 minutes of inactivity is an identity-critical replay event. The exact sequence of hello → welcome → create_room → room created (waiting) → 30 minute inactivity → ROOM_TIMEOUT diagnostic → room archived must be replayable to verify correct room timeout handling. The 30-minute threshold per operational.network.room-timeout must be observed, and the boundary between active waiting room and archived read-only room must be deterministic. The host session must remain active throughout — only the room is affected.",
+    "requiredForReplayIdentity": true
+  },
+  "negativeCase": {
+    "boundaryType": "room-timeout",
+    "description": "Boundary case: This scenario tests the boundary between an active room in 'waiting' state and an archived read-only room after 30 minutes of inactivity. Per operational.network.room-timeout: 'if no activity for 30 minutes in waiting or playing state, room is archived. Archived rooms are read-only (replay/save retains content). Host cannot be changed after room creation. Empty rooms (host disconnected without opponent joining) are cleaned up after 10 minutes. Spectators are excluded from v1.' The host creates a room (roomCode 'ABCD', state 'waiting'), but no opponent joins and no activity occurs for 30 minutes. The server must: (1) detect that 30 minutes of inactivity have elapsed, (2) archive the room — transitioning it from 'waiting' to 'archived', (3) emit ROOM_TIMEOUT diagnostic, (4) mark the room as read-only (replay/save retains content), (5) preserve the host assignment (host cannot be changed after room creation), (6) keep the host session active (the session is NOT terminated — only the room is affected). This is DISTINCT from empty room cleanup: empty rooms (host disconnected without opponent joining) are cleaned up after 10 minutes, which is a different rule with a shorter timeout and different trigger (host disconnection vs. inactivity). In this scenario, the host has NOT disconnected — the timeout is purely due to inactivity. The boundary is crossed when the server's 30-minute inactivity timer fires and the server emits the ROOM_TIMEOUT notification. After crossing the boundary, the room is read-only for all purposes.",
+    "timeoutMinutes": 30,
+    "triggerCondition": "no-activity-in-waiting-or-playing",
+    "expectedDiagnosticCodes": [
+      "ROOM_TIMEOUT"
+    ]
+  }
+}

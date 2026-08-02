@@ -1,0 +1,20 @@
+{
+  "factId": "operational.module-schema.ci-dependency-check",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "CI führt dependency-cruiser mit 3 Regeln aus: no-circular (Fehler bei zirkulären Abhängigkeiten), not-to-ui (State/Engine darf nicht UI importieren), max-deps (max 8 Dateien importieren eine Datei). Ausführung per npx dependency-cruiser --config .dependency-cruiser.js src/. Schlägt bei Verstößen fehl.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "module-schema",
+      "location": "§Dependency-Constraints.Dependency-Checker",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["module-schema"],
+  "domainTags": ["module-schema", "ci", "dependencies"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

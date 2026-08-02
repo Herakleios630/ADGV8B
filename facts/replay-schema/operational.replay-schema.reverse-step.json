@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.reverse-step",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "reverseStep(currentActionIndex) Algorithmus: 1) Finde letzten Snapshot mit snapshotIndex < currentActionIndex; 2) Lade Snapshot.State → setze gameState zurück; 3) Setze RNG-Seed auf Snapshot.Seed; 4) Spule von snapshot.actionIndex+1 bis currentActionIndex-1 vor (dispatche Aktionen aus actionLog ohne UI-Animationen); 5) Gib State zurück → UI zeigt neuen State.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§3.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "reverse-step"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

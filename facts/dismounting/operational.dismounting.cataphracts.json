@@ -1,0 +1,20 @@
+{
+  "factId": "operational.dismounting.cataphracts",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Cataphracts (Ct) dismount as Heavy Spearmen with Heavy armour and 3 cohesion points.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "dismounting",
+      "location": "§dismount-types",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["dismounting"],
+  "domainTags": ["dismounting", "cataphracts"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

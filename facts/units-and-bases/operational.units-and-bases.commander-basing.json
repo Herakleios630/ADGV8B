@@ -1,0 +1,20 @@
+{
+  "factId": "operational.units-and-bases.commander-basing",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Commander-Basing: Maximal 1x1 UD quadratisch ODER Durchmesser 1 UD rund. Beide Varianten gelten als Standard-Basing.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "units-and-bases",
+      "location": "§base-rules",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["units-and-bases"],
+  "domainTags": ["units-and-bases", "basing", "commander"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "validator"] }
+}

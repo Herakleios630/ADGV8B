@@ -1,0 +1,20 @@
+{
+  "factId": "product.unit-rendering.base-dimensions",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Alle Einheiten sind rechteckig, 1 UD breit. Base-Tiefe und Cohesion pro Kategorie: Heavy Infantry (HI) Tiefe 0.75 UD Cohesion 4, Medium Infantry (MI) Tiefe 0.75 UD Cohesion 3–4, Light Infantry (LI) Tiefe 0.5 UD Cohesion 2, Heavy Cavalry (HC) Tiefe 1.0 UD Cohesion 4, Light Cavalry (LC) Tiefe 1.0 UD Cohesion 3, Elephants (EL) Tiefe 1.5 UD Cohesion 4, Chariots (CH) Tiefe 1.5 UD Cohesion 4, War Wagons (WW) Tiefe 1.5 UD Cohesion 4, Artillery (ART) Tiefe 1.0 UD Cohesion 2, Pikemen (PIKE) Tiefe 0.75 UD Cohesion 4, Knights (KNI) Tiefe 1.0 UD Cohesion 5, Levy (LEV) Tiefe 0.75 UD Cohesion 3. Commander (CMD) ist rund mit Durchmesser 1.0 UD, keine Cohesion.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-rendering",
+      "location": "§2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-rendering"],
+  "domainTags": ["unit-rendering"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

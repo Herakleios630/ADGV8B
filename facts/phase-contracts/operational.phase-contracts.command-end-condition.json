@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.command-end-condition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Command-Phase End Condition: Die Phase ist abgeschlossen wenn CP generiert wurde und das Corps aktiviert ist. Danach erfolgt der Uebergang zur Movement-Phase fuer dieses Corps.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Command > End Condition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "command"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

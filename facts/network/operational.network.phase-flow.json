@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.phase-flow",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Multiplayer-Phasen mit Modus: Setup (Armee wählen) = Parallel; Deployment (Corps aufstellen) = Abwechselnd, Reihenfolge P1→P2→P1→P2; Battle Plan/Ambush = Parallel; Movement = Abwechselnd, Phasing Player bewegt, anderer passiv; Charge = Abwechselnd, Phasing Player deklariert, Non-Phasing reagiert; Shooting = Abwechselnd, Phasing Player schießt; Melee = Abwechselnd, Server löst auf, beide sehen Ergebnis; Rout = Abwechselnd, Server berechnet Flucht.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§4.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "game-loop"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase", "runner"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.hidden-info.reveal-event-record-fields",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Jedes Reveal-Event zeichnet 6 Felder auf: (1) source hidden object id, (2) triggering player oder system cause, (3) pre-reveal visibility scope, (4) post-reveal visibility scope, (5) any battlefield state created by the reveal, (6) rule reference oder open-verification id die den Reveal rechtfertigt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "hidden-info",
+      "location": "§reveal-event-model",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["hidden-info"],
+  "domainTags": ["hidden-info", "reveal", "persistence"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence", "reducer"] }
+}

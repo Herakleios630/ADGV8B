@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.protection-artillery-incendiary",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Against artillery or light infantry with Incendiary ability: all units including artillery, war wagons, and those with Pavises have a protection value of 0. The sole exception is light troops, which keep their protection value of 1 due to their dispersion rather than armour.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§protection",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "protection"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

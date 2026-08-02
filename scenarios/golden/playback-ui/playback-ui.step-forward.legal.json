@@ -1,0 +1,161 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "playback-ui.step-forward.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "playback-ui",
+  "description": "Step forward legal: replay loaded, hash verified, artifact read-only. Playback paused at sequence position 3 (evt-003: shooting-resolution). User presses Step Forward. System advances one event to position 4 (evt-004: cohesion-test), recomputes projection from nearest prior checkpoint (cp-0 at position 0) + events 1-4, shows updated projection (unit-hi-02 cohesion steady -> disordered). Timeline marker advances from 3 to 4. No diagnostics emitted. Replay artifact not mutated. Step-forward control remains enabled (position 4 is not last event; last is position 5).",
+  "recordDependencies": {
+    "factIds": [
+      "operational.playback.load",
+      "operational.playback.controls",
+      "operational.playback.speed-control",
+      "operational.playback.timeline-navigation",
+      "operational.playback.projection-consistency"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["playback-ui-v1", "replay-save-v1", "projection-privacy-v1"],
+    "adrIds": ["005", "010"]
+  },
+  "initialState": {
+    "playbackState": "paused",
+    "sequencePosition": 3,
+    "speed": "1x",
+    "replayArtifact": {
+      "artifactType": "replay",
+      "schemaVersion": "1.1",
+      "rulesetReleaseId": "adg-v3-operational",
+      "gameId": "game-2025-06-15-001",
+      "createdAt": "2025-06-15T14:30:00Z",
+      "turnCount": 3,
+      "duration": "2h15m",
+      "participants": ["p1", "p2"],
+      "hash": "sha256-abc123def4567890011223344556677889900",
+      "hashVerified": true,
+      "readOnly": true
+    },
+    "checkpoints": [
+      { "checkpointId": "cp-0", "turn": 0, "phase": "game.start", "sequencePosition": 0 },
+      { "checkpointId": "cp-1", "turn": 1, "phase": "battle.corps-activation", "sequencePosition": 12 },
+      { "checkpointId": "cp-2", "turn": 2, "phase": "battle.corps-activation", "sequencePosition": 24 }
+    ],
+    "events": [
+      { "eventId": "evt-001", "sequencePosition": 1, "turn": 1, "type": "movement-order", "unitId": "unit-cav-01" },
+      { "eventId": "evt-002", "sequencePosition": 2, "turn": 1, "type": "movement-order", "unitId": "unit-hi-01" },
+      { "eventId": "evt-003", "sequencePosition": 3, "turn": 1, "type": "shooting-resolution", "attackerId": "unit-cav-01", "targetId": "unit-hi-02" },
+      { "eventId": "evt-004", "sequencePosition": 4, "turn": 1, "type": "cohesion-test", "unitId": "unit-hi-02", "result": "disordered" },
+      { "eventId": "evt-005", "sequencePosition": 5, "turn": 1, "type": "charge-order", "unitId": "unit-cav-01" }
+    ],
+    "projection": {
+      "sequencePosition": 3,
+      "units": {
+        "unit-cav-01": { "position": { "xUd": 150.0, "yUd": 200.0 }, "facingDegrees": 90, "cohesion": "steady" },
+        "unit-hi-01": { "position": { "xUd": 100.0, "yUd": 250.0 }, "facingDegrees": 0, "cohesion": "steady" },
+        "unit-hi-02": { "position": { "xUd": 180.0, "yUd": 300.0 }, "facingDegrees": 180, "cohesion": "steady" }
+      }
+    },
+    "timeline": {
+      "checkpointMarkers": [
+        { "checkpointId": "cp-0", "sequencePosition": 0, "turn": 0, "phase": "game.start" },
+        { "checkpointId": "cp-1", "sequencePosition": 12, "turn": 1, "phase": "battle.corps-activation" },
+        { "checkpointId": "cp-2", "sequencePosition": 24, "turn": 2, "phase": "battle.corps-activation" }
+      ],
+      "eventTicks": [
+        { "eventId": "evt-001", "sequencePosition": 1 },
+        { "eventId": "evt-002", "sequencePosition": 2 },
+        { "eventId": "evt-003", "sequencePosition": 3 },
+        { "eventId": "evt-004", "sequencePosition": 4 },
+        { "eventId": "evt-005", "sequencePosition": 5 }
+      ],
+      "currentPosition": 3,
+      "lastSequencePosition": 5
+    }
+  },
+  "capability": "step-forward",
+  "preconditions": {
+    "replayLoaded": true,
+    "hashVerified": true,
+    "replayArtifactReadOnly": true,
+    "playbackState": "paused",
+    "currentSequencePosition": 3,
+    "speed": "1x",
+    "stepForwardEnabled": true,
+    "lastSequencePosition": 5
+  },
+  "intent": {
+    "playerId": "p1",
+    "type": "step-forward",
+    "payload": {}
+  },
+  "expected": {
+    "diagnostics": [],
+    "projectionUpdated": true,
+    "canonicalStateMutated": false,
+    "canonicalStateDelta": {
+      "sequencePosition": 4,
+      "timeline": {
+        "currentPosition": 4
+      },
+      "projection": {
+        "sequencePosition": 4,
+        "units": {
+          "unit-hi-02": { "cohesion": "disordered" }
+        }
+      }
+    },
+    "playerVisibleDelta": {
+      "playbackState": "paused",
+      "sequencePosition": 4,
+      "timelineCurrentPosition": 4,
+      "projectionUpdated": true,
+      "stepForwardEnabled": true,
+      "projection": {
+        "sequencePosition": 4,
+        "units": {
+          "unit-hi-02": { "cohesion": "disordered" }
+        }
+      }
+    }
+  },
+  "expectedRender": {
+    "timeline": {
+      "currentPosition": 4,
+      "previousPosition": 3,
+      "lastSequencePosition": 5,
+      "checkpointMarkers": [
+        { "checkpointId": "cp-0", "sequencePosition": 0, "turn": 0 },
+        { "checkpointId": "cp-1", "sequencePosition": 12, "turn": 1 },
+        { "checkpointId": "cp-2", "sequencePosition": 24, "turn": 2 }
+      ],
+      "eventTicks": [
+        { "eventId": "evt-001", "sequencePosition": 1 },
+        { "eventId": "evt-002", "sequencePosition": 2 },
+        { "eventId": "evt-003", "sequencePosition": 3 },
+        { "eventId": "evt-004", "sequencePosition": 4 },
+        { "eventId": "evt-005", "sequencePosition": 5 }
+      ]
+    },
+    "projection": {
+      "sequencePosition": 4,
+      "units": {
+        "unit-cav-01": { "position": { "xUd": 150.0, "yUd": 200.0 }, "facingDegrees": 90, "cohesion": "steady" },
+        "unit-hi-01": { "position": { "xUd": 100.0, "yUd": 250.0 }, "facingDegrees": 0, "cohesion": "steady" },
+        "unit-hi-02": { "position": { "xUd": 180.0, "yUd": 300.0 }, "facingDegrees": 180, "cohesion": "disordered" }
+      }
+    },
+    "controls": {
+      "stepForwardEnabled": true,
+      "stepBackwardEnabled": true,
+      "playEnabled": true,
+      "pauseEnabled": false,
+      "speedControlEnabled": true
+    },
+    "playbackIndicator": "paused",
+    "sequencePositionDisplay": "4 / 5"
+  },
+  "replayCheck": {
+    "description": "Legal step forward: replay loaded and paused at sequence position 3. Step forward advances one event to position 4, recomputes projection from nearest prior checkpoint (cp-0) + events 1-4. Unit-hi-02 cohesion changes steady -> disordered (evt-004 cohesion-test result). Timeline marker moves 3 -> 4. Replay artifact not mutated (read-only). No diagnostics emitted. Controls: step-forward remains enabled (position 4 < last 5).",
+    "requiredForReplayIdentity": true
+  }
+}

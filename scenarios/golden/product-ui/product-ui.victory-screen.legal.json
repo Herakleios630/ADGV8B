@@ -1,0 +1,236 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product-ui.victory-screen.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "Victory screen: shown when victory condition met (p2 army cohesion=0). Displays winner name, victory type (decisive), army cohesion values (p1: 18/20, p2: 0/20), game duration (2h 14m), [Back to Main Menu] button, [Save Replay] button. Dark panel (#1a1a2e) with parchment text (#e0d5c0). Intent: [Back to Main Menu] navigates to START.",
+  "recordDependencies": {
+    "factIds": ["product.screens.victory", "product.visual.board-style"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "victory-screen-test-01",
+      "rulesetReleaseId": "adg-v3-product",
+      "schemaVersion": "1.1"
+    },
+    "turn": 8,
+    "gamePhase": "victory",
+    "gameDuration": "2h 14m",
+    "victoryCondition": {
+      "met": true,
+      "trigger": "armyRoutThresholdReached",
+      "routedPlayerId": "p2",
+      "checkLocation": "end-of-player-sequence",
+      "ruleReference": {
+        "sourceId": "rules-v4-300dpi-scan",
+        "location": "p.69, Army Rout",
+        "quotedText": "At the end of each player's sequence, a check is made to verify whether one or both armies are routed. This occurs when the army's losses are equal to or greater than its cohesion value."
+      }
+    },
+    "players": {
+      "p1": {
+        "playerId": "p1",
+        "name": "Player 1",
+        "role": "attacker",
+        "armyId": "army-p1",
+        "armyCohesion": {
+          "totalCohesionValue": 20,
+          "cohesionLosses": 2,
+          "remainingCohesion": 18,
+          "routed": false
+        }
+      },
+      "p2": {
+        "playerId": "p2",
+        "name": "Player 2",
+        "role": "defender",
+        "armyId": "army-p2",
+        "armyCohesion": {
+          "totalCohesionValue": 20,
+          "cohesionLosses": 20,
+          "remainingCohesion": 0,
+          "routed": true
+        }
+      }
+    },
+    "victoryResult": {
+      "winnerPlayerId": "p1",
+      "winnerName": "Player 1",
+      "victoryType": "decisive",
+      "reason": "Opponent army fully routed — losses equal cohesion value"
+    },
+    "screen": {
+      "currentScreen": "VICTORY",
+      "previousScreen": "BATTLE",
+      "availableButtons": [
+        {
+          "id": "btn-back-to-menu",
+          "label": "Back to Main Menu",
+          "enabled": true,
+          "targetScreen": "START",
+          "action": "NAVIGATE"
+        },
+        {
+          "id": "btn-save-replay",
+          "label": "Save Replay",
+          "enabled": true,
+          "action": "SAVE_REPLAY"
+        }
+      ]
+    },
+    "panelStyle": {
+      "backgroundColor": "#1a1a2e",
+      "textColor": "#e0d5c0",
+      "font": "local sans-serif",
+      "source": {
+        "factId": "product.visual.board-style",
+        "statement": "Panels: #1a1a2e (dark), text #e0d5c0 (light parchment)."
+      }
+    },
+    "navigationRules": {
+      "flowDirection": "one-directional",
+      "forwardPath": ["START", "SETUP", "BATTLE", "VICTORY"],
+      "backNavigation": "explicit-menu-only"
+    }
+  },
+  "intent": {
+    "intentKind": "NAVIGATE",
+    "playerId": "p1",
+    "source": "VICTORY",
+    "trigger": "btn-back-to-menu",
+    "payload": {
+      "targetScreen": "START"
+    }
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "nav-victory-to-start",
+        "type": "SCREEN_TRANSITION",
+        "from": "VICTORY",
+        "to": "START",
+        "trigger": "btn-back-to-menu",
+        "direction": "back-to-menu"
+      }
+    ],
+    "diagnostics": [],
+    "accepted": true,
+    "intentGenerated": true,
+    "intentSent": true,
+    "allTransitionsValid": true,
+    "canonicalStateDelta": {
+      "screen": {
+        "previousScreen": "VICTORY",
+        "currentScreen": "START"
+      },
+      "gamePhase": "start",
+      "players": {
+        "p1": {
+          "armyCohesion": {
+            "totalCohesionValue": 20,
+            "cohesionLosses": 2,
+            "remainingCohesion": 18,
+            "routed": false
+          }
+        },
+        "p2": {
+          "armyCohesion": {
+            "totalCohesionValue": 20,
+            "cohesionLosses": 20,
+            "remainingCohesion": 0,
+            "routed": true
+          }
+        }
+      },
+      "victoryResult": {
+        "winnerPlayerId": "p1",
+        "winnerName": "Player 1",
+        "victoryType": "decisive"
+      },
+      "gameDuration": "2h 14m"
+    }
+  },
+  "expectedRender": {
+    "VICTORY": {
+      "rendered": true,
+      "panel": {
+        "rendered": true,
+        "backgroundColor": "#1a1a2e",
+        "textColor": "#e0d5c0",
+        "font": "local sans-serif"
+      },
+      "elements": {
+        "winnerDisplay": {
+          "rendered": true,
+          "label": "Winner",
+          "value": "Player 1",
+          "textColor": "#e0d5c0"
+        },
+        "victoryTypeDisplay": {
+          "rendered": true,
+          "label": "Victory Type",
+          "value": "decisive",
+          "textColor": "#e0d5c0"
+        },
+        "armyCohesionDisplay": {
+          "rendered": true,
+          "label": "Army Cohesion",
+          "players": [
+            {
+              "playerId": "p1",
+              "name": "Player 1",
+              "cohesionValue": "18 / 20",
+              "remainingCohesion": 18,
+              "totalCohesionValue": 20,
+              "textColor": "#e0d5c0"
+            },
+            {
+              "playerId": "p2",
+              "name": "Player 2",
+              "cohesionValue": "0 / 20",
+              "remainingCohesion": 0,
+              "totalCohesionValue": 20,
+              "textColor": "#e0d5c0"
+            }
+          ]
+        },
+        "gameDurationDisplay": {
+          "rendered": true,
+          "label": "Game Duration",
+          "value": "2h 14m",
+          "textColor": "#e0d5c0"
+        },
+        "btnBackToMainMenu": {
+          "rendered": true,
+          "id": "btn-back-to-menu",
+          "label": "Back to Main Menu",
+          "enabled": true,
+          "action": "navigate-to-START"
+        },
+        "btnSaveReplay": {
+          "rendered": true,
+          "id": "btn-save-replay",
+          "label": "Save Replay",
+          "enabled": true,
+          "action": "save-replay"
+        }
+      },
+      "layoutIntegrity": {
+        "allElementsVisible": true,
+        "noOverlappingElements": true,
+        "darkPanelBackgroundApplied": true,
+        "parchmentTextColorApplied": true,
+        "buttonsAreClickable": true
+      }
+    }
+  },
+  "replayCheck": {
+    "description": "Victory screen render and navigation to START is deterministic given the same victory state and [Back to Main Menu] intent. All display values (winner, victory type, cohesion values, duration) derived from canonical state. Panel styling (#1a1a2e / #e0d5c0) is identity-critical.",
+    "requiredForReplayIdentity": true
+  }
+}

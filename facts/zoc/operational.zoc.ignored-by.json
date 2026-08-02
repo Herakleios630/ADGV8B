@@ -1,0 +1,20 @@
+{
+  "factId": "operational.zoc.ignored-by",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "An enemy ZoC is ignored by: (1) a unit situated completely behind a friendly fortification or obstacle, (2) a unit situated entirely behind an intervening friendly unit, and (3) units making an evade move.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "zoc",
+      "location": "§exceptions",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["zoc"],
+  "domainTags": ["zoc", "exceptions"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

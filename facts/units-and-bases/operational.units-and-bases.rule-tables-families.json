@@ -1,0 +1,20 @@
+{
+  "factId": "operational.units-and-bases.rule-tables-families",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "RuleTables besitzen geteilte abgeleitete Fakten und Lookup-Oberflächen. Enthaltene Tabellen-Familien: Format-Profile, Battlefield-Profile, Base-Profile, Movement-Allowances und Manöver-Kosten, Command-Kosten und -Restriktionen, ZOC-Regeln und -Ausnahmen, Combat-Factors und Cohesion-Ergebnisse, Terrain-Effekte und Setup-Restriktionen, Conformation-Regeln, Victory-Conditions. Regel: Wenn ein Wert sich aufgrund von Terrain, Command-Status, Kontakt-Typ, Gegner-Typ, Support oder Phasen-Kontext ändert, ist er wahrscheinlich kein permanentes Feld auf der UnitInstance.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "units-and-bases",
+      "location": "§rule-tables",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["units-and-bases"],
+  "domainTags": ["units-and-bases", "data-model"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase", "persistence"] }
+}

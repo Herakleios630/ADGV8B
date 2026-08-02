@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.in-melee.front",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Following a charge, units may sometimes not be able to fully conform. In subsequent movement phases, units in melee with an enemy on their front must conform if possible.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§in-melee",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "in-melee"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.shooting-actions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Shooting-Phase hat 7 Actions: SELECT_SHOOTER (Schuetzen auswaehlen), SELECT_TARGET (Ziel fuer ausgewaehlten Schuetzen waehlen), DECLARE_SUPPORT (Unterstuetzungseinheit deklarieren), ROLL_SHOOTING (wuerfeln, automatisch, kein manueller Wuerfelwurf), CONFIRM_SHOOTING (Schuss bestaetigen, Kohesion-Effekte anwenden), SKIP_SHOOTER (diesen Schuetzen ueberspringen), END_SHOOTING (Schiessen fuer diesen Spieler beenden).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Shooting > Actions",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "shooting"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

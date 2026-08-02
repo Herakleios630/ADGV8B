@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.pursuit-fortification",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A pursuing unit may pursue through a fortification or an obstacle.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§pursuit.fortification",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "pursuit"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

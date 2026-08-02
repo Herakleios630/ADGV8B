@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.post-charge.procedure",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Conformation after a charge is done first by sliding and then by pivoting the units to align them corner to corner with enemy units. Each unit that was within charge range conforms against the most threatening enemy.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§post-charge",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "post-charge"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

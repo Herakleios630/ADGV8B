@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.fled-vs-routed",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Fled the table (1 pt loss) = a unit that left the battlefield for a reason other than rout (e.g. evaded off-table, failed flank march). Routed (2 pts loss) = a unit removed because its cohesion reached zero. A routed unit that is removed from the table counts only as Routed (2 pts), not additionally as fled (1 pt).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§notes.fled-vs-routed",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "army-cohesion"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

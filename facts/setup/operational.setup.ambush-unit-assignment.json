@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.ambush-unit-assignment",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Einheiten werden Ambush Markers PRIVAT zugewiesen. Fake-Marker sind leer (enthalten keine Einheit) und dienen der Täuschung des Gegners. Actions: ASSIGN_UNIT_TO_AMBUSH, DECLARE_FAKE_MARKER.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§unit-assignment",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "ambush"],
+  "taskType": {
+    "primary": "reducer",
+    "allowed": ["reducer"]
+  }
+}

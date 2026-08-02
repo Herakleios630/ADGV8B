@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai-army-analyzer.army-gene-commanders",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Armee-Gen Commander: Array-Eintrag mit {quality: 'ordinary'|'competent'|'brilliant'|'strategist', included: boolean, allied: boolean}. Definiert pro Commander die Qualitaetsstufe, ob er in der Armee enthalten ist und ob er als alliierter Commander gefuehrt wird.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-army-analyzer",
+      "location": "§3.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-army-analyzer"],
+  "domainTags": ["ai-army-analyzer", "optimizer"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

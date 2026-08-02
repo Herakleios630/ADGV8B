@@ -1,0 +1,20 @@
+{
+  "factId": "operational.troop-types.attributes",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "All troops have five main attributes: category (foot or mounted classification), type (specific fighting style within a category), protection (missile resistance rating 0 to +3), cohesion (battle resistance, 1-4 points; unit routs when all lost), and quality (training level: Elite, Ordinary, or Mediocre). Troops may also have special abilities.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "troop-types",
+      "location": "§troop-attributes",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["troop-types"],
+  "domainTags": ["troop-types", "attributes"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.disengage.post-disengage-state",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "After a successful disengage: the disengaging unit is no longer in melee or melee support status; the former melee opponent remains in place with no pursuit and no move; neither unit may shoot for the remainder of the sequence.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "disengage",
+      "location": "§post-disengage",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["disengage"],
+  "domainTags": ["disengage", "state"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

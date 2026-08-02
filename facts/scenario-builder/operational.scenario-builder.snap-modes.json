@@ -1,0 +1,20 @@
+{
+  "factId": "operational.scenario-builder.snap-modes",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Es gibt 6 Snap-Modi, auswaehlbar im Eigenschaften-Panel: 'none' (kein Snap, freie Platzierung); 'front-contact' (Einheit rastet exakt vor der Front des naechstgelegenen Gegners ein); 'flank-contact' (Einheit rastet an der linken oder rechten Flanke des Gegners ein); 'rear-contact' (Einheit rastet im Ruecken des Gegners ein); 'support' (Einheit rastet seitlich als Support neben einem Verbuendeten ein); 'attached' (Commander rastet an der Seite einer Einheit an).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "snap", "modes"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

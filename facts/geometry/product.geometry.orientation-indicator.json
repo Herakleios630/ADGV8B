@@ -1,0 +1,23 @@
+{
+  "factId": "product.geometry.orientation-indicator",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "A small triangle is rendered on the base of every unit to visually indicate the unit's front edge.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "geometry",
+      "location": "§orientation",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["geometry"],
+  "domainTags": ["geometry", "rendering"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter"]
+  }
+}

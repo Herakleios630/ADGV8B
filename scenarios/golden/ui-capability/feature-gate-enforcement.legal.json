@@ -1,0 +1,133 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "ui-capability.feature-gate-enforcement.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "ui-capability",
+  "description": "Phase with gate status 'available' accepts intents: idle→selected→ghost→submitted→accepted transition works correctly. A Heavy Infantry legionary unit is clicked, movement ghost preview renders green, intent is submitted and accepted by server. No diagnostics emitted.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ui.state-machine",
+      "operational.ui.projection-to-view-mapping",
+      "operational.ui.glyph-identity-registry"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["ui-capability-v1"],
+    "adrIds": ["005"]
+  },
+  "initialState": {
+    "phase": "battle.corps-activation",
+    "phaseGateStatus": "available",
+    "uiState": "idle",
+    "selectedUnitId": null,
+    "playerId": "p1",
+    "units": [
+      {
+        "unitId": "unit-hi-legion-01",
+        "glyphId": "heavy-infantry-legionary",
+        "unitCategory": "HI",
+        "position": { "xUd": 100.0, "yUd": 200.0 },
+        "facingDegrees": 0
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "phaseGateStatus": "available",
+    "visibleUnits": ["unit-hi-legion-01"],
+    "canvasLayers": ["background", "terrain", "units", "overlay"],
+    "legalMovesVisible": true,
+    "uiState": "idle"
+  },
+  "capability": "feature-gate-enforcement",
+  "preconditions": {
+    "phaseGateStatus": "available",
+    "unit": {
+      "unitId": "unit-hi-legion-01",
+      "glyphId": "heavy-infantry-legionary",
+      "unitCategory": "HI",
+      "position": { "xUd": 100.0, "yUd": 200.0 },
+      "facingDegrees": 0
+    },
+    "uiStateBefore": "idle",
+    "glyphRegistryLookup": {
+      "glyphId": "heavy-infantry-legionary",
+      "fill": "red",
+      "overlay": "none",
+      "unitCategory": "HI"
+    }
+  },
+  "intent": {
+    "playerId": "p1",
+    "type": "movement-order",
+    "payload": {
+      "unitId": "unit-hi-legion-01",
+      "targetCoordinates": { "xUd": 120.0, "yUd": 200.0 },
+      "formation": "line"
+    }
+  },
+  "expected": {
+    "diagnostics": [],
+    "accepted": true,
+    "intentSubmitted": true,
+    "ghostPreview": {
+      "visible": true,
+      "color": "green",
+      "path": [
+        { "xUd": 100.0, "yUd": 200.0 },
+        { "xUd": 120.0, "yUd": 200.0 }
+      ],
+      "style": "solid-line"
+    },
+    "selectedAction": {
+      "type": "movement-order",
+      "unitId": "unit-hi-legion-01",
+      "valid": true
+    },
+    "canonicalStateDelta": {
+      "units": {
+        "unit-hi-legion-01": {
+          "position": { "xUd": 120.0, "yUd": 200.0 }
+        }
+      }
+    },
+    "playerVisibleDelta": {
+      "uiState": "accepted",
+      "selectedUnitId": null,
+      "ghostPreview": { "visible": false },
+      "unitPositionUpdated": { "unitId": "unit-hi-legion-01", "position": { "xUd": 120.0, "yUd": 200.0 } }
+    }
+  },
+  "expectedRender": {
+    "glyphRendering": {
+      "glyphId": "heavy-infantry-legionary",
+      "fill": "red",
+      "overlay": "none",
+      "unitCategory": "HI",
+      "position": { "xUd": 100.0, "yUd": 200.0 },
+      "canvasLayer": "units",
+      "facingDegrees": 0
+    },
+    "ghostPreview": {
+      "visible": true,
+      "color": "green",
+      "canvasLayer": "overlay",
+      "style": "solid-line",
+      "path": [
+        { "xUd": 100.0, "yUd": 200.0 },
+        { "xUd": 120.0, "yUd": 200.0 }
+      ]
+    },
+    "statusMarkers": {
+      "behindBase": true,
+      "canvasLayer": "units",
+      "markers": []
+    },
+    "canvasLayerOrder": ["background", "terrain", "units", "overlay"],
+    "udCoordinatesOnly": true
+  },
+  "replayCheck": {
+    "description": "Legal phase gate enforcement: available phase accepts intent, state machine completes idle→selected→ghost→submitted→accepted, server returns accepted ack",
+    "requiredForReplayIdentity": true
+  }
+}

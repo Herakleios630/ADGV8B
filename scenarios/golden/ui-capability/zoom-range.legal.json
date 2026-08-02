@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "ui-capability.zoom-range.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "ui-capability",
+  "description": "Zoom range legal: user zooms within 0.5x-3.0x range. Starting at default 1.0x, zoom in to 2.5x, then zoom out to 0.75x. All zoom operations accepted because all target zoom levels lie within the allowed range [0.5, 3.0]. No diagnostics emitted. No clipping at any zoom level. Scroll wheel zoom is renderer-only, produces no intent.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ui.projection-to-view-mapping",
+      "operational.ui.pointer-to-intent"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["ui-capability-v1"],
+    "adrIds": ["005"]
+  },
+  "playerViewPreconditions": {
+    "zoomLevel": 1.0,
+    "phaseGateStatus": "available",
+    "canvasLayers": ["background", "terrain", "units", "overlay"]
+  },
+  "capability": "zoom-range",
+  "preconditions": {
+    "initialZoomLevel": 1.0,
+    "zoomRange": { "min": 0.5, "max": 3.0 },
+    "zoomInput": "scroll-wheel",
+    "zoomInputType": "renderer-only-no-intent",
+    "canvasLayerOrder": ["background", "terrain", "units", "overlay"]
+  },
+  "expected": {
+    "diagnostics": [],
+    "zoomLevel": 0.75,
+    "accepted": true
+  },
+  "expectedRender": {
+    "zoomLevel": 0.75,
+    "noClipping": true,
+    "clampApplied": false,
+    "udCoordinatesOnly": true,
+    "canvasLayerOrder": ["background", "terrain", "units", "overlay"],
+    "zoomSteps": [
+      { "from": 1.0, "to": 2.5, "withinRange": true, "clamped": false },
+      { "from": 2.5, "to": 0.75, "withinRange": true, "clamped": false }
+    ],
+    "finalZoomLevel": 0.75,
+    "allZoomOperationsAccepted": true
+  },
+  "replayCheck": {
+    "description": "Legal zoom range: all zoom operations within 0.5x-3.0x range. No clamping applied, no clipping occurs, no diagnostics emitted. Scroll wheel zoom is renderer-only, produces no intent.",
+    "requiredForReplayIdentity": true
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "listNumber": 34,
+  "listName": "Indus Valley",
+  "dateRange": "2700 - 1500 BC",
+  "region": "Early Asia, Indian",
+  "commandValue": 3,
+  "terrain": ["Plain", "Forest"],
+  "strategists": [],
+  "troops": [
+    {
+      "entry": "Elephant",
+      "profiles": [
+        { "type": "Elephant", "quality": "ordinary", "points": 13 }
+      ],
+      "sharedPool": { "min": 0, "max": 1 }
+    },
+    {
+      "entry": "Guardsmen",
+      "profiles": [
+        { "type": "Medium swordsmen 2HW", "quality": "elite", "points": 9 },
+        { "type": "Medium spearmen", "quality": "elite", "points": 9 }
+      ],
+      "sharedPool": { "min": 0, "max": 4 }
+    },
+    {
+      "entry": "Core infantry",
+      "profiles": [
+        { "type": "Medium swordsmen", "quality": "ordinary", "points": 6 },
+        { "type": "Medium spearmen", "quality": "ordinary", "points": 7 }
+      ],
+      "sharedPool": { "min": 4, "max": 12 },
+      "abilities": ["downgrade to mediocre -2"]
+    },
+    {
+      "entry": "Bowmen",
+      "profiles": [
+        { "type": "Bowmen", "quality": "ordinary", "points": 7 }
+      ],
+      "sharedPool": { "min": 4, "max": 12 },
+      "abilities": ["downgrade to mediocre -2"]
+    },
+    {
+      "entry": "Hill tribesmen",
+      "profiles": [
+        { "type": "Javelinmen", "quality": "ordinary", "points": 7 },
+        { "type": "Light infantry javelin", "quality": "ordinary", "points": 4 }
+      ],
+      "sharedPool": { "min": 0, "max": 4 },
+      "abilities": ["javelinmen downgrade to mediocre -2"]
+    },
+    {
+      "entry": "Light infantry sling / Light infantry bow",
+      "profiles": [
+        { "type": "Light infantry sling", "quality": "ordinary", "points": 4 },
+        { "type": "Light infantry bow", "quality": "ordinary", "points": 4 }
+      ],
+      "sharedPool": { "min": 0, "max": 8 }
+    }
+  ],
+  "options": [],
+  "allies": [],
+  "notes": "Earliest period (2700 BC). Only list with Elephants. 2HW Elite guards. No chariots, no cavalry."
+}

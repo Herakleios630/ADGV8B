@@ -1,0 +1,83 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.patch-chain-valid.negative-2",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Negative-2 scenario: Grenzfall knapp UEBER Schwelle — lange Patch-Kette (5 Patches). operation=load mit baseSnapshot und 5 Patches in korrekter Hash-Kette. Testet Skalierung: die Hash-Chain-Validierung muss alle 5 parentHash→resultingHash-Links korrekt verifizieren. Erwartet: hashMatches=true, diagnostics=[], canonicalStateDelta={}.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.snapshot-format",
+      "operational.replay-schema.integrity-check"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "patch-chain-neg2-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-patch-chain-neg2-01"
+    },
+    "turn": 1,
+    "phase": "combat",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 1, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 10, "facing": "N" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 12, "facing": "N" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-patch-chain-neg2-01", "seed": "f1e2d3c4b5a60718293a4b5c6d7e8f90", "drawSequenceNumber": 5 },
+    "drawLog": [
+      { "drawId": "d01", "sequence": 1, "purpose": "cmd-test", "result": 3 },
+      { "drawId": "d02", "sequence": 2, "purpose": "march-test", "result": 5 },
+      { "drawId": "d03", "sequence": 3, "purpose": "shoot-dmg", "result": 4 },
+      { "drawId": "d04", "sequence": 4, "purpose": "charge-rxn", "result": 2 },
+      { "drawId": "d05", "sequence": 5, "purpose": "melee-dmg", "result": 6 }
+    ]
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "load",
+  "inputState": {
+    "artifactType": "save",
+    "schemaVersion": "1.0",
+    "rulesetReleaseId": "standard-200-core-r1",
+    "gameId": "patch-chain-neg2-01",
+    "geometryPolicyId": "standard-table-120x80",
+    "baseSnapshot": {
+      "checkpointId": "cp-init",
+      "sequence": 0,
+      "phase": "movement",
+      "state": {
+        "units": { "unit-a1": { "unitId": "unit-a1", "position": { "x": 12, "y": 16, "facing": "N" }, "cohesion": 3 } },
+        "rngState": { "drawSequenceNumber": 0 },
+        "drawLog": []
+      },
+      "hash": "HASH_BASE"
+    },
+    "patchChain": [
+      { "patchId": "p01", "parentHash": "HASH_BASE", "sequence": 1, "delta": { "units": { "unit-a1": { "position": { "x": 12, "y": 15, "facing": "N" } } } }, "resultingHash": "HASH_P01" },
+      { "patchId": "p02", "parentHash": "HASH_P01", "sequence": 2, "delta": { "units": { "unit-a1": { "position": { "x": 12, "y": 14, "facing": "N" } } } }, "resultingHash": "HASH_P02" },
+      { "patchId": "p03", "parentHash": "HASH_P02", "sequence": 3, "delta": { "units": { "unit-a1": { "position": { "x": 12, "y": 13, "facing": "N" } } } }, "resultingHash": "HASH_P03" },
+      { "patchId": "p04", "parentHash": "HASH_P03", "sequence": 4, "delta": { "units": { "unit-a1": { "position": { "x": 12, "y": 11, "facing": "N" } } } }, "resultingHash": "HASH_P04" },
+      { "patchId": "p05", "parentHash": "HASH_P04", "sequence": 5, "delta": { "units": { "unit-a1": { "position": { "x": 12, "y": 10, "facing": "N" }, "cohesion": 1 } } }, "resultingHash": "HASH_P05" }
+    ],
+    "hash": "HASH_P05",
+    "hashAlgorithm": "sha256"
+  },
+  "expectedOutput": { "artifactType": "save", "fileExists": true, "hashMatches": true, "canonicalStateDelta": {} },
+  "integrityCheck": { "tamperedInput": false, "expectedDiagnosticCode": "" },
+  "expected": { "diagnostics": [], "playerVisibleDelta": {} },
+  "replayCheck": { "requiredForReplayIdentity": true }
+}

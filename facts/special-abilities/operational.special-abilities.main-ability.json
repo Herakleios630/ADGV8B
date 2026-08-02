@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.main-ability",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "When a unit possesses multiple special abilities, only its main ability is used in any given combat resolution. Cavalry with both lance and bow use only Impact OR Bow capability, not both simultaneously.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§overview",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "combat"],
+  "taskType": { "primary": "validator", "allowed": ["validator", "resolver"] }
+}

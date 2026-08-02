@@ -1,0 +1,20 @@
+{
+  "factId": "operational.troop-types.heavy-chariots",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Heavy Chariots (HCh): Protection=[1] includes Armour, Cohesion=3. Automatically have Armour ability. Combat factor +2 against LMI and LH; +1 against other troops except WWg (0 vs WWg). The Impact ability of heavy chariots does NOT count in frontal combat against knights with Impact ability; it counts only if the knights do not have Impact ability or are attacked on flank or rear.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "troop-types",
+      "location": "§heavy-chariots",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["troop-types"],
+  "domainTags": ["troop-types", "chariots"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

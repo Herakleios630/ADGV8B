@@ -1,0 +1,26 @@
+{
+  "factId": "operational.army-builder.validation-engine",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Army Builder nutzt die existierenden M6 Validator Cards (13 Cards, 412 Tests) über drei Funktionen: validateArmyList() prüft POINT_LIMIT_EXCEEDED, CORPS_COUNT_BELOW_MINIMUM, CORPS_EMPTY und Commander-Regeln; validateSharedPool() prüft SHARED_POOL_EXCEEDED und POOL_UNDERFILLED; validateHistoricalRestrictions() prüft HISTORICAL_RESTRICTION_VIOLATION. Aufruf der Validierungs-Engine bei JEDER Änderung: Unit hinzufügen/entfernen, Anzahl ändern, Bonus toggeln, Datum ändern. Live-Validierung zeigt Warnungen als gelb, Fehler als rot. Final-Check vor Speichern/Export erfordert alle Prüfungen grün.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "army-builder",
+      "location": "§6.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    },
+    {
+      "sourceId": "army-builder",
+      "location": "§6.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["army-builder"],
+  "domainTags": ["army-builder", "validation", "engine"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

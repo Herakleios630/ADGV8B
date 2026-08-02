@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai.agent-interface",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "GameAgent-Interface definiert: id (string), type mit 5 Varianten ('human' | 'cpu-scripted' | 'cpu-mcts' | 'cpu-neural' | 'network'), getAction(state: PlayerVisibleState, legalActions: Action[]) → Promise<Action> zur Aktionsermittlung, optionaler onStateChanged(state: PlayerVisibleState)-Callback fuer reaktive AIs.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "agent"],
+  "taskType": { "primary": "policy", "allowed": ["policy"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.sectors",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Der Spieltisch ist in sechs Bereiche von je 10 × 10 UD unterteilt, genannt Sektoren: Left, Center, Right in der Tischhälfte jedes Spielers (3 Sektoren pro Spieler).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§terrain-selection",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "setup", "terrain-selection"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

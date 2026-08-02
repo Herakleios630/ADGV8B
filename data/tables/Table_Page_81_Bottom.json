@@ -1,0 +1,18 @@
+{
+  "tableId": "Table_Page_81_Bottom",
+  "source": "p.81 (Bottom)",
+  "type": "lookup",
+  "description": "Budget: Mounted Unit Costs (m = Mediocre, o = Ordinary, e = Elite)",
+  "data": [
+    { "rowKey": "Light Cavalry", "type": "LH", "mediocre": 4, "ordinary": 6, "elite": 7, "options": "+1 if light camelry" },
+    { "rowKey": "Medium Cavalry, Light Chariots", "type": "Cv", "mediocre": 5, "ordinary": 7, "elite": 9, "options": "+1 if Impact, javelin, ½ bow or medium camelry; +2 if bow, crossbow, firearm, or light chariot armour" },
+    { "rowKey": "Heavy Cavalry", "type": "Cv", "mediocre": 7, "ordinary": 9, "elite": 11, "options": "+1 if Impact or ½ bow; +2 if bow, crossbow, firearm" },
+    { "rowKey": "Medium Knights", "type": "Kn", "mediocre": null, "ordinary": 9, "elite": 11, "options": "+2 if Impact; +1 if impetuous" },
+    { "rowKey": "Heavy Knights", "type": "Kn", "mediocre": null, "ordinary": 11, "elite": 13, "options": "+2 if Impact; +1 if impetuous" },
+    { "rowKey": "Cataphracts", "type": "Ct", "mediocre": null, "ordinary": 12, "elite": 14, "options": "Includes Impact and heavy armour; +1 if camelry" },
+    { "rowKey": "Heavy Chariots", "type": "HCh", "mediocre": null, "ordinary": 9, "elite": 11, "options": "+2 if Impact; +1 if impetuous" },
+    { "rowKey": "Scythed Chariots", "type": "SCh", "mediocre": null, "ordinary": 3, "elite": null, "options": null },
+    { "rowKey": "Elephants", "type": "El", "mediocre": 10, "ordinary": 13, "elite": 16, "options": "+3 if armour or light artillery" }
+  ],
+  "status": "user-transcribed"
+}

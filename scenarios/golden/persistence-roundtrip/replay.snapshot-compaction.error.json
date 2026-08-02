@@ -1,0 +1,87 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.snapshot-compaction.error",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Error scenario: Kompaktierung mit korrupten Patch-Daten schlaegt fehl. operation=save (compaction) mit fullSnapshot und patchChain, aber einer der Patches (patch-c01-p03) enthaelt fehlerhafte canonicalStateDelta (unit-b2 referenziert nicht existierende unitId). Der Compaction-Vorgang erkennt den Datenfehler und lehnt ab. Erwartet: diagnostics=[{code:'COMPACTION_INTEGRITY_ERROR'}], fileExists=false.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.snapshot-format",
+      "operational.replay-schema.snapshot-serialization",
+      "operational.replay-schema.integrity-check"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "compaction-error-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-compaction-error-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false }
+    },
+    "corps": { "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false } },
+    "commanders": { "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } } },
+    "rngState": { "rngSessionId": "rng-session-compaction-error-01", "seed": "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9", "drawSequenceNumber": 0 },
+    "drawLog": []
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "save",
+  "inputState": {
+    "fullSnapshot": {
+      "gameMeta": { "gameId": "compaction-error-01", "rulesetReleaseId": "standard-200-core-r1", "schemaVersion": "1.1", "geometryPolicyId": "standard-table-120x80", "replayId": "replay-compaction-error-01" },
+      "turn": 1, "phase": "movement", "activePlayerId": "player-a",
+      "players": {
+        "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+        "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+      },
+      "units": {
+        "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false }
+      },
+      "corps": { "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false } },
+      "commanders": { "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } } },
+      "rngState": { "rngSessionId": "rng-session-compaction-error-01", "seed": "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9", "drawSequenceNumber": 0 },
+      "drawLog": []
+    },
+    "patchChain": [
+      {
+        "patchIndex": 0, "patchId": "patch-c01-p00", "phase": "movement",
+        "intent": { "intentId": "intent-move-a1-01", "intentType": "moveUnit", "playerId": "player-a", "unitId": "unit-a1" },
+        "canonicalStateDelta": { "units": { "unit-a1": { "position": { "x": 12, "y": 14, "facing": "N" } } } }
+      },
+      {
+        "patchIndex": 1, "patchId": "patch-c01-p01", "phase": "movement",
+        "intent": { "intentId": "intent-move-ghost", "intentType": "moveUnit", "playerId": "player-a", "unitId": "unit-NONEXISTENT" },
+        "canonicalStateDelta": { "units": { "unit-NONEXISTENT": { "position": { "x": 0, "y": 0, "facing": "N" } } } }
+      }
+    ]
+  },
+  "expectedOutput": { "artifactType": "compacted-snapshot", "fileExists": false, "hashMatches": false, "canonicalStateDelta": {} },
+  "integrityCheck": { "hashAlgorithm": "SHA-256", "hashInput": "snapshot+patches", "tamperedInput": true, "expectedDiagnosticCode": "COMPACTION_INTEGRITY_ERROR" },
+  "expected": {
+    "diagnostics": [
+      {
+        "code": "COMPACTION_INTEGRITY_ERROR",
+        "severity": "error",
+        "message": "Compaction failed: patch 'patch-c01-p01' references unknown unit 'unit-NONEXISTENT'. Cannot apply delta to base snapshot.",
+        "ruleRef": { "factId": "operational.replay-schema.integrity-check" }
+      }
+    ],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": { "requiredForReplayIdentity": true }
+}

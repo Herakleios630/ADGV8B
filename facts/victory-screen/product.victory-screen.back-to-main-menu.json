@@ -1,0 +1,20 @@
+{
+  "factId": "product.victory-screen.back-to-main-menu",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Der [Back to Main Menu]-Button kehrt zum START-Bildschirm zurueck. Es erscheint kein Bestaetigungs-Dialog, da das Spiel bereits beendet ist.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "victory-screen",
+      "location": "§4.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["victory-screen"],
+  "domainTags": ["victory-screen", "buttons"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

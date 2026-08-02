@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.save-load-roundtrip.legal",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Legal scenario: Save → Load → identischer Canonical State. Ein vollstaendiger Server Canonical Checkpoint wird gespeichert (operation: save). Der inputState enthaelt alle requiredFields (gameMeta, turn, phase, players, units) sowie RNG-State und Draw-Log gemaess ADR-014. Erwartet: hashMatches=true ueber SHA-256 (Snapshot + Log), canonicalStateDelta={}, diagnostics=[]. Beim Laden wird ein identischer Canonical State reproduziert — der Roundtrip ist damit verifiziert.",
+  "recordDependencies": {
+    "factIds": ["operational.replay-schema.snapshot-format", "operational.replay-schema.snapshot-serialization"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "save-load-test-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-save-load-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A",
+        "role": "attacker",
+        "armyId": "army-a",
+        "armyRouted": false
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B",
+        "role": "defender",
+        "armyId": "army-b",
+        "armyRouted": false
+      }
+    },
+    "units": {
+      "unit-a1": {
+        "unitId": "unit-a1",
+        "ownerId": "player-a",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-a",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 16, "facing": "N" },
+        "routed": false
+      },
+      "unit-a2": {
+        "unitId": "unit-a2",
+        "ownerId": "player-a",
+        "unitType": "Light Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "LH",
+        "corpsId": "corps-a",
+        "cohesion": 2,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 16, "facing": "N" },
+        "routed": false
+      },
+      "unit-b1": {
+        "unitId": "unit-b1",
+        "ownerId": "player-b",
+        "unitType": "Heavy Spearmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-b",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 64, "facing": "S" },
+        "routed": false
+      },
+      "unit-b2": {
+        "unitId": "unit-b2",
+        "ownerId": "player-b",
+        "unitType": "Medium Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "Cv",
+        "corpsId": "corps-b",
+        "cohesion": 2,
+        "protection": 0,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 64, "facing": "S" },
+        "routed": false
+      }
+    },
+    "corps": {
+      "corps-a": {
+        "corpsId": "corps-a",
+        "ownerId": "player-a",
+        "name": "Centre A",
+        "commanderId": "cmd-a",
+        "activatedThisTurn": false
+      },
+      "corps-b": {
+        "corpsId": "corps-b",
+        "ownerId": "player-b",
+        "name": "Centre B",
+        "commanderId": "cmd-b",
+        "activatedThisTurn": false
+      }
+    },
+    "commanders": {
+      "cmd-a": {
+        "commanderId": "cmd-a",
+        "ownerId": "player-a",
+        "corpsId": "corps-a",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 18, "facing": "N" }
+      },
+      "cmd-b": {
+        "commanderId": "cmd-b",
+        "ownerId": "player-b",
+        "corpsId": "corps-b",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 62, "facing": "S" }
+      }
+    },
+    "rngState": {
+      "rngSessionId": "rng-session-save-load-01",
+      "seed": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+      "drawSequenceNumber": 0
+    },
+    "drawLog": []
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a"
+  },
+  "operation": "save",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "save-load-test-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-save-load-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A",
+        "role": "attacker",
+        "armyId": "army-a",
+        "armyRouted": false
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B",
+        "role": "defender",
+        "armyId": "army-b",
+        "armyRouted": false
+      }
+    },
+    "units": {
+      "unit-a1": {
+        "unitId": "unit-a1",
+        "ownerId": "player-a",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-a",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 16, "facing": "N" },
+        "routed": false
+      },
+      "unit-a2": {
+        "unitId": "unit-a2",
+        "ownerId": "player-a",
+        "unitType": "Light Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "LH",
+        "corpsId": "corps-a",
+        "cohesion": 2,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 16, "facing": "N" },
+        "routed": false
+      },
+      "unit-b1": {
+        "unitId": "unit-b1",
+        "ownerId": "player-b",
+        "unitType": "Heavy Spearmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-b",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 64, "facing": "S" },
+        "routed": false
+      },
+      "unit-b2": {
+        "unitId": "unit-b2",
+        "ownerId": "player-b",
+        "unitType": "Medium Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "Cv",
+        "corpsId": "corps-b",
+        "cohesion": 2,
+        "protection": 0,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 64, "facing": "S" },
+        "routed": false
+      }
+    },
+    "corps": {
+      "corps-a": {
+        "corpsId": "corps-a",
+        "ownerId": "player-a",
+        "name": "Centre A",
+        "commanderId": "cmd-a",
+        "activatedThisTurn": false
+      },
+      "corps-b": {
+        "corpsId": "corps-b",
+        "ownerId": "player-b",
+        "name": "Centre B",
+        "commanderId": "cmd-b",
+        "activatedThisTurn": false
+      }
+    },
+    "commanders": {
+      "cmd-a": {
+        "commanderId": "cmd-a",
+        "ownerId": "player-a",
+        "corpsId": "corps-a",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 18, "facing": "N" }
+      },
+      "cmd-b": {
+        "commanderId": "cmd-b",
+        "ownerId": "player-b",
+        "corpsId": "corps-b",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 62, "facing": "S" }
+      }
+    },
+    "rngState": {
+      "rngSessionId": "rng-session-save-load-01",
+      "seed": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+      "drawSequenceNumber": 0
+    },
+    "drawLog": []
+  },
+  "expectedOutput": {
+    "artifactType": "server-canonical-checkpoint",
+    "fileExists": true,
+    "hashMatches": true,
+    "canonicalStateDelta": {}
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot+log",
+    "tamperedInput": false,
+    "expectedDiagnosticCode": ""
+  },
+  "expected": {
+    "diagnostics": [],
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}
+

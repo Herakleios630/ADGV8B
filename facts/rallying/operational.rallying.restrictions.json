@@ -1,0 +1,23 @@
+{
+  "factId": "operational.rallying.restrictions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit that attempts to rally during the movement phase cannot voluntarily move or conform during that same movement phase. However, the unit can still shoot in the shooting phase and fight in melee during the combat phase of the same game-turn.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rallying",
+      "location": "§overview",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["rallying"],
+  "domainTags": ["rallying"],
+  "taskType": {
+    "primary": "reducer",
+    "allowed": ["reducer"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.naming-conventions.variable-naming",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Konstanten (unveraenderliche Werte) verwenden SCREAMING_CASE: MAX_MOVEMENT_UD = 5, PHASE_IDS = { MOVEMENT: 'movement', SHOOTING: 'shooting' }. Alle anderen Variablen verwenden camelCase. Boolean-Variablen erhalten Praefix is/has/can (isInCommand, hasMoved, canCharge). Einheiten-Suffixe: Ud fuer Unit of Distance (distanceUd, widthUd), Radians fuer Winkel (rotationRadians), Px fuer Pixel ausschliesslich im UI-Code (panelWidthPx).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "naming-conventions",
+      "location": "§Variablen und Konstanten",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["naming-conventions"],
+  "domainTags": ["naming-conventions", "architecture"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

@@ -1,0 +1,23 @@
+{
+  "tableId": "Table_Page_72",
+  "source": "p.72",
+  "type": "lookup",
+  "description": "Terrain by Category, Ambush Permission, and Cover",
+  "data": [
+    { "rowKey": "River", "category": "Variable", "ambush": "Not possible", "cover": null },
+    { "rowKey": "Coastal Zone", "category": "Impassable", "ambush": "Not possible", "cover": null },
+    { "rowKey": "Hill", "category": "Variable", "ambush": "Behind the horizon line", "cover": "Variable" },
+    { "rowKey": "Steep Hill", "category": "Difficult", "ambush": "Behind the horizon or crest line", "cover": "Variable" },
+    { "rowKey": "Brush", "category": "Rough", "ambush": "Only LI", "cover": null },
+    { "rowKey": "Field", "category": "Rough", "ambush": "Only LI", "cover": null },
+    { "rowKey": "Plantation", "category": "Rough", "ambush": "All except elephants", "cover": "Yes, −1 if shooting" },
+    { "rowKey": "Wood", "category": "Difficult", "ambush": "All", "cover": "Yes, −1 if shooting" },
+    { "rowKey": "Marsh", "category": "Difficult", "ambush": "Only LI", "cover": null },
+    { "rowKey": "Sand Dune", "category": "Difficult", "ambush": "Only LI", "cover": null },
+    { "rowKey": "Gully", "category": "Rough", "ambush": "All except elephants", "cover": null },
+    { "rowKey": "Road", "category": "Same as terrain crossed", "ambush": "Not possible", "cover": null },
+    { "rowKey": "Village", "category": "Difficult", "ambush": "All except elephants", "cover": "Yes, −1 if shooting" },
+    { "rowKey": "Impassable", "category": "Impassable", "ambush": "Not possible", "cover": null }
+  ],
+  "status": "user-transcribed"
+}

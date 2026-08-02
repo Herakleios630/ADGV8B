@@ -1,0 +1,20 @@
+{
+  "factId": "operational.testing-strategie.replay-action-log-api",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Das Action-Log-Modul (src/state/action-log.js) stellt drei Funktionen bereit: (1) logAction(actionType, payload, stateBefore, stateAfter) fuegt einen Eintrag mit timestamp, actionType, payload, stateHashBefore und stateHashAfter hinzu, (2) exportReplay() gibt das gesamte Action-Log als JSON-String zurueck (JSON.stringify mit 2-Space-Formatierung), (3) loadReplay(jsonString) parst einen JSON-String und gibt das Action-Log-Array zurueck.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "testing-strategie",
+      "location": "§Action-Log",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["testing-strategie"],
+  "domainTags": ["testing-strategie", "replay"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

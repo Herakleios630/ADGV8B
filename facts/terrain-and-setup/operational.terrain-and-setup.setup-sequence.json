@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.setup-sequence",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Die Aufstellungs-Sequenz besteht aus 8 Schritten in fester Reihenfolge: (1) Initiative, (2) Geländestücke wählen und platzieren, (3) Camps und Fortifications platzieren, (4) Battle Plans vorbereiten, (5) Ambushes auf dem Tisch platzieren, (6) Truppen deployen, (7) Truppen dismounten, (8) Schlacht beginnen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§game-preparation",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "setup"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase", "runner"] }
+}

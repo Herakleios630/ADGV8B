@@ -1,0 +1,23 @@
+{
+  "factId": "operational.ai-elo-ranking.replay-analysis-dimensions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Der Replay-Analyzer bewertet Spiele in 4 Dimensionen: (1) Fehler-Erkennung — identifiziert verpasste Aktionen mit potenziellem Schadensgewinn, z.B. eine unterlassene Charge die +2 Cohesion-Schaden verursacht haette. (2) Taktische Muster — erkennt Korrelationen wie '73% Niederlage wenn Spieler in Runde 1 nicht bewegt'. (3) Armee-Performance — berechnet Winrate pro eigener Armee gegen Gegnertypen, z.B. '60% Gewinn gegen Mounted-lastige Gegner'. (4) Phase-Analyse — vergleicht CP-Kosten pro Phase mit Durchschnitt, z.B. 'Movement-Phase kostet ∅ 2.3 CP mehr als Durchschnitt'.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-elo-ranking",
+      "location": "§2.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-elo-ranking"],
+  "domainTags": ["ai-elo-ranking", "replay"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

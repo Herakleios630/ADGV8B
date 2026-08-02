@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.timing",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "The melee phase occurs after all movement and shooting has been completed. Units in contact with an enemy will fight either in melee, in simple support, or in melee support.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§general",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "timing"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

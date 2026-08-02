@@ -1,0 +1,23 @@
+{
+  "factId": "operational.unit-profiles.builder-system",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Einheiten werden per Baukasten-System aus 4 Stufen erstellt: (1) Kategorie wählen (HI, MI, LI, Cv, Kn, EL, etc.), (2) Typ wählen (Spearmen, Swordsmen, Bowmen, etc.), (3) Qualität wählen (Elite, Ordinary, Mediocre, Levy), (4) Properties per Checkbox hinzufügen (Armour, Impact, 2HW, Support, etc.). Das System validiert jede Kombination gegen TroopTypes.csv: Nur Kombinationen, die in der offiziellen Armeeliste existieren, sind wählbar.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "builder"],
+  "taskType": {
+    "primary": "usecase",
+    "allowed": ["usecase"]
+  }
+}

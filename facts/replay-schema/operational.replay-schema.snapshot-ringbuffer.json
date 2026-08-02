@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.snapshot-ringbuffer",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Snapshots werden in einem Ringbuffer mit maximal MAX_SNAPSHOTS = 200 Einträgen gespeichert. Dies deckt 200 × 10 = 2.000 Aktionen ab. Jeder Snapshot speichert den vollständigen serialisierbaren State.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§2.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "snapshot"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

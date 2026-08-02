@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.replay-passive-ui",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Replay Passiver UI-Modus: (1) Keine Klick-Interaktion auf Einheiten oder Buttons. (2) Animationen interpolieren zwischen States mit lerp(stateA, stateB, progress). (3) Action-Typ wird kurz eingeblendet (z. B. 'Advance: Einheit 5'). (4) Würfelergebnisse werden als Dice-Overlay angezeigt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§Replay-Datenfluss / Passiver UI-Modus",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "replay", "ui"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.contract-registry",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Alle Phase Contracts sind zentral in PHASE_CONTRACTS registriert: ein Record<PhaseId, PhaseContract> mit den 6 Eintraegen setup, command, movement, shooting, melee, rout. Die Funktion getPhaseContract(phaseId) gibt den Contract zurueck und wirft einen Error('Unbekannte Phase: ' + phaseId) bei unbekannter PhaseId.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Contract Registry",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "contract-registry"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

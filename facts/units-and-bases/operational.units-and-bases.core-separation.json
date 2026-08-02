@@ -1,0 +1,20 @@
+{
+  "factId": "operational.units-and-bases.core-separation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Das Datenmodell trennt sechs Buckets: (1) FormatProfile — Match-Level-Constraints wie Punkte-Obergrenze, Corps-Anzahl, Camp-Pflicht, Battlefield-Profil, Setup-Hooks. (2) Roster — ausgewählte Armee-Inhalte und Validierungsstatus für eine Seite vor/während Battle-Setup. (3) UnitDefinition — stabile Truppen-Identität und Default-Regel-Hooks, abgeleitet aus Armee-Liste und Regelquellen. (4) BaseProfile — geteilte Base-Größen- und Form-Fakten. (5) UnitInstance — veränderlicher aktueller Schlachtfeld-Zustand einer spezifischen Einheit in einem spezifischen Match. (6) RuleTables — geteilte abgeleitete Werte wie Movement Allowances, Combat Factors, Terrain-Effekte, Command-Kosten, Setup-Restriktionen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "units-and-bases",
+      "location": "§core-separation",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["units-and-bases"],
+  "domainTags": ["units-and-bases", "data-model"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase", "persistence"] }
+}

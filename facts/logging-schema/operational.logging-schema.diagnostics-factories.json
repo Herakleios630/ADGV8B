@@ -1,0 +1,20 @@
+{
+  "factId": "operational.logging-schema.diagnostics-factories",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "okResult() erzeugt { legal: true, diagnostics: [] }. failResult(...entries: DiagnosticEntry[]) erzeugt { legal: false, diagnostics: entries }. diag({ level, code, text, rule?, details? }) erzeugt eine DiagnosticEntry: { level, code, text } plus optionale rule und details wenn angegeben. Diagnostics-Erzeugung darf KEINE State-Aenderungen oder Logging-Aufrufe enthalten (keine Side-Effects).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "diagnostics"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "validator"] }
+}

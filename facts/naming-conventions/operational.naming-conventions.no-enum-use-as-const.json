@@ -1,0 +1,20 @@
+{
+  "factId": "operational.naming-conventions.no-enum-use-as-const",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "TypeScript enum ist verboten (nicht tree-shakeable, generiert JS-Code). Stattdessen werden as const Objekte mit SCREAMING_CASE-Schluesseln verwendet: export const PHASE = { SETUP: 'setup', MOVEMENT: 'movement', SHOOTING: 'shooting', MELEE: 'melee', ROUT: 'rout' } as const. Der zugehoerige Typ wird via export type PhaseId = (typeof PHASE)[keyof typeof PHASE] abgeleitet.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "naming-conventions",
+      "location": "§TypeScript-Konventionen > Kein enum – as const Objekte",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["naming-conventions"],
+  "domainTags": ["naming-conventions", "typescript"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

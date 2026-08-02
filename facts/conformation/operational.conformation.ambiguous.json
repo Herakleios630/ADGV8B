@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.ambiguous",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "After conformation, a unit must be clearly aligned with its principal opponent, and must not be more aligned with another unit.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§ambiguous",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "alignment"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

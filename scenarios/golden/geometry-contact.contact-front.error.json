@@ -1,0 +1,54 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "geometry-contact.contact-front.error",
+  "rulesetReleaseId": "adg-v4-standard-200-foundation-r3",
+  "description": "Error case: Two Heavy Infantry units in an invalid contact configuration — both units have the same position at (10,10) UD with opposing facings (0 and 180). Their base rectangles fully overlap rather than meeting at a shared front edge. This represents a degenerate overlap, not a valid front-edge contact. The system must detect the overlap and emit a diagnostic error. Per ADR-006: valid front-to-front contact requires front edges to coincide without base rectangle overlap. All units HI 40x30mm (widthUd=1.0, depthUd=0.75 at UD=4cm).",
+  "contractKind": "geometry-observation",
+  "recordDependencies": {
+    "factIds": [
+      "operational.geometry.orientation",
+      "operational.geometry.directly-in-front",
+      "operational.units-and-bases.core-separation"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["006"]
+  },
+  "initialState": {
+    "geometryPolicyId": "adr-006-geometry-coordinate-system",
+    "units": [
+      {
+        "unitId": "hi-unit-a",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 10.0 },
+        "facingDegrees": 0
+      },
+      {
+        "unitId": "hi-unit-b",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 10.0 },
+        "facingDegrees": 180
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": ["hi-unit-a", "hi-unit-b"]
+  },
+  "observationRequest": {
+    "kind": "derive-edge-centers",
+    "unitIds": ["hi-unit-a", "hi-unit-b"]
+  },
+  "expected": {
+    "observationResult": {},
+    "diagnostics": [
+      {
+        "code": "geometry.unit-overlap",
+        "severity": "error",
+        "sourceUnitIds": ["hi-unit-a", "hi-unit-b"],
+        "message": "Units hi-unit-a and hi-unit-b occupy the same position (10.0, 10.0) with opposing facings. Base rectangles fully overlap. Valid front-edge contact requires distinct positions with coincident front edges and no rectangle overlap."
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.checkpoint-restore.negative-2",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Negative-2 scenario: Grenzfall knapp UEBER Schwelle — Checkpoint mit maximaler Komplexitaet (viele Einheiten, viele Draws, verschiedene Zustaende). operation=load eines Checkpoints mit 4 units, mehreren Phasen-Draws, verschiedenen cohesion-Werten und Corps-Zustaenden. Erwartet: hashMatches=true, diagnostics=[], canonicalStateDelta={}. Testet Restore bei hohem State-Volumen und -Komplexitaet.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.snapshot-format",
+      "operational.replay-schema.snapshot-serialization",
+      "operational.replay-schema.integrity-check"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "checkpoint-restore-neg2-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-checkpoint-restore-neg2-01",
+      "checkpointId": "checkpoint-complex-01"
+    },
+    "turn": 3,
+    "phase": "combat",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 1, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 32, "facing": "N" }, "routed": false },
+      "unit-a2": { "unitId": "unit-a2", "ownerId": "player-a", "unitType": "Light Cavalry", "quality": "Ordinary", "unitClass": "LH", "corpsId": "corps-a", "cohesion": 2, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 18, "y": 36, "facing": "N" }, "routed": false },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 2, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 56, "facing": "S" }, "routed": false },
+      "unit-b2": { "unitId": "unit-b2", "ownerId": "player-b", "unitType": "Medium Cavalry", "quality": "Ordinary", "unitClass": "Cv", "corpsId": "corps-b", "cohesion": 2, "protection": 0, "abilities": [], "formation": "line", "position": { "x": 18, "y": 56, "facing": "S" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": true },
+      "corps-b": { "corpsId": "corps-b", "ownerId": "player-b", "name": "Centre B", "commanderId": "cmd-b", "activatedThisTurn": true }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": true, "position": { "x": 15, "y": 34, "facing": "N" } },
+      "cmd-b": { "commanderId": "cmd-b", "ownerId": "player-b", "corpsId": "corps-b", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": true, "position": { "x": 15, "y": 54, "facing": "S" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-checkpoint-neg2-01", "seed": "f1e2d3c4b5a69788091a2b3c4d5e6f7a", "drawSequenceNumber": 8 },
+    "drawLog": [
+      { "drawId": "d01", "ordinal": 1, "intentId": "i01", "purpose": "command-test", "result": 3 },
+      { "drawId": "d02", "ordinal": 2, "intentId": "i02", "purpose": "march-test", "result": 5 },
+      { "drawId": "d03", "ordinal": 3, "intentId": "i03", "purpose": "shooting-damage", "result": 4 },
+      { "drawId": "d04", "ordinal": 4, "intentId": "i04", "purpose": "shooting-damage", "result": 1 },
+      { "drawId": "d05", "ordinal": 5, "intentId": "i05", "purpose": "charge-reaction", "result": 2 },
+      { "drawId": "d06", "ordinal": 6, "intentId": "i06", "purpose": "adjusted-distance", "result": 6 },
+      { "drawId": "d07", "ordinal": 7, "intentId": "i07", "purpose": "impact-damage", "result": 5 },
+      { "drawId": "d08", "ordinal": 8, "intentId": "i08", "purpose": "melee-damage", "result": 3 }
+    ]
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "load",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "checkpoint-restore-neg2-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-checkpoint-restore-neg2-01",
+      "checkpointId": "checkpoint-complex-01"
+    },
+    "turn": 3,
+    "phase": "combat",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 1, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 32, "facing": "N" }, "routed": false },
+      "unit-a2": { "unitId": "unit-a2", "ownerId": "player-a", "unitType": "Light Cavalry", "quality": "Ordinary", "unitClass": "LH", "corpsId": "corps-a", "cohesion": 2, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 18, "y": 36, "facing": "N" }, "routed": false },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 2, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 56, "facing": "S" }, "routed": false },
+      "unit-b2": { "unitId": "unit-b2", "ownerId": "player-b", "unitType": "Medium Cavalry", "quality": "Ordinary", "unitClass": "Cv", "corpsId": "corps-b", "cohesion": 2, "protection": 0, "abilities": [], "formation": "line", "position": { "x": 18, "y": 56, "facing": "S" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": true },
+      "corps-b": { "corpsId": "corps-b", "ownerId": "player-b", "name": "Centre B", "commanderId": "cmd-b", "activatedThisTurn": true }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": true, "position": { "x": 15, "y": 34, "facing": "N" } },
+      "cmd-b": { "commanderId": "cmd-b", "ownerId": "player-b", "corpsId": "corps-b", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": true, "position": { "x": 15, "y": 54, "facing": "S" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-checkpoint-neg2-01", "seed": "f1e2d3c4b5a69788091a2b3c4d5e6f7a", "drawSequenceNumber": 8 },
+    "drawLog": [
+      { "drawId": "d01", "ordinal": 1, "intentId": "i01", "purpose": "command-test", "result": 3 },
+      { "drawId": "d02", "ordinal": 2, "intentId": "i02", "purpose": "march-test", "result": 5 },
+      { "drawId": "d03", "ordinal": 3, "intentId": "i03", "purpose": "shooting-damage", "result": 4 },
+      { "drawId": "d04", "ordinal": 4, "intentId": "i04", "purpose": "shooting-damage", "result": 1 },
+      { "drawId": "d05", "ordinal": 5, "intentId": "i05", "purpose": "charge-reaction", "result": 2 },
+      { "drawId": "d06", "ordinal": 6, "intentId": "i06", "purpose": "adjusted-distance", "result": 6 },
+      { "drawId": "d07", "ordinal": 7, "intentId": "i07", "purpose": "impact-damage", "result": 5 },
+      { "drawId": "d08", "ordinal": 8, "intentId": "i08", "purpose": "melee-damage", "result": 3 }
+    ]
+  },
+  "expectedOutput": {
+    "artifactType": "server-canonical-checkpoint",
+    "fileExists": true,
+    "hashMatches": true,
+    "canonicalStateDelta": {}
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot+log",
+    "tamperedInput": false,
+    "expectedDiagnosticCode": ""
+  },
+  "expected": { "diagnostics": [], "playerVisibleDelta": {} },
+  "replayCheck": { "requiredForReplayIdentity": true }
+}

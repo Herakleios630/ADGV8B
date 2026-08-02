@@ -1,0 +1,180 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "ui-capability.glyph-registry-unknown-id.error",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "ui-capability",
+  "description": "Unknown glyphId error scenario: A glyph lookup is requested for glyphId 'nonexistent-unit-type', which is NOT present in the glyph identity registry. Per operational.ui.glyph-identity-registry: 'Glyph identity registry: stable, unchanging glyph IDs for all unit types defined in data/glyph-registry.schema.json. Glyph ID never changes — new types get new IDs.' The ID 'nonexistent-unit-type' does not appear in the registry. The registry lookup fails, producing the UNKNOWN_GLYPH_ID diagnostic. No canvas rendering is possible because the registry entry is entirely absent — unlike glyph-render-error (where a valid ID has a corrupted path and a fallback placeholder is rendered), this case cannot attempt any rendering at all. Per the glyph-registry-unknown-id family contract: 'Unknown glyphId requested -> rejected with UNKNOWN_GLYPH_ID'.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ui.glyph-identity-registry",
+      "operational.ui.projection-to-view-mapping",
+      "operational.ui.unit-category-visual-semantics"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "ui-capability-v1"
+    ],
+    "adrIds": [
+      "005"
+    ]
+  },
+  "initialState": {
+    "phase": "battle.corps-activation",
+    "phaseGateStatus": "available",
+    "uiState": "idle",
+    "playerId": "p1",
+    "units": [
+      {
+        "unitId": "unit-unknown-type-01",
+        "glyphId": "nonexistent-unit-type",
+        "unitCategory": "??",
+        "position": { "xUd": 200.0, "yUd": 400.0 },
+        "facingDegrees": 90
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "phaseGateStatus": "available",
+    "visibleUnits": ["unit-unknown-type-01"],
+    "canvasLayers": ["background", "terrain", "units", "overlay"],
+    "uiState": "idle"
+  },
+  "capability": "glyph-registry-unknown-id",
+  "preconditions": {
+    "unit": {
+      "unitId": "unit-unknown-type-01",
+      "glyphId": "nonexistent-unit-type",
+      "unitCategory": "??",
+      "position": { "xUd": 200.0, "yUd": 400.0 },
+      "facingDegrees": 90
+    },
+    "glyphRegistryState": "entry-absent",
+    "glyphRegistryLookup": {
+      "glyphId": "nonexistent-unit-type",
+      "result": "not-found",
+      "availableGlyphIds": [
+        "heavy-infantry-legionary",
+        "heavy-infantry-phalangite",
+        "heavy-infantry-warband",
+        "light-infantry-javelinmen",
+        "light-infantry-archers",
+        "light-infantry-slingers",
+        "medium-infantry-pikemen",
+        "medium-infantry-thureophoroi",
+        "cavalry-noble",
+        "cavalry-light",
+        "cavalry-cataphract",
+        "chariot-scythed",
+        "chariot-light",
+        "elephant-african",
+        "elephant-indian",
+        "artillery-ballista",
+        "artillery-onager",
+        "war-wagon-heavy",
+        "camp-fortified",
+        "commander-cic",
+        "commander-corps",
+        "commander-allied"
+      ]
+    },
+    "reason": "The glyphId 'nonexistent-unit-type' is not present in the glyph identity registry. Per operational.ui.glyph-identity-registry: 'stable, unchanging glyph IDs for all unit types defined in data/glyph-registry.schema.json. Glyph ID never changes — new types get new IDs.' The registry contains only the officially defined unit types (heavy infantry, light infantry, cavalry, chariots, elephants, artillery, war wagons, camp, commanders). An unknown ID cannot be resolved to any glyph entry — no path, fill, or overlay can be determined. Unlike glyph-render-error where a valid ID has a corrupted path and a grey dashed-border fallback rectangle is rendered, here no rendering is possible at all because the ID is not recognized."
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "UNKNOWN_GLYPH_ID",
+        "severity": "error",
+        "message": "Glyph registry lookup failed for glyphId 'nonexistent-unit-type': the ID is not present in the glyph identity registry. No glyph entry exists for this identifier.",
+        "ruleRef": {
+          "factId": "operational.ui.glyph-identity-registry",
+          "releaseId": "adg-v3-operational",
+          "paragraph": "Glyph-Registry"
+        },
+        "affectedEntities": [
+          {
+            "entityType": "unit",
+            "entityId": "unit-unknown-type-01"
+          }
+        ],
+        "playerVisibility": ["p1", "p2"]
+      }
+    ],
+    "glyphFound": false,
+    "playerVisibleDelta": {
+      "visualChange": "unit-not-rendered-unknown-glyph-id",
+      "affectedUnitId": "unit-unknown-type-01",
+      "glyphId": "nonexistent-unit-type",
+      "description": "The unit at (xUd=200.0, yUd=400.0) with glyphId 'nonexistent-unit-type' cannot be rendered because the glyphId is not found in the registry. No glyph, no fallback placeholder is rendered — the unit is simply absent from the canvas units layer. All other canvas layers (background, terrain, overlay) render normally."
+    }
+  },
+  "expectedRender": {
+    "glyphRendering": {
+      "attempted": false,
+      "glyphId": "nonexistent-unit-type",
+      "result": "not-attempted",
+      "reason": "unknown-glyph-id",
+      "diagnostic": "UNKNOWN_GLYPH_ID",
+      "description": "Rendering is never attempted because the glyphId 'nonexistent-unit-type' is not found in the registry. The lookup failure occurs at the registry level, before any canvas rendering pipeline is invoked. This is distinct from glyph-render-error where a valid ID exists but has corrupt path data — in that case the renderer does attempt rendering and falls back to a placeholder rectangle. Here, no rendering attempt is made."
+    },
+    "fallbackPlaceholder": {
+      "rendered": false,
+      "description": "No fallback placeholder rectangle is rendered. Unlike glyph-render-error (where a grey dashed-border rectangle indicates a rendering failure for a known-but-corrupted glyph), an unknown glyphId produces no visual element on the canvas layers."
+    },
+    "canvasLayerOrder": ["background", "terrain", "units", "overlay"],
+    "canvasLayers": {
+      "background": {
+        "rendered": true,
+        "description": "Static background layer renders normally, unaffected by the unknown glyphId."
+      },
+      "terrain": {
+        "rendered": true,
+        "description": "Terrain features render normally, unaffected by the unknown glyphId."
+      },
+      "units": {
+        "rendered": true,
+        "description": "The units layer renders, but unit-unknown-type-01 is absent — it has no visible glyph because its glyphId 'nonexistent-unit-type' is unknown to the registry. Other units (if any) render normally.",
+        "glyphsRendered": [],
+        "missingGlyphIds": [
+          {
+            "glyphId": "nonexistent-unit-type",
+            "unitId": "unit-unknown-type-01",
+            "reason": "unknown-glyph-id",
+            "diagnostic": "UNKNOWN_GLYPH_ID"
+          }
+        ]
+      },
+      "overlay": {
+        "rendered": true,
+        "description": "Overlay layer renders normally (no selection, no ghost preview). A diagnostic toast appears showing UNKNOWN_GLYPH_ID.",
+        "diagnosticToastVisible": true
+      }
+    },
+    "diagnosticToast": {
+      "visible": true,
+      "code": "UNKNOWN_GLYPH_ID",
+      "severity": "error",
+      "message": "Glyph registry lookup failed for glyphId 'nonexistent-unit-type': the ID is not present in the glyph identity registry."
+    },
+    "udCoordinatesOnly": true,
+    "description": "Per operational.ui.projection-to-view-mapping: '4-layer canvas: background (static), terrain, units (glyphs + markers), overlay (selections, legal moves, ghosts).' All canvas layers render normally except the units layer omits unit-unknown-type-01 because its glyphId is unknown. No fallback rectangle is rendered (unlike glyph-render-error). The diagnostic toast 'UNKNOWN_GLYPH_ID' is shown."
+  },
+  "negativeCase": {
+    "description": "The glyphId 'nonexistent-unit-type' is not present in the glyph identity registry. Per operational.ui.glyph-identity-registry: 'stable, unchanging glyph IDs for all unit types defined in data/glyph-registry.schema.json.' The registry is exhaustive and versioned — only officially defined unit types are present. Any request for an unrecognized glyphId must produce an UNKNOWN_GLYPH_ID diagnostic. This is fundamentally different from glyph-render-error: in that case the glyphId (e.g. 'cavalry-noble') IS in the registry but the entry's SVG path is null/corrupted, so the renderer can still attempt rendering and show a fallback placeholder. For an unknown ID, the lookup fails at the registry layer before any rendering pipeline is invoked, and no visual element (not even a placeholder) is produced.",
+    "errorIntent": {
+      "capability": "glyph-lookup",
+      "glyphId": "nonexistent-unit-type",
+      "unitId": "unit-unknown-type-01",
+      "position": { "xUd": 200.0, "yUd": 400.0 },
+      "facingDegrees": 90
+    },
+    "expectedDiagnosticCode": "UNKNOWN_GLYPH_ID",
+    "expectedSeverity": "error"
+  },
+  "replayCheck": {
+    "description": "Unknown glyphId lookup for 'nonexistent-unit-type': the registry does not contain this ID, producing an UNKNOWN_GLYPH_ID diagnostic and no canvas rendering. Deterministic given the same registry state. Reproducible for any lookup of an ID not present in the versioned glyph registry. Per operational.ui.glyph-identity-registry: 'Registry is versioned and Ajv-validated at build time.'",
+    "requiredForReplayIdentity": true
+  }
+}

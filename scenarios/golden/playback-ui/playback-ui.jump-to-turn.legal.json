@@ -1,0 +1,200 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "playback-ui.jump-to-turn.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "playback-ui",
+  "description": "Jump-to-Turn legal: Replay artifact loaded and validated (hash verified, read-only). Replay contains turnCount=3 (turns 0, 1, 2) with checkpoints at each turn boundary. Playback is paused at sequence position 5 (turn 1, evt-005). User enters turn number 2 in the Jump-to-Turn input and submits. System locates the checkpoint nearest to turn 2: cp-2 at sequence position 24 (turn 2, phase: battle.corps-activation). System loads cp-2 checkpoint state, replays any events from cp-2 to turn 2 start (0 events needed since cp-2 is at turn 2 start). Projection is recomputed from cp-2 + 0 events. Timeline marker jumps from position 5 to position 24. Projection reflects turn 2 start state (unit-hi-01 position advanced per turn 1 movement resolution). No diagnostics emitted. Replay artifact not mutated (read-only). Jump-to-Turn input remains enabled (turn 2 is within valid range 0–2).",
+  "recordDependencies": {
+    "factIds": [
+      "operational.playback.load",
+      "operational.playback.controls",
+      "operational.playback.speed-control",
+      "operational.playback.timeline-navigation",
+      "operational.playback.projection-consistency"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["playback-ui-v1", "replay-save-v1", "projection-privacy-v1"],
+    "adrIds": ["005", "010"]
+  },
+  "initialState": {
+    "playbackState": "paused",
+    "sequencePosition": 5,
+    "speed": "1x",
+    "replayArtifact": {
+      "artifactType": "replay",
+      "schemaVersion": "1.1",
+      "rulesetReleaseId": "adg-v3-operational",
+      "gameId": "game-2025-06-15-001",
+      "createdAt": "2025-06-15T14:30:00Z",
+      "turnCount": 3,
+      "duration": "2h15m",
+      "participants": ["p1", "p2"],
+      "hash": "sha256-abc123def4567890011223344556677889900",
+      "hashVerified": true,
+      "readOnly": true
+    },
+    "checkpoints": [
+      { "checkpointId": "cp-0", "turn": 0, "phase": "game.start", "sequencePosition": 0 },
+      { "checkpointId": "cp-1", "turn": 1, "phase": "battle.corps-activation", "sequencePosition": 12 },
+      { "checkpointId": "cp-2", "turn": 2, "phase": "battle.corps-activation", "sequencePosition": 24 }
+    ],
+    "events": [
+      { "eventId": "evt-001", "sequencePosition": 1, "turn": 1, "type": "movement-order", "unitId": "unit-cav-01" },
+      { "eventId": "evt-002", "sequencePosition": 2, "turn": 1, "type": "movement-order", "unitId": "unit-hi-01" },
+      { "eventId": "evt-003", "sequencePosition": 3, "turn": 1, "type": "shooting-resolution", "attackerId": "unit-cav-01", "targetId": "unit-hi-02" },
+      { "eventId": "evt-004", "sequencePosition": 4, "turn": 1, "type": "cohesion-test", "unitId": "unit-hi-02", "result": "disordered" },
+      { "eventId": "evt-005", "sequencePosition": 5, "turn": 1, "type": "charge-order", "unitId": "unit-cav-01" }
+    ],
+    "projection": {
+      "sequencePosition": 5,
+      "computedFromCheckpoint": "cp-0",
+      "eventsApplied": 5,
+      "units": {
+        "unit-cav-01": { "position": { "xUd": 180.0, "yUd": 200.0 }, "facingDegrees": 90, "cohesion": "steady" },
+        "unit-hi-01": { "position": { "xUd": 120.0, "yUd": 250.0 }, "facingDegrees": 0, "cohesion": "steady" },
+        "unit-hi-02": { "position": { "xUd": 180.0, "yUd": 300.0 }, "facingDegrees": 180, "cohesion": "disordered" }
+      }
+    },
+    "timeline": {
+      "checkpointMarkers": [
+        { "checkpointId": "cp-0", "sequencePosition": 0, "turn": 0, "phase": "game.start" },
+        { "checkpointId": "cp-1", "sequencePosition": 12, "turn": 1, "phase": "battle.corps-activation" },
+        { "checkpointId": "cp-2", "sequencePosition": 24, "turn": 2, "phase": "battle.corps-activation" }
+      ],
+      "eventTicks": [
+        { "eventId": "evt-001", "sequencePosition": 1 },
+        { "eventId": "evt-002", "sequencePosition": 2 },
+        { "eventId": "evt-003", "sequencePosition": 3 },
+        { "eventId": "evt-004", "sequencePosition": 4 },
+        { "eventId": "evt-005", "sequencePosition": 5 }
+      ],
+      "currentPosition": 5,
+      "lastSequencePosition": 24
+    }
+  },
+  "capability": "jump-to-turn",
+  "preconditions": {
+    "replayLoaded": true,
+    "hashVerified": true,
+    "replayArtifactReadOnly": true,
+    "playbackState": "paused",
+    "currentSequencePosition": 5,
+    "currentTurn": 1,
+    "speed": "1x",
+    "jumpToTurnEnabled": true,
+    "jumpToTurnInputVisible": true,
+    "validTurnRange": { "min": 0, "max": 2 },
+    "turnCount": 3,
+    "lastTurn": 2
+  },
+  "intent": {
+    "playerId": "p1",
+    "type": "jump-to-turn",
+    "payload": {
+      "targetTurn": 2
+    }
+  },
+  "expected": {
+    "diagnostics": [],
+    "accepted": true,
+    "intentSubmitted": true,
+    "projectionUpdated": true,
+    "canonicalStateMutated": false,
+    "canonicalStateDelta": {
+      "sequencePosition": 24,
+      "playbackState": "paused",
+      "jumpTargetTurn": 2,
+      "nearestCheckpoint": {
+        "checkpointId": "cp-2",
+        "turn": 2,
+        "phase": "battle.corps-activation",
+        "sequencePosition": 24
+      },
+      "eventsReplayedFromCheckpoint": 0,
+      "timeline": {
+        "currentPosition": 24,
+        "previousPosition": 5
+      },
+      "projection": {
+        "sequencePosition": 24,
+        "computedFromCheckpoint": "cp-2",
+        "eventsApplied": 0,
+        "units": {
+          "unit-cav-01": { "position": { "xUd": 200.0, "yUd": 180.0 }, "facingDegrees": 45, "cohesion": "steady" },
+          "unit-hi-01": { "position": { "xUd": 150.0, "yUd": 220.0 }, "facingDegrees": 0, "cohesion": "steady" },
+          "unit-hi-02": { "position": { "xUd": 220.0, "yUd": 280.0 }, "facingDegrees": 135, "cohesion": "steady" }
+        }
+      },
+      "replayArtifact": {
+        "mutated": false,
+        "readOnly": true
+      }
+    },
+    "playerVisibleDelta": {
+      "playbackState": "paused",
+      "sequencePosition": 24,
+      "currentTurn": 2,
+      "timelineCurrentPosition": 24,
+      "projectionUpdated": true,
+      "jumpToTurnEnabled": true,
+      "jumpToTurnRange": { "min": 0, "max": 2 },
+      "projection": {
+        "sequencePosition": 24,
+        "units": {
+          "unit-cav-01": { "position": { "xUd": 200.0, "yUd": 180.0 }, "facingDegrees": 45, "cohesion": "steady" },
+          "unit-hi-01": { "position": { "xUd": 150.0, "yUd": 220.0 }, "facingDegrees": 0, "cohesion": "steady" },
+          "unit-hi-02": { "position": { "xUd": 220.0, "yUd": 280.0 }, "facingDegrees": 135, "cohesion": "steady" }
+        }
+      }
+    }
+  },
+  "expectedRender": {
+    "timeline": {
+      "currentPosition": 24,
+      "previousPosition": 5,
+      "lastSequencePosition": 24,
+      "checkpointMarkers": [
+        { "checkpointId": "cp-0", "sequencePosition": 0, "turn": 0 },
+        { "checkpointId": "cp-1", "sequencePosition": 12, "turn": 1 },
+        { "checkpointId": "cp-2", "sequencePosition": 24, "turn": 2 }
+      ],
+      "eventTicks": [
+        { "eventId": "evt-001", "sequencePosition": 1 },
+        { "eventId": "evt-002", "sequencePosition": 2 },
+        { "eventId": "evt-003", "sequencePosition": 3 },
+        { "eventId": "evt-004", "sequencePosition": 4 },
+        { "eventId": "evt-005", "sequencePosition": 5 }
+      ],
+      "activeCheckpointMarker": "cp-2",
+      "jumpAnimationTriggered": true
+    },
+    "projection": {
+      "sequencePosition": 24,
+      "turn": 2,
+      "phase": "battle.corps-activation",
+      "units": {
+        "unit-cav-01": { "position": { "xUd": 200.0, "yUd": 180.0 }, "facingDegrees": 45, "cohesion": "steady" },
+        "unit-hi-01": { "position": { "xUd": 150.0, "yUd": 220.0 }, "facingDegrees": 0, "cohesion": "steady" },
+        "unit-hi-02": { "position": { "xUd": 220.0, "yUd": 280.0 }, "facingDegrees": 135, "cohesion": "steady" }
+      }
+    },
+    "controls": {
+      "jumpToTurnEnabled": true,
+      "jumpToTurnInputValue": 2,
+      "stepForwardEnabled": true,
+      "stepBackwardEnabled": true,
+      "playEnabled": true,
+      "pauseEnabled": false,
+      "speedControlEnabled": true
+    },
+    "playbackIndicator": "paused",
+    "sequencePositionDisplay": "24 / 24",
+    "turnDisplay": "Turn 2 / 2"
+  },
+  "replayCheck": {
+    "description": "Legal jump-to-turn: Replay artifact loaded and validated per operational.playback.load (hash verified, metadata extracted, read-only). Playback paused at sequence position 5 (turn 1, evt-005 charge-order). User submits jump-to-turn for target turn 2 per operational.playback.controls: 'Jump-to-Turn loads the checkpoint nearest to the requested turn number and replays events up to that turn's start.' System locates nearest checkpoint cp-2 at sequence position 24 (turn 2 start) per operational.playback.timeline-navigation checkpoint markers. Projection is recomputed from cp-2 + 0 events (cp-2 is already at turn 2 start) per operational.playback.projection-consistency: 'Projection is always recomputed from the nearest prior checkpoint + events up to N.' Replay artifact never mutated (read-only). No diagnostics emitted. Timeline jumps from position 5 to 24. Controls: jump-to-turn remains enabled (turn 2 is within valid range 0-2). Projection matches turn 2 start state. Speed at 1x per operational.playback.speed-control: speed does not affect projection computation.",
+    "requiredForReplayIdentity": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.group-charge-range",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A group can charge if at least one unit of the group is within charge range of the enemy. However, only those units of the group that start within charge range will be able to conform with the enemy to enter into melee. The other units in the group benefit from a bonus of 1 UD to remain aligned with the group and conform in simple support.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§group",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "group", "charge"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

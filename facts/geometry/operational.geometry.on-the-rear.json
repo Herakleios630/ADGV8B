@@ -1,0 +1,23 @@
+{
+  "factId": "operational.geometry.on-the-rear",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit is classified as 'on the rear' of an enemy when at least part of the unit's base lies within the enemy's rear area. Unlike the flank classification, there is no additional restriction about the area directly in front.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "geometry",
+      "location": "§on-the-rear",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["geometry"],
+  "domainTags": ["geometry"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver", "validator"]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.deployment-zones",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Deployment-Zonen im Standard-200-Format: Das eigene Table-Drittel, begrenzt durch die Mittellinie. Pro Corps werden die Einheiten im deklarierten Battle Plan-Feld (left/center/right) innerhalb dieser Zone deployt. Der Commander muss innerhalb der Command Range seines Corps platziert werden.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§deployment-zones",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "deployment"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

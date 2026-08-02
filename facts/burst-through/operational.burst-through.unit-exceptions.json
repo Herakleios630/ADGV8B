@@ -1,0 +1,20 @@
+{
+  "factId": "operational.burst-through.unit-exceptions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Vier Einheitentypen sind immun gegen Burst Through: Pikemen, Elephants, War Wagons und das Camp. Alle anderen Einheitentypen koennen durch Burst Through betroffen werden.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "burst-through",
+      "location": "§unit-exceptions",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["burst-through"],
+  "domainTags": ["burst-through"],
+  "taskType": { "primary": "validator", "allowed": ["validator", "resolver"] }
+}

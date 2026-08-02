@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.coastal-zone",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Eine Coastal Zone repräsentiert den Rand eines großen Flusses, Sees oder Meeres. Sie ist immer 4 UD breit und vollständig Impassable.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§rivers",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "terrain", "rivers"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

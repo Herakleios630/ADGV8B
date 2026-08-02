@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.simple-support-alignment",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit in simple support must be aligned front corner to front corner or flank to flank.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§definition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "alignment"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai.training-pipeline",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Trainingsdaten-Pipeline: Menschliche Spiele → Action-Log + Replay-Daten → Replay-to-Training Converter → Training-Dataset (JSON) → Model Training → evaluation-model.onnx.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§7",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "training"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

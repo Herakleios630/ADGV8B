@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.first-round-abilities",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "First-round abilities are only effective during the first round of a melee if the unit charges or is charged by an enemy on its front edge. They do not apply after conformation of an existing contact or after a pursuit. Three states are defined: 'first-contact' is the first melee resolution cycle for a specific contact pairing; 'continuing' is all subsequent cycles after first resolution. Only triggered by charge/reception on front edge. NOT triggered by later conformation of existing contact or pursuit contact.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§first-round",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "abilities", "timing"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

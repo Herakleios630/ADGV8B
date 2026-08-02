@@ -1,0 +1,20 @@
+{
+  "factId": "product.ai-army-analyzer.tier-list-grid",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Tier-Liste: Alle 82 Armeen werden als interaktives Grid dargestellt. Die Einteilung in S/A/B/C/D-Tiers basiert auf den simulierten Winrates (S >60%, A 55-60%, B 45-55%, C 40-45%, D <40%).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-army-analyzer",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-army-analyzer"],
+  "domainTags": ["ai-army-analyzer", "visualization"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

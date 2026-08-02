@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.multiple-shooters",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit can only be shot at once per shooting phase. All shooters against the same target must be resolved together in one calculation. The player chooses one main shooter; each additional supporting unit gives a +1 bonus to the main shooter's die roll. The support bonus cannot exceed +3.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§multiple-shooters",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "support"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,15 @@
+﻿{
+  "factId": "operational.options.color-blind-mode",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Color-Blind Mode steuert die Farbverarbeitung der Rendering-Pipeline mit 4 Modi: None (keine Änderung), Protanopia, Deuteranopia, Tritanopia. Wenn Color-Blind Mode != 'none': Rendering-Pipeline wendet den entsprechenden Farbfilter auf alle gerenderten Elemente an. Persistiert in localStorage unter colorBlindMode mit den enum-Werten 'none', 'protanopia', 'deuteranopia', 'tritanopia'. Default ist 'none'.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    { "sourceId": "options-screen", "location": "§3.3", "sourceType": "operation-spec", "version": "1.0" }
+  ],
+  "authorityOrder": ["options-screen"],
+  "domainTags": ["options", "accessibility"],
+  "taskType": { "primary": "policy", "allowed": ["policy", "adapter"] }
+}

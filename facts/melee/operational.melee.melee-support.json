@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.melee-support",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Melee Support requires the unit to be fully conformed with its front edge against the flank or rear of the enemy in melee with the supported friendly unit. If the flank or rear conformation is incomplete, the support is counted as Simple Support instead. Each unit in Melee Support provides a bonus equal to its Combat Factor + 1. Special abilities and all other modifiers including Disorder or presence of a commander are not counted when calculating the Melee Support bonus.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§melee-support",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "combatants", "support"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "validator"] }
+}

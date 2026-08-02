@@ -1,0 +1,20 @@
+{
+  "factId": "operational.disengage.flank-rear-contact",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Disengaging is not allowed if the front of an enemy unit is in contact with the disengaging unit's flank or rear edge.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "disengage",
+      "location": "§restrictions",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["disengage"],
+  "domainTags": ["disengage", "restrictions"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

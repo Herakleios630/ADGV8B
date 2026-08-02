@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.replay-reproduce.replay",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Replay scenario: Deterministische Replay-Reproduktion. Derselbe initiale Snapshot + Intents + RNG wird zweimal ueber den Resolver (operation: replay) gefahren. Die resultierenden ruleEvents, canonicalStateDelta und Player-Views muessen in beiden Durchlaeufen byte-identisch sein. Erwartet: hashMatches=true, ruleEvents (identisch), diagnostics=[]. Gemaess ADR-010: gleicher Input (State + Intents + RNG) → gleicher Output. Dieses Scenario verifiziert, dass die Replay-Engine deterministisch arbeitet — keine Race Conditions, keine nicht-deterministischen RNG-Seeds.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.replay-validation",
+      "operational.replay-schema.integrity-check",
+      "operational.replay-schema.data-flow"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "replay-reproduce-replay-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-reproduce-replay-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 64, "facing": "S" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false },
+      "corps-b": { "corpsId": "corps-b", "ownerId": "player-b", "name": "Centre B", "commanderId": "cmd-b", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } },
+      "cmd-b": { "commanderId": "cmd-b", "ownerId": "player-b", "corpsId": "corps-b", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 62, "facing": "S" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-reproduce-replay-01", "seed": "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9", "drawSequenceNumber": 1 },
+    "drawLog": [
+      { "drawId": "draw-cp-001", "intentId": "cp-roll-corps-a", "ordinal": 0, "value": 4, "rawDie": "d6" }
+    ]
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "replay",
+  "inputState": {
+    "replayMeta": {
+      "replayId": "replay-reproduce-replay-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "baseSnapshotId": "replay-reproduce-replay-01",
+      "replaySource": "server-canonical-checkpoint"
+    },
+    "rngState": { "rngSessionId": "rng-session-reproduce-replay-01", "seed": "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9", "drawSequenceNumber": 1 },
+    "drawLog": [
+      { "drawId": "draw-cp-001", "intentId": "cp-roll-corps-a", "ordinal": 0, "value": 4, "rawDie": "d6" }
+    ],
+    "intents": [
+      {
+        "intentId": "intent-move-001",
+        "playerId": "player-a",
+        "corpsId": "corps-a",
+        "phase": "movement",
+        "type": "move-unit",
+        "unitId": "unit-a1",
+        "formation": "line",
+        "startPosition": { "x": 12, "y": 16, "facing": "N" },
+        "destination": { "x": 12, "y": 14, "facing": "N" },
+        "distance": 2,
+        "manoeuvre": "simple-advance"
+      }
+    ]
+  },
+  "expectedOutput": {
+    "artifactType": "replay-log",
+    "fileExists": true,
+    "hashMatches": true,
+    "canonicalStateDelta": {
+      "units": {
+        "unit-a1": { "position": { "x": 12, "y": 14, "facing": "N" } }
+      }
+    }
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot+intents+drawLog",
+    "tamperedInput": false,
+    "expectedDiagnosticCode": ""
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "evt-move-001",
+        "eventType": "unit-moved",
+        "unitId": "unit-a1",
+        "ownerId": "player-a",
+        "from": { "x": 12, "y": 16, "facing": "N" },
+        "to": { "x": 12, "y": 14, "facing": "N" },
+        "distance": 2,
+        "manoeuvre": "simple-advance",
+        "phase": "movement",
+        "turn": 1
+      }
+    ],
+    "diagnostics": [],
+    "canonicalStateDelta": {
+      "units": {
+        "unit-a1": { "position": { "x": 12, "y": 14, "facing": "N" } }
+      }
+    }
+  },
+  "replayCheck": {
+    "description": "Determinismus-Check gemaess ADR-010: Zwei Replay-Durchlaeufe auf identischem Input muessen identische ruleEvents, canonicalStateDelta und playerVisibleDelta liefern.",
+    "requiredForReplayIdentity": true
+  }
+}

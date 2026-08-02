@@ -1,0 +1,23 @@
+{
+  "factId": "product.ui.ui-rules",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "Vier unumstoessliche UI-Regeln: (1) Kein UI-Element entscheidet ueber Spielregeln — jede Anzeige von legal/illegal kommt aus der Engine. (2) Panel-Inhalte sind phasenabhaengig — das Left Panel zeigt NUR die Aktionen der aktuellen Phase. (3) Battlefield-Overlays (ZOC, Range, Ghosts) sind temporaer und immer von Engine-Daten gesteuert, nie selbst berechnet. (4) Alle UI-Texte sind in einer zentralen i18n-Datei (src/ui/i18n/de.js), nicht hartkodiert.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ui-layout",
+      "location": "§UI-Regeln",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ui-layout"],
+  "domainTags": ["ui", "architecture"],
+  "taskType": {
+    "primary": "policy",
+    "allowed": ["policy", "validator"]
+  }
+}

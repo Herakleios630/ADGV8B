@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai-army-analyzer.meta-army-count",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Die Meta-Analyse umfasst alle 82 Armeen. Pro analysiertem Matchup werden mindestens 100 Spiele simuliert, um statistisch signifikante Winrates zu ermitteln.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-army-analyzer",
+      "location": "§2.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-army-analyzer"],
+  "domainTags": ["ai-army-analyzer", "meta"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

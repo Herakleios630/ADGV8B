@@ -1,0 +1,20 @@
+{
+  "factId": "operational.victory-screen.save-replay",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Save Replay speichert Action-Log, Initial-State und RNG-Seed als Replay-Datei. Das Format folgt dem Replay-Schema aus replay-schema.md. Das gespeicherte Replay kann ueber START → [Replay] geladen und abgespielt werden.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "victory-screen",
+      "location": "§4.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["victory-screen"],
+  "domainTags": ["victory-screen", "replay", "persistence"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

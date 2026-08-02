@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.post-charge.zoc-priority",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "If several friendly units are in the Zone of Control of the same enemy, the unit that first entered the enemy's ZoC conforms to this enemy. This may not be the unit that has actually contacted the enemy.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§post-charge",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "post-charge", "zoc"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

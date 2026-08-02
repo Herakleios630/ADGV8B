@@ -1,0 +1,20 @@
+{
+  "factId": "product.ghost-animation.movement-drag",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "When dragging a unit for normal movement: a transparent ghost unit displays at the cursor with a dashed path line from start position to ghost position. Distance display shows format \"current / max UD\" (e.g., \"3.2 / 4 UD\"). For groups, all units in the group are displayed as ghosts simultaneously.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ghost-animation",
+      "location": "§2.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ghost-animation"],
+  "domainTags": ["ghost-animation", "ui", "movement"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

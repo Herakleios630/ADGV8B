@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-profiles.base-cost-validation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Base point costs for all unit category/type/quality combinations are sourced from TroopTypes.csv. If a given combination of Category + Type + Quality does not exist as a row in TroopTypes.csv, that combination is not offered as selectable in the unit builder. The total cost of a built unit = baseCost from CSV + sum of all selected property costDeltas.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§6.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "costs"],
+  "taskType": { "primary": "validator", "allowed": ["validator", "usecase"] }
+}

@@ -1,0 +1,23 @@
+{
+  "factId": "operational.rallying.cohesion-result",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "On a successful rally test, the unit regains exactly one cohesion point — never more. On a failed rally test, cohesion remains unchanged — the unit does not lose any cohesion. The rally action is purely restorative and cannot worsen a unit's state.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rallying",
+      "location": "§procedure",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["rallying"],
+  "domainTags": ["rallying"],
+  "taskType": {
+    "primary": "reducer",
+    "allowed": ["reducer"]
+  }
+}

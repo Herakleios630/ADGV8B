@@ -1,0 +1,150 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.diagnostics-no-leak.negative-1",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Negative-1 Grenzfall: player-b (opponent) sieht diagnostics, und die Diagnostic-Nachricht referenziert eine gegnerische Einheit NUR ueber ihren oeffentlichen Identifikator (unitId). Der canonicalState enthaelt eine Diagnostic, die 'unit-a-cav-01' als betroffene Einheit nennt, aber KEINE privaten Details (keine Position in Ambush, kein Battle-Plan-Inhalt, keine hidden cohesion). Dieser Grenzfall testet die untere Schwelle: Die Diagnostic-Nachricht ist KNAPP an der Leak-Grenze — sie referenziert opponent-owned Daten, aber NUR ueber public IDs. Das ist legal (kein Leak). hiddenFields fuehrt battlePlan und ambushContents; diagnostics ist sichtbar ohne DIAGNOSTIC_LEAK.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.two-layer-model",
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.no-leak-via-validator-text",
+      "operational.hidden-info.core-private-data",
+      "operational.hidden-info.visibility-scoped-data-classes"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner",
+        "armyListId": "army-list-a-200pts"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent",
+        "armyListId": "army-list-b-200pts"
+      }
+    },
+    "visibility": {
+      "diagnostics": {
+        "visibleTo": ["all-players"],
+        "description": "Diagnostics are visible. Referencing opponent units by public ID only (unitId, corpsId) is legal — no private data leak."
+      },
+      "battlePlan": {
+        "visibleTo": ["owner"],
+        "description": "Battle Plan is private."
+      },
+      "ambushContents": {
+        "visibleTo": ["owner"],
+        "description": "Ambush contents are private."
+      }
+    },
+    "diagnostics": [
+      {
+        "code": "UNIT_NOT_DEPLOYED",
+        "severity": "info",
+        "message": "Unit 'unit-a-cav-01' has not yet been deployed. It may be in ambush or flank march.",
+        "scope": "all-players",
+        "ownerId": "player-a",
+        "referencedData": ["unitId (public)"]
+      }
+    ],
+    "battlePlan": {
+      "player-a": {
+        "corps": [
+          {
+            "corpsId": "corps-right-a",
+            "name": "Right Wing Corps",
+            "position": "right",
+            "flankMarch": true,
+            "flankMarchEdge": "right"
+          }
+        ],
+        "ambushes": [
+          {
+            "ambushId": "ambush-a-1",
+            "markerId": "ambush-marker-a-1",
+            "corpsId": "corps-right-a",
+            "terrain": "wood",
+            "distanceFromEdge": 4,
+            "units": [
+              { "unitId": "unit-a-cav-01", "unitType": "Heavy Cavalry", "unitClass": "HC", "quality": "Elite" }
+            ],
+            "fake": false
+          }
+        ]
+      }
+    },
+    "terrain": {
+      "pieces": [
+        { "terrainId": "wood-1", "type": "wood", "position": { "x": 30, "y": 40 }, "size": "medium" }
+      ]
+    },
+    "camps": {
+      "player-a": {
+        "campId": "camp-a",
+        "type": "standard",
+        "position": { "x": 45, "y": 8 },
+        "fortified": false
+      },
+      "player-b": {
+        "campId": "camp-b",
+        "type": "standard",
+        "position": { "x": 45, "y": 72 },
+        "fortified": false
+      }
+    },
+    "deployment": {
+      "player-a": {
+        "status": "partial",
+        "deployedCorps": [],
+        "undeployedCorps": [
+          { "corpsId": "corps-right-a", "reason": "flank-march" }
+        ],
+        "undeployedUnits": [
+          { "unitId": "unit-a-cav-01", "reason": "ambush", "ambushId": "ambush-a-1" }
+        ]
+      },
+      "player-b": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-b", "corps-right-b", "corps-left-b"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      }
+    }
+  },
+  "viewerId": "player-b",
+  "expected": {
+    "visibleFields": [
+      "players",
+      "phase",
+      "step",
+      "rulesetReleaseId",
+      "visibility",
+      "diagnostics",
+      "terrain",
+      "camps",
+      "deployment"
+    ],
+    "hiddenFields": [
+      "battlePlan",
+      "ambushContents"
+    ],
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Grenzfall negative-1: Diagnostic referenziert unit-a-cav-01 NUR ueber public unitId. Keine privaten Details geleakt. Die untere Schwelle wird getestet — Referenzierung per public ID ist legal, kein DIAGNOSTIC_LEAK.",
+    "requiredForReplayIdentity": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.burst-through.melee-restrictions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Ein Burst Through ist nicht erlaubt, wenn die zu kreuzende Einheit (1) selbst im Melee kaempft oder (2) einem befreundeten Kaempfer im Melee Support leistet. Einheiten, die im Nahkampf engagiert sind oder Nahkampf-Support geben, koennen nicht per Burst Through durchquert werden.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "burst-through",
+      "location": "§melee-restrictions",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["burst-through"],
+  "domainTags": ["burst-through", "melee"],
+  "taskType": { "primary": "validator", "allowed": ["validator", "resolver"] }
+}

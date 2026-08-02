@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.overhead-artillery-friendly",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Artillery may shoot over friendly LI or LH on the same level if both the artillery and its target are at least 1 UD away from the intervening LI or LH.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§overhead",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "overhead"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

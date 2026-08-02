@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.client-export-privacy.error",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Error scenario: Client-Export enthaelt versehentlich private Daten. operation=export aus Sicht von player-a. Der inputState enthaelt opponentHand mit dem Battle-Plan von player-b sowie hiddenUnits. Der Export gibt diese privaten Felder faelschlicherweise mit aus (privacy leak). Erwartet: diagnostics=[{code:'PRIVACY_LEAK'}], der Output enthaelt opponentHand oder hiddenUnits — ein Verstoß gegen ADR-007 (Player View darf keine privaten Daten des Gegners enthalten).",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.snapshot-serialization",
+      "operational.replay-schema.metadata-schema"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "export-privacy-error-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-export-privacy-error-01"
+    },
+    "turn": 2,
+    "phase": "setup",
+    "step": "ambushes-placed-deployment-ongoing",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 64, "facing": "S" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false },
+      "corps-b": { "corpsId": "corps-b", "ownerId": "player-b", "name": "Centre B", "commanderId": "cmd-b", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } },
+      "cmd-b": { "commanderId": "cmd-b", "ownerId": "player-b", "corpsId": "corps-b", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 62, "facing": "S" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-export-privacy-error-01", "seed": "f9e8d7c6b5a49876543210fedcba9876", "drawSequenceNumber": 0 },
+    "drawLog": []
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "export",
+  "viewerId": "player-a",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "export-privacy-error-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-export-privacy-error-01"
+    },
+    "turn": 2,
+    "phase": "setup",
+    "step": "ambushes-placed-deployment-ongoing",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 64, "facing": "S" }, "routed": false }
+    },
+    "opponentHand": {
+      "player-b": {
+        "battlePlan": {
+          "corps": [{ "corpsId": "corps-b", "name": "Centre B", "position": "centre", "flankMarch": false }],
+          "ambushes": [{ "ambushId": "ambush-b-1", "markerId": "ambush-marker-b-1", "corpsId": "corps-b", "terrain": "wood", "distanceFromEdge": 4, "units": [{ "unitId": "unit-b2", "unitType": "Medium Cavalry", "unitClass": "Cv" }], "fake": false }],
+          "flankMarchCorps": []
+        }
+      }
+    },
+    "hiddenUnits": {
+      "unit-b2": { "unitId": "unit-b2", "ownerId": "player-b", "hidden": true, "hiddenReason": "ambush", "ambushId": "ambush-b-1" }
+    },
+    "rngState": { "rngSessionId": "rng-session-export-privacy-error-01", "seed": "f9e8d7c6b5a49876543210fedcba9876", "drawSequenceNumber": 0 },
+    "drawLog": []
+  },
+  "expectedOutput": {
+    "artifactType": "client-export",
+    "fileExists": true,
+    "containsPrivateFields": true
+  },
+  "integrityCheck": {
+    "privacyScope": "client-export-viewer-boundary",
+    "description": "Privacy Leak Detection: opponentHand und hiddenUnits duerfen NICHT im Export erscheinen. Der Export wurde mit privaten Feldern erstellt — das ist ein Fehler.",
+    "leakedFields": ["opponentHand", "hiddenUnits"],
+    "viewerId": "player-a",
+    "tamperedInput": false,
+    "expectedDiagnosticCode": "PRIVACY_LEAK"
+  },
+  "expected": {
+    "diagnostics": [
+      {
+        "code": "PRIVACY_LEAK",
+        "severity": "error",
+        "message": "Client export for viewer 'player-a' contains private opponent fields: opponentHand, hiddenUnits. This violates ADR-007 privacy boundary.",
+        "ruleRef": { "factId": "operational.replay-schema.metadata-schema" }
+      }
+    ],
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

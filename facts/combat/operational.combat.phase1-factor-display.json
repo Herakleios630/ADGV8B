@@ -1,0 +1,23 @@
+{
+  "factId": "operational.combat.phase1-factor-display",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Phase 1 zeigt pro Seite: Grundfaktor, +Support, +General, +Flank Attack, -Disorder, +Height Advantage, +Rear Support. Danach separat: Elite Bonus +1² (Angreifer) bzw. Mediocre Penalty -1² (Verteidiger). Das hochgestellte ² zeigt an, dass Elite/Mediocre NACH dem Wuerfeln angewandt werden. Abschliessend: SUMME, Differenz (Angreifer minus Verteidiger), und benoetigter Wurf aus der Decision Matrix im Format 'Angreifer braucht 2W6 ≤ X fuer Win / ≤ Y fuer Draw'.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "melee"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter"]
+  }
+}

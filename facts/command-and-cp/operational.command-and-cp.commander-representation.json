@@ -1,0 +1,20 @@
+{
+  "factId": "operational.command-and-cp.commander-representation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A commander is represented in one of two ways: (1) Based separately — a single figure on a standard base or circular base, optionally accompanied by a standard bearer or musician; or (2) Included in a unit — the commander is placed inside a unit of a type permitted in the army list (indicated by * in the list), must be easily distinguishable from ordinary units, and follows the included-commander rules (§included-commander).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "command-and-cp",
+      "location": "§representing-commanders",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["command-and-cp"],
+  "domainTags": ["command-and-cp", "representation"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

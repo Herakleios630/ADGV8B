@@ -1,0 +1,332 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "network-protocol.wrong-player-intent.error",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "network-protocol",
+  "description": "Error scenario: Client establishes a session via hello/welcome handshake, supplying clientId 'player-1'. The server associates the session with player-1. The client then sends submit_intent with playerId 'player-2' in the intent payload — a different playerId than the session was established with. Per operational.network.server-authority: 'server validates intent legality (phase, player turn, corps activation).' The server detects the player mismatch between the session's associated playerId (player-1, from the hello message per operational.network.session-lifecycle: 'sends hello with protocolVersion + clientId') and the playerId claimed in the intent (player-2). The server rejects the intent with diagnostic PLAYER_MISMATCH. The client receives an ack with status rejected. No canonical state mutation occurs.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.network.server-authority",
+      "operational.network.session-lifecycle",
+      "operational.network.message-envelope-fields",
+      "operational.network.message-types"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "network-protocol-v1"
+    ],
+    "adrIds": [
+      "013"
+    ]
+  },
+  "serverState": {
+    "status": "listening",
+    "host": "localhost",
+    "protocol": "wss",
+    "tls": true,
+    "activeSessions": {
+      "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e": {
+        "clientId": "player-1",
+        "sessionToken": "tok-srv-p1-badc0ffee",
+        "connectedAt": "2026-07-18T14:00:00.000Z",
+        "sequence": 0
+      }
+    },
+    "canonicalState": {
+      "game": {
+        "phase": "command-phase",
+        "turn": 1,
+        "activePlayerId": "player-1",
+        "year": 1812
+      },
+      "players": {
+        "player-1": {
+          "corps": {
+            "corps-iii": {
+              "status": "inactive",
+              "commander": "ney",
+              "units": ["inf-01", "inf-02", "cav-01", "art-01"]
+            }
+          }
+        }
+      },
+      "replay": {
+        "eventLog": []
+      }
+    }
+  },
+  "messageSequence": [
+    {
+      "step": 1,
+      "direction": "client->server",
+      "transportEvent": "websocket-upgrade",
+      "transport": {
+        "protocol": "wss",
+        "scheme": "wss://"
+      },
+      "description": "Client initiates WebSocket upgrade over TLS-encrypted connection (wss://). Session lifecycle step 1 per operational.network.session-lifecycle: client connects via WebSocket."
+    },
+    {
+      "step": 2,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "hello",
+        "sessionId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "requestId": "11111111-aaaa-4111-8111-111111111111",
+        "sequence": 0,
+        "payload": {
+          "clientId": "player-1"
+        }
+      },
+      "description": "Client sends hello per operational.network.session-lifecycle step 2: 'sends hello with protocolVersion + clientId'. protocolVersion '1.0' per operational.network.message-envelope-fields. messageType 'hello' (C->S client announcement per operational.network.message-types). clientId is 'player-1' — the server will associate this session with player-1. Sequence=0 initiates the monotonically increasing counter per operational.network.message-envelope-fields."
+    },
+    {
+      "step": 3,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "requestId": "22222222-bbbb-4222-8222-222222222222",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-srv-p1-badc0ffee",
+          "projection": {
+            "phase": "command-phase",
+            "turn": 1,
+            "activePlayerId": "player-1",
+            "corps": {
+              "corps-iii": {
+                "status": "inactive",
+                "commander": "ney"
+              }
+            }
+          },
+          "sequence": 0
+        }
+      },
+      "description": "Server responds welcome per operational.network.session-lifecycle step 3: 'server responds welcome with sessionToken + current projection + sequence=0'. messageType 'welcome' (S->C) per operational.network.message-types: sessionToken + projection + sequence. The session is now associated with player-1. The server stores the association between session b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e and player-1."
+    },
+    {
+      "step": 4,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "requestId": "33333333-cccc-4333-8333-333333333333",
+        "sequence": 1,
+        "payload": {
+          "intent": {
+            "action": "activate_corps",
+            "playerId": "player-2",
+            "corpsId": "corps-iii"
+          }
+        }
+      },
+      "description": "ERROR: Client sends submit_intent (C->S) per operational.network.message-types: 'player sends intent'. Sequence=1, monotonically increasing from hello (sequence=0) per operational.network.message-envelope-fields. The intent claims playerId 'player-2' — but the session b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e was established with clientId 'player-1' in the hello message (step 2). The playerId in the intent ('player-2') does NOT match the playerId associated with this session ('player-1'). Per operational.network.server-authority: 'server validates intent legality (phase, player turn, corps activation)' — the server's validation authority extends to verifying that the intent's playerId matches the session's authenticated player."
+    },
+    {
+      "step": 5,
+      "direction": "server-internal",
+      "description": "SERVER-SIDE VALIDATION (not network-visible): Per operational.network.server-authority: 'server validates intent legality (phase, player turn, corps activation).' The server checks: (a) the session b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e is associated with player-1 (established via hello in step 2), (b) the submit_intent payload claims playerId 'player-2', (c) playerId 'player-2' does NOT match session player 'player-1'. The server detects a PLAYER_MISMATCH: the intent's claimed playerId ('player-2') differs from the session's authenticated playerId ('player-1'). The intent is illegal. No resolvers run. No state mutation occurs. No events are generated."
+    },
+    {
+      "step": 6,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "requestId": "44444444-dddd-4444-8444-444444444444",
+        "sequence": 0,
+        "payload": {
+          "status": "rejected",
+          "correlatesTo": "33333333-cccc-4333-8333-333333333333",
+          "diagnostic": "PLAYER_MISMATCH",
+          "rejectionReason": "Intent playerId 'player-2' does not match session playerId 'player-1'. The session was established with clientId 'player-1' in the hello message.",
+          "events": [],
+          "projection": {
+            "phase": "command-phase",
+            "turn": 1,
+            "activePlayerId": "player-1",
+            "corps": {
+              "corps-iii": {
+                "status": "inactive",
+                "commander": "ney"
+              }
+            }
+          }
+        }
+      },
+      "description": "Server returns ack (S->C) per operational.network.message-types: 'ack (S->C, accepted/rejected + events + projection)'. Status is 'rejected' because the intent's playerId 'player-2' does not match the session's authenticated playerId 'player-1'. Diagnostic code: PLAYER_MISMATCH. The events array is empty — no game events were generated since the intent was never executed. The projection is unchanged (corps-iii remains inactive). Per operational.network.server-authority: server is single source of truth; client receives projection, not direct state access. Server correlates via requestId. Note: server-originated responses do NOT increment the client sequence counter."
+    }
+  ],
+  "expectedResponses": [
+    {
+      "direction": "server->client",
+      "messageType": "welcome",
+      "correlatesTo": "11111111-aaaa-4111-8111-111111111111",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to hello (step 2): welcome with sessionToken, projection, and sequence=0. Session established with player-1."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "33333333-cccc-4333-8333-333333333333",
+      "result": "rejected",
+      "diagnostic": "PLAYER_MISMATCH",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to submit_intent (step 4): server validates intent legality per operational.network.server-authority and detects player mismatch. The intent's playerId 'player-2' does not match the session's authenticated playerId 'player-1' (established in the hello message per operational.network.session-lifecycle). Server rejects with ack status 'rejected' and diagnostic PLAYER_MISMATCH. No events, no state mutation."
+    }
+  ],
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "PLAYER_MISMATCH",
+        "severity": "error",
+        "ruleRef": {
+          "factId": "operational.network.server-authority"
+        }
+      }
+    ],
+    "accepted": false,
+    "intentRejected": true,
+    "ackReturned": true,
+    "sessionCreated": true,
+    "projectionUpdated": false,
+    "canonicalStateMutated": false,
+    "connectionRejected": false,
+    "responseMessages": [
+      {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "requestId": "22222222-bbbb-4222-8222-222222222222",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-srv-p1-badc0ffee",
+          "projection": {
+            "phase": "command-phase",
+            "turn": 1,
+            "activePlayerId": "player-1",
+            "corps": {
+              "corps-iii": {
+                "status": "inactive",
+                "commander": "ney"
+              }
+            }
+          },
+          "sequence": 0
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "requestId": "44444444-dddd-4444-8444-444444444444",
+        "sequence": 0,
+        "payload": {
+          "status": "rejected",
+          "correlatesTo": "33333333-cccc-4333-8333-333333333333",
+          "diagnostic": "PLAYER_MISMATCH",
+          "rejectionReason": "Intent playerId 'player-2' does not match session playerId 'player-1'. The session was established with clientId 'player-1' in the hello message.",
+          "events": [],
+          "projection": {
+            "phase": "command-phase",
+            "turn": 1,
+            "activePlayerId": "player-1",
+            "corps": {
+              "corps-iii": {
+                "status": "inactive",
+                "commander": "ney"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "protocolErrors": [
+      {
+        "code": "PLAYER_MISMATCH",
+        "sessionPlayerId": "player-1",
+        "intentPlayerId": "player-2",
+        "message": "Intent playerId 'player-2' does not match the session's authenticated playerId 'player-1'. The session was associated with player-1 via the hello handshake per operational.network.session-lifecycle.",
+        "sourceFactId": "operational.network.server-authority"
+      }
+    ],
+    "stateMutation": {
+      "description": "No state mutation occurred. The intent was rejected before any resolvers ran because the playerId mismatch was detected during server validation per operational.network.server-authority.",
+      "serverSideMutation": false,
+      "clientSideMutation": false,
+      "beforeIntent": {
+        "canonicalState.corps.corps-iii.status": "inactive",
+        "canonicalState.replay.eventLog.length": 0
+      },
+      "afterIntent": {
+        "canonicalState.corps.corps-iii.status": "inactive",
+        "canonicalState.replay.eventLog.length": 0
+      }
+    }
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true,
+    "description": "The rejected intent is not recorded in the replay log because it was never executed. Per operational.network.server-authority: server records replay only for executed intents. Replay integrity is unaffected — the replay log remains empty with zero events."
+  },
+  "negativeCase": {
+    "description": "The client establishes a WebSocket session with hello containing clientId 'player-1' per operational.network.session-lifecycle: '(2) sends hello with protocolVersion + clientId'. The server responds with welcome, associating the session with player-1. The client then sends submit_intent claiming playerId 'player-2' in the intent payload — a different playerId than the one the session is authenticated for. Per operational.network.server-authority: 'server validates intent legality (phase, player turn, corps activation)' — the server's validation authority encompasses verifying that the intent's claimed playerId matches the session's authenticated player. The server detects the mismatch: session playerId='player-1' vs intent playerId='player-2'. The server rejects with diagnostic PLAYER_MISMATCH. The client receives an ack with status rejected, empty events, and unchanged projection.",
+    "expectedDiagnosticCode": "PLAYER_MISMATCH",
+    "expectedSeverity": "error",
+    "violation": "wrong-player-intent",
+    "sessionPlayerId": "player-1",
+    "intentPlayerId": "player-2",
+    "sessionId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+    "sessionEstablishedWith": "clientId 'player-1' in hello message per operational.network.session-lifecycle",
+    "intentClaims": "playerId 'player-2' in submit_intent payload",
+    "rootCause": "The playerId in the intent does not match the playerId the session was authenticated for during the hello handshake. The server validates this during intent legality checks per operational.network.server-authority."
+  }
+}

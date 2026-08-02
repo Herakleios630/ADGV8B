@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.incomplete.temporary",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Incomplete conformation is temporary. As soon as possible, units must fully conform during their movement phase.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§incomplete",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "incomplete"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

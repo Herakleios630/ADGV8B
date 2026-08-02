@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.movement-end-condition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Movement-Phase End Condition: Die Phase endet wenn EINE dieser drei Bedingungen eintritt — alle Einheiten des Corps haben eine Aktion ausgefuehrt (moved, stayed, oder charged), ODER der Spieler hat END_CORPS_MOVEMENT manuell ausgeloest, ODER es sind keine CP mehr fuer weitere Bewegungen vorhanden.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Movement > End Condition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "movement"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

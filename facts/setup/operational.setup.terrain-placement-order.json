@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.terrain-placement-order",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Terrain-Platzierungsreihenfolge: (1) Defender platziert sein erstes Terrain-Stück, (2) Attacker platziert sein erstes Terrain-Stück, (3) Danach abwechselnd weiter, bis alle Stücke platziert sind. Roads (Straßen) werden IMMER ZULETZT platziert, unabhängig von der normalen Reihenfolge.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§terrain-placement",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "terrain"],
+  "taskType": {
+    "primary": "runner",
+    "allowed": ["runner"]
+  }
+}

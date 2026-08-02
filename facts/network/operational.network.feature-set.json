@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.feature-set",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Multiplayer unterstützt sechs Kern-Features: (1) Spiel erstellen mit Szenario- und Armee-Auswahl, (2) Echtzeit-Spiel via WebSocket mit festem Phasen-Protokoll, (3) Server-seitiges Speichern des Spielstands, (4) Laden und Fortsetzen eines gespeicherten Spiels, (5) Reports nach Spielende als JSON gespeichert und abrufbar, (6) Parallele Geheimphase: Setup und Ambush laufen für beide Spieler gleichzeitig; erst nachdem beide ihre Pläne festgelegt haben, beginnt das Deployment abwechselnd.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "features"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

@@ -1,0 +1,25 @@
+{
+  "tableId": "Table_Page_56",
+  "source": "p.56",
+  "type": "list",
+  "description": "Shooting Ranges by Missile Weapon and Troop Type",
+  "data": [
+    { "weaponOrTroopType": "LI Javelin", "rangeUd": 1 },
+    { "weaponOrTroopType": "LH Javelin", "rangeUd": 1 },
+    { "weaponOrTroopType": "Cv Javelin", "rangeUd": 1 },
+    { "weaponOrTroopType": "Javelinmen", "rangeUd": 1 },
+    { "weaponOrTroopType": "LI Incendiary", "rangeUd": 1 },
+    { "weaponOrTroopType": "LI Sling, Bow, Crossbow, Firearms", "rangeUd": 2 },
+    { "weaponOrTroopType": "LH Sling, Bow, Crossbow, Firearms", "rangeUd": 2 },
+    { "weaponOrTroopType": "MI Atlatl", "rangeUd": 2 },
+    { "weaponOrTroopType": "Cv Bow, Crossbow, Firearms", "rangeUd": 2 },
+    { "weaponOrTroopType": "Foot Bow, Crossbow, Firearms", "rangeUd": 2 },
+    { "weaponOrTroopType": "War Wagon, Light Artillery", "rangeUd": 4 },
+    { "weaponOrTroopType": "Medium Artillery", "rangeUd": 6 },
+    { "weaponOrTroopType": "Heavy Artillery", "rangeUd": 8 }
+  ],
+  "notes": [
+    "This is the base range. Modifiers (Cover, Range-Effects etc.) from p.57-58."
+  ],
+  "status": "user-transcribed"
+}

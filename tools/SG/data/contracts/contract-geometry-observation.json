@@ -1,0 +1,47 @@
+{
+  "$schema": "../schemas/domain-contract.schema.json",
+  "contractId": "geometry-observation-v1",
+  "domain": "geometry-contact",
+  "contractKind": "geometry-observation",
+  "relevantFactIds": [
+    "geometry.measurement.ud-scale",
+    "geometry.orientation.front-rear-flanks",
+    "basing.standard-dimensions-for-measurement"
+  ],
+  "relevantContractIds": [],
+  "relevantAdrIds": ["006"],
+  "scenarioFamilies": [
+    {
+      "familyId": "orientation-vocabulary",
+      "description": "Unit orientation: front/rear/flank edge centers correct",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "relative-position",
+      "description": "Classify relative positions: front/flank/rear classification",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "closest-point-distance",
+      "description": "Closest-point distance between unit rectangles",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "contact-front",
+      "description": "Contact classification: front-edge contact",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "contact-flank",
+      "description": "Contact classification: flank contact",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    }
+  ],
+  "requiredFields": ["units"],
+  "releaseId": "adg-v4-standard-200-foundation-r3"
+}

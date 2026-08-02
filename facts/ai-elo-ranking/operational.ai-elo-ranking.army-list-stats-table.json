@@ -1,0 +1,23 @@
+{
+  "factId": "operational.ai-elo-ranking.army-list-stats-table",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Die Tabelle 'army_list_stats' speichert pro Armeeliste (army_list_id TEXT PK) aggregierte Statistiken: games_played (INTEGER, default 0), wins (INTEGER, default 0), losses (INTEGER, default 0), draws (INTEGER, default 0), avg_opponent_rating (REAL) und updated_at (TIMESTAMP).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-elo-ranking",
+      "location": "§1.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-elo-ranking"],
+  "domainTags": ["ai-elo-ranking", "elo"],
+  "taskType": {
+    "primary": "persistence",
+    "allowed": ["persistence"]
+  }
+}

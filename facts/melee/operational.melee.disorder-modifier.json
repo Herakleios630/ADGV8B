@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.disorder-modifier",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A Disordered unit suffers a −1 modifier when in melee. This modifier is limited to −1 even if the unit has lost more than one cohesion point. This modifier is not applied to troops in Simple Support or Melee Support. Applied in Stage 3 of the resolution pipeline.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§disorder-modifier",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "resolution", "disorder"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

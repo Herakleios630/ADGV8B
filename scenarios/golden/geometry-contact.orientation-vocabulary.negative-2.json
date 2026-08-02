@@ -1,0 +1,51 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "geometry-contact.orientation-vocabulary.negative-2",
+  "rulesetReleaseId": "adg-v4-standard-200-foundation-r3",
+  "description": "Boundary case: Edge center derivation at facingDegrees=359 (one degree short of 0/360 wrap-around). Tests that the trigonometric computation handles angles near the 0/360 boundary correctly without wraparound errors. HI 40x30mm base (widthUd=1.0, depthUd=0.75 at 15mm scale UD=4cm). Per ADR-006: f=(cos(359), sin(359))=(0.999848, -0.017452), r=(-sin(359), cos(359))=(0.017452, 0.999848). Front centre=(10+0.999848*0.375, 10+(-0.017452)*0.375)=(10.374943, 9.993456). Rear centre=(10-0.999848*0.375, 10-(-0.017452)*0.375)=(9.625057, 10.006544). Right flank=(10+0.017452*0.5, 10+0.999848*0.5)=(10.008726, 10.499924). Left flank=(10-0.017452*0.5, 10-0.999848*0.5)=(9.991274, 9.500076).",
+  "contractKind": "geometry-observation",
+  "recordDependencies": {
+    "factIds": [
+      "operational.geometry.orientation",
+      "operational.units-and-bases.base-profile-schema"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["006"]
+  },
+  "initialState": {
+    "geometryPolicyId": "adr-006-geometry-coordinate-system",
+    "units": [
+      {
+        "unitId": "hi-wrap-359",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 10.0 },
+        "facingDegrees": 359
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": ["hi-wrap-359"]
+  },
+  "observationRequest": {
+    "kind": "derive-edge-centers",
+    "unitIds": ["hi-wrap-359"]
+  },
+  "expected": {
+    "observationResult": {
+      "geometryPolicyId": "adr-006-geometry-coordinate-system",
+      "edgeCenters": [
+        {
+          "unitId": "hi-wrap-359",
+          "frontCenter": { "xUd": 10.374943, "yUd": 9.993456 },
+          "rearCenter": { "xUd": 9.625057, "yUd": 10.006544 },
+          "rightFlankCenter": { "xUd": 10.008726, "yUd": 10.499924 },
+          "leftFlankCenter": { "xUd": 9.991274, "yUd": 9.500076 }
+        }
+      ]
+    },
+    "diagnostics": []
+  }
+}

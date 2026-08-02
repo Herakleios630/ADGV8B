@@ -1,0 +1,23 @@
+{
+  "factId": "product.feature-gates.g10-release",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "G10 Release enthaelt alle vorherigen Gates vollstaendig integriert. Erfordert 400+ Tests total (kumuliert ueber alle Gates), keinen tsc-Fehler, alle Tests gruen, Build erfolgreich. UseCase: Alle. Key-Checkpoints: npm run typecheck clean, npm test gruen, npm run build erfolgreich.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "feature-gates",
+      "location": "§2 Gates — G10 Release",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["feature-gates"],
+  "domainTags": ["feature-gates", "release"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

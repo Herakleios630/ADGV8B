@@ -1,0 +1,20 @@
+{
+  "factId": "operational.movement.hi-open-operational",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Heavy Infantry in open terrain may advance 3 UD instead of 2 UD if it starts its movement in the operational zone (≥ 4 UD from enemy). If not starting in operational zone, HI in open terrain advances 2 UD.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "movement",
+      "location": "§movement-allowance",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["movement"],
+  "domainTags": ["movement", "allowance", "heavy-infantry"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

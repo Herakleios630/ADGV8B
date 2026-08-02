@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.metadata-players",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Players-Array im Metadaten-Header: exakt 2 Einträge (minItems=2, maxItems=2). Jeder Eintrag erfordert name (string) und side (string, Enum: 'p1' | 'p2'). Optionale Felder: army (string), points (integer, minimum 0).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§6.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "metadata"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

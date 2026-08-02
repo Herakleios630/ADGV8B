@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-status.routed-state",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A Routed unit has lost all its cohesion points (cohesion = 0). It is no longer able to fight — it cannot participate in melee or shooting — and will flee the battlefield.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-status",
+      "location": "§routed",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-status"],
+  "domainTags": ["unit-status", "routed"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

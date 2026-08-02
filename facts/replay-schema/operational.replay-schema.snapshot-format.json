@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.snapshot-format",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Snapshot-JSON-Format: { snapshotIndex (integer, fortlaufender Index), actionIndex (integer, letzte verarbeitete Action), actionType (string, Typ der letzten Action), timestamp (integer, relative Spieldauer in ms für Zeitstrahl), state (object, vollständiger serialisierbarer Game-State), seed (integer, RNG-Seed zum Zeitpunkt des Snapshots), hash (string, hashState(state) für Integrität) }.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§2.4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "snapshot"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

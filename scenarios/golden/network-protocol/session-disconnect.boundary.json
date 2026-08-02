@@ -1,0 +1,141 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "network-protocol.session-disconnect.boundary",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "network-protocol",
+  "description": "Boundary scenario: Client performs a graceful disconnect by sending a leave_room message after an established session (hello → welcome handshake). Server acknowledges with an ack, emits SESSION_DISCONNECTED diagnostic, cleans up the session from activeSessions, and terminates the session. Per operational.network.session-lifecycle: 'Session lifecycle: (1) client connects via WebSocket, (2) sends hello with protocolVersion + clientId, (3) server responds welcome with sessionToken + current projection + sequence=0, (4) client may create_room or join_room, (5) game proceeds via submit_intent/ack loop, (6) client may leave_room (graceful) or disconnect (timeout). Sessions have a configurable timeout. Disconnected sessions are cleaned up after timeout.' Per operational.network.message-types: '8 required message types: hello (C->S, client announces), welcome (S->C, sessionToken + projection + sequence), ... leave_room (C->S, client leaves), ...' The boundary lies between an actively connected session and a terminated, cleaned-up session.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.network.session-lifecycle",
+      "operational.network.message-envelope-fields",
+      "operational.network.message-types"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "network-protocol-v1"
+    ],
+    "adrIds": [
+      "013"
+    ]
+  },
+  "serverState": {
+    "activeSessions": {},
+    "activeRooms": {},
+    "description": "Pre-condition: Server is listening with no active sessions. The session will be established during messageSequence (hello -> welcome)."
+  },
+  "messageSequence": [
+    {
+      "step": 1,
+      "direction": "client->server",
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "hello",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+        "sequence": 0,
+        "payload": {
+          "clientId": "player-1"
+        }
+      },
+      "description": "Client sends hello message with protocolVersion '1.0' and clientId 'player-1', per session lifecycle step (2): 'sends hello with protocolVersion + clientId'."
+    },
+    {
+      "step": 2,
+      "direction": "server->client",
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+          "projection": {},
+          "sequence": 0
+        }
+      },
+      "description": "Server responds with welcome containing sessionToken, current projection (empty), and sequence=0, per session lifecycle step (3): 'server responds welcome with sessionToken + current projection + sequence=0'."
+    },
+    {
+      "step": 3,
+      "direction": "client->server",
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "leave_room",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "sequence": 1,
+        "payload": {}
+      },
+      "description": "Client sends leave_room message to gracefully disconnect from the session. Per session lifecycle step (6): 'client may leave_room (graceful)'. Per message-types: 'leave_room (C->S, client leaves)'. This is the trigger event for session disconnection."
+    },
+    {
+      "step": 4,
+      "direction": "server->client",
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b",
+        "sequence": 1,
+        "payload": {
+          "accepted": true,
+          "events": [],
+          "projection": {}
+        }
+      },
+      "description": "Server acknowledges the leave_room with an ack (accepted: true). Server emits SESSION_DISCONNECTED diagnostic, removes the session from activeSessions, and terminates the session. Per session lifecycle: 'Disconnected sessions are cleaned up after timeout.' For graceful leave_room, cleanup is immediate."
+    }
+  ],
+  "expectedResponses": [
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+      "description": "Server responds to the leave_room request with an ack, confirming the session disconnection and cleanup."
+    }
+  ],
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      "SESSION_DISCONNECTED"
+    ],
+    "sessionTerminated": true,
+    "responseMessages": [
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b",
+        "sequence": 1,
+        "payload": {
+          "accepted": true,
+          "events": [],
+          "projection": {}
+        }
+      }
+    ],
+    "stateMutation": {
+      "previousActiveSessions": 0,
+      "newActiveSessions": 0,
+      "terminatedSessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+      "description": "Session a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d removed from serverState.activeSessions. Server cleaned up all session state. Active session count went from 1 to 0."
+    },
+    "protocolErrors": [],
+    "canonicalStateMutated": false
+  },
+  "replayCheck": {
+    "description": "Session disconnect is an identity-critical replay event. The exact sequence of hello → welcome → leave_room → ack with SESSION_DISCONNECTED must be replayable to verify correct session lifecycle handling.",
+    "requiredForReplayIdentity": true
+  },
+  "negativeCase": {
+    "boundaryType": "session-disconnect",
+    "graceful": true,
+    "description": "Boundary case: This scenario tests the boundary between an active connected session and a terminated cleaned-up session. The client crosses this boundary by sending a graceful leave_room message. Per operational.network.session-lifecycle: 'client may leave_room (graceful) or disconnect (timeout). Sessions have a configurable timeout. Disconnected sessions are cleaned up after timeout.' The server must: (1) accept the leave_room, (2) emit SESSION_DISCONNECTED diagnostic, (3) remove the session from activeSessions, (4) terminate the session. For abrupt WebSocket close (the alternative path), cleanup occurs after the configurable timeout expires. This scenario tests the graceful path where cleanup is immediate. The boundary is crossed at the point the server sends the ack and mutates state.",
+    "expectedDiagnosticCodes": [
+      "SESSION_DISCONNECTED"
+    ]
+  }
+}

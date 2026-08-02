@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.flank-rear-ability-cancellation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "When a unit is attacked on flank or rear (even if the attacker is Light or not fully conformed), the following abilities are cancelled for the defender: 2HW, Impact, Javelin, Polearm, Furious Charge, and Missile Support. Abilities NOT cancelled: Armour / Heavy Armour and Panic (Elephants/Camels).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§flank-rear",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "flank", "abilities"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.evade.movement-obstacle-avoidance",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "During evade movement, obstacle avoidance is triggered when the evading unit encounters an obstacle within 1 UD (or the minimum more than 1 UD if a wheel is required). The unit may: (a) slide by a maximum of 1 UD, reducing move distance by the slide distance; (b) wheel by a maximum of 90° — the minimum necessary to avoid the obstacle, deviating as little as possible from the initial direction. Only one slide and several wheels are allowed per evade move (total wheels max 90°). Any wheel or slide reduces the evade distance. The enemy camp cannot be contacted and must be avoided. If the unit starts within 1 UD of rough or difficult terrain, sliding to avoid that terrain is forbidden and the unit must enter the terrain with reduced movement.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "evade",
+      "location": "§movement",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["evade"],
+  "domainTags": ["evade", "movement"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

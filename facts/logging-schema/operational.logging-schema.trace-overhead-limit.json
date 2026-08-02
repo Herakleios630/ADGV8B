@@ -1,0 +1,20 @@
+{
+  "factId": "operational.logging-schema.trace-overhead-limit",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Performance-Tracing Overhead-Grenze: maximal 0.5ms pro Aufruf. Trace-Buffer auf 1000 Eintraege begrenzt (Ringbuffer — bei Ueberschreitung wird aeltester Eintrag entfernt). Tracing wird bei __DEV__=false komplett aus dem Build entfernt (Tree-Shaking). Nur im Dev-Build und nur bei TRACE-Level aktiv.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "performance", "tracing"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

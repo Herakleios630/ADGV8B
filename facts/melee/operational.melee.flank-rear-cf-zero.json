@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.flank-rear-cf-zero",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "When a unit in melee has an enemy on its flank or rear (except artillery and WWg) and the attacker is non-Light and fully conformed on flank/rear, the defender's Combat Factor is reduced to 0. This CF reduction to 0 includes ALL bonuses such as +1 for spearmen/pikemen/bowmen against mounted in the first round and LI incendiary against El and WWg.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§flank-rear",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "flank", "combat-factors"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

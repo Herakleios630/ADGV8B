@@ -1,0 +1,438 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product-ui.setup-deployment-ui.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "Setup deployment UI: S12 unit deployment sub-state. Unit palette visible, placement mode active, deployment zone overlay shows legal placement areas. User selects a unit from the palette, places it on the canvas within the deployment zone, and clicks [Done]. The unit is placed, S12 transitions to completed, and sub-state advances to S13. Initiative panel displays both players' initiative values throughout.",
+  "recordDependencies": {
+    "factIds": [
+      "product.screens.setup-deployment",
+      "product.screens.navigation"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "setup-deployment-test-01",
+      "rulesetReleaseId": "adg-v3-product",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-40x30"
+    },
+    "screen": {
+      "currentScreen": "SETUP",
+      "setupSubState": "S12",
+      "setupSubStateLabel": "Unit Deployment – Attacker"
+    },
+    "setupProgression": {
+      "totalSubStates": 15,
+      "subStates": [
+        {"id": "S1", "label": "Initiative Roll", "status": "completed", "hasCanvas": false},
+        {"id": "S2", "label": "Role Selection", "status": "completed", "hasCanvas": false},
+        {"id": "S3", "label": "Region Selection", "status": "completed", "hasCanvas": false},
+        {"id": "S4", "label": "Terrain Selection – Defender", "status": "completed", "hasCanvas": false},
+        {"id": "S5", "label": "Terrain Selection – Attacker", "status": "completed", "hasCanvas": false},
+        {"id": "S6", "label": "River/Coastal Roll", "status": "completed", "hasCanvas": false},
+        {"id": "S7", "label": "Village Roll", "status": "completed", "hasCanvas": false},
+        {"id": "S8", "label": "Compulsory Terrain Placement", "status": "completed", "hasCanvas": true},
+        {"id": "S9", "label": "Terrain Placement – Defender", "status": "completed", "hasCanvas": true},
+        {"id": "S10", "label": "Terrain Placement – Attacker", "status": "completed", "hasCanvas": true},
+        {"id": "S11", "label": "Battle Plan", "status": "completed", "hasCanvas": false},
+        {"id": "S12", "label": "Unit Deployment", "status": "current", "hasCanvas": true},
+        {"id": "S13", "label": "Unit Deployment – Next Corps", "status": "pending", "hasCanvas": true},
+        {"id": "S14", "label": "Dismounting", "status": "pending", "hasCanvas": false},
+        {"id": "S15", "label": "Start Battle", "status": "pending", "hasCanvas": false}
+      ],
+      "progressBar": {
+        "completed": 11,
+        "current": "S12",
+        "pending": 3,
+        "completionPercent": 73
+      }
+    },
+    "initiativePanel": {
+      "visible": true,
+      "position": "right-side-panel",
+      "attacker": {
+        "playerId": "p1",
+        "name": "Player 1",
+        "role": "attacker",
+        "initiativeValue": 4,
+        "initiativeBreakdown": {
+          "commanderTotal": 6,
+          "commanderContribution": 3,
+          "strategist": true,
+          "strategistBonus": 1,
+          "scouting": 0,
+          "scoutingBreakdown": {"lightHorseCount": 0, "lightInfantryCount": 3, "effectiveLightHorse": 1}
+        }
+      },
+      "defender": {
+        "playerId": "p2",
+        "name": "Player 2",
+        "role": "defender",
+        "initiativeValue": 3,
+        "initiativeBreakdown": {
+          "commanderTotal": 4,
+          "commanderContribution": 2,
+          "strategist": false,
+          "strategistBonus": 0,
+          "scouting": 1,
+          "scoutingBreakdown": {"lightHorseCount": 2, "lightInfantryCount": 0, "effectiveLightHorse": 2}
+        }
+      },
+      "initiativeWinner": "p1",
+      "initiativeDifference": 1,
+      "d6CapApplied": false
+    },
+    "canvasConfig": {
+      "canvasId": "main-canvas",
+      "geometryPolicy": "standard-table-40x30",
+      "canvasWidthUd": 40,
+      "canvasHeightUd": 30,
+      "coordinateSystem": {
+        "xAxisDirection": "right",
+        "yAxisDirection": "down",
+        "perAdr": "006"
+      },
+      "layers": [
+        {"layerId": "layer-bg", "zIndex": 0, "label": "Background"},
+        {"layerId": "layer-terrain", "zIndex": 1, "label": "Terrain"},
+        {"layerId": "layer-zones", "zIndex": 2, "label": "Deployment Zones"},
+        {"layerId": "layer-units", "zIndex": 3, "label": "Units"},
+        {"layerId": "layer-overlay", "zIndex": 4, "label": "Overlay"}
+      ],
+      "currentMode": "deployment-placement",
+      "deploymentZoneOverlay": {
+        "active": true,
+        "zoneColor": "rgba(0, 255, 0, 0.15)",
+        "zoneBorderColor": "rgba(0, 200, 0, 0.4)",
+        "illegalZoneColor": "rgba(255, 0, 0, 0.1)",
+        "currentCorpsZoneId": "zone-corps-1-attacker",
+        "zoneBoundary": {
+          "type": "rectangle",
+          "minXUd": 4,
+          "maxXUd": 36,
+          "minYUd": 5,
+          "maxYUd": 15,
+          "lightTroopExtension": {"minXUd": 0, "maxXUd": 40, "minYUd": 7, "maxYUd": 15}
+        }
+      },
+      "boardStyle": {
+        "background": {"color": "#d4c5a9", "texture": "canvas-pattern", "textureEnabled": false},
+        "grid": {"color": "#c4b599", "spacingUd": 1, "toggleable": true, "visible": true},
+        "vignette": {"type": "radialGradient", "position": "board-edges", "enabled": true},
+        "onBoardText": {"color": "#2c1810"},
+        "panels": {"backgroundColor": "#1a1a2e", "textColor": "#e0d5c0", "font": "local sans-serif"}
+      }
+    },
+    "terrain": {
+      "placed": true,
+      "pieces": [
+        {"terrainId": "terrain-field-01", "type": "Field", "category": "open", "sector": 2, "position": "edge", "placedBy": "defender"},
+        {"terrainId": "terrain-hill-01", "type": "Gentle Hill", "category": "rough", "sector": 4, "position": "interior", "placedBy": "attacker"},
+        {"terrainId": "terrain-wood-01", "type": "Wood", "category": "difficult", "sector": 1, "position": "edge", "placedBy": "defender"},
+        {"terrainId": "terrain-road-01", "type": "Road", "category": "open", "sectors": [2, 5], "placedBy": "defender"}
+      ]
+    },
+    "deploymentState": {
+      "currentDeployingPlayerId": "p1",
+      "currentDeployingCorpsId": "corps-1",
+      "deploymentRound": 2,
+      "deploymentSequence": ["defender-corps-1", "attacker-corps-1", "defender-corps-2", "attacker-corps-2"],
+      "completedDeployments": ["defender-corps-1"],
+      "remainingDeployments": ["attacker-corps-1", "defender-corps-2", "attacker-corps-2"],
+      "corpsZones": {
+        "defender-corps-1": {
+          "corpsId": "corps-d1",
+          "playerId": "p2",
+          "wing": "center",
+          "zoneId": "zone-corps-d1-defender",
+          "deploymentStatus": "deployed",
+          "unitsPlaced": 4
+        },
+        "attacker-corps-1": {
+          "corpsId": "corps-1",
+          "playerId": "p1",
+          "wing": "left",
+          "zoneId": "zone-corps-1-attacker",
+          "deploymentStatus": "deploying",
+          "unitsPlaced": 0,
+          "unitsTotal": 4
+        }
+      }
+    },
+    "unitPalette": {
+      "visible": true,
+      "position": "bottom-panel",
+      "currentCorpsId": "corps-1",
+      "paletteLabel": "Available Units – Corps 1 (Attacker, Left Wing)",
+      "availableUnits": [
+        {
+          "unitId": "unit-hi-01",
+          "unitCategory": "HI",
+          "unitType": "Heavy Infantry",
+          "quality": "Ordinary",
+          "glyphId": "glyph-hi",
+          "cohesion": 3,
+          "baseDimensions": {"widthUd": 1.5, "depthUd": 1.0},
+          "selected": false
+        },
+        {
+          "unitId": "unit-mi-01",
+          "unitCategory": "MI",
+          "unitType": "Medium Infantry",
+          "quality": "Ordinary",
+          "glyphId": "glyph-mi",
+          "cohesion": 3,
+          "baseDimensions": {"widthUd": 1.5, "depthUd": 1.0},
+          "selected": false
+        },
+        {
+          "unitId": "unit-cv-01",
+          "unitCategory": "Cv",
+          "unitType": "Cavalry",
+          "quality": "Ordinary",
+          "glyphId": "glyph-cv",
+          "cohesion": 3,
+          "baseDimensions": {"widthUd": 2.0, "depthUd": 1.5},
+          "selected": false
+        },
+        {
+          "unitId": "unit-cmd-01",
+          "unitCategory": "Cmd",
+          "unitType": "Commander",
+          "quality": "Competent",
+          "glyphId": "glyph-cmd",
+          "commandValue": 2,
+          "baseDimensions": {"widthUd": 1.0, "depthUd": 1.0},
+          "selected": false
+        }
+      ],
+      "unitPaletteInteraction": {
+        "clickAction": "select-unit",
+        "dragAction": "place-unit-on-canvas",
+        "placementMode": "click-or-drag",
+        "placementGhost": {
+          "enabled": true,
+          "color": "rgba(0, 100, 255, 0.4)",
+          "snapToGrid": true
+        }
+      }
+    },
+    "doneButton": {
+      "visible": true,
+      "enabled": false,
+      "label": "Done",
+      "position": "bottom-right",
+      "tooltip": "Complete deployment for current corps and advance to next sub-state",
+      "disabledReason": "No units have been placed for current corps"
+    },
+    "activePlayerId": "p1",
+    "phase": "setup"
+  },
+  "intent": {
+    "playerId": "p1",
+    "intentKind": "DEPLOY_UNIT",
+    "sequence": [
+      {
+        "step": 1,
+        "action": "select-unit-from-palette",
+        "payload": {
+          "unitId": "unit-hi-01",
+          "corpsId": "corps-1",
+          "source": "palette"
+        }
+      },
+      {
+        "step": 2,
+        "action": "place-unit-on-canvas",
+        "payload": {
+          "unitId": "unit-hi-01",
+          "corpsId": "corps-1",
+          "position": {"xUd": 8, "yUd": 12},
+          "facing": "N",
+          "zoneId": "zone-corps-1-attacker"
+        }
+      },
+      {
+        "step": 3,
+        "action": "click-done-button",
+        "payload": {
+          "buttonId": "btn-done-s12",
+          "currentSubState": "S12",
+          "corpsId": "corps-1"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "evt-unit-selected-from-palette",
+        "type": "UNIT_SELECTED",
+        "unitId": "unit-hi-01",
+        "corpsId": "corps-1",
+        "source": "palette",
+        "unitCategory": "HI",
+        "unitType": "Heavy Infantry"
+      },
+      {
+        "eventId": "evt-unit-placed-on-canvas",
+        "type": "UNIT_DEPLOYED",
+        "unitId": "unit-hi-01",
+        "corpsId": "corps-1",
+        "playerId": "p1",
+        "position": {"xUd": 8, "yUd": 12},
+        "facing": "N",
+        "zoneId": "zone-corps-1-attacker",
+        "placementValid": true,
+        "withinDeploymentZone": true,
+        "notOverlappingTerrain": true,
+        "notOverlappingOtherUnit": true
+      },
+      {
+        "eventId": "evt-done-s12-accepted",
+        "type": "SUB_STATE_COMPLETED",
+        "previousSubState": "S12",
+        "newSubState": "S13",
+        "transitionValid": true,
+        "corpsDeploymentCompleted": "attacker-corps-1",
+        "nextDeployingPlayerId": "p2",
+        "nextDeployingCorpsId": "corps-d2"
+      },
+      {
+        "eventId": "evt-progression-bar-updated",
+        "type": "PROGRESSION_UPDATED",
+        "completed": 12,
+        "current": "S13",
+        "pending": 2,
+        "completionPercent": 80
+      }
+    ],
+    "diagnostics": [],
+    "canonicalStateDelta": {
+      "units": {
+        "unit-hi-01": {
+          "unitId": "unit-hi-01",
+          "unitCategory": "HI",
+          "ownerPlayerId": "p1",
+          "corpsId": "corps-1",
+          "position": {"xUd": 8, "yUd": 12},
+          "facing": "N",
+          "glyphId": "glyph-hi",
+          "cohesion": 3,
+          "baseDimensions": {"widthUd": 1.5, "depthUd": 1.0},
+          "deploymentStatus": "deployed"
+        }
+      },
+      "deploymentState": {
+        "corpsZones": {
+          "attacker-corps-1": {
+            "deploymentStatus": "deploying",
+            "unitsPlaced": 1
+          }
+        }
+      },
+      "unitPalette": {
+        "availableUnits": [
+          {
+            "unitId": "unit-hi-01",
+            "selected": false,
+            "placed": true
+          }
+        ]
+      },
+      "doneButton": {
+        "enabled": true,
+        "disabledReason": null
+      },
+      "screen": {
+        "setupSubState": "S13",
+        "setupSubStateLabel": "Unit Deployment – Defender (Corps 2)"
+      },
+      "setupProgression": {
+        "subStates": [
+          {"id": "S12", "status": "completed", "completedAt": "intent-executed"},
+          {"id": "S13", "status": "current"}
+        ],
+        "progressBar": {
+          "completed": 12,
+          "current": "S13",
+          "pending": 2,
+          "completionPercent": 80
+        }
+      }
+    },
+    "accepted": true,
+    "intentGenerated": true,
+    "intentSent": true,
+    "intentSubmitted": true,
+    "allTransitionsValid": true,
+    "localOnly": false,
+    "glyphFound": true,
+    "layersRendered": ["layer-bg", "layer-terrain", "layer-zones", "layer-units", "layer-overlay"],
+    "canonicalStateMutated": true,
+    "projectionUpdated": true
+  },
+  "expectedRender": {
+    "canvasId": "main-canvas",
+    "layers": [
+      {"layerId": "layer-bg", "rendered": true},
+      {"layerId": "layer-terrain", "rendered": true, "piecesVisible": 4},
+      {"layerId": "layer-zones", "rendered": true, "activeZone": "zone-corps-1-attacker", "overlayType": "deployment-zone"},
+      {"layerId": "layer-units", "rendered": true, "unitCount": {"p1": 1, "p2": 4}},
+      {"layerId": "layer-overlay", "rendered": true}
+    ],
+    "panels": {
+      "initiativePanel": {
+        "visible": true,
+        "attackerInitiative": 4,
+        "defenderInitiative": 3
+      },
+      "unitPalette": {
+        "visible": true,
+        "remainingUnits": 3,
+        "corpsId": "corps-1"
+      },
+      "doneButton": {
+        "visible": true,
+        "enabled": true,
+        "position": "bottom-right"
+      },
+      "progressionBar": {
+        "visible": true,
+        "s12Status": "completed",
+        "s13Status": "current",
+        "indicatorRendered": true
+      }
+    },
+    "deploymentZoneOverlay": {
+      "active": true,
+      "currentCorpsZoneId": "zone-corps-1-attacker",
+      "zoneRendered": true,
+      "zoneColor": "rgba(0, 255, 0, 0.15)",
+      "placedUnitInZone": true
+    },
+    "placedUnitGhost": {
+      "ghostRemoved": true,
+      "unitSnappedToGrid": true,
+      "placementConfirmed": true
+    },
+    "glyphRendered": {
+      "unitId": "unit-hi-01",
+      "glyphId": "glyph-hi",
+      "shape": "X",
+      "strokeWidthPx": 3,
+      "fontFree": true,
+      "isCanvasPath": true
+    }
+  },
+  "replayCheck": {
+    "description": "Setup deployment S12 unit placement is identity-critical for replay. Unit position, facing, corps assignment, palette state, sub-state progression, and deployment zone overlay must be deterministic and reproducible.",
+    "requiredForReplayIdentity": true
+  }
+}

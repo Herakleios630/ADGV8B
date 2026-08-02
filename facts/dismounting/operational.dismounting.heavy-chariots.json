@@ -1,0 +1,20 @@
+{
+  "factId": "operational.dismounting.heavy-chariots",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Heavy Chariots (HCh) dismount as follows: Standard heavy chariots → Medium Swordsmen Impact with Armour. 4-wheeled battle cars → Medium Swordsmen Impact (without Armour).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "dismounting",
+      "location": "§dismount-types",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["dismounting"],
+  "domainTags": ["dismounting", "heavy-chariots"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

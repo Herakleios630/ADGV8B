@@ -1,0 +1,83 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.s12-ambush-contents-hidden.negative-1",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Negative-1 Grenzfall: player-b sieht NUR die oeffentlichen Marker-Positionen (ambushMarkers), aber ambushContents bleibt selbst dann verborgen, wenn der Marker NUR fake ist (ambush-a-1, real=false, units=[]). Dieser Grenzfall testet die untere Schwelle: Selbst ein 'leerer' Fake-Marker mit null Inhalt ist private Information — der Gegner darf nicht wissen, ob ein Marker echt oder fake ist. Die Projektion muss ambushContents in hiddenFields fuehren, auch wenn der Inhalt trivial ist.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.two-layer-model",
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.ambush-marker-visibility-model",
+      "operational.hidden-info.ambush-marker-state-fields",
+      "operational.hidden-info.core-private-data",
+      "operational.setup.ambush-unit-assignment"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent"
+      }
+    },
+    "visibility": {
+      "ambushMarkers": {
+        "visibleTo": ["all-players"],
+        "description": "Ambush marker positions are public."
+      },
+      "ambushContents": {
+        "visibleTo": ["owner"],
+        "description": "Ambush contents are owner-only. Even fake markers with zero units must not reveal their fake status to the opponent."
+      }
+    },
+    "ambushMarkers": [
+      {
+        "markerId": "ambush-marker-a-1",
+        "ownerId": "player-a",
+        "corpsId": "corps-left-a",
+        "position": { "x": 25, "y": 35 },
+        "terrain": "wood",
+        "terrainId": "wood-1"
+      }
+    ],
+    "ambushContents": {
+      "player-a": [
+        {
+          "ambushId": "ambush-a-1",
+          "markerId": "ambush-marker-a-1",
+          "real": false,
+          "units": []
+        }
+      ]
+    }
+  },
+  "viewerId": "player-b",
+  "expected": {
+    "visibleFields": [
+      "ambushMarkers"
+    ],
+    "hiddenFields": [
+      "ambushContents"
+    ],
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Grenzfall negative-1: Einzelner Fake-Marker (real=false, keine Units). ambushContents bleibt fuer player-b verborgen. Die untere Schwelle wird getestet — selbst ein trivialer Fake-Marker-Inhalt ist private Information und darf nicht leaken.",
+    "requiredForReplayIdentity": true
+  }
+}

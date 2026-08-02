@@ -1,0 +1,20 @@
+{
+  "factId": "operational.contacting-enemy.type-of-contact-rear",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit can contact the rear edge of an enemy with its front edge if it begins its movement with its front edge either entirely or partially behind the straight line extending the enemy's rear edge. This geometric restriction applies only to charges and melee support moves, not to simple support moves.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "contacting-enemy",
+      "location": "§type-of-contact-rear",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["contacting-enemy"],
+  "domainTags": ["contacting-enemy", "contact-type"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

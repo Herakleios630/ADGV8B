@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.polearm",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Polearm units receive +1 bonus on the first round of a melee against mounted troops (except elephants) if receiving the charge on the front edge. Additionally, when a Polearm unit wins a melee fighting to its front against mounted troops, it adds +1 to its die roll before determining the combat outcome.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§polearm",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "polearm", "combat"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-status.routed-elimination",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A Routed unit is eliminated and removed from the battlefield at the end of the current phase. The unit persists on the battlefield until the phase boundary, then is permanently removed from play.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-status",
+      "location": "§routed",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-status"],
+  "domainTags": ["unit-status", "routed"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

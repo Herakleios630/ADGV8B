@@ -1,0 +1,20 @@
+{
+  "factId": "product.replay-schema.load-methods",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Replay-Lademethoden: 1) URL-Parameter ?replay= mit URL-encoded JSON (data:,...) oder externer URL (https://example.com/replay.json); 2) Startbildschirm-Button 'Replay laden' öffnet File-Selector per Drag & Drop oder Klick; 3) Drag & Drop einer Replay-JSON-Datei direkt auf das Browser-Fenster (Datei wird validiert und geladen); 4) Lokaler Speicher: letzte 5 Replays werden in localStorage gespeichert für schnelles Nachladen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§9.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "loading"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

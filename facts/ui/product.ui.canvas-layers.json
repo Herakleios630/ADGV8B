@@ -1,0 +1,23 @@
+{
+  "factId": "product.ui.canvas-layers",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "Battlefield-Rendering verwendet 4 uebereinanderliegende Canvas-Layer — NICHT ein Canvas pro Einheit. Layer 1 (Background): Grid, Battlefield-Hintergrund, statisch, einmal gerendert. Layer 2 (Terrain): Gelaende-Stuecke, Camps, Roads, statisch nach Setup. Layer 3 (Units): Einheiten-Tokens als NATO-Symbole, fuehrt Hit-Testing fuer Klicks aus. Layer 4 (Overlays): ZOC, Range, Ghosts, Charge-Korridor, transparent, laesst Maus-Events durch. Begruendung: 200 Einheiten wuerden 200 getContext('2d')-Aufrufe bedeuten; 4 Layer garantieren konstante Komplexitaet unabhaengig von der Einheitenzahl.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ui-layout",
+      "location": "§Battlefield – Canvas-Layer-Architektur",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ui-layout"],
+  "domainTags": ["ui", "canvas"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter"]
+  }
+}

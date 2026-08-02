@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.fortifications",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Fortifications and obstacles are placed at the start of battle, are 1 UD wide and 1-2 cm deep, and remain fixed. Combat effects: Foot (not LI/WWg) behind a fortification get +1 in melee. Mounted attacking over a fortification or obstacle suffer −2 on Combat Factor. Impact and Furious Charge are cancelled (Stage 3) when attacking over fortifications or obstacles. LI behind a fortification count as not in open terrain (no auto-destroy, no evade compulsion); obstacles do not grant this. Fortifications provide cover against shooting except vs Artillery; obstacles do not. Wheeling behind a fortification or obstacle is forbidden. Moving through costs 1 UD for foot, 2 UD for mounted. A unit must be aligned corner-to-corner behind a fortification/obstacle to benefit; if attacked on flank/rear, it benefits only if combat takes place through the fortification/obstacle. The front edge of the fortification/obstacle is treated as the front edge of the unit behind for all purposes including shooting ranges.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§fortifications",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "terrain", "fortifications"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,23 @@
+{
+  "factId": "operational.unit-profiles.category-lmi",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Light-Medium Infantry (LMI, Bow/Xbow/Handgun/Jav): Base Width 1.0 UD, Base Depth 0.75 UD, Cohesion 3, Protection 0–1. Movement: Open 3 UD, Rough 3 UD, Difficult 2 UD, Road +0 (Open-Allowance + optional +1 UD).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§2.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "categories", "foot"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

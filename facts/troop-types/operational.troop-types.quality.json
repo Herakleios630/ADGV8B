@@ -1,0 +1,20 @@
+{
+  "factId": "operational.troop-types.quality",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Troop quality has three levels: Elite, Ordinary, Mediocre. Quality applies to Melee, Shooting, and Protection against shooting. Quality does NOT apply to Rally tests or Movement adjustment rolls during charge/evade. Die modification (applied before all other modifiers): Elite adds +1 if die result ≤ 3; Mediocre subtracts 1 if die result ≥ 4. Resulting possible die outcomes: Elite={2,3,4,4,5,6}, Ordinary={1,2,3,4,5,6}, Mediocre={1,2,3,3,4,5}.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "troop-types",
+      "location": "§quality",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["troop-types"],
+  "domainTags": ["troop-types", "quality"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

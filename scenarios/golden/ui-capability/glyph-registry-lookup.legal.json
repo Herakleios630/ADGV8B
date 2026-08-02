@@ -1,0 +1,165 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "ui-capability.glyph-registry-lookup.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "ui-capability",
+  "description": "Glyph registry lookup by glyphId returns {path, fill, overlay} for all 5 unit categories. Per contract-ui-capability-v1 family glyph-registry-lookup: 'Glyph registry lookup by glyphId returns {path, fill, overlay}. Categories: HI red, LI green, Cv blue, El purple, Ch orange. Overlays: diagonal (cavalry), chevron (chariots).' Per operational.ui.unit-category-visual-semantics: 'Heavy Infantry: red, solid fill. Light Infantry/Levy: green, solid fill. Cavalry/Knights/Cataphracts: blue, diagonal overlay. Chariots: orange, chevron overlay. Elephants/Artillery: purple, solid.' Per operational.ui.glyph-identity-registry: 'glyphId (string, kebab-case, permanent). Glyph ID never changes — new types get new IDs.' This scenario verifies that all 5 category lookups return correct {path, fill, overlay} triples with glyphFound=true and zero diagnostics.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ui.glyph-identity-registry",
+      "operational.ui.unit-category-visual-semantics"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "ui-capability-v1"
+    ]
+  },
+  "initialState": {
+    "glyphRegistry": {
+      "version": "1.0.0",
+      "validatedAtBuildTime": true,
+      "entries": [
+        {
+          "glyphId": "heavy-infantry-legionary",
+          "unitCategory": "HI",
+          "fill": "red",
+          "overlay": "none",
+          "description": "Heavy Infantry legionary glyph — red solid fill, no overlay pattern. Per operational.ui.unit-category-visual-semantics: Heavy Infantry: red, solid fill."
+        },
+        {
+          "glyphId": "light-infantry-archer",
+          "unitCategory": "LI",
+          "fill": "green",
+          "overlay": "none",
+          "description": "Light Infantry archer glyph — green solid fill, no overlay pattern. Per operational.ui.unit-category-visual-semantics: Light Infantry/Levy: green, solid fill."
+        },
+        {
+          "glyphId": "cavalry-medium",
+          "unitCategory": "Cv",
+          "fill": "blue",
+          "overlay": "diagonal",
+          "description": "Medium Cavalry glyph — blue fill with diagonal overlay pattern. Per operational.ui.unit-category-visual-semantics: Cavalry/Knights/Cataphracts: blue, diagonal overlay."
+        },
+        {
+          "glyphId": "elephant-war",
+          "unitCategory": "El",
+          "fill": "purple",
+          "overlay": "none",
+          "description": "War Elephant glyph — purple solid fill, no overlay pattern. Per operational.ui.unit-category-visual-semantics: Elephants/Artillery: purple, solid."
+        },
+        {
+          "glyphId": "chariot-light",
+          "unitCategory": "Ch",
+          "fill": "orange",
+          "overlay": "chevron",
+          "description": "Light Chariot glyph — orange fill with chevron overlay pattern. Per operational.ui.unit-category-visual-semantics: Chariots: orange, chevron overlay."
+        }
+      ]
+    }
+  },
+  "playerViewPreconditions": {},
+  "capability": "glyph-registry-lookup",
+  "preconditions": {
+    "glyphRegistryVersion": "1.0.0",
+    "registryAjvValidated": true,
+    "allGlyphIdsAreKebabCase": true,
+    "allGlyphIdsArePermanent": true,
+    "lookupGlyphIds": [
+      "heavy-infantry-legionary",
+      "light-infantry-archer",
+      "cavalry-medium",
+      "elephant-war",
+      "chariot-light"
+    ],
+    "lookupCategories": ["HI", "LI", "Cv", "El", "Ch"],
+    "factStatement": "Glyph identity registry: stable, unchanging glyph IDs for all unit types defined in data/glyph-registry.schema.json. Each entry has: glyphId (string, kebab-case, permanent), unitCategory (from approved category list). Glyph ID never changes — new types get new IDs. Registry is versioned and Ajv-validated at build time.",
+    "visualSemanticsStatement": "Unit category visual semantics: each troop category has a canonical color and overlay pattern. Heavy Infantry: red, solid fill. Light Infantry/Levy: green, solid fill. Medium Infantry/Pikemen: lighter red, hatched. Cavalry/Knights/Cataphracts: blue, diagonal overlay. Light Cavalry: light blue, solid. Chariots: orange, chevron overlay. Elephants/Artillery: purple, solid. War Wagons: brown, large rectangle. Camp: grey, tent icon. Colors defined in data/color-palette.schema.json — NOT rule facts."
+  },
+  "intent": {
+    "capability": "glyph-registry-lookup",
+    "operation": "lookup-by-glyph-id",
+    "glyphIds": [
+      "heavy-infantry-legionary",
+      "light-infantry-archer",
+      "cavalry-medium",
+      "elephant-war",
+      "chariot-light"
+    ]
+  },
+  "expected": {
+    "diagnostics": [],
+    "glyphFound": true,
+    "accepted": true,
+    "lookupResults": [
+      {
+        "glyphId": "heavy-infantry-legionary",
+        "unitCategory": "HI",
+        "fill": "red",
+        "overlay": "none",
+        "glyphFound": true,
+        "lookupSucceeded": true,
+        "description": "Heavy Infantry: red solid fill, no overlay. Matches operational.ui.unit-category-visual-semantics: 'Heavy Infantry: red, solid fill.'"
+      },
+      {
+        "glyphId": "light-infantry-archer",
+        "unitCategory": "LI",
+        "fill": "green",
+        "overlay": "none",
+        "glyphFound": true,
+        "lookupSucceeded": true,
+        "description": "Light Infantry: green solid fill, no overlay. Matches operational.ui.unit-category-visual-semantics: 'Light Infantry/Levy: green, solid fill.'"
+      },
+      {
+        "glyphId": "cavalry-medium",
+        "unitCategory": "Cv",
+        "fill": "blue",
+        "overlay": "diagonal",
+        "glyphFound": true,
+        "lookupSucceeded": true,
+        "description": "Cavalry: blue fill with diagonal overlay pattern. Matches operational.ui.unit-category-visual-semantics: 'Cavalry/Knights/Cataphracts: blue, diagonal overlay.'"
+      },
+      {
+        "glyphId": "elephant-war",
+        "unitCategory": "El",
+        "fill": "purple",
+        "overlay": "none",
+        "glyphFound": true,
+        "lookupSucceeded": true,
+        "description": "Elephants: purple solid fill, no overlay. Matches operational.ui.unit-category-visual-semantics: 'Elephants/Artillery: purple, solid.'"
+      },
+      {
+        "glyphId": "chariot-light",
+        "unitCategory": "Ch",
+        "fill": "orange",
+        "overlay": "chevron",
+        "glyphFound": true,
+        "lookupSucceeded": true,
+        "description": "Chariots: orange fill with chevron overlay pattern. Matches operational.ui.unit-category-visual-semantics: 'Chariots: orange, chevron overlay.'"
+      }
+    ],
+    "allLookupsValid": true,
+    "allGlyphsFound": true,
+    "allCategoriesCovered": ["HI", "LI", "Cv", "El", "Ch"],
+    "allFillColorsValid": true,
+    "allOverlaysValid": true,
+    "allGlyphIdsArePermanentKebabCase": true,
+    "zeroDiagnostics": true
+  },
+  "expectedRender": {
+    "description": "All 5 glyph registry lookups succeeded. Each returned {glyphId, unitCategory, fill, overlay, path}. Renderer can now use these values to paint unit glyphs on the canvas. HI=red solid, LI=green solid, Cv=blue+diagonal, El=purple solid, Ch=orange+chevron. All glyphIds are permanent kebab-case identifiers that will never change. The glyph identity registry is stable per operational.ui.glyph-identity-registry.",
+    "registryLookupVerified": true,
+    "categoryVisualMappings": {
+      "HI": { "fill": "red", "overlay": "none", "glyphId": "heavy-infantry-legionary" },
+      "LI": { "fill": "green", "overlay": "none", "glyphId": "light-infantry-archer" },
+      "Cv": { "fill": "blue", "overlay": "diagonal", "glyphId": "cavalry-medium" },
+      "El": { "fill": "purple", "overlay": "none", "glyphId": "elephant-war" },
+      "Ch": { "fill": "orange", "overlay": "chevron", "glyphId": "chariot-light" }
+    }
+  },
+  "replayCheck": {
+    "description": "Glyph registry lookup is identity-critical for replay: every replay frame must resolve glyphId to the same visual (fill, overlay, path). Per operational.ui.glyph-identity-registry: glyph IDs are permanent and never change — new unit types get new IDs. A given glyphId in any replay will always resolve to the identical visual rendering. The registry is versioned and Ajv-validated at build time, ensuring lookup consistency across all replay runs. All 5 unit categories (HI, LI, Cv, El, Ch) verified with correct fill colors and overlay patterns.",
+    "requiredForReplayIdentity": true
+  }
+}

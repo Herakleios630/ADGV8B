@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.already-in-contact.exemptions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Artillery, War Wagons and units behind a fortification, obstacle or Stakes do not have to conform when already in contact with an enemy.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§already-in-contact",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "already-in-contact", "special-units"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

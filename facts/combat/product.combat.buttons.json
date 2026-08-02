@@ -1,0 +1,23 @@
+{
+  "factId": "product.combat.buttons",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Combat-Breakdown-Buttons: Phase 1 zeigt JETZT WÜRFELN (führt 2W6-Würfe aus und schaltet auf Phase 2) und SCHLIESSEN (schließt das Popup, nur in Phase 1 verfügbar). Phase 2 zeigt OK / WEITER (schließt das Popup nach der Ergebnis-Anzeige).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§5.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "ui"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter"]
+  }
+}

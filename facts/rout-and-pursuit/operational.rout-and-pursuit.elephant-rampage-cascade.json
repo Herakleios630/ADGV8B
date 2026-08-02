@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.elephant-rampage-cascade",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A rampaging elephant can affect both friendly and enemy units. Units that lose their last cohesion point to rampage damage rout in turn, which may trigger additional cascades via normal rout collateral damage (see §routed-units.collateral).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§elephant-rampage.cascade",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "elephant-rampage"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

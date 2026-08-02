@@ -1,0 +1,150 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.incompatible-schema.error",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Error scenario: Lade-Versuch eines Server Canonical Checkpoints mit inkompatibler schemaVersion='99.0' (erwartet: '1.1'). Gemaess ADR-014 Z.20 fail-closed: Release-ID + Schema-Version + Geometry-Policy-ID sind im Save gepinnt; bei Inkompatibilitaet Lade-Fehler ohne stillschweigende Migration. Das System weist den Load mit Diagnostic SCHEMA_INCOMPATIBLE zurueck, bevor Hash-Validierung oder State-Rekonstruktion stattfinden.",
+  "recordDependencies": {
+    "factIds": ["operational.replay-schema.version-compatibility"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "operation": "load",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "incompat-schema-test-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "99.0",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-incompat-schema-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A",
+        "role": "attacker",
+        "armyId": "army-a",
+        "armyRouted": false
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B",
+        "role": "defender",
+        "armyId": "army-b",
+        "armyRouted": false
+      }
+    },
+    "units": {
+      "unit-a1": {
+        "unitId": "unit-a1",
+        "ownerId": "player-a",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-a",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 16, "facing": "N" },
+        "routed": false
+      },
+      "unit-b1": {
+        "unitId": "unit-b1",
+        "ownerId": "player-b",
+        "unitType": "Heavy Spearmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-b",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 64, "facing": "S" },
+        "routed": false
+      }
+    },
+    "corps": {
+      "corps-a": {
+        "corpsId": "corps-a",
+        "ownerId": "player-a",
+        "name": "Centre A",
+        "commanderId": "cmd-a",
+        "activatedThisTurn": false
+      },
+      "corps-b": {
+        "corpsId": "corps-b",
+        "ownerId": "player-b",
+        "name": "Centre B",
+        "commanderId": "cmd-b",
+        "activatedThisTurn": false
+      }
+    },
+    "commanders": {
+      "cmd-a": {
+        "commanderId": "cmd-a",
+        "ownerId": "player-a",
+        "corpsId": "corps-a",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 18, "facing": "N" }
+      },
+      "cmd-b": {
+        "commanderId": "cmd-b",
+        "ownerId": "player-b",
+        "corpsId": "corps-b",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 62, "facing": "S" }
+      }
+    },
+    "rngState": {
+      "rngSessionId": "rng-session-incompat-01",
+      "seed": "f1e2d3c4b5a69788796a5b4c3d2e1f00",
+      "drawSequenceNumber": 0
+    },
+    "drawLog": []
+  },
+  "expectedOutput": {
+    "artifactType": "server-canonical-checkpoint",
+    "fileExists": true,
+    "hashMatches": false,
+    "canonicalStateDelta": {}
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot+log",
+    "tamperedInput": false,
+    "expectedDiagnosticCode": "SCHEMA_INCOMPATIBLE"
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "SCHEMA_INCOMPATIBLE",
+        "severity": "error",
+        "message": "Incompatible schema version",
+        "ruleRef": {
+          "factId": "operational.replay-schema.version-compatibility"
+        }
+      }
+    ],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "description": "Schema-Inkompatibilitaet muss vor Hash-Validierung und State-Rekonstruktion geprueft werden (fail-closed). Replay-Identitaet erfordert schemaVersion-Match.",
+    "requiredForReplayIdentity": true
+  }
+}
+
+

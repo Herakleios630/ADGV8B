@@ -1,0 +1,20 @@
+{
+  "factId": "product.ghost-animation.evade-steps",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "runtime",
+  "statement": "Evade Ghost zeigt den kompletten Evade-Pfad in 6 Schritten mit Live-Distanz-Update. Schritt 1: Reorientierung (kostenlos, blau) — 180° Half-Turn. Schritt 2: Direction Wheel (optional mit Distanzabzug, orange). Schritt 3: Adjusted Distance (D6-Wurf, gruen) — tatsaechliche Bewegungsdistanz. Schritt 4: Obstacle Avoidance per Slide/Wheel (orange) — maximal 1 UD Slide. Schritt 5: Catch-Check (gruen wenn SAFE, rot wenn CAUGHT) — Vergleich Charger-Reichweite vs Evade-Distanz. Schritt 6: Light Troops End-Half-Turn (kostenlos, blau). Alle Werte werden von der Engine berechnet, nicht von der UI.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ghost-animation",
+      "location": "§2.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ghost-animation"],
+  "domainTags": ["ghost-animation", "ui", "evade"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

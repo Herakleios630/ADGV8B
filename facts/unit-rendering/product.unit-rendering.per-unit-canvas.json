@@ -1,0 +1,20 @@
+{
+  "factId": "product.unit-rendering.per-unit-canvas",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "Jede Einheit besitzt einen eigenen Canvas in Base-Größe (in Pixel). Rotation erfolgt via CSS transform: rotate(angle) ohne Neu-Rendern (Wheel, Quarter-Turn, Half-Turn). Bewegung erfolgt durch Ändern der Canvas-Position ohne Battlefield-Neuaufbau. Gruppen-Wheel: Einzel-Canvas-Inhalte in Gruppen-Canvas blitten, dann Gruppe rotieren. Drag & Drop wird durch den eigenen Canvas vereinfacht.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-rendering",
+      "location": "§1.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-rendering"],
+  "domainTags": ["unit-rendering"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

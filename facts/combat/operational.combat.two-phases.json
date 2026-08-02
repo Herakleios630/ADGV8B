@@ -1,0 +1,23 @@
+{
+  "factId": "operational.combat.two-phases",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Combat Breakdown hat zwei Phasen: Phase 1 zeigt die Faktoren-Berechnung vor dem Wuerfeln an. Phase 2 zeigt das Wuerfelergebnis und das Kampfresultat nach dem Wuerfeln. Der Button 'JETZT WÜRFELN' loest den Uebergang von Phase 1 zu Phase 2 aus.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§1, §2, §3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "flow"],
+  "taskType": {
+    "primary": "reducer",
+    "allowed": ["reducer"]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "$schema": "../schemas/domain-contract.schema.json",
+  "contractId": "product-ui-v1",
+  "domain": "product",
+  "contractKind": "product-ui",
+  "relevantFactIds": [
+    "product.visual.board-style",
+    "product.visual.unit-glyphs",
+    "product.visual.status-markers",
+    "product.visual.canvas-architecture",
+    "product.visual.terrain",
+    "product.screens.navigation",
+    "product.screens.army-builder",
+    "product.screens.game-lobby",
+    "product.interaction.board-controls",
+    "product.interaction.hotseat-privacy",
+    "product.accessibility",
+    "product.screens.victory",
+    "product.screens.setup-deployment",
+    "product.screens.options-overlay",
+    "product.screens.battle-hud",
+    "product.screens.mode-select",
+    "product.data.premade-armies",
+    "product.flow.new-game",
+    "product.integration.orchestrator",
+    "product.screens.setup-substates"
+  ],
+  "relevantContractIds": ["projection-privacy-v1", "replay-save-v1"],
+  "relevantAdrIds": ["003", "005", "006"],
+  "scenarioFamilies": [
+    {
+      "familyId": "start-screen-render",
+      "description": "START screen renders with 6 menu buttons: New Game, Army Builder, Load Game, Replay, Options, Quit. Each button generates correct navigation intent. New Game navigates to mode-select screen.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "board-render-parchment",
+      "description": "Board renders with parchment background (#d4c5a9), grid (#c4b599, 1 UD), dark panels (#1a1a2e). Vignette at edges. Text in #2c1810 on board.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "unit-glyph-render",
+      "description": "All unit categories render with correct NATO-inspired canvas glyph: HI=X (3px), LI=X (1.5px), Cv=/ (3px), El=●, Ch=oval, WWg=□, Cmd=★. Glyph contains fill color per category. No font dependency.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "status-marker-render",
+      "description": "On-unit status: front activation bar (white/yellow/red per move state), rear info bar (type+quality+cohesion circles). Zoom-dependent: <0.5x only NATO symbol, 0.5-1.0x +cohesion circles, >1.0x full bars.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "unit-select",
+      "description": "Left-click on unit -> selected (highlighted). Shift+click adds/removes. Right-click opens context menu with Move/Charge/Rally/Cancel. Selecting own unit only.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "ghost-state-machine",
+      "description": "Ghost state transitions: IDLE -> DRAGGING on mouse-down, DRAGGING -> PREVIEW on drag, PREVIEW -> COMMITTED on Enter, any -> RESET on Escape. Commit sends move intent via submit_intent. Reset discards preview, unit snaps back.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "ghost-render-directive",
+      "description": "Ghost render: blue semi-transparent unit at target = legal, red + diagnostic text = illegal. Rendered on layer-overlay (z:3). Shape matches unit glyph from unit-glyph-render. Illegal move shows diagnostic text next to red ghost.",
+      "variants": ["legal", "error"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "board-zoom-pan",
+      "description": "Scroll wheel zooms 0.5x-3.0x. Middle-click-drag pans board. Zoom does not affect state, only renderer. Zoom outside range clamped. Pan bounds keep board visible.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "keyboard-shortcuts",
+      "description": "A=Advance mode, S=Slide, W=Wheel, T/Shift+T=Quarter-turn L/R, H=Half-turn, Enter=Commit, Escape=Reset/Menu, 1-9=Corps. Keyboard state reflected in overlay.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "screen-navigation-flow",
+      "description": "START -> New Game -> SETUP (S1-S15). S15 [Start Battle] -> BATTLE. Victory condition -> Victory screen. Army Builder accessible from START, returns to START. Back-navigation via explicit menu only.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "army-builder-ui",
+      "description": "Army Builder: list selection -> troop entries with costs -> interactive point calculator -> validation on every change (budget, corps, min/max). Invalid entries highlighted with diagnostic. Save/Load/Export army JSON.",
+      "variants": ["legal", "error"],
+      "expectedDiagnostics": ["POINT_LIMIT_EXCEEDED", "CORPS_COUNT_BELOW_MINIMUM", "SHARED_POOL_EXCEEDED"]
+    },
+    {
+      "familyId": "game-lobby-ui",
+      "description": "Create room -> roomCode displayed. Join with roomCode -> lobby shows both players, ready status, army names. Host starts when both ready. Reconnect shows countdown. Timeout notification.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "terrain-render",
+      "description": "All terrain types rendered on layer-terrain: Brush (green, tree icons), Rough (brown, rock pattern), Steep (dark brown, contours), Impassable (dark grey, solid), Village (tan, house icons), Marsh (dark green, reed icons), etc. Textures shown with reduced opacity when unit on top.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "hotseat-privacy-switch",
+      "description": "S11/S12 view-switch: neutral screen between players. Only owner sees battlePlan and ambushContents. Opponent sees only public data. Switch via explicit button. Privacy screen must not reveal hidden data.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "accessibility-baseline",
+      "description": "Keyboard navigation for all screen actions. Screenreader alt-text for NATO glyphs. Contrast ratio >= 4.5:1 on parchment (#2c1810/#d4c5a9). Color-blind modes configurable. Reduced motion disables ghost animation. Focus indicators visible. Error states: color + icon/text.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "victory-screen",
+      "description": "Victory screen: winner name, victory type (decisive/marginal/draw), army cohesion values, game duration, [Back to Main Menu] button, [Save Replay] button. Dark panel (#1a1a2e) with parchment text (#e0d5c0).",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "setup-deployment-ui",
+      "description": "Setup deployment: S1-S15 sub-state progression bar. S1 (Format selection), S2 (Army list picker), S3 (Initiative display), S4-S5 (Terrain type selection), S6-S7 (Camp placement dialog), S8-S10 (Terrain board placement with zone overlay), S11 (Battle Plan, privacy-protected), S12 (Ambush markers, privacy-protected), S13-S14 (Unit deployment with palette), S15 (Start Battle validation). [Done] button per sub-state. Invalid states highlighted with diagnostic. All engine logic via M6 resolvers.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "options-overlay",
+      "description": "Options overlay: sound, music, grid toggle, unit labels toggle, color-blind mode (none/deuteranopia/protanopia/tritanopia), language selector. Settings saved to localStorage. Overlay on top of START screen. [Back] returns to START.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "battle-hud",
+      "description": "Battle HUD: phase indicator (Corps-Activation/Shooting/Melee/Rout/End-of-Sequence), active player, CP pool (available/total, per-corps), active corps name, [End Phase] button, turn counter, [In-Game Menu] (Save/Quit). Rendered on layer-overlay (z:3), always visible. CP values update from projection on server ack.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "mode-select-screen",
+      "description": "Mode-Select screen after New Game. 4 options: Player vs Player (active), Player vs AI (inspectable/greyed, tooltip 'Coming soon'), Online Create Room, Online Join Room (with roomCode input). Back returns to START. After mode selection: proceed to Army Selection.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "premade-army-selection",
+      "description": "Army Selection screen. Shows 2 premade armies (Republican Rome, Carthage) with name, date range, unit count, point total. 'Custom (Army Builder)' option opens Army Builder. Validation: selected army passes army-lists contract. [Confirm] proceeds to Setup.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "new-game-flow",
+      "description": "New Game UseCase orchestrates full flow: Mode-Select -> Army Selection -> Setup (S1-S15) -> Battle. Each step validates before unlocking next. UseCase returns current step state and next available actions. Implemented as src/usecases/new-game-flow.ts.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "integration-orchestrator",
+      "description": "4 integration cards wire all 19 Product Adapters into shell.ts by Wave. Wave 1 (Canvas): board, terrain, glyphs, status. Wave 2 (Interaction): select, ghost-SM, ghost-render, keyboard, zoom. Wave 3 (Screens): start, nav, victory, setup-deploy, hotseat. Wave 4 (Features): army-builder, lobby, options, a11y, hud. Each registers adapters, maintains canvas layer order z0-z4.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    }
+  ]
+}

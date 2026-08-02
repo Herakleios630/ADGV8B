@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.setup-hidden-info",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "In der Setup-Phase gelten 4 Hidden-Info-Regeln: (1) Battle Plans sind privat pro Spieler; (2) Ambush Marker-Inhalte sind privat fuer den Besitzer; (3) Fake Marker sind privat — der Gegner sieht nur leere Marker; (4) Flank March-Details sind privat — Gegner weiss nicht welches Corps oder wohin. Die Player-View filtert diese Daten aus dem State bevor sie an die UI uebergeben werden.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Setup > Hidden Info Regeln",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "setup", "hidden-info"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

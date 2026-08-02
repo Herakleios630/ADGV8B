@@ -1,0 +1,23 @@
+{
+  "factId": "operational.orchestration-usecases.damage-buffer-pattern",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Schaden aus Shooting und Melee wird SIMULTAN ueber einen Damage-Buffer angewendet, nicht direkt. Contracts: resolveShooting(gameState) → DamageBuffer, resolveMelee(gameState) → DamageBuffer, applyDamageBuffer(gameState, buffer) → GameState. Der Buffer sammelt alle Schadensereignisse einer Phase und wendet sie gesammelt auf den State an.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "orchestration-usecases",
+      "location": "§2.4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["orchestration-usecases"],
+  "domainTags": ["orchestration-usecases", "combat"],
+  "taskType": {
+    "primary": "reducer",
+    "allowed": ["reducer"]
+  }
+}

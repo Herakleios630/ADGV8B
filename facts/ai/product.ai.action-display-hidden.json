@@ -1,0 +1,20 @@
+{
+  "factId": "product.ai.action-display-hidden",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "AI Action Display zeigt KEINE AI-internen Daten an: Evaluations-Scores, MCTS-Baeume und Strategie-Wahl sind NICHT sichtbar. Nur Endergebnisse werden angezeigt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§V4-ActionDisplay",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "ui", "hidden-info"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

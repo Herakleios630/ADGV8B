@@ -1,0 +1,20 @@
+{
+  "factId": "product.army-builder.budget-display",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Budget-Anzeige im RIGHT PANEL im Format 'Budget: [aktuell] / 200' mit farbkodiertem Status-Icon: Grün (✅) bei ≤200 Punkten, Gelb (⚠️) bei 190-200 Punkten (Budget fast ausgeschöpft), Rot (❌) bei >200 Punkten (POINT_LIMIT_EXCEEDED). Die Anzeige aktualisiert sich live bei jeder Änderung an Units, Commander oder Camp.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "army-builder",
+      "location": "§5.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["army-builder"],
+  "domainTags": ["army-builder", "budget", "display"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

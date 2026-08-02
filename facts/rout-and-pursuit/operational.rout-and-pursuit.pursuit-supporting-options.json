@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.pursuit-supporting-options",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Errata V4 pursuit-options: (1) A unit in melee support may pursue instead of the unit in melee. (2) Friendly units providing simple support can also advance. (3) Impetuous units in simple support are exempt from mandatory pursuit and do not have to pursue.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§pursuit.supporting",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "pursuit"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

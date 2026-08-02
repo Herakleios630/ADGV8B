@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.war-wagons",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "War wagons without blades never conform to the enemy. War wagons with blades conform when they charge or contact an enemy; they do not conform in other cases.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§war-wagons",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "special-units"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

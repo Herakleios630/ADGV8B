@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.state-hash-verification",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Kein State-Blindvertrauen: Der Server vergleicht den Client-State-Hash mit seinem eigenen State-Hash. Bei Abweichung wird der Client-State als inkonsistent markiert — der Server erzwingt den autoritativen State.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§8",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "security"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

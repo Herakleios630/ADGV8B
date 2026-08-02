@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product.hotseat-privacy-switch.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "S11/S12 view-switch: neutral screen between players. Only owner sees battlePlan and ambushContents. Opponent sees only public data. Switch via explicit button. Privacy screen must not reveal hidden data.",
+  "recordDependencies": {
+    "factIds": ["product.interaction.hotseat-privacy"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "hotseat-privacy-test-01",
+      "rulesetReleaseId": "adg-v3-product",
+      "schemaVersion": "1.1",
+      "mode": "hotseat"
+    },
+    "phase": "setup",
+    "screen": {
+      "screenId": "S11",
+      "screenName": "Battle Plan",
+      "currentViewerId": "p1",
+      "setupStep": "battle-plan-written"
+    },
+    "players": {
+      "p1": {
+        "playerId": "p1",
+        "name": "Player 1",
+        "role": "attacker",
+        "armyListId": "army-p1"
+      },
+      "p2": {
+        "playerId": "p2",
+        "name": "Player 2",
+        "role": "defender",
+        "armyListId": "army-p2"
+      }
+    },
+    "privacy": {
+      "privacyOverlayActive": false,
+      "switchMechanism": "explicit-button",
+      "automaticTimer": false,
+      "ownerOnlyFields": ["battlePlan", "ambushContents"],
+      "publicFields": ["terrain", "camps", "deployment", "ambushMarkers"]
+    },
+    "visibility": {
+      "battlePlan": {
+        "visibleTo": ["owner"],
+        "description": "Battle Plan is private to the owning player; opponent must not see corps positions, flank march assignments, or ambush compositions per J3.2-projection-privacy."
+      },
+      "ambushContents": {
+        "visibleTo": ["owner"],
+        "description": "Unrevealed Ambush contents (unit composition, real/fake status) are private to the owning player per J3.2-projection-privacy."
+      },
+      "ambushMarkers": {
+        "visibleTo": ["all-players"],
+        "description": "Ambush marker positions are visible to both players."
+      }
+    },
+    "ownerData": {
+      "p1": {
+        "battlePlan": {
+          "corps": [
+            {"corpsId": "corps-centre-p1", "position": "centre", "flankMarch": false},
+            {"corpsId": "corps-right-p1", "position": "right", "flankMarch": false},
+            {"corpsId": "corps-left-p1", "position": "left", "flankMarch": false}
+          ],
+          "ambushes": [
+            {
+              "ambushId": "ambush-p1-1",
+              "markerId": "ambush-marker-p1-1",
+              "corpsId": "corps-left-p1",
+              "terrain": "wood",
+              "units": [
+                {"unitId": "unit-p1-li-jav", "unitType": "Light Infantry Javelinmen", "unitClass": "LI", "quality": "Ordinary"}
+              ],
+              "fake": false
+            }
+          ]
+        },
+        "ambushContents": {
+          "ambush-p1-1": {
+            "real": true,
+            "units": [
+              {"unitId": "unit-p1-li-jav", "unitType": "Light Infantry Javelinmen", "unitClass": "LI", "quality": "Ordinary"}
+            ]
+          }
+        }
+      }
+    },
+    "canvasConfig": {
+      "canvasId": "main-canvas",
+      "layers": [
+        {"layerId": "layer-bg", "zIndex": 0, "label": "Background"},
+        {"layerId": "layer-terrain", "zIndex": 1, "label": "Terrain"},
+        {"layerId": "layer-units", "zIndex": 2, "label": "Units"},
+        {"layerId": "layer-overlay", "zIndex": 3, "label": "Overlay"}
+      ]
+    }
+  },
+  "intent": {
+    "playerId": "p1",
+    "type": "privacy-switch",
+    "trigger": "explicit-button",
+    "payload": {
+      "action": "activate-privacy-overlay",
+      "screenId": "S11",
+      "fromPlayerId": "p1",
+      "toPlayerId": "p2",
+      "switchKind": "view-switch",
+      "privacyMessage": "Please pass the device to Player 2"
+    }
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "privacy-overlay-activated-s11",
+        "type": "PRIVACY_OVERLAY_ACTIVATED",
+        "screenId": "S11",
+        "fromPlayerId": "p1",
+        "toPlayerId": "p2",
+        "switchMechanism": "explicit-button",
+        "ownerDataHidden": true,
+        "publicDataVisible": true,
+        "neutralScreenDisplayed": true,
+        "noHiddenDataLeaked": true
+      }
+    ],
+    "diagnostics": [],
+    "privacyOverlayActive": true,
+    "accepted": true,
+    "canonicalStateDelta": {
+      "privacy": {
+        "privacyOverlayActive": true,
+        "currentViewerId": null,
+        "ownerDataHidden": true,
+        "neutralScreenActive": true
+      },
+      "screen": {
+        "currentViewerId": null,
+        "visibleFields": ["terrain", "camps", "ambushMarkers"],
+        "hiddenFields": ["battlePlan", "ambushContents"]
+      },
+      "visibility": {
+        "p1.ownerData": "hidden",
+        "p2.ownerData": "not-yet-written"
+      }
+    },
+    "intentGenerated": true,
+    "intentSent": true,
+    "canonicalStateMutated": false
+  },
+  "expectedRender": {
+    "canvasId": "main-canvas",
+    "privacyOverlay": {
+      "rendered": true,
+      "fullScreenCoverage": true,
+      "opaque": true,
+      "zIndex": 4,
+      "messageDisplayed": "Please pass the device to Player 2",
+      "backgroundColor": "#1a1a2e",
+      "textColor": "#e0d5c0"
+    },
+    "hiddenBehindOverlay": {
+      "battlePlan": true,
+      "ambushContents": true,
+      "ownerOnlyData": true,
+      "corpsPositions": true,
+      "flankMarchAssignments": true,
+      "ambushUnitComposition": true,
+      "glyphs": true,
+      "unitsLayer": true,
+      "terrainLayer": true,
+      "backgroundLayer": true
+    },
+    "visibleThroughOverlay": [],
+    "switchControl": {
+      "type": "explicit-button",
+      "visible": false,
+      "note": "Switch button is not visible during neutral screen; dismissed by next-player confirmation"
+    },
+    "nextPlayerPrompt": {
+      "rendered": true,
+      "message": "Player 2: Press OK when ready",
+      "confirmationButton": {
+        "visible": true,
+        "accessibleToPlayer2": true,
+        "label": "OK"
+      }
+    },
+    "noHiddenDataLeaked": true,
+    "neutralScreenIntegrity": "All owner-only fields (battlePlan, ambushContents) are fully obscured. Only public data (ambushMarkers, terrain, camps) remains structurally present but visually covered."
+  },
+  "replayCheck": {
+    "description": "Hotseat privacy switch is identity-critical for replay. The sequence of view-switches between players with owner-only field suppression must be deterministically reproducible. Privacy overlay activation state must be included in replay identity.",
+    "requiredForReplayIdentity": true
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "listNumber": 9,
+  "listName": "Assyrian Empire and Sargonid",
+  "dateRange": "745 - 609 BC",
+  "region": "Ancient Period",
+  "commandValue": 6,
+  "terrain": ["Plain", "Mountain"],
+  "strategists": [],
+  "troops": [
+    {
+      "entry": "Chariots with 4 horses",
+      "profiles": [
+        { "type": "Heavy chariot impact", "quality": "ordinary", "points": 11 }
+      ],
+      "sharedPool": { "min": 2, "max": 4 },
+      "abilities": ["upgrade to elite +2"]
+    },
+    {
+      "entry": "Horsemen",
+      "profiles": [
+        { "type": "Medium cavalry bow", "quality": "ordinary", "points": 9 },
+        { "type": "Heavy cavalry bow", "quality": "ordinary", "points": 11, "note": "max 4" }
+      ],
+      "sharedPool": { "min": 2, "max": 8 },
+      "abilities": ["upgrade to elite (max 2) +2"]
+    },
+    {
+      "entry": "Cimmerians",
+      "profiles": [
+        { "type": "Light cavalry bow", "quality": "ordinary", "points": 6 }
+      ],
+      "sharedPool": { "min": 0, "max": 2 }
+    },
+    {
+      "entry": "Scouts on camels",
+      "profiles": [
+        { "type": "Light camelry bow", "quality": "mediocre", "points": 5 }
+      ],
+      "sharedPool": { "min": 0, "max": 1 }
+    },
+    {
+      "entry": "Foot guardsmen",
+      "profiles": [
+        { "type": "Medium swordsmen", "quality": "elite", "points": 8 },
+        { "type": "Heavy swordsmen", "quality": "elite", "points": 10, "note": "add armour +2" }
+      ],
+      "sharedPool": { "min": 0, "max": 2 },
+      "abilities": ["add support +1"]
+    },
+    {
+      "entry": "Line infantry",
+      "profiles": [
+        { "type": "Medium swordsmen", "quality": "ordinary", "points": 6 },
+        { "type": "Heavy swordsmen", "quality": "ordinary", "points": 8 },
+        { "type": "Mixed unit (1/2 Medium swordsmen + 1/2 Bowmen)", "quality": "ordinary", "points": 8 },
+        { "type": "Mixed unit (1/2 Heavy swordsmen + 1/2 Bowmen)", "quality": "ordinary", "points": 10 }
+      ],
+      "sharedPool": { "min": 2, "max": 8 },
+      "abilities": ["add support +1", "mixed-unit options available"]
+    },
+    {
+      "entry": "Poor infantry",
+      "profiles": [
+        { "type": "Medium swordsmen", "quality": "mediocre", "points": 4 },
+        { "type": "Heavy swordsmen", "quality": "mediocre", "points": 6 }
+      ],
+      "sharedPool": { "min": 0, "max": 4 },
+      "abilities": ["add support +1"]
+    },
+    {
+      "entry": "Egyptians and Kushites",
+      "profiles": [
+        { "type": "Bowmen", "quality": "ordinary", "points": 7 }
+      ],
+      "sharedPool": { "min": 0, "max": 2 },
+      "abilities": ["downgrade to mediocre -2"]
+    },
+    {
+      "entry": "Light infantry bow / sling",
+      "profiles": [
+        { "type": "Light infantry bow", "quality": "ordinary", "points": 4 },
+        { "type": "Light infantry sling", "quality": "ordinary", "points": 4 }
+      ],
+      "sharedPool": { "min": 0, "max": 4 }
+    },
+    {
+      "entry": "Javelinmen",
+      "profiles": [
+        { "type": "Javelinmen", "quality": "ordinary", "points": 7 },
+        { "type": "Light infantry javelin", "quality": "ordinary", "points": 4 }
+      ],
+      "sharedPool": { "min": 0, "max": 2 }
+    },
+    {
+      "entry": "Levy",
+      "profiles": [
+        { "type": "Levy", "quality": "ordinary", "points": 3 }
+      ],
+      "sharedPool": { "min": 0, "max": 2 }
+    },
+    {
+      "entry": "Fortifications",
+      "profiles": [
+        { "type": "Fortifications", "quality": "special", "points": 1 }
+      ],
+      "sharedPool": { "min": 0, "max": 6 }
+    },
+    {
+      "entry": "Fortified camp",
+      "profiles": [
+        { "type": "Fortified camp", "quality": "special", "points": 6 }
+      ],
+      "sharedPool": { "min": 0, "max": 1 }
+    }
+  ],
+  "options": [],
+  "allies": [],
+  "notes": "Highest command value in Ancient period. Heavy chariots dismount as Medium swordsmen impact."
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.command-and-cp.allied-commander",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Only 1 of the 2 sub-commanders can be an allied commander. An allied commander is automatically unreliable. Allied commander quality can be Ordinary (0), Competent (+1), or Brilliant (+2) — but can never be a Strategist. The command value of an allied commander is included in the overall army command value. An allied commander leads troops from another army list, and the allied corps composition follows specific rules (p 87).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "command-and-cp",
+      "location": "§allied-commander",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["command-and-cp"],
+  "domainTags": ["command-and-cp", "allied"],
+  "taskType": { "primary": "validator", "allowed": ["validator", "resolver"] }
+}

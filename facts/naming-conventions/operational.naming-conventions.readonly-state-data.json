@@ -1,0 +1,20 @@
+{
+  "factId": "operational.naming-conventions.readonly-state-data",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "State-Daten muessen immutable sein: Arrays im GameState werden als ReadonlyArray<T> deklariert (readonly units: ReadonlyArray<UnitInstance>, readonly terrain: ReadonlyArray<TerrainPiece>). Direkte Mutation ist verboten: state.units.push() und state.units[0].pose.xUd = 12 sind Compiler-Fehler. Auch verschachtelte Objekte wie Pose muessen readonly sein.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "naming-conventions",
+      "location": "§TypeScript-Konventionen > Readonly für State-Daten",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["naming-conventions"],
+  "domainTags": ["naming-conventions", "typescript"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

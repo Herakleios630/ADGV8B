@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee-decision-matrix.li-auto-destruction",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "LI Auto-Destruction ueberschreibt die normale Resolution wenn ALLE 3 Bedingungen erfuellt sind: (1) LI ist Main Unit, (2) LI ist in Open Terrain, (3) Gegner ist Heavy Troops/War Wagons/Cavalry/Cataphracts/Heavy Chariots/Knights. Effekt: LI wird automatisch geroutet, keine normale Resolution. Ausnahmen (kein Auto-Destroy): LI vollstaendig in Rough/Difficult Terrain, oder LI hinter Fortification (nicht Obstacle).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee-decision-matrix",
+      "location": "§li-auto-destruction",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["melee-decision-matrix"],
+  "domainTags": ["melee-decision-matrix", "melee", "light-infantry"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

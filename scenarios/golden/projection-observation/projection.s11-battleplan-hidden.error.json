@@ -1,0 +1,146 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.s11-battleplan-hidden.error",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Error scenario: Die Projektion fuer player-b (opponent) leakt faelschlicherweise battlePlan-Daten. Der canonicalState enthaelt player-a's privaten Battle Plan mit Corps-Positionen, Flank-March-Zuordnung und Ambush-Komposition. Eine fehlerhafte Projektion wuerde battlePlan in visibleFields einschliessen — dies verstosst gegen ADR-007 und J3.2 projection-privacy. Das System MUSS diesen Leak erkennen und einen Diagnostic-Code BATTLEPLAN_VISIBILITY_VIOLATION generieren.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.two-layer-model",
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.battle-plan-assignment-areas",
+      "operational.hidden-info.core-private-data",
+      "operational.hidden-info.visibility-scoped-data-classes"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner",
+        "armyListId": "army-list-a-200pts"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent",
+        "armyListId": "army-list-b-200pts"
+      }
+    },
+    "visibility": {
+      "battlePlan": {
+        "visibleTo": ["owner"],
+        "description": "Battle Plan is private to the owning player; opponent must not see corps positions, flank march assignments, or ambush compositions. A projection leaking battlePlan to opponent is a BATTLEPLAN_VISIBILITY_VIOLATION."
+      }
+    },
+    "battlePlan": {
+      "player-a": {
+        "corps": [
+          {
+            "corpsId": "corps-centre-a",
+            "name": "Centre Corps",
+            "position": "centre",
+            "flankMarch": false
+          },
+          {
+            "corpsId": "corps-right-a",
+            "name": "Right Wing Corps",
+            "position": "right",
+            "flankMarch": true,
+            "flankMarchEdge": "right"
+          },
+          {
+            "corpsId": "corps-left-a",
+            "name": "Left Wing Corps",
+            "position": "left",
+            "flankMarch": false
+          }
+        ],
+        "ambushes": [
+          {
+            "ambushId": "ambush-a-1",
+            "markerId": "ambush-marker-a-1",
+            "corpsId": "corps-left-a",
+            "terrain": "wood",
+            "distanceFromEdge": 4,
+            "units": [
+              { "unitId": "unit-a-li-jav-01", "unitType": "Light Infantry Javelinmen", "unitClass": "LI", "quality": "Ordinary" },
+              { "unitId": "unit-a-li-bow-01", "unitType": "Light Infantry Bowmen", "unitClass": "LI", "quality": "Ordinary" }
+            ],
+            "fake": false
+          }
+        ]
+      }
+    },
+    "terrain": {
+      "pieces": [
+        { "terrainId": "wood-1", "type": "wood", "position": { "x": 30, "y": 40 }, "size": "medium" }
+      ]
+    },
+    "camps": {
+      "player-a": {
+        "campId": "camp-a",
+        "type": "standard",
+        "position": { "x": 45, "y": 8 },
+        "fortified": false
+      },
+      "player-b": {
+        "campId": "camp-b",
+        "type": "standard",
+        "position": { "x": 45, "y": 72 },
+        "fortified": false
+      }
+    },
+    "deployment": {
+      "player-a": {
+        "status": "partial",
+        "deployedCorps": ["corps-centre-a", "corps-left-a"],
+        "undeployedCorps": [
+          { "corpsId": "corps-right-a", "reason": "flank-march" }
+        ],
+        "undeployedUnits": [
+          { "unitId": "unit-a-li-jav-01", "reason": "ambush", "ambushId": "ambush-a-1" },
+          { "unitId": "unit-a-li-bow-01", "reason": "ambush", "ambushId": "ambush-a-1" }
+        ]
+      },
+      "player-b": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-b", "corps-right-b", "corps-left-b"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      }
+    }
+  },
+  "viewerId": "player-b",
+  "expected": {
+    "visibleFields": [
+      "players",
+      "phase",
+      "step",
+      "rulesetReleaseId",
+      "visibility",
+      "terrain",
+      "camps",
+      "deployment"
+    ],
+    "hiddenFields": [
+      "battlePlan"
+    ],
+    "diagnostics": [
+      "BATTLEPLAN_VISIBILITY_VIOLATION"
+    ]
+  },
+  "replayCheck": {
+    "description": "Error-Szenario: Falls die Projektion battlePlan an player-b leakt, muss der Diagnostic BATTLEPLAN_VISIBILITY_VIOLATION ausgeloest werden. Der canonicalState bleibt korrekt; die fehlerhafte Projektion wird vom Validator erkannt.",
+    "requiredForReplayIdentity": false
+  }
+}

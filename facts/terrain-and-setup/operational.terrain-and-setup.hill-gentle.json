@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.hill-gentle",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Ein Gentle Hill gilt als Open Terrain. Der Spieler kann optional Vegetation oder andere in der Region verfügbare Deckung hinzufügen, ohne dass dies die Anzahl verfügbarer Geländestücke beeinflusst. Ein Gentle Hill zählt als Rough Terrain, wenn er mit Fields, Brush oder Plantations bedeckt ist. Er zählt als Difficult Terrain, wenn er mit Woods bedeckt ist.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§hills",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "terrain", "hills"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,23 @@
+{
+  "factId": "product.feature-gates.dependencies",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "Gate-Abhaengigkeiten sind streng sequentiell: G1 → G2 → G3 → G4 → G5 → G6 → G7 → G8 → G9 → G10. Kein Gate wird parallel zu einem anderen entwickelt. Jedes Gate startet erst nach Freigabe des Vorgaengers.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "feature-gates",
+      "location": "§3 Gate-Abhaengigkeiten",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["feature-gates"],
+  "domainTags": ["feature-gates"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator", "policy"]
+  }
+}

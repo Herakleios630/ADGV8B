@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.columns-flank",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "When a column is attacked from the flank, units are shifted so that each unit remains in contact with only one opponent (1:1 contact). When making this conformation, all units are treated as if they have a depth of 1 UD.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§columns-flank",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "special-cases"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

@@ -1,0 +1,23 @@
+{
+  "tableId": "Table_Page_81_Middle",
+  "source": "p.81 (Middle)",
+  "type": "lookup",
+  "description": "Budget: Foot Unit Costs (m = Mediocre, o = Ordinary, e = Elite)",
+  "data": [
+    { "rowKey": "Light Infantry", "type": "LI", "mediocre": null, "ordinary": 4, "elite": 5, "options": "+1 if incendiary" },
+    { "rowKey": "Javelinmen", "type": "LMI", "mediocre": 5, "ordinary": 7, "elite": 9, "options": null },
+    { "rowKey": "Bowmen, Crossbow, Handgunners", "type": "LMI", "mediocre": 5, "ordinary": 7, "elite": 9, "options": "+1 if pavise, stakes or longbow" },
+    { "rowKey": "Medium Swordsmen", "type": "MI", "mediocre": 4, "ordinary": 6, "elite": 8, "options": "+1 if Impact, 2HW, polearm, missile support, stakes, atlatl; +2 if armour or mixed unit; +3 if bow; +4 if longbow" },
+    { "rowKey": "Medium Spearmen", "type": "MI", "mediocre": 5, "ordinary": 7, "elite": 9, "options": "+1 if Impact, Missile support or pavise; +2 if armour or mixed unit" },
+    { "rowKey": "Heavy Swordsmen", "type": "HI", "mediocre": 6, "ordinary": 8, "elite": 10, "options": "+1 if Impact, 2HW, polearm or Missile support; +2 if armour or mixed unit" },
+    { "rowKey": "Heavy Spearmen", "type": "HI", "mediocre": 6, "ordinary": 8, "elite": 10, "options": "+1 if Missile support or pavise; +2 if armour or mixed unit; +3 if mixed unit with longbow" },
+    { "rowKey": "Foot Knights", "type": "HI", "mediocre": null, "ordinary": 12, "elite": 14, "options": "Already includes heavy armour and 2HW" },
+    { "rowKey": "Pikemen", "type": "HI", "mediocre": 8, "ordinary": 11, "elite": 13, "options": "+1 if pavise" },
+    { "rowKey": "Levies", "type": "HI", "mediocre": 2, "ordinary": 3, "elite": null, "options": "−1 if expendable; +1 if impetuous" },
+    { "rowKey": "War Wagons", "type": "WWg", "mediocre": 8, "ordinary": 12, "elite": null, "options": "+2 if light artillery; −4 with blades" },
+    { "rowKey": "Light Artillery", "type": "Art", "mediocre": null, "ordinary": 6, "elite": null, "options": "+1 if integrated light artillery" },
+    { "rowKey": "Medium Artillery", "type": "Art", "mediocre": null, "ordinary": 10, "elite": null, "options": null },
+    { "rowKey": "Heavy Artillery", "type": "Art", "mediocre": null, "ordinary": 10, "elite": null, "options": null }
+  ],
+  "status": "user-transcribed"
+}

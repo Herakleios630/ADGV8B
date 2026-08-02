@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.error-categories",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Drei Fehlerkategorien mit unterschiedlicher Behandlung: (1) Regelverstoß (erwartet, z.B. Advance in ZOC) → Engine liefert { legal: false, diagnostics: [...] }, State blockt Aktion und speichert diagnostics, UI zeigt roten Ghost + Meldung. (2) State-Inkonsistenz (z.B. ungültiger Phasen-Übergang) → Engine liefert { legal: false, diagnostics: [...] }, State blockt Transition und loggt WARN, UI zeigt Meldung in Top-Bar. (3) Programmfehler (TypeError, undefined access) → Exception, Catch im Dispatch, loggt ERROR, setzt errorState, UI zeigt 'Interner Fehler'-Dialog + Reload.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§5",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "error-handling"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase", "validator"] }
+}

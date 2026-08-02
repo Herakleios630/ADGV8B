@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.speed-levels",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Speed-Stufen mit Verzögerung pro Action: Stufe 0.5x (Langsam) = 2000 ms für Detail-Analyse; Stufe 1x (Normal) = 1000 ms für Standard-Wiedergabe; Stufe 2x (Schnell) = 500 ms für Überblick; Stufe 5x (Sehr schnell) = 200 ms für Grob-Überblick; Stufe 10x (Turbo) = 100 ms für Schnell-Vorspul; Stufe max (Sofort) = 0 ms via requestAnimationFrame zum gewünschten Zeitpunkt springen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§5.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "speed"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

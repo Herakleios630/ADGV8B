@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.patch-chain-wrong-hash.negative-2",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Negative-2 scenario: Grenzfall knapp UEBER Schwelle — Hash komplett falsch (alle Bytes Null). Der parentHash von Patch 2 ist ein Null-Hash, der nichts mit dem resultingHash von Patch 1 zu tun hat. Erwartet: REPLAY_INTEGRITY_VIOLATION. Testet Worst-Case: maximale Hash-Diskrepanz.",
+  "recordDependencies": {
+    "factIds": ["operational.replay-schema.integrity-check"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "operation": "load",
+  "inputState": {
+    "baseSnapshot": {
+      "gameMeta": {
+        "gameId": "patch-chain-wrong-neg2-01",
+        "rulesetReleaseId": "standard-200-core-r1",
+        "schemaVersion": "1.1",
+        "geometryPolicyId": "standard-table-120x80",
+        "replayId": "replay-patch-chain-wrong-neg2-01"
+      },
+      "turn": 1,
+      "phase": "movement",
+      "activePlayerId": "player-a",
+      "players": {
+        "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+        "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+      },
+      "units": {
+        "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false }
+      },
+      "corps": { "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false } },
+      "commanders": { "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } } },
+      "rngState": { "rngSessionId": "rng-session-patch-hash-neg2-01", "seed": "e1d2c3b4a5f6e7d8c9b0a1f2e3d4c5b6", "drawSequenceNumber": 0 },
+      "drawLog": []
+    },
+    "patchChain": [
+      {
+        "patchId": "patch-001",
+        "parentHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "delta": { "units": { "unit-a1": { "position": { "x": 14, "y": 16, "facing": "N" } } } },
+        "computedHash": "sha256:a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a"
+      },
+      {
+        "patchId": "patch-002",
+        "parentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "delta": { "units": { "unit-a1": { "position": { "x": 200, "y": 200, "facing": "X" } } } }
+      }
+    ]
+  },
+  "expectedOutput": { "artifactType": "server-canonical-checkpoint", "fileExists": true, "hashMatches": false, "canonicalStateDelta": {} },
+  "integrityCheck": { "hashAlgorithm": "SHA-256", "hashInput": "patch-chain", "tamperedInput": true, "expectedDiagnosticCode": "REPLAY_INTEGRITY_VIOLATION" },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [{ "code": "REPLAY_INTEGRITY_VIOLATION", "severity": "error", "message": "Patch chain integrity violated: patch-002 parentHash is null-hash, completely unrelated to patch-001 resultingHash.", "ruleRef": { "factId": "operational.replay-schema.integrity-check" } }],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": { "requiredForReplayIdentity": true }
+}

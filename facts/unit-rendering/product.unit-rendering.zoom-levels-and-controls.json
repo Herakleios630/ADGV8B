@@ -1,0 +1,20 @@
+{
+  "factId": "product.unit-rendering.zoom-levels-and-controls",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Drei definierte Zoom-Stufen: Min (0.5× = 20px/UD, Einheiten als farbige Rechtecke, keine Details), Default (1.0× = 40px/UD, Symbole vollständig, Text lesbar), Max (2.0× = 80px/UD, alle Details, später PNG-Overlays). Mausrad zoomt gestuft in 0.1×-Schritten. Mittelklick+Drag verschiebt Viewport. Double-Click auf Einheit: Zentrieren + Zoom auf 1.5×.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-rendering",
+      "location": "§8",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-rendering"],
+  "domainTags": ["unit-rendering"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

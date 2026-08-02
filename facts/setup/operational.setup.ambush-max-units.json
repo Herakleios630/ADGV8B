@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.ambush-max-units",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Maximal 4 Einheiten pro Ambush-Marker. Mehrere Ambush-Marker sind erlaubt, aber jeder einzelne Marker darf höchstens 4 Units enthalten. Fake-Marker enthalten 0 Units und zählen nicht gegen das 4-Unit-Limit.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§ambush-max-units",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "ambush"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

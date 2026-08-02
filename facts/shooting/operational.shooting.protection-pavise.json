@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.protection-pavise",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Pavises add +1 to the unit's protection AFTER the crossbow/firearm or longbow modifier is applied. Pavises offer no protection against artillery or LI Incendiary. Pavise protection plus armour protection cannot exceed 3 in total. The Pavise protection bonus is not cumulative with protection from terrain or fortifications.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§protection",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "protection"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

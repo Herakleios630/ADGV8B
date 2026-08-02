@@ -1,0 +1,428 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "ui-capability.coordinate-conversion-boundary.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "ui-capability",
+  "description": "Legal coordinate-conversion-boundary scenario: Demonstrates that UD-to-pixel conversion is renderer-only. Per operational.ui.coordinate-conversion-boundary: 'UD-to-pixel conversion is renderer-only. UD coordinates (xUd, yUd) exist ONLY in CanonicalState, events, scenarios, and replay artifacts. Pixel coordinates exist ONLY in Canvas rendering layer. The conversion factor UD_TO_PX is a renderer constant and must never appear in resolvers, reducers, AI evaluations, or persistence logic. UD values are rounded to max 6 decimal places. Pixel values are integers.' Per operational.ui.projection-to-view-mapping: 'Unit position: xUd/yUd -> pixel (UD_TO_PX conversion, renderer only).' The scenario verifies: (1) CanonicalState contains only UD coordinates (xUd, yUd) — no pixel fields (xPx, yPx, screenX, screenY, px, etc.) exist anywhere in the state, (2) the renderer receives UD coordinates and converts them to integer pixel values via the UD_TO_PX constant exclusively within the rendering pipeline, (3) no pixel values leak back into canonical state, events, or replay artifacts, (4) UD values are rounded to max 6 decimal places, (5) pixel values in render output are integers. Per contract ui-capability-v1 family coordinate-conversion-boundary: 'UD-to-pixel conversion renderer-only. UD coordinates in CanonicalState never converted in resolvers, AI, or persistence. Pixel values never appear in canonical state, events, or replay.'",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ui.coordinate-conversion-boundary",
+      "operational.ui.projection-to-view-mapping"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "ui-capability-v1"
+    ],
+    "adrIds": [
+      "006"
+    ]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "coordinate-boundary-test-01",
+      "rulesetReleaseId": "adg-v3-operational",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80"
+    },
+    "turn": 3,
+    "phase": "battle",
+    "step": "movement-phase",
+    "activePlayerId": "p1",
+    "players": {
+      "p1": {
+        "playerId": "p1",
+        "name": "Player 1 (Attacker)",
+        "role": "attacker",
+        "armyId": "army-p1"
+      },
+      "p2": {
+        "playerId": "p2",
+        "name": "Player 2 (Defender)",
+        "role": "defender",
+        "armyId": "army-p2"
+      }
+    },
+    "units": {
+      "unit-hi-legion-01": {
+        "unitId": "unit-hi-legion-01",
+        "ownerId": "p1",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-p1-centre",
+        "cohesion": 3,
+        "maxCohesion": 3,
+        "protection": 1,
+        "abilities": ["impact"],
+        "formation": "line",
+        "status": "good-order",
+        "position": { "xUd": 60.0, "yUd": 40.0 },
+        "facingDegrees": 0,
+        "routed": false,
+        "statusMarkers": [],
+        "glyphId": "heavy-infantry-swordsmen-line"
+      },
+      "unit-cv-medium-02": {
+        "unitId": "unit-cv-medium-02",
+        "ownerId": "p1",
+        "unitType": "Medium Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "Cv",
+        "corpsId": "corps-p1-right",
+        "cohesion": 3,
+        "maxCohesion": 3,
+        "protection": 0,
+        "abilities": ["impact"],
+        "formation": "line",
+        "status": "good-order",
+        "position": { "xUd": 85.75, "yUd": 32.5 },
+        "facingDegrees": 45,
+        "routed": false,
+        "statusMarkers": [],
+        "glyphId": "cavalry-medium-line"
+      },
+      "unit-li-archer-03": {
+        "unitId": "unit-li-archer-03",
+        "ownerId": "p1",
+        "unitType": "Archers",
+        "quality": "Ordinary",
+        "unitClass": "LI",
+        "corpsId": "corps-p1-left",
+        "cohesion": 2,
+        "maxCohesion": 2,
+        "protection": 0,
+        "abilities": ["shoot"],
+        "formation": "open",
+        "status": "good-order",
+        "position": { "xUd": 27.333333, "yUd": 55.666667 },
+        "facingDegrees": 90,
+        "routed": false,
+        "statusMarkers": [],
+        "glyphId": "li-archer-open"
+      },
+      "unit-el-war-04": {
+        "unitId": "unit-el-war-04",
+        "ownerId": "p1",
+        "unitType": "War Elephants",
+        "quality": "Elite",
+        "unitClass": "El",
+        "corpsId": "corps-p1-centre",
+        "cohesion": 4,
+        "maxCohesion": 4,
+        "protection": 2,
+        "abilities": ["furious-charge", "impact"],
+        "formation": "line",
+        "status": "good-order",
+        "position": { "xUd": 40.123456, "yUd": 70.987654 },
+        "facingDegrees": 180,
+        "routed": false,
+        "statusMarkers": [],
+        "glyphId": "elephant-war-line"
+      },
+      "unit-hi-spear-05": {
+        "unitId": "unit-hi-spear-05",
+        "ownerId": "p2",
+        "unitType": "Heavy Spearmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-p2-centre",
+        "cohesion": 3,
+        "maxCohesion": 3,
+        "protection": 1,
+        "abilities": ["long-spear"],
+        "formation": "line",
+        "status": "good-order",
+        "position": { "xUd": 60.0, "yUd": 72.0 },
+        "facingDegrees": 180,
+        "routed": false,
+        "statusMarkers": [],
+        "glyphId": "heavy-infantry-spearmen-line"
+      }
+    },
+    "corps": {
+      "corps-p1-centre": {
+        "corpsId": "corps-p1-centre",
+        "ownerId": "p1",
+        "name": "Centre P1",
+        "commanderId": "cmd-p1c",
+        "activatedThisTurn": true
+      },
+      "corps-p1-right": {
+        "corpsId": "corps-p1-right",
+        "ownerId": "p1",
+        "name": "Right Wing P1",
+        "commanderId": "cmd-p1r",
+        "activatedThisTurn": true
+      },
+      "corps-p1-left": {
+        "corpsId": "corps-p1-left",
+        "ownerId": "p1",
+        "name": "Left Wing P1",
+        "commanderId": "cmd-p1l",
+        "activatedThisTurn": false
+      },
+      "corps-p2-centre": {
+        "corpsId": "corps-p2-centre",
+        "ownerId": "p2",
+        "name": "Centre P2",
+        "commanderId": "cmd-p2c",
+        "activatedThisTurn": false
+      }
+    },
+    "terrain": {
+      "hill-north": {
+        "terrainId": "hill-north",
+        "type": "hill",
+        "difficulty": "rough",
+        "vertices": [
+          { "xUd": 30.0, "yUd": 10.0 },
+          { "xUd": 55.0, "yUd": 10.0 },
+          { "xUd": 55.0, "yUd": 25.0 },
+          { "xUd": 30.0, "yUd": 25.0 }
+        ]
+      },
+      "woods-south": {
+        "terrainId": "woods-south",
+        "type": "woods",
+        "difficulty": "difficult",
+        "vertices": [
+          { "xUd": 70.0, "yUd": 55.0 },
+          { "xUd": 90.0, "yUd": 55.0 },
+          { "xUd": 90.0, "yUd": 75.0 },
+          { "xUd": 70.0, "yUd": 75.0 }
+        ]
+      }
+    },
+    "canvasState": {
+      "canvasId": "main-canvas",
+      "geometryPolicy": "standard-table-120x80",
+      "backgroundRendered": true
+    }
+  },
+  "playerViewPreconditions": {
+    "viewerId": "p1",
+    "viewerIsActivePlayer": true,
+    "activePlayerId": "p1",
+    "viewerRole": "active-player",
+    "description": "Player 1 (attacker) is the active player viewing the battlefield. The PlayerProjection contains only UD coordinates (xUd, yUd) for all unit positions, terrain vertices, and camp positions. Zero pixel values exist in the projection or any upstream data source. Per operational.ui.coordinate-conversion-boundary: 'UD coordinates (xUd, yUd) exist ONLY in CanonicalState, events, scenarios, and replay artifacts. Pixel coordinates exist ONLY in Canvas rendering layer.' The renderer receives exclusively UD coordinates and must compute pixel positions internally via the UD_TO_PX constant.",
+    "projectionVersion": 21,
+    "projectionHash": "b7c3d8e1f2a4b6c9d0e5f3a1b7c2d8e4",
+    "visibleUnitIds": [
+      "unit-hi-legion-01",
+      "unit-cv-medium-02",
+      "unit-li-archer-03",
+      "unit-el-war-04",
+      "unit-hi-spear-05"
+    ],
+    "allCoordinatesAreUd": true,
+    "noPixelCoordinatesInProjection": true,
+    "udMaxDecimalPlaces": 6
+  },
+  "capability": "coordinate-conversion-boundary",
+  "preconditions": {
+    "description": "The canonical state contains 5 units with positions expressed exclusively in UD coordinates (xUd, yUd). Four of these UD values exercise the 6-decimal-place rounding boundary: unit-li-archer-03 is at (27.333333, 55.666667) — exactly 6 decimal places; unit-el-war-04 is at (40.123456, 70.987654) — exactly 6 decimal places. Unit positions with whole-UD values (60.0, 40.0) and half-UD values (85.75, 32.5) are also present. No pixel fields (xPx, yPx, screenX, screenY, px, pixelX, pixelY, canvasX, canvasY, or any variant) exist anywhere in the canonical state objects. The UD_TO_PX constant is defined exclusively in the renderer module and is never imported or referenced by resolvers, reducers, AI policy evaluators, or persistence logic.",
+    "sourceSpec": "J3.6-ui",
+    "sourceLocation": "§Architektur (UD_TO_PX)",
+    "adrRef": "ADR-006",
+    "adrLocation": "§Decision (Pixel exclusion)",
+    "udPositionsInState": [
+      { "unitId": "unit-hi-legion-01", "xUd": 60.0, "yUd": 40.0, "udDecimalPlaces": 0 },
+      { "unitId": "unit-cv-medium-02", "xUd": 85.75, "yUd": 32.5, "udDecimalPlaces": 2 },
+      { "unitId": "unit-li-archer-03", "xUd": 27.333333, "yUd": 55.666667, "udDecimalPlaces": 6 },
+      { "unitId": "unit-el-war-04", "xUd": 40.123456, "yUd": 70.987654, "udDecimalPlaces": 6 },
+      { "unitId": "unit-hi-spear-05", "xUd": 60.0, "yUd": 72.0, "udDecimalPlaces": 0 }
+    ],
+    "terrainVerticesAreUd": true,
+    "noPixelFieldsInState": true,
+    "udToPxDefinedInRendererOnly": true,
+    "udToPxNotInResolvers": true,
+    "udToPxNotInReducers": true,
+    "udToPxNotInAi": true,
+    "udToPxNotInPersistence": true
+  },
+  "intent": {
+    "playerId": "p1",
+    "type": "render-frame",
+    "payload": {
+      "canvasId": "main-canvas",
+      "projectionVersion": 21,
+      "projectionHash": "b7c3d8e1f2a4b6c9d0e5f3a1b7c2d8e4",
+      "requestLayers": ["background", "terrain", "units", "overlay"],
+      "description": "Player requests a standard render frame. The renderer receives UD coordinates and must compute pixel positions internally using UD_TO_PX. The intent itself contains no pixel values — only a reference to the projection version and canvas ID."
+    }
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {
+      "frameRendered": true,
+      "allLayersRendered": true,
+      "udCoordinatesPreserved": true,
+      "noPixelValuesInState": true,
+      "noPixelValuesInEvents": true,
+      "noPixelValuesInReplay": true
+    },
+    "udPreserved": true,
+    "pxOnlyInRenderer": true,
+    "accepted": true,
+    "intentSubmitted": false,
+    "projectionUpdated": true,
+    "canonicalStateMutated": false
+  },
+  "expectedRender": {
+    "canvasId": "main-canvas",
+    "geometryPolicy": "standard-table-120x80",
+    "canvasLayerOrder": ["background", "terrain", "units", "overlay"],
+    "coordinateBoundaryVerification": {
+      "description": "Per operational.ui.coordinate-conversion-boundary: UD-to-pixel conversion is renderer-only. UD coordinates (xUd, yUd) exist ONLY in CanonicalState, events, scenarios, and replay artifacts. Pixel coordinates exist ONLY in Canvas rendering layer. UD_TO_PX is a renderer constant and must never appear in resolvers, reducers, AI evaluations, or persistence logic. UD values are rounded to max 6 decimal places. Pixel values are integers.",
+      "udToPxConversion": {
+        "performedIn": "renderer-only",
+        "constant": "UD_TO_PX",
+        "constantLocation": "renderer module (exclusive)",
+        "constantAbsentFrom": ["resolvers", "reducers", "ai-policy-evaluator", "persistence-layer"],
+        "inputType": "UD coordinates (float, max 6 decimal places)",
+        "outputType": "pixel coordinates (integer)"
+      },
+      "udCoordinateBoundary": {
+        "udInCanonicalState": true,
+        "udInEvents": true,
+        "udInScenarios": true,
+        "udInReplayArtifacts": true,
+        "udNotConvertedInResolvers": true,
+        "udNotConvertedInAi": true,
+        "udNotConvertedInPersistence": true
+      },
+      "pixelCoordinateBoundary": {
+        "pixelOnlyInCanvasRenderer": true,
+        "noPixelsInCanonicalState": true,
+        "noPixelsInEvents": true,
+        "noPixelsInReplay": true,
+        "noPixelsInScenarioFiles": true
+      },
+      "udPrecision": {
+        "maxDecimalPlaces": 6,
+        "roundingRule": "round to max 6 decimal places",
+        "verified": true,
+        "examples": [
+          { "udValue": 27.333333, "decimalPlaces": 6, "compliant": true },
+          { "udValue": 40.123456, "decimalPlaces": 6, "compliant": true },
+          { "udValue": 55.666667, "decimalPlaces": 6, "compliant": true },
+          { "udValue": 70.987654, "decimalPlaces": 6, "compliant": true }
+        ]
+      },
+      "pixelPrecision": {
+        "type": "integer",
+        "verified": true,
+        "description": "All pixel values produced by the renderer are integers. No floating-point pixel coordinates are emitted."
+      }
+    },
+    "rendererUnitConversions": [
+      {
+        "unitId": "unit-hi-legion-01",
+        "inputUd": { "xUd": 60.0, "yUd": 40.0 },
+        "computedPx": { "xPx": "renderer-internal (integer)", "yPx": "renderer-internal (integer)" },
+        "udToPxApplied": true,
+        "pixelOutputInteger": true,
+        "udPreservedInState": true,
+        "noPixelLeakToState": true
+      },
+      {
+        "unitId": "unit-cv-medium-02",
+        "inputUd": { "xUd": 85.75, "yUd": 32.5 },
+        "computedPx": { "xPx": "renderer-internal (integer)", "yPx": "renderer-internal (integer)" },
+        "udToPxApplied": true,
+        "pixelOutputInteger": true,
+        "udPreservedInState": true,
+        "noPixelLeakToState": true
+      },
+      {
+        "unitId": "unit-li-archer-03",
+        "inputUd": { "xUd": 27.333333, "yUd": 55.666667 },
+        "computedPx": { "xPx": "renderer-internal (integer)", "yPx": "renderer-internal (integer)" },
+        "udToPxApplied": true,
+        "pixelOutputInteger": true,
+        "udPreservedInState": true,
+        "noPixelLeakToState": true
+      },
+      {
+        "unitId": "unit-el-war-04",
+        "inputUd": { "xUd": 40.123456, "yUd": 70.987654 },
+        "computedPx": { "xPx": "renderer-internal (integer)", "yPx": "renderer-internal (integer)" },
+        "udToPxApplied": true,
+        "pixelOutputInteger": true,
+        "udPreservedInState": true,
+        "noPixelLeakToState": true
+      },
+      {
+        "unitId": "unit-hi-spear-05",
+        "inputUd": { "xUd": 60.0, "yUd": 72.0 },
+        "computedPx": { "xPx": "renderer-internal (integer)", "yPx": "renderer-internal (integer)" },
+        "udToPxApplied": true,
+        "pixelOutputInteger": true,
+        "udPreservedInState": true,
+        "noPixelLeakToState": true
+      }
+    ],
+    "terrainConversions": [
+      {
+        "terrainId": "hill-north",
+        "inputUd": { "vertices": [
+          { "xUd": 30.0, "yUd": 10.0 },
+          { "xUd": 55.0, "yUd": 10.0 },
+          { "xUd": 55.0, "yUd": 25.0 },
+          { "xUd": 30.0, "yUd": 25.0 }
+        ]},
+        "udToPxApplied": true,
+        "pixelOutputInteger": true,
+        "noPixelLeakToState": true
+      },
+      {
+        "terrainId": "woods-south",
+        "inputUd": { "vertices": [
+          { "xUd": 70.0, "yUd": 55.0 },
+          { "xUd": 90.0, "yUd": 55.0 },
+          { "xUd": 90.0, "yUd": 75.0 },
+          { "xUd": 70.0, "yUd": 75.0 }
+        ]},
+        "udToPxApplied": true,
+        "pixelOutputInteger": true,
+        "noPixelLeakToState": true
+      }
+    ],
+    "boundaryIntegrityCheck": {
+      "canonicalStateInspected": true,
+      "fieldsSearchedForPixelKeywords": ["xPx", "yPx", "px", "pixel", "pixelX", "pixelY", "screenX", "screenY", "canvasX", "canvasY", "renderX", "renderY", "viewportX", "viewportY"],
+      "noPixelFieldsFoundInState": true,
+      "eventsInspected": true,
+      "noPixelFieldsFoundInEvents": true,
+      "replayArtifactsInspected": true,
+      "noPixelFieldsFoundInReplay": true,
+      "udMaxDecimalPlacesVerified": 6,
+      "pixelIntegerTypeVerified": true,
+      "udToPxImportCheck": {
+        "resolverModule": { "importsUdToPx": false },
+        "reducerModule": { "importsUdToPx": false },
+        "aiPolicyModule": { "importsUdToPx": false },
+        "persistenceModule": { "importsUdToPx": false },
+        "rendererModule": { "importsUdToPx": true, "exclusiveOwner": true }
+      }
+    }
+  },
+  "replayCheck": {
+    "description": "The coordinate-conversion-boundary is critical for replay identity. Per operational.ui.coordinate-conversion-boundary: UD coordinates exist in replay artifacts and must be preserved exactly (max 6 decimal places) to ensure deterministic replay. The UD_TO_PX constant in the renderer guarantees that given the same UD input, the rendered pixel output is identical across all replay runs. Key verification points: (1) canonical state snapshots in replay contain exclusively UD coordinates — no pixel values, (2) UD values are stored with max 6 decimal place precision ensuring cross-platform floating-point determinism, (3) the renderer recomputes pixel positions from UD on each frame using the fixed UD_TO_PX constant, (4) UD_TO_PX is never serialized into replay — it is a renderer compile-time constant, (5) any attempt to inject pixel values into state, events, or replay would be rejected by the boundary check. Per ADR-006: pixel coordinates are excluded from all non-renderer artifacts by architectural decision.",
+    "requiredForReplayIdentity": true
+  },
+  "accessibility": {
+    "coordinateReadout": {
+      "udDisplayed": true,
+      "description": "When inspecting a unit, UD coordinates are displayed to the player (e.g. 'Position: 60.0 UD, 40.0 UD'). Pixel coordinates are never exposed in any UI readout."
+    },
+    "screenReader": {
+      "udAnnounced": true,
+      "description": "Screen reader announces position in UD: 'Unit at 60 by 40 UD, facing north.' No pixel coordinates are ever announced."
+    }
+  }
+}

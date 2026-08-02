@@ -1,0 +1,20 @@
+{
+  "factId": "operational.victory-screen.draw-condition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Ein Draw tritt ein wenn beide Armeen GLEICHZEITIG ihre jeweilige Rout-Schwelle ueberschreiten. In diesem Fall gibt es keinen Sieger; das Ergebnis ist unentschieden.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "victory-screen",
+      "location": "§5",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["victory-screen"],
+  "domainTags": ["victory-screen", "endgame", "draw"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

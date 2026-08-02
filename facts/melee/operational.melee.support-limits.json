@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.support-limits",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit can support at most 2 friends (1 per flank). A unit can be supported by at most 3 friends (1 per flank + 1 rear). If two supporters are on the same flank, only one counts — the owning player chooses, and this can change each sequence. Flank-edge contact with the enemy's rear edge provides no support against that enemy. Scythed Chariots and War Wagons follow special rules regarding support.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§support-limits",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "support"],
+  "taskType": { "primary": "validator", "allowed": ["validator", "resolver"] }
+}

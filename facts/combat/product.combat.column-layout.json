@@ -1,0 +1,23 @@
+{
+  "factId": "product.combat.column-layout",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Zwei-Spalten-Layout: Linke Spalte zeigt Angreifer (⚔️), rechte Spalte zeigt Verteidiger (🛡️). Jede Spalte enthaelt Einheitenname, Quality-Grad, alle Modifikatoren mit ℹ️-Icons und die Summe.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "ui"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter"]
+  }
+}

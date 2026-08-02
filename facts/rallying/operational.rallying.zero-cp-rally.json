@@ -1,0 +1,29 @@
+{
+  "factId": "operational.rallying.zero-cp-rally",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "When a unit is more than 4 UD from all enemies, the rally attempt costs 0 CP and succeeds on a 3+. This remains true even if the corps commander is lost, engaged in combat, or the unit is out of command range. No surcharges apply in this situation.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rallying",
+      "location": "§rally-test",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    },
+    {
+      "sourceId": "rallying",
+      "location": "§cp-costs",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["rallying"],
+  "domainTags": ["rallying", "command-and-cp"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "tableId": "Table_Page_22",
+  "source": "p.22",
+  "type": "complex",
+  "description": "Unit Characteristics: Protection, Cohesion, and Combat Factors",
+  "sections": [
+    {
+      "name": "Foot Units",
+      "data": [
+        { "category": "LI (Light Infantry)", "protection": 1, "cohesion": 2, "combatFactors": "0 vs all. Destroyed in open terrain by LMI, MI, HI, Cv, Ct, HCh, Kn" },
+        { "category": "LMI (Javelinmen)", "protection": 1, "cohesion": 3, "combatFactors": "+1 vs LI, LH, El, SCh. Javelin ability" },
+        { "category": "LMI (Bowmen)", "protection": 0, "cohesion": 3, "combatFactors": "+1 vs LI, LH. +1 Bonus 1st round vs mounted if received charge on front" },
+        { "category": "LMI (Crossbowmen)", "protection": 0, "cohesion": 3, "combatFactors": "+1 vs LI, LH. +1 Bonus 1st round vs mounted if received charge on front" },
+        { "category": "LMI (Handgunner)", "protection": 0, "cohesion": 3, "combatFactors": "+1 vs LI, LH. +1 Bonus 1st round vs mounted if received charge on front" },
+        { "category": "MI (Medium Swordsmen)²", "protection": 1, "cohesion": 3, "combatFactors": "+1 vs all except Ct, HCh, Kn" },
+        { "category": "MI (Medium Spearmen)¹³", "protection": 1, "cohesion": 3, "combatFactors": "+1 vs all except Ct, HCh, Kn" },
+        { "category": "HI (Heavy Swordsmen)²", "protection": 1, "cohesion": 4, "combatFactors": "+2 vs LMI in open / LH; otherwise +1 vs all" },
+        { "category": "HI (Foot Knights)²", "protection": "[3]⁶", "cohesion": 4, "combatFactors": "+2 vs LMI in open / LH; otherwise +1 vs all. Heavy armour + 2HW" },
+        { "category": "HI (Heavy Spearmen)¹³", "protection": 1, "cohesion": 4, "combatFactors": "+2 vs LMI in open / LH; otherwise +1 vs all" },
+        { "category": "HI (Pikemen)¹³", "protection": 1, "cohesion": 4, "combatFactors": "+2 vs all" },
+        { "category": "HI (Levies)", "protection": 1, "cohesion": 3, "combatFactors": "+1 vs LI, LMI, LH" },
+        { "category": "WWg (War Wagons)⁴", "protection": 2, "cohesion": 4, "combatFactors": "+2 vs mounted except El; +1 vs LI. Bonus +1 vs all if Battle-Ready unless Mediocre" },
+        { "category": "Art (Artillery)", "protection": 1, "cohesion": 2, "combatFactors": "+1 Shooting vs El, WWg; +1 for enemy except LI, LH" }
+      ]
+    },
+    {
+      "name": "Mounted Units",
+      "data": [
+        { "category": "LH (Light Cavalry)", "protection": 1, "cohesion": 2, "combatFactors": "+1 vs LI in open terrain" },
+        { "category": "LH (Light Camelry)⁵", "protection": 1, "cohesion": 2, "combatFactors": "+1 vs LI in open terrain" },
+        { "category": "Cv (Medium Cavalry)", "protection": 0, "cohesion": 3, "combatFactors": "+1 vs mounted, LI, LMI, MI, Levies; +1 vs HI if attacking flank/rear; Bonus +1 1st round vs LMI/Medium Spearmen unless Impact or terrain-penalised" },
+        { "category": "Cv (Light Chariot)", "protection": 0, "cohesion": 3, "combatFactors": "+1 vs mounted, LI, LMI, MI, Levies; +1 vs HI if attacking flank/rear; Bonus +1 1st round vs LMI/Medium Spearmen unless Impact or terrain-penalised" },
+        { "category": "Cv (Medium Camelry)⁵", "protection": 0, "cohesion": 3, "combatFactors": "+1 vs mounted, LI, LMI, MI, Levies; +1 vs HI if attacking flank/rear; Bonus +1 1st round vs LMI/Medium Spearmen unless Impact or terrain-penalised" },
+        { "category": "Cv (Heavy Cavalry)", "protection": "[1]⁶", "cohesion": 3, "combatFactors": "+1 vs mounted, LI, LMI, MI, Levies; +1 vs HI if attacking flank/rear; Bonus +1 1st round vs LMI/Medium Spearmen unless Impact or terrain-penalised" },
+        { "category": "HCh (Heavy Chariot)", "protection": "[1]⁶", "cohesion": 3, "combatFactors": "+2 vs LMI, LH; 0 vs WWg; +1 vs others. No Impact vs front of Kn" },
+        { "category": "Ct (Cataphract)", "protection": "[2]⁶", "cohesion": 3, "combatFactors": "+2 vs LMI, LH; 0 vs WWg; +1 vs others. No Impact vs front of Kn" },
+        { "category": "Ct (Cataphract Camelry)⁵", "protection": "[2]⁶", "cohesion": 3, "combatFactors": "+2 vs LMI, LH; 0 vs WWg; +1 vs others. No Impact vs front of Kn" },
+        { "category": "Kn (Medium Knight)", "protection": "[1]⁶", "cohesion": 3, "combatFactors": "+2 vs LMI, LH, Cv; 0 vs WWg; +1 vs others" },
+        { "category": "Kn (Heavy Knight)", "protection": "[2]⁶", "cohesion": 3, "combatFactors": "+2 vs LMI, LH, Cv; 0 vs WWg; +1 vs others" },
+        { "category": "El (Elephant)⁵", "protection": 0, "cohesion": 3, "combatFactors": "+2 vs mounted; +1 vs foot. Impact except vs LI, LH, Javelinmen" },
+        { "category": "SCh (Scythed Chariot)", "protection": 0, "cohesion": 1, "combatFactors": "0 vs all. Enemy factor = 0 in 1st round except LI, LH, LMI, WWg, El. Cancels enemy support 1st round" }
+      ]
+    }
+  ],
+  "footnotes": {
+    "1": "Cancels Impact of mounted (except elephant) if receiving charge on front. Furious charge still applies",
+    "2": "Cancels Impact of Impetuous swordsmen if receiving charge on front. Furious charge still applies",
+    "3": "+1 in 1st round vs mounted (except elephants) if unit received charge on front",
+    "4": "Cancels Impact, Javelin, Furious charge (except vs elephants). WWg with blades: +2 vs elephants, cancels Impact/Furious charge",
+    "5": "Panic on mounted units with horses (camels) or horses+camels (elephants)",
+    "6": "Protection in [brackets] already includes Armour/Heavy Armour ability"
+  },
+  "status": "user-transcribed"
+}

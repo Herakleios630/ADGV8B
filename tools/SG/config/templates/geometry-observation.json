@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "{{SCENARIO_ID}}",
+  "rulesetReleaseId": "{{RELEASE_ID}}",
+  "contractKind": "geometry-observation",
+  "description": "{{DESCRIPTION}}",
+  "recordDependencies": {
+    "factIds": {{FACT_IDS}},
+    "procedureIds": [],
+    "decisionTableIds": {{TABLE_IDS}}
+  },
+  "initialState": {
+    "geometryPolicyId": "adr-006-geometry-coordinate-system",
+    "units": {{UNITS}}
+  },
+  "playerViewPreconditions": {
+    "viewerId": "{{VIEWER_ID}}",
+    "visibleUnitIds": {{VISIBLE_UNIT_IDS}}
+  },
+  "observationRequest": {{OBSERVATION_REQUEST}},
+  "expected": {
+    "observationResult": {{OBSERVATION_RESULT}},
+    "diagnostics": {{DIAGNOSTICS}},
+    "playerVisibleDelta": {{PLAYER_VISIBLE_DELTA}}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

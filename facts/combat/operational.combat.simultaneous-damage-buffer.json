@@ -1,0 +1,23 @@
+{
+  "factId": "operational.combat.simultaneous-damage-buffer",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Simultane Schadensanwendung: Shooting — Phasing Player schießt zuerst, dann Non-Phasing Player. ALLE Shooting-Ergebnisse werden in einem Damage-Buffer zwischengespeichert. Nachdem BEIDE Spieler geschossen haben, werden die Ergebnisse simultan angewandt (Cohesion-Verlust, Unit Removal). KEINE Einheit wird vor Abschluss aller Shots entfernt. Melee — Phasing Player bestimmt Reihenfolge der Melee-Auflösung. ALLE Melee-Ergebnisse pro Phase werden zwischengespeichert und nach ALLEN Melees simultan angewandt. Engine-Invariante: applyDamage() wird NUR am Ende jeder Sub-Phase aufgerufen, niemals während der Sub-Phase.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§V4 (Simultane Schadensanwendung)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "shooting", "melee", "engine"],
+  "taskType": {
+    "primary": "reducer",
+    "allowed": ["reducer"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai-army-analyzer.rps-cycle-detection",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Rock-Paper-Scissors-Zyklus-Erkennung: Ein zirkulaerer Counter liegt vor, wenn drei Armeen A, B, C einen Zirkel bilden, bei dem A gegen B (>50% Winrate), B gegen C (>50%), und C gegen A (>50%) gewinnt. In diesem Fall existiert keine dominante Armee im Zirkel.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-army-analyzer",
+      "location": "§2.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-army-analyzer"],
+  "domainTags": ["ai-army-analyzer", "meta"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

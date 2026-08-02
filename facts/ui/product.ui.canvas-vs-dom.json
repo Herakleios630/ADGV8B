@@ -1,0 +1,23 @@
+{
+  "factId": "product.ui.canvas-vs-dom",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "Technologie-Zuordnung: Battlefield = 4-Layer Canvas (Performance bei 200 Einheiten, Rotation/Transformation). Left Panel, Right Panel = DOM (Formulare, Buttons, Accessibility). Top Bar, Bottom Bar = DOM (Navigation, Status-Anzeige). Dialogs, Modals = DOM (Formulare, Tabellen wie Combat Breakdown). Debug-Overlays = Canvas Layer 4 (muss mit Battlefield-Koordinaten synchron sein).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ui-layout",
+      "location": "§Canvas vs DOM",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ui-layout"],
+  "domainTags": ["ui", "architecture"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter"]
+  }
+}

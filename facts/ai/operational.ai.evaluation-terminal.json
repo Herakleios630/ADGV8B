@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai.evaluation-terminal",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "evaluateState(state, perspective) liefert fuer terminale Zustaende: +1000 bei eigenem Sieg (Army Rout des Gegners), -1000 bei eigener Niederlage, ±0 bei Draw.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§5",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "evaluation"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

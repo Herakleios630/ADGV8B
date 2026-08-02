@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.simple-support",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Simple Support requires: (a) the unit is aligned and in front-corner to front-corner contact with a friendly unit in melee on its front edge against an enemy, OR (b) the unit is in flank-edge contact (not just a single corner) against the flank edge of an enemy unit in melee on its front or rear edge, oriented either in the same or opposite direction as the enemy. Simple Support gives +1 per supporter. No abilities, disorder, or commander bonuses are counted for supporters.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§simple-support",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "combatants", "support"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "validator"] }
+}

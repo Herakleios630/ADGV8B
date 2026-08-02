@@ -1,0 +1,23 @@
+{
+  "factId": "operational.ai-elo-ranking.matchup-heatmap",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Die Matchup-Heatmap basiert auf 82 Armeelisten und bildet eine 82×82-Matrix mit 6724 Matchups. Jedes MatchupResult enthaelt listA, listB, games (Anzahl Spiele), winRateA (0.0–1.0) und confidence (statistisches Konfidenzintervall). Die MetaReport-Funktion liefert topArmies (hoechste Winrate, minimum 100 Spiele), mostPlayed (meistgespielte Armeen), rockPaperScissors (zirkulaere Staerken/Schwaechen), underrated (hohe Winrate, wenig gespielt) und overrated (niedrige Winrate, viel gespielt).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-elo-ranking",
+      "location": "§3.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-elo-ranking"],
+  "domainTags": ["ai-elo-ranking", "army-analysis"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

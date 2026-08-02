@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.solver-requirements",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Shooting Solver implementation requirements: (S1) Eligibility check must evaluate state flags: hasEvaded, hasCharged, moveCount, isInMelee, isInMeleeSupport. (S9) Solver must set cannotShootThisSequence flag after: Evade, Charge, Disengage, ZOC-Retreat. (S10) Medium/Heavy artillery that moved or wheeled gets cannotShootThisSequence flag. Other units including light artillery can shoot after 1st move but NOT after 2nd or 3rd move. (S11) Integrated light artillery overhead: deny shooting over friendly unit in melee or melee support (errata). (S12) Fortification: do NOT apply 'shooting from cover' −1 penalty when shooter is behind a fortification (errata).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§solvers",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "solver"],
+  "taskType": { "primary": "runner", "allowed": ["runner", "validator"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.ambush-voluntary-reveal",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Ein Spieler kann einen Ambush in seiner eigenen Bewegungsphase freiwillig aufdecken, indem er die Einheiten auf dem Tisch deployt (keine CP-Kosten, solange die Einheiten sich nicht bewegen). Ein Spieler kann Einheiten im Ambush auch in der gegnerischen Bewegungsphase aufdecken, sobald eine feindliche Einheit 4 UD oder weniger vom Marker entfernt ist. Die feindliche Einheit kann ihren Move fortsetzen, darf aber die aufgedeckten Einheiten nicht chargen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§ambushes",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "ambush"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

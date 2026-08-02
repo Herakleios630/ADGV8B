@@ -1,0 +1,20 @@
+{
+  "factId": "operational.logging-schema.trace-api",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Trace-API: trace(label: string, category: string, fn: () => T) misst Ausfuehrungsdauer via performance.now(), schreibt TraceEntry in traceBuffer (max 1000 Eintraege, Ringbuffer — aelteste Eintraege werden verworfen), gibt { result: T, trace: TraceEntry } zurueck. getTraces(filter?: { minDurationMs?: number, category?: string }) gibt gefilterte TraceEntries zurueck. clearTraces() leert den Buffer (traceBuffer.length = 0).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "performance", "tracing"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

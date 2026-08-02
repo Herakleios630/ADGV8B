@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": "1.0",
+  "title": "Persistence Roundtrip Fixture",
+  "description": "Validates input/expected for Save/Load/Replay persistence fixtures.",
+  "type": "object",
+  "required": ["input", "expected"],
+  "additionalProperties": false,
+  "properties": {
+    "input": {
+      "type": "object",
+      "required": ["operation", "state"],
+      "properties": {
+        "operation": { "type": "string", "enum": ["save", "load", "export", "restore"] },
+        "state": { "type": "object", "description": "CanonicalState snapshot for this operation" },
+        "intents": {
+          "type": "array", "items": { "type": "object", "required": ["type", "playerId"], "properties": { "type": { "type": "string" }, "playerId": { "type": "string" }, "payload": { "type": "object" }, "sequence": { "type": "integer" } } }
+        },
+        "rngDraws": {
+          "type": "array", "items": { "type": "object", "required": ["purpose", "result"], "properties": { "purpose": { "type": "string" }, "result": { "type": "integer" }, "sequence": { "type": "integer" } } }
+        },
+        "tampered": { "type": "boolean", "description": "Is the file tampered (for integrity tests)?" },
+        "foreignReleaseId": { "type": "string", "description": "Wrong release ID for compatibility tests" }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "required": ["valid"],
+      "additionalProperties": false,
+      "properties": {
+        "valid": { "type": "boolean" },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code"],
+            "properties": {
+              "code": { "type": "string" },
+              "severity": { "type": "string", "enum": ["blocker", "error", "warning", "info"] },
+              "message": { "type": "string" }
+            }
+          }
+        },
+        "stateMatch": { "type": "boolean", "description": "Roundtrip: loaded state matches saved state?" },
+        "hashMatch": { "type": "boolean", "description": "Integrity: hash matches expected?" }
+      }
+    }
+  }
+}

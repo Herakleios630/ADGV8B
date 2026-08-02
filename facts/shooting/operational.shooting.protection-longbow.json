@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.protection-longbow",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Against longbows: all units except war wagons, artillery, and all light troops reduce their basic protection by −1. Protection cannot go below 0.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§protection",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "protection"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

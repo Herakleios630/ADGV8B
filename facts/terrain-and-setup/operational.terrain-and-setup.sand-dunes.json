@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.sand-dunes",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Sand Dunes (Gebiete mit weichem Sand und Dünen) gelten als Difficult Terrain und bieten kein Cover. Camels behandeln Sand Dunes als Rough für Bewegung, erleiden aber keinen Malus im Nahkampf. Ambush: Nur LI. Schießen: Eine Einheit (außer LI und Camelry), die aus Sand Dunes schießt, erleidet einen Malus von −1.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§sand-dunes",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "terrain", "sand-dunes"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

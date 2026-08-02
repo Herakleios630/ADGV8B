@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.ambush-hesitant-reliability",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Hat ein Hesitant Corps Einheiten im Ambush und der Ambush wird aufgedeckt: Das Corps wird erst reliable, wenn ein Feind innerhalb von 4 UD einer Ambush-Einheit (nicht nur des Markers) ist. Andernfalls bleibt das Corps hesitant.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§ambushes",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "ambush", "hesitant"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

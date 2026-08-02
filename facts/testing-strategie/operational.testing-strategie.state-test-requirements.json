@@ -1,0 +1,20 @@
+{
+  "factId": "operational.testing-strategie.state-test-requirements",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Reducer muessen deterministisch sein. Jeder Action-Typ bekommt mindestens einen Test. Test-Framework ist node:test (describe/it/assert).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "testing-strategie",
+      "location": "§State-Tests",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["testing-strategie"],
+  "domainTags": ["testing-strategie", "state-tests"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.shifting.core-rules",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Shifting units to create space for conformation must follow these rules: (1) The minimum number of units (one if possible) are shifted. (2) Units are shifted the minimum distance necessary. (3) Priority is given to shifting to the rear, then to the flank. (4) A unit in a support position can only be shifted if it remains in a support position. (5) Units are able to exit or enter enemy Zones of Control involuntarily as a result of being shifted.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§shifting",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "shifting"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

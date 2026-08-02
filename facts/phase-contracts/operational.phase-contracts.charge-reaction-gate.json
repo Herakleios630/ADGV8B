@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.charge-reaction-gate",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Reaction Gate Logik nach bestaetigter Charge-Richtung: Die Defender-Einheit wird auf Evade-Eligibility geprueft. Drei Faelle — (A) Eligible + Spieler waehlt Evade → Evade-Subphase starten, (B) Eligible + Spieler waehlt No-Evade → Charge-Kontakt berechnen, (C) Not Eligible → Charge-Kontakt berechnen (keine Wahl).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Movement > Reaction Gate Details",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "movement", "charge", "evade"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

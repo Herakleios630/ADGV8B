@@ -1,0 +1,20 @@
+{
+  "factId": "operational.evade.must-evade",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Light Infantry that would be contacted in open terrain by the charge of heavy troops MUST evade, unless after conformation they would be in a position to support a friendly unit. If the Light Infantry cannot evade, or if they evade and are caught and engaged in melee by troops of a type that automatically destroy them, they are eliminated.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "evade",
+      "location": "§must-evade",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["evade"],
+  "domainTags": ["evade", "troop-types"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,713 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "network-protocol.reconnect-within-window.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "network-protocol",
+  "description": "Legal scenario: Client establishes session (hello -> welcome), submits 3 intents advancing sequence to 3, then abruptly disconnects (e.g. network loss). Within the first 30s reconnect window, client reconnects with valid sessionToken and lastSequence=3. Server validates token exists and is not expired, accepts the reconnect, retains session state, replays missed events (none in this case), and sends a full snapshot at lastSequence=3. Already-acknowledged intents (sequence <= 3) are NOT re-executed per duplicate intent protection. Per operational.network.reconnect-token: reconnect identity via sessionToken (uuid-v4) + lastSequence. Per operational.network.reconnect-window: 2 reconnect attempts of 30 seconds each (total 60s), server retains session state during window. Per operational.network.reconnect-duplicate-intent-protection: server replays events from lastSequence+1, sends full snapshot at lastSequence + missed events. Per operational.network.session-lifecycle: session established via hello -> welcome with sessionToken + sequence=0. Per operational.network.message-envelope-fields: all required fields present. Per ADR-013 §5 Reconnect Identity, ADR-017 §5 Connection Loss.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.network.reconnect-token",
+      "operational.network.reconnect-window",
+      "operational.network.reconnect-duplicate-intent-protection",
+      "operational.network.session-lifecycle",
+      "operational.network.message-envelope-fields",
+      "operational.network.message-types",
+      "operational.network.message-sequence"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "network-protocol-v1"
+    ],
+    "adrIds": [
+      "013",
+      "017"
+    ]
+  },
+  "serverState": {
+    "status": "listening",
+    "host": "localhost",
+    "protocol": "wss",
+    "tls": true,
+    "activeSessions": {},
+    "activeRooms": {},
+    "reconnectConfig": {
+      "windowEnabled": true,
+      "maxAttempts": 2,
+      "attemptDurationSeconds": 30,
+      "totalWindowSeconds": 60,
+      "retainSessionStateDuringWindow": true,
+      "expiredDiagnostic": "SESSION_EXPIRED"
+    }
+  },
+  "messageSequence": [
+    {
+      "step": 1,
+      "direction": "client->server",
+      "transportEvent": "websocket-upgrade",
+      "transport": {
+        "protocol": "wss",
+        "scheme": "wss://"
+      },
+      "description": "Client initiates WebSocket upgrade over TLS-encrypted connection (wss://). Session lifecycle step 1 per operational.network.session-lifecycle: client connects via WebSocket."
+    },
+    {
+      "step": 2,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "hello",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "requestId": "b3c4d5e6-f7a8-4b9c-0d1e-2f3a4b5c6d7e",
+        "sequence": 0,
+        "payload": {
+          "clientId": "player-reconnect-test"
+        }
+      },
+      "description": "Session lifecycle step 2 per operational.network.session-lifecycle: client sends hello with protocolVersion '1.0' (per operational.network.message-envelope-fields) and clientId 'player-reconnect-test'. messageType 'hello' is C->S client announcement per operational.network.message-types. Client-originated sequence=0 kicks off the monotonically increasing sequence counter per operational.network.message-sequence."
+    },
+    {
+      "step": 3,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "requestId": "8f7e6d5c-4b3a-4921-8f7e-6d5c4b3a2910",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "550e8400-e29b-41d4-a716-446655440001",
+          "projection": {},
+          "sequence": 0
+        }
+      },
+      "description": "Session lifecycle step 3 per operational.network.session-lifecycle: server responds welcome with sessionToken '550e8400-e29b-41d4-a716-446655440001' (uuid-v4 format per operational.network.reconnect-token), empty projection {}, and sequence=0 (in payload). messageType 'welcome' is S->C response per operational.network.message-types: sessionToken + projection + sequence."
+    },
+    {
+      "step": 4,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "requestId": "c4d5e6f7-a8b9-4c0d-1e2f-3a4b5c6d7e8f",
+        "sequence": 1,
+        "payload": {
+          "intent": {
+            "action": "move-unit",
+            "parameters": {
+              "unitId": "unit-alpha",
+              "targetPosition": {
+                "x": 5,
+                "y": 10
+              }
+            }
+          }
+        }
+      },
+      "description": "Session lifecycle step 5 per operational.network.session-lifecycle: game proceeds via submit_intent. Client sends submit_intent (C->S) with sequence=1, monotonically increasing from hello (sequence=0). Per operational.network.message-sequence: client-originated messages increment the counter."
+    },
+    {
+      "step": 5,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "requestId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d6",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "unit-moved",
+              "unitId": "unit-alpha",
+              "from": null,
+              "to": {
+                "x": 5,
+                "y": 10
+              }
+            }
+          ],
+          "projection": {
+            "units": {
+              "unit-alpha": {
+                "position": {
+                  "x": 5,
+                  "y": 10
+                },
+                "status": "active"
+              }
+            }
+          }
+        }
+      },
+      "description": "Server responds ack to submit_intent (seq=1). messageType 'ack' is S->C per operational.network.message-types: accepted/rejected + events + projection. Server returns accepted status, resulting unit-moved event, and updated projection showing unit-alpha at (5,10)."
+    },
+    {
+      "step": 6,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "requestId": "d5e6f7a8-b9c0-4d1e-2f3a-4b5c6d7e8f9a",
+        "sequence": 2,
+        "payload": {
+          "intent": {
+            "action": "attack-unit",
+            "parameters": {
+              "attackerId": "unit-alpha",
+              "targetId": "unit-bravo",
+              "targetPosition": {
+                "x": 8,
+                "y": 15
+              }
+            }
+          }
+        }
+      },
+      "description": "Client sends second submit_intent (C->S) with sequence=2, monotonically increasing from previous client message (sequence=1). No sequence gap."
+    },
+    {
+      "step": 7,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "requestId": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "unit-attacked",
+              "attackerId": "unit-alpha",
+              "targetId": "unit-bravo",
+              "result": "hit"
+            }
+          ],
+          "projection": {
+            "units": {
+              "unit-alpha": {
+                "position": {
+                  "x": 5,
+                  "y": 10
+                },
+                "status": "active"
+              },
+              "unit-bravo": {
+                "position": {
+                  "x": 8,
+                  "y": 15
+                },
+                "status": "damaged"
+              }
+            }
+          }
+        }
+      },
+      "description": "Server responds ack to submit_intent (seq=2). Server returns accepted status, resulting unit-attacked event (hit), and updated projection showing unit-bravo damaged."
+    },
+    {
+      "step": 8,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "requestId": "e6f7a8b9-c0d1-4e2f-3a4b-5c6d7e8f9a0b",
+        "sequence": 3,
+        "payload": {
+          "intent": {
+            "action": "hold-position",
+            "parameters": {
+              "unitId": "unit-alpha"
+            }
+          }
+        }
+      },
+      "description": "Client sends third submit_intent (C->S) with sequence=3. Sequence advances monotonically: 0 (hello), 1, 2, 3. This will be the last known sequence before disconnect."
+    },
+    {
+      "step": 9,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "requestId": "c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "unit-held",
+              "unitId": "unit-alpha",
+              "reason": "hold-position"
+            }
+          ],
+          "projection": {
+            "units": {
+              "unit-alpha": {
+                "position": {
+                  "x": 5,
+                  "y": 10
+                },
+                "status": "active",
+                "stance": "holding"
+              },
+              "unit-bravo": {
+                "position": {
+                  "x": 8,
+                  "y": 15
+                },
+                "status": "damaged"
+              }
+            }
+          }
+        }
+      },
+      "description": "Server responds ack to submit_intent (seq=3). Server returns accepted status, resulting unit-held event, and updated projection. This ack is successfully delivered before the abrupt disconnect. All three intents (seq 1, 2, 3) have been acknowledged. lastSequence=3."
+    },
+    {
+      "step": 10,
+      "direction": "client->server",
+      "transportEvent": "websocket-close",
+      "transport": {
+        "protocol": "WebSocket",
+        "closeCode": 1006,
+        "closeReason": "abnormal-closure",
+        "description": "TCP connection lost without close frame (network failure, client-side disconnection). Per operational.network.session-lifecycle: 'disconnect (timeout)' path."
+      },
+      "description": "Abrupt WebSocket disconnection: network failure causes TCP connection to drop. No graceful leave_room sent. Server detects connection loss. Per operational.network.reconnect-window: server retains session state during the 2x30s reconnect window. Session enters 'disconnected' state, reconnect window starts."
+    },
+    {
+      "step": 11,
+      "direction": "client->server",
+      "transportEvent": "websocket-upgrade",
+      "transport": {
+        "protocol": "wss",
+        "scheme": "wss://"
+      },
+      "description": "Client reconnects: new WebSocket upgrade within the first 30s reconnect window. Per operational.network.reconnect-window: client must send reconnect within the active window. Server retains session state. Session has not expired."
+    },
+    {
+      "step": 12,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "reconnect",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "requestId": "f7a8b9c0-d1e2-4f3a-4b5c-6d7e8f9a0b1c",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "550e8400-e29b-41d4-a716-446655440001",
+          "lastSequence": 3
+        }
+      },
+      "description": "Client sends reconnect message (C->S) with sessionToken '550e8400-e29b-41d4-a716-446655440001' (uuid-v4, from welcome message, per operational.network.reconnect-token) and lastSequence=3 (last known sequence number before disconnect). Per operational.network.reconnect-token: server validates sessionToken exists and is not expired. SessionToken matches the active retained session. Per operational.network.reconnect-duplicate-intent-protection: server replays events from lastSequence+1 forward; already-acknowledged intents (sequence <= 3) are NOT re-executed."
+    },
+    {
+      "step": 13,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "requestId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "reconnected": true,
+          "snapshot": {
+            "sequence": 3,
+            "state": {
+              "units": {
+                "unit-alpha": {
+                  "position": {
+                    "x": 5,
+                    "y": 10
+                  },
+                  "status": "active",
+                  "stance": "holding"
+                },
+                "unit-bravo": {
+                  "position": {
+                    "x": 8,
+                    "y": 15
+                  },
+                  "status": "damaged"
+                }
+              }
+            }
+          },
+          "missedEvents": [],
+          "events": [],
+          "projection": {
+            "units": {
+              "unit-alpha": {
+                "position": {
+                  "x": 5,
+                  "y": 10
+                },
+                "status": "active",
+                "stance": "holding"
+              },
+              "unit-bravo": {
+                "position": {
+                  "x": 8,
+                  "y": 15
+                },
+                "status": "damaged"
+              }
+            }
+          }
+        }
+      },
+      "description": "Server accepts reconnect. Per operational.network.reconnect-duplicate-intent-protection: server sends full snapshot at lastSequence=3 + missed events. No missed events (all acks for sequences 1, 2, 3 were successfully delivered before disconnect). Snapshot reflects canonical state at sequence 3. Already-acknowledged intents (sequences 1, 2, 3) are NOT re-executed. No diagnostic emitted (legal reconnect). Session state retained and resumed. Client may now continue sending submit_intents starting from sequence 4."
+    }
+  ],
+  "expectedResponses": [
+    {
+      "direction": "server->client",
+      "messageType": "welcome",
+      "correlatesTo": "b3c4d5e6-f7a8-4b9c-0d1e-2f3a4b5c6d7e",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to hello (step 2): welcome message with sessionToken '550e8400-e29b-41d4-a716-446655440001' (uuid-v4), empty projection, and payload sequence=0. Establishes the session."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "c4d5e6f7-a8b9-4c0d-1e2f-3a4b5c6d7e8f",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to submit_intent (step 4, seq=1): ack with accepted status, unit-moved event, and updated projection."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "d5e6f7a8-b9c0-4d1e-2f3a-4b5c6d7e8f9a",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to submit_intent (step 6, seq=2): ack with accepted status, unit-attacked event, and updated projection."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "e6f7a8b9-c0d1-4e2f-3a4b-5c6d7e8f9a0b",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to submit_intent (step 8, seq=3): ack with accepted status, unit-held event, and updated projection. Final ack before disconnect."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "f7a8b9c0-d1e2-4f3a-4b5c-6d7e8f9a0b1c",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to reconnect (step 12): ack with accepted status, reconnected=true, full snapshot at sequence=3, zero missed events. Session resumed. Per operational.network.reconnect-duplicate-intent-protection: snapshot at lastSequence + missed events sent. Already-acknowledged intents (sequence <= 3) NOT re-executed."
+    }
+  ],
+  "expected": {
+    "diagnostics": [],
+    "accepted": true,
+    "reconnected": true,
+    "missedEventsReplayed": true,
+    "snapshotReturned": true,
+    "sessionCreated": true,
+    "sessionTerminated": false,
+    "ackReturned": true,
+    "projectionUpdated": true,
+    "connectionRejected": false,
+    "responseMessages": [
+      {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "requestId": "8f7e6d5c-4b3a-4921-8f7e-6d5c4b3a2910",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "550e8400-e29b-41d4-a716-446655440001",
+          "projection": {},
+          "sequence": 0
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "requestId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d6",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "unit-moved",
+              "unitId": "unit-alpha",
+              "from": null,
+              "to": {
+                "x": 5,
+                "y": 10
+              }
+            }
+          ],
+          "projection": {
+            "units": {
+              "unit-alpha": {
+                "position": {
+                  "x": 5,
+                  "y": 10
+                },
+                "status": "active"
+              }
+            }
+          }
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "requestId": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "unit-attacked",
+              "attackerId": "unit-alpha",
+              "targetId": "unit-bravo",
+              "result": "hit"
+            }
+          ],
+          "projection": {
+            "units": {
+              "unit-alpha": {
+                "position": {
+                  "x": 5,
+                  "y": 10
+                },
+                "status": "active"
+              },
+              "unit-bravo": {
+                "position": {
+                  "x": 8,
+                  "y": 15
+                },
+                "status": "damaged"
+              }
+            }
+          }
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "requestId": "c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "unit-held",
+              "unitId": "unit-alpha",
+              "reason": "hold-position"
+            }
+          ],
+          "projection": {
+            "units": {
+              "unit-alpha": {
+                "position": {
+                  "x": 5,
+                  "y": 10
+                },
+                "status": "active",
+                "stance": "holding"
+              },
+              "unit-bravo": {
+                "position": {
+                  "x": 8,
+                  "y": 15
+                },
+                "status": "damaged"
+              }
+            }
+          }
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "requestId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "reconnected": true,
+          "snapshot": {
+            "sequence": 3,
+            "state": {
+              "units": {
+                "unit-alpha": {
+                  "position": {
+                    "x": 5,
+                    "y": 10
+                  },
+                  "status": "active",
+                  "stance": "holding"
+                },
+                "unit-bravo": {
+                  "position": {
+                    "x": 8,
+                    "y": 15
+                  },
+                  "status": "damaged"
+                }
+              }
+            }
+          },
+          "missedEvents": [],
+          "events": [],
+          "projection": {
+            "units": {
+              "unit-alpha": {
+                "position": {
+                  "x": 5,
+                  "y": 10
+                },
+                "status": "active",
+                "stance": "holding"
+              },
+              "unit-bravo": {
+                "position": {
+                  "x": 8,
+                  "y": 15
+                },
+                "status": "damaged"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "protocolErrors": [],
+    "stateMutation": {
+      "previousActiveSessions": 0,
+      "newActiveSessions": 1,
+      "createdSessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+      "sessionToken": "550e8400-e29b-41d4-a716-446655440001",
+      "sessionStateDuringDisconnect": "retained",
+      "reconnectWindowUsed": true,
+      "reconnectAttemptsConsumed": 1,
+      "reconnectWindowRemainingSeconds": 30,
+      "sessionResumed": true,
+      "finalActiveSessions": 1,
+      "duplicateIntentsPrevented": true,
+      "lastSequenceAfterReconnect": 3
+    }
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true,
+    "description": "Reconnect within window is an identity-critical replay event. The exact sequence of hello -> welcome -> 3x submit_intent/ack (seq 1-3) -> abrupt disconnect -> reconnect with valid sessionToken and lastSequence=3 -> server accepts and sends snapshot must be replayable to verify correct reconnect handling, session state retention, duplicate intent protection, and event replay behavior."
+  }
+}

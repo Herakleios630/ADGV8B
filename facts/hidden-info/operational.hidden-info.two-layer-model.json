@@ -1,0 +1,20 @@
+{
+  "factId": "operational.hidden-info.two-layer-model",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Die Engine behandelt Hidden Information in zwei Schichten: (1) Canonical State — die vollstaendige Regel-Wahrheit, genutzt von Validators, Replay, Save/Load und spaeterem authoritativem Sync; (2) Player-Visible State — eine gefilterte bzw. transformierte Sicht, abgeleitet vom Canonical State fuer einen bestimmten Betrachter. Player-Visible State ist eine Projektion aus Canonical State plus Visibility Policy.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "hidden-info",
+      "location": "§canonical-state-vs-player-view",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["hidden-info"],
+  "domainTags": ["hidden-info", "architecture", "state-management"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

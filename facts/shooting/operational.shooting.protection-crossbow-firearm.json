@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.protection-crossbow-firearm",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Against crossbows or firearms: all units except elephants and war wagons have a protection value of 1. Armour and Heavy Armour protection bonuses do not apply against crossbows or firearms.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§protection",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "protection"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

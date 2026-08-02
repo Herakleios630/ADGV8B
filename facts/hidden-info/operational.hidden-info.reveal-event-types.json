@@ -1,0 +1,20 @@
+{
+  "factId": "operational.hidden-info.reveal-event-types",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Jedes Reveal-Event gehoert zu einem von 4 Event-Typen: (1) reveal.ambush-marker — Aufdecken eines echten Ambush-Markers, (2) reveal.fake-ambush-marker — Aufdecken eines Fake-Ambush-Markers, (3) reveal.flank-march-arrival — Ankunft eines Flank-March-Corps, (4) reveal.private-declaration-public-effect — eine private Deklaration wird oeffentlich wirksam.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "hidden-info",
+      "location": "§reveal-event-model",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["hidden-info"],
+  "domainTags": ["hidden-info", "reveal", "events"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.version-compatibility",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Replay-Format-Versionierung: Major.Minor (semantisch). Major-Bump = Breaking Changes (alte Replays nicht abspielbar). Minor-Bump = Erweiterungen (alte Replays abspielbar, neue Features optional). isVersionCompatible(replayVersion): gleiche Major-Version → true (kompatibel), unterschiedliche Major-Version → false (inkompatibel). Aktuelle Version: 1.0.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§10.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "versioning"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

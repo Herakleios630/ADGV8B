@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.ambush-illegal-deployment",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Hat ein Spieler einen Fehler im Ambush gemacht oder können Einheiten nicht deployt werden, werden sie vom Gegner entlang der langen Tischkante im Bereich ihres Corps platziert. In einem Turnier kann der Schiedsrichter entscheiden, dass diese Einheiten geflohen sind: Sie zählen dann nicht als Verluste, werden aber vom Cohesion-Wert der Armee abgezogen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§ambushes",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "ambush"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

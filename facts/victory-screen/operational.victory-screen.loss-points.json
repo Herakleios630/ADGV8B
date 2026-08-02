@@ -1,0 +1,20 @@
+{
+  "factId": "operational.victory-screen.loss-points",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Verlust-Punkte werden wie folgt berechnet: Disordered = 1 pt, Vom Tisch geflohen (Table Exit) = 1 pt, Routed = 2 pts, Commander verloren = 1 pt + CV, Camp verloren (Standard) = 4 pts, Camp verloren (Fortified) = 6 pts, Camp verloren (Sacred) = 6 pts. Die Gesamt-Verlustpunkte einer Armee sind die Summe aller zutreffenden Einzelposten.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "victory-screen",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["victory-screen"],
+  "domainTags": ["victory-screen", "scoring"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

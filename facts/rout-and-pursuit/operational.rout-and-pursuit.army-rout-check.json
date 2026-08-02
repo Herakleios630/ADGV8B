@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.army-rout-check",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "At the end of each player's sequence, a check is made to verify whether one or both armies are routed.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§army-rout.check",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "army-rout"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

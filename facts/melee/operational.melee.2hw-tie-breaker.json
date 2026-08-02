@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.2hw-tie-breaker",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "At a tie in melee against Spearmen or Pikemen, a unit with 2HW (Two-Handed Weapon) receives +1 on the die roll and thereby wins the melee.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§2hw",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "abilities", "2hw"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

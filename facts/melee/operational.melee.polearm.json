@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.polearm",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Polearm grants +1 in the first melee round against Mounted (except Elephants) when the charge is received on the front edge. Errata: When a unit with Polearm wins a melee fighting to its front against mounted troops, it adds +1 to the die roll before determining the combat outcome.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§polearm",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "abilities", "polearm"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,23 @@
+{
+  "factId": "product.ui.flow-new-game",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "runtime",
+  "statement": "Programm-Flow vom Start zum Spiel: [Neues Spiel] → Armee waehlen P1 (aus data/-Armee-Listen) → Armee waehlen P2 → Format waehlen (Standard 200) → Setup-Phase. [Szenario laden] → Liste gespeicherter Szenarien → Direkt ins Spiel mit vorkonfigurierten Einheiten. [Optionen] → Einstellungen aendern (Farben, Regel-Erklaerungen, Sprache) → Zurueck zum Start.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ui-layout",
+      "location": "§Vom Start zum Spiel",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ui-layout"],
+  "domainTags": ["ui", "flow"],
+  "taskType": {
+    "primary": "usecase",
+    "allowed": ["usecase"]
+  }
+}

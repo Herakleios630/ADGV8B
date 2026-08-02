@@ -1,0 +1,20 @@
+{
+  "factId": "operational.scenario-builder.dev-mode",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Der Entwickler-Modus wird durch den URL-Parameter '?dev=1' aktiviert. Zusaetzliche Optionen im Eigenschaften-Panel: Random Seed (Zahl fuer deterministische Zufallszahlen im Test); Erwartetes Ergebnis (Dropdowns fuer Kontakt-Typ, Gewinner, Kohesion-Verlust); Assertion generieren (erzeugt automatisch eine Test-Assertion aus dem erwarteten Ergebnis); Replay-Vorschau (Mini-Vorschau des Spielverlaufs basierend auf gespeicherten Aktionen).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§7",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "dev-mode"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

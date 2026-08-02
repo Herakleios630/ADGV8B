@@ -1,0 +1,117 @@
+﻿{
+  "$schema": "../schemas/domain-contract.schema.json",
+  "contractId": "ui-capability-v1",
+  "domain": "ui",
+  "contractKind": "ui-capability",
+  "relevantFactIds": [
+    "operational.ui.state-machine",
+    "operational.ui.glyph-identity-registry",
+    "operational.ui.unit-category-visual-semantics",
+    "operational.ui.projection-to-view-mapping",
+    "operational.ui.coordinate-conversion-boundary",
+    "operational.ui.pointer-to-intent",
+    "operational.ui.keyboard-shortcuts",
+    "operational.ui.intent-submission-boundary"
+  ],
+  "relevantContractIds": ["projection-privacy-v1"],
+  "relevantAdrIds": ["005"],
+  "requiredFields": ["glyphId", "unitCategory", "state", "transition", "projectionHash"],
+  "scenarioFamilies": [
+    {
+      "familyId": "state-machine-valid-transitions",
+      "description": "UI state machine: idle -> selected -> ghost -> submitted -> accepted -> idle. All valid transitions accepted.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "state-machine-invalid-transition",
+      "description": "UI state machine: invalid transition (e.g. ghost -> accepted without submit) -> rejected.",
+      "variants": ["error"],
+      "expectedDiagnostics": ["UI_INVALID_TRANSITION"]
+    },
+    {
+      "familyId": "feature-gate-enforcement",
+      "description": "Phase with status 'placeholder' rejects all intents. 'inspectable' shows read-only data, no intents accepted. 'available' accepts intents. 'playable' = full phase. Transition into gated phase rejected with UI_FEATURE_GATED.",
+      "variants": ["legal", "error"],
+      "expectedDiagnostics": ["UI_FEATURE_GATED"]
+    },
+    {
+      "familyId": "capability-manifest-valid",
+      "description": "Capability manifest (ADR-005) contains all phases with valid gate statuses. Manifest is versioned, pinned to rulesetReleaseId. Invalid manifest -> rejected.",
+      "variants": ["legal", "error"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "inspectable-read-only",
+      "description": "Phase with 'inspectable' gate: renders projection data, rule-data inspection allowed. No intents accepted. No replay produced. Dev fixtures may open inspection but cannot create valid replay bypassing a phase.",
+      "variants": ["boundary"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "screen-flow-navigation",
+      "description": "Screen flow: START -> SETUP -> BATTLE -> VICTORY. Replay-Viewer accessible from START. Navigation between screens via declared transitions only. Invalid screen transition -> rejected.",
+      "variants": ["legal", "error"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "privacy-screen-s11-s12",
+      "description": "Privacy screen displayed at S11 (Battle Plan) and S12 (Ambush placement). Screen shows 'Player 2, please look away' overlay. Screen cleared on player confirmation.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "projection-to-view-render",
+      "description": "PlayerProjection mapped to 4-layer canvas: background, terrain, units (glyphs + markers), overlay. Status markers behind base. UD_TO_PX renderer-only.",
+      "variants": ["legal", "error"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "glyph-render-error",
+      "description": "Glyph rendering failed (missing glyph path, invalid fill color, corrupted registry) -> diagnostic GLYPH_RENDER_ERROR. Canvas shows fallback placeholder rectangle.",
+      "variants": ["error"],
+      "expectedDiagnostics": ["GLYPH_RENDER_ERROR"]
+    },
+    {
+      "familyId": "zoom-range",
+      "description": "Zoom range: 0.5x to 3.0x. Zoom outside range -> clamped to boundary, diagnostic UI_ZOOM_OUT_OF_RANGE logged. No clipping at any zoom level.",
+      "variants": ["legal", "error"],
+      "expectedDiagnostics": ["UI_ZOOM_OUT_OF_RANGE"]
+    },
+    {
+      "familyId": "pointer-input-to-intent",
+      "description": "Click on unit glyph -> selected. Drag -> movement ghost preview. Click on legal action -> intent {playerId, type, payload}. Right-click -> deselect.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "keyboard-shortcuts",
+      "description": "Keyboard: 1-9 select corps, ESC deselect, R toggle rally, Spacebar submit, Tab cycle units, Arrow keys pan camera.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "intent-submission-boundary",
+      "description": "UI constructs intent but never executes directly. All intents sent via submit_intent. UI shows server ack (accepted/rejected). Ghost preview local-only, not in intent payload.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "glyph-registry-lookup",
+      "description": "Glyph registry lookup by glyphId returns {path, fill, overlay}. Categories: HI red, LI green, Cv blue, El purple, Ch orange. Overlays: diagonal (cavalry), chevron (chariots).",
+      "variants": ["legal", "error"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "glyph-registry-unknown-id",
+      "description": "Unknown glyphId requested -> rejected with UNKNOWN_GLYPH_ID",
+      "variants": ["error"],
+      "expectedDiagnostics": ["UNKNOWN_GLYPH_ID"]
+    },
+    {
+      "familyId": "coordinate-conversion-boundary",
+      "description": "UD-to-pixel conversion renderer-only. UD coordinates in CanonicalState never converted in resolvers, AI, or persistence. Pixel values never appear in canonical state, events, or replay.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    }
+  ]
+}

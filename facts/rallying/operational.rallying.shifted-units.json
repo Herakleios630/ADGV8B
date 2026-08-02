@@ -1,0 +1,23 @@
+{
+  "factId": "operational.rallying.shifted-units",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "When a unit has been physically shifted (displaced from its position) by interpenetration or conformation: Light troops can still rally; non-light troops cannot rally while shifted. This makes non-light troops temporarily ineligible for rallying.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rallying",
+      "location": "§shifted-units-restriction",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["rallying"],
+  "domainTags": ["rallying", "interpenetration"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

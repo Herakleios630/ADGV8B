@@ -1,0 +1,23 @@
+{
+  "factId": "operational.unit-profiles.protection-brackets",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Protection-Werte in eckigen Klammern (z.B. [1], [2], [3]) bedeuten, dass Armour/Heavy Armour bereits im Wert enthalten ist. Beispiel: Foot Knights haben Protection [3] — dieser Wert inkludiert bereits Heavy Armour und wird nicht zusätzlich durch die Armour-Property erhöht. Kn haben Protection [1]–[2] (Medium [1], Heavy [2]). Cv haben Protection 0–[1] (unarmoured 0, armoured [1]).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§2.1, §2.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "categories", "protection"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

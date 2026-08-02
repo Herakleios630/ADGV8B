@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai-training-data.replay-converter-config",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "ReplayToTrainingConfig has 3 parameters: computeEvaluation (boolean) — if true, compute evaluation heuristically instead of taking it from the replay; anonymize (boolean) — if true, remove player names; minTurns (number) — games with fewer than minTurns turns are ignored and excluded from the training dataset.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-training-data",
+      "location": "§2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-training-data"],
+  "domainTags": ["ai-training-data", "converter"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "ui-capability.capability-manifest-valid.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "ui-capability",
+  "description": "Capability manifest (ADR-005) contains all phases with valid gate statuses (placeholder, inspectable, available, playable). Manifest is versioned, pinned to rulesetReleaseId 'adg-v3-operational'. All phases registered with valid gate status values — no unknown, malformed, or out-of-range statuses. Manifest passes CI validation. Per ADR-005 §Required Capability Manifest: every implementation repository declares a versioned capability manifest. CI validates that each available or playable capability names its required release IDs, scenario IDs, resolver IDs, and phase contract. The UI only reads this manifest.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ui.state-machine",
+      "operational.ui.glyph-identity-registry",
+      "operational.ui.projection-to-view-mapping"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "ui-capability-v1"
+    ],
+    "adrIds": [
+      "005"
+    ]
+  },
+  "capability": "capability-manifest-valid",
+  "preconditions": {
+    "manifest": {
+      "version": "1.0.0",
+      "rulesetReleaseId": "adg-v3-operational",
+      "generatedAt": "2026-07-18T00:00:00Z",
+      "capabilities": {
+        "start": "playable",
+        "setup.initiative": "available",
+        "setup.army-builder": "playable",
+        "setup.load": "available",
+        "battle.corps-activation": "placeholder",
+        "battle.movement": "placeholder",
+        "battle.shooting": "inspectable",
+        "battle.melee": "placeholder",
+        "battle.rout-pursuit": "placeholder",
+        "victory": "available"
+      }
+    },
+    "validGateStatuses": [
+      "placeholder",
+      "inspectable",
+      "available",
+      "playable"
+    ]
+  },
+  "expectedRender": {
+    "applicable": true,
+    "description": "UI shell renders all declared phases with their gate status icons. Each screen/phase node shows its current gate status: placeholder (dimmed, disabled, non-interactive), inspectable (read-only icon overlay, no intents accepted), available (active, intents accepted, backed by resolver/reducer), playable (active, full exit condition and all mandatory dependent slices available). Gate status is derived from the versioned capability manifest pinned to rulesetReleaseId, never a UI-only boolean. Per ADR-005: 'The gate is configuration derived from a pinned Ruleset Release and verified implementation capabilities.'"
+  },
+  "expected": {
+    "diagnostics": [],
+    "accepted": true
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

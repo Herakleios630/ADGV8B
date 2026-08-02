@@ -1,0 +1,12 @@
+{
+  "factId": "operational.movement.wheel-definition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "During a wheel, one of the outermost front corners remains stationary while the unit or group pivots forward around it. The wheel is measured by the straight-line distance moved by the front corner that moves furthest (the corner opposite the pivot corner).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [{"sourceId": "movement", "location": "§wheel", "sourceType": "operation-spec", "version": "2.0"}],
+  "authorityOrder": ["movement"], "domainTags": ["movement", "wheel"],
+  "taskType": {"primary": "resolver", "allowed": ["resolver"]}
+}

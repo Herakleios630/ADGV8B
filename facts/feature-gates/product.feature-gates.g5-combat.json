@@ -1,0 +1,23 @@
+{
+  "factId": "product.feature-gates.g5-combat",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "G5 Combat enthaelt Shooting (simultan, modifiers, damage), Melee (factors, dice, results), Rout+Pursuit (guided sequence), Army-Cohesion (Routed=2 Verlustpunkte, Disordered=1 Verlustpunkt). Erfordert 70+ Unit/Scenario-Tests. UseCase: Combat-Phase. Key-Checkpoints: Simultane Schadensanwendung ueber Damage-Buffer, Rout guided sequence, Victory-Check.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "feature-gates",
+      "location": "§2 Gates — G5 Combat",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["feature-gates"],
+  "domainTags": ["feature-gates", "combat"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.routing-exceptions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Routing exceptions by unit type: Artillery, War Wagons, and Scythed Chariots are simply removed from the table with no collateral damage. Light Infantry only cause cohesion loss to other Light Infantry units (no effect on non-LI). Elephants do not use normal rout rules; instead they trigger Elephant Rampage (see §elephant-rampage).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§routed-units.exceptions",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "routed-units"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

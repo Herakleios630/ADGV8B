@@ -1,0 +1,846 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "network-protocol.rate-limit.error",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "network-protocol",
+  "description": "Error scenario: Client establishes a session (hello -> welcome, sequence=0), then sends 11 submit_intent messages within a 1-second window. Per the network-protocol-v1 contract, family 'rate-limit': 'Client exceeds rate limit (max 10 intents/second) → rejected'. The server must accept the first 10 intents (ack with status 'accepted') and reject the 11th intent that exceeds the rate limit with diagnostic RATE_LIMIT_EXCEEDED. The rate limit value '10 intents/second' is defined in the contract as the authorized source. The session remains active; only the exceeding intent is rejected.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.network.session-lifecycle",
+      "operational.network.message-envelope-fields",
+      "operational.network.message-types",
+      "operational.network.message-sequence"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "network-protocol-v1"
+    ],
+    "adrIds": [
+      "013"
+    ]
+  },
+  "serverState": {
+    "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+    "sessionActive": true,
+    "sessionToken": "tok-rate-limit-c0ffee01deadbeef",
+    "lastSequence": 0,
+    "rateLimit": {
+      "maxIntentsPerSecond": 10,
+      "windowDurationMs": 1000,
+      "policy": "sliding-window",
+      "windowStartTimestamp": "2026-07-18T12:00:00.000Z",
+      "intentTimestamps": [],
+      "description": "Server enforces max 10 intents per second per session, per contract network-protocol-v1 family 'rate-limit'. Sliding window: any 1000ms interval may contain at most 10 submit_intent messages. The 11th intent within the same window is rejected with RATE_LIMIT_EXCEEDED."
+    },
+    "description": "Session established via hello/welcome handshake. Server tracks lastSequence=0. Rate limit window begins with the first submit_intent received after session establishment."
+  },
+  "messageSequence": [
+    {
+      "step": 1,
+      "direction": "client->server",
+      "transportEvent": "websocket-upgrade",
+      "transport": {
+        "protocol": "wss",
+        "scheme": "wss://"
+      },
+      "description": "Client initiates WebSocket upgrade over TLS-encrypted connection (wss://). Session lifecycle step 1 per operational.network.session-lifecycle: client connects via WebSocket."
+    },
+    {
+      "step": 2,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "hello",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "11111111-1111-4111-a111-111111111111",
+        "sequence": 0,
+        "payload": {
+          "clientId": "player-rate-limit-test"
+        }
+      },
+      "description": "Step 1: Client sends hello per operational.network.session-lifecycle: 'sends hello with protocolVersion + clientId'. messageType 'hello' per operational.network.message-types: C->S client announcement. Client-originated sequence=0 starts the monotonically increasing sequence counter per operational.network.message-sequence. All required envelope fields present per operational.network.message-envelope-fields: protocolVersion='1.0', messageType='hello', sessionId (uuid-v4), requestId (uuid-v4), sequence=0, payload."
+    },
+    {
+      "step": 3,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "22222222-2222-4222-a222-222222222222",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-rate-limit-c0ffee01deadbeef",
+          "projection": {},
+          "sequence": 0
+        }
+      },
+      "description": "Step 2: Server responds welcome per operational.network.session-lifecycle: 'server responds welcome with sessionToken + current projection + sequence=0'. messageType 'welcome' per operational.network.message-types: S->C, sessionToken + projection + sequence. Server returns sessionToken 'tok-rate-limit-c0ffee01deadbeef', empty projection {}, and payload sequence=0. Session is now active. Rate limit window tracking begins on first submit_intent."
+    },
+    {
+      "step": 4,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "33333333-3333-4333-a333-333333333331",
+        "sequence": 1,
+        "payload": {
+          "intentId": "intent-01",
+          "intentType": "activate_corps",
+          "corpsCommandId": "corps-alpha"
+        }
+      },
+      "description": "Step 3: Intent #1 of 11. Client sends submit_intent with sequence=1. messageType 'submit_intent' per operational.network.message-types: C->S player sends intent. Sequence=1, monotonically increasing from hello (sequence=0) per operational.network.message-sequence. This is the first intent in the rate limit window — server records timestamp T+0ms. Expected: accepted (1 of 10 allowed intents in this 1s window)."
+    },
+    {
+      "step": 5,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "44444444-4444-4444-a444-444444444441",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "correlatesTo": "33333333-3333-4333-a333-333333333331",
+          "sequenceAcknowledged": 1,
+          "events": [
+            {
+              "type": "corps-activated",
+              "corpsCommandId": "corps-alpha"
+            }
+          ],
+          "projection": {
+            "corps": {
+              "corps-alpha": {
+                "status": "activated"
+              }
+            }
+          }
+        }
+      },
+      "description": "Server acknowledges submit_intent #1 with ack per operational.network.message-types: 'ack (S->C, accepted/rejected + events + projection)'. Status=accepted. Intent count in window: 1 of 10. Server correlates via requestId '33333333-3333-4333-a333-333333333331' per operational.network.message-sequence."
+    },
+    {
+      "step": 6,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "33333333-3333-4333-a333-333333333332",
+        "sequence": 2,
+        "payload": {
+          "intentId": "intent-02",
+          "intentType": "activate_corps",
+          "corpsCommandId": "corps-bravo"
+        }
+      },
+      "description": "Intent #2 of 11. Sequence=2, monotonically increasing. Timestamp within same 1s window as intent #1. Expected: accepted (2 of 10 allowed)."
+    },
+    {
+      "step": 7,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "44444444-4444-4444-a444-444444444442",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "correlatesTo": "33333333-3333-4333-a333-333333333332",
+          "sequenceAcknowledged": 2,
+          "events": [
+            {
+              "type": "corps-activated",
+              "corpsCommandId": "corps-bravo"
+            }
+          ],
+          "projection": {
+            "corps": {
+              "corps-alpha": { "status": "activated" },
+              "corps-bravo": { "status": "activated" }
+            }
+          }
+        }
+      },
+      "description": "Server accepts intent #2. Intent count in window: 2 of 10."
+    },
+    {
+      "step": 8,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "33333333-3333-4333-a333-333333333333",
+        "sequence": 3,
+        "payload": {
+          "intentId": "intent-03",
+          "intentType": "move_unit",
+          "unitId": "unit-delta"
+        }
+      },
+      "description": "Intent #3 of 11. Sequence=3. Within same 1s window. Expected: accepted (3 of 10)."
+    },
+    {
+      "step": 9,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "44444444-4444-4444-a444-444444444443",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "correlatesTo": "33333333-3333-4333-a333-333333333333",
+          "sequenceAcknowledged": 3,
+          "events": [
+            {
+              "type": "unit-moved",
+              "unitId": "unit-delta"
+            }
+          ],
+          "projection": {
+            "corps": {
+              "corps-alpha": { "status": "activated" },
+              "corps-bravo": { "status": "activated" }
+            }
+          }
+        }
+      },
+      "description": "Server accepts intent #3. Intent count in window: 3 of 10."
+    },
+    {
+      "step": 10,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "33333333-3333-4333-a333-333333333334",
+        "sequence": 4,
+        "payload": {
+          "intentId": "intent-04",
+          "intentType": "move_unit",
+          "unitId": "unit-echo"
+        }
+      },
+      "description": "Intent #4 of 11. Sequence=4. Within same 1s window. Expected: accepted (4 of 10)."
+    },
+    {
+      "step": 11,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "44444444-4444-4444-a444-444444444444",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "correlatesTo": "33333333-3333-4333-a333-333333333334",
+          "sequenceAcknowledged": 4,
+          "events": [{ "type": "unit-moved", "unitId": "unit-echo" }],
+          "projection": {}
+        }
+      },
+      "description": "Server accepts intent #4. Intent count in window: 4 of 10."
+    },
+    {
+      "step": 12,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "33333333-3333-4333-a333-333333333335",
+        "sequence": 5,
+        "payload": {
+          "intentId": "intent-05",
+          "intentType": "activate_corps",
+          "corpsCommandId": "corps-foxtrot"
+        }
+      },
+      "description": "Intent #5 of 11. Sequence=5. Within same 1s window. Expected: accepted (5 of 10)."
+    },
+    {
+      "step": 13,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "44444444-4444-4444-a444-444444444445",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "correlatesTo": "33333333-3333-4333-a333-333333333335",
+          "sequenceAcknowledged": 5,
+          "events": [{ "type": "corps-activated", "corpsCommandId": "corps-foxtrot" }],
+          "projection": {}
+        }
+      },
+      "description": "Server accepts intent #5. Intent count in window: 5 of 10."
+    },
+    {
+      "step": 14,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "33333333-3333-4333-a333-333333333336",
+        "sequence": 6,
+        "payload": {
+          "intentId": "intent-06",
+          "intentType": "move_unit",
+          "unitId": "unit-golf"
+        }
+      },
+      "description": "Intent #6 of 11. Sequence=6. Within same 1s window. Expected: accepted (6 of 10)."
+    },
+    {
+      "step": 15,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "44444444-4444-4444-a444-444444444446",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "correlatesTo": "33333333-3333-4333-a333-333333333336",
+          "sequenceAcknowledged": 6,
+          "events": [{ "type": "unit-moved", "unitId": "unit-golf" }],
+          "projection": {}
+        }
+      },
+      "description": "Server accepts intent #6. Intent count in window: 6 of 10."
+    },
+    {
+      "step": 16,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "33333333-3333-4333-a333-333333333337",
+        "sequence": 7,
+        "payload": {
+          "intentId": "intent-07",
+          "intentType": "activate_corps",
+          "corpsCommandId": "corps-hotel"
+        }
+      },
+      "description": "Intent #7 of 11. Sequence=7. Within same 1s window. Expected: accepted (7 of 10)."
+    },
+    {
+      "step": 17,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "44444444-4444-4444-a444-444444444447",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "correlatesTo": "33333333-3333-4333-a333-333333333337",
+          "sequenceAcknowledged": 7,
+          "events": [{ "type": "corps-activated", "corpsCommandId": "corps-hotel" }],
+          "projection": {}
+        }
+      },
+      "description": "Server accepts intent #7. Intent count in window: 7 of 10."
+    },
+    {
+      "step": 18,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "33333333-3333-4333-a333-333333333338",
+        "sequence": 8,
+        "payload": {
+          "intentId": "intent-08",
+          "intentType": "move_unit",
+          "unitId": "unit-india"
+        }
+      },
+      "description": "Intent #8 of 11. Sequence=8. Within same 1s window. Expected: accepted (8 of 10)."
+    },
+    {
+      "step": 19,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "44444444-4444-4444-a444-444444444448",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "correlatesTo": "33333333-3333-4333-a333-333333333338",
+          "sequenceAcknowledged": 8,
+          "events": [{ "type": "unit-moved", "unitId": "unit-india" }],
+          "projection": {}
+        }
+      },
+      "description": "Server accepts intent #8. Intent count in window: 8 of 10."
+    },
+    {
+      "step": 20,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "33333333-3333-4333-a333-333333333339",
+        "sequence": 9,
+        "payload": {
+          "intentId": "intent-09",
+          "intentType": "activate_corps",
+          "corpsCommandId": "corps-juliet"
+        }
+      },
+      "description": "Intent #9 of 11. Sequence=9. Within same 1s window. Expected: accepted (9 of 10)."
+    },
+    {
+      "step": 21,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "44444444-4444-4444-a444-444444444449",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "correlatesTo": "33333333-3333-4333-a333-333333333339",
+          "sequenceAcknowledged": 9,
+          "events": [{ "type": "corps-activated", "corpsCommandId": "corps-juliet" }],
+          "projection": {}
+        }
+      },
+      "description": "Server accepts intent #9. Intent count in window: 9 of 10."
+    },
+    {
+      "step": 22,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "33333333-3333-4333-a333-33333333333a",
+        "sequence": 10,
+        "payload": {
+          "intentId": "intent-10",
+          "intentType": "move_unit",
+          "unitId": "unit-kilo"
+        }
+      },
+      "description": "Intent #10 of 11. Sequence=10, monotonically increasing. Within the same 1s window. This is the 10th (and last allowed) intent in this window per the contract rate limit of 10 intents/second. Expected: accepted (10 of 10, limit reached)."
+    },
+    {
+      "step": 23,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "44444444-4444-4444-a444-44444444444a",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "correlatesTo": "33333333-3333-4333-a333-33333333333a",
+          "sequenceAcknowledged": 10,
+          "events": [{ "type": "unit-moved", "unitId": "unit-kilo" }],
+          "projection": {}
+        }
+      },
+      "description": "Server accepts intent #10. Intent count in window: 10 of 10 — rate limit is now saturated for this 1-second window. The window currently contains 10 intents; any additional intent within the same 1-second sliding window must be rejected per contract network-protocol-v1 family 'rate-limit': 'Client exceeds rate limit (max 10 intents/second) → rejected'."
+    },
+    {
+      "step": 24,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "55555555-5555-4555-a555-55555555555b",
+        "sequence": 11,
+        "payload": {
+          "intentId": "intent-11",
+          "intentType": "activate_corps",
+          "corpsCommandId": "corps-lima"
+        }
+      },
+      "description": "Intent #11 (ERROR): Client sends the 11th submit_intent with sequence=11 within the same 1-second window that already contains 10 accepted intents. Per contract network-protocol-v1 family 'rate-limit': 'Client exceeds rate limit (max 10 intents/second) → rejected'. The server must detect that the rate limit has been exceeded (11 intents in the same 1-second sliding window, exceeding the max of 10). The server must reject this intent with diagnostic RATE_LIMIT_EXCEEDED. The session remains active; only this exceeding intent is rejected. Note: the sequence=11 is valid and monotonically increasing from sequence=10 — the rejection is purely due to rate limiting, not sequence violation."
+    },
+    {
+      "step": 25,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "requestId": "66666666-6666-4666-a666-66666666666b",
+        "sequence": 0,
+        "payload": {
+          "status": "rejected",
+          "correlatesTo": "55555555-5555-4555-a555-55555555555b",
+          "diagnostic": "RATE_LIMIT_EXCEEDED",
+          "rateLimit": {
+            "maxIntentsPerSecond": 10,
+            "intentsInWindow": 11,
+            "windowStartTimestamp": "2026-07-18T12:00:00.000Z",
+            "message": "Rate limit exceeded: 11 intents received in the current 1-second window. Maximum allowed: 10 intents/second per contract network-protocol-v1 family 'rate-limit'."
+          },
+          "events": [],
+          "projection": {}
+        }
+      },
+      "description": "Server rejects intent #11. Per contract network-protocol-v1 family 'rate-limit': 'Client exceeds rate limit (max 10 intents/second) → rejected' with expected diagnostic RATE_LIMIT_EXCEEDED. The server returns ack with status='rejected', diagnostic='RATE_LIMIT_EXCEEDED', and includes rate limit metadata showing 11 intents in window vs max 10. No events are generated, no state change occurs. The session remains active for subsequent intents once the rate limit window advances. This is an intent-level rejection, not a connection rejection — the client can resume sending intents after the window slides forward."
+    }
+  ],
+  "expectedResponses": [
+    {
+      "direction": "server->client",
+      "messageType": "welcome",
+      "correlatesTo": "11111111-1111-4111-a111-111111111111",
+      "transport": {
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "description": "Server response to hello (step 2): welcome message with sessionToken='tok-rate-limit-c0ffee01deadbeef', empty projection {}, and payload sequence=0. Establishes the session per operational.network.session-lifecycle."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "33333333-3333-4333-a333-333333333331",
+      "result": "accepted",
+      "transport": {
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "description": "Server accepts intent #1 (sequence=1). Intent count 1 of 10 in current rate limit window."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "33333333-3333-4333-a333-333333333332",
+      "result": "accepted",
+      "transport": {
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "description": "Server accepts intent #2 (sequence=2). Intent count 2 of 10."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "33333333-3333-4333-a333-333333333333",
+      "result": "accepted",
+      "transport": {
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "description": "Server accepts intent #3 (sequence=3). Intent count 3 of 10."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "33333333-3333-4333-a333-333333333334",
+      "result": "accepted",
+      "transport": {
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "description": "Server accepts intent #4 (sequence=4). Intent count 4 of 10."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "33333333-3333-4333-a333-333333333335",
+      "result": "accepted",
+      "transport": {
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "description": "Server accepts intent #5 (sequence=5). Intent count 5 of 10."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "33333333-3333-4333-a333-333333333336",
+      "result": "accepted",
+      "transport": {
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "description": "Server accepts intent #6 (sequence=6). Intent count 6 of 10."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "33333333-3333-4333-a333-333333333337",
+      "result": "accepted",
+      "transport": {
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "description": "Server accepts intent #7 (sequence=7). Intent count 7 of 10."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "33333333-3333-4333-a333-333333333338",
+      "result": "accepted",
+      "transport": {
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "description": "Server accepts intent #8 (sequence=8). Intent count 8 of 10."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "33333333-3333-4333-a333-333333333339",
+      "result": "accepted",
+      "transport": {
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "description": "Server accepts intent #9 (sequence=9). Intent count 9 of 10."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "33333333-3333-4333-a333-33333333333a",
+      "result": "accepted",
+      "transport": {
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "description": "Server accepts intent #10 (sequence=10). Intent count 10 of 10 — rate limit saturated in this window."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "55555555-5555-4555-a555-55555555555b",
+      "result": "rejected",
+      "diagnostic": "RATE_LIMIT_EXCEEDED",
+      "transport": {
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "description": "Server rejects intent #11 (sequence=11). The 11th intent in the same 1-second window exceeds the maximum of 10 intents/second per contract network-protocol-v1 family 'rate-limit'. Server returns ack with status='rejected', diagnostic='RATE_LIMIT_EXCEEDED'. No events generated, no state mutation. Session remains active."
+    }
+  ],
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "RATE_LIMIT_EXCEEDED",
+        "severity": "error",
+        "message": "Rate limit exceeded: 11 submit_intent messages received in a 1-second sliding window, exceeding the maximum of 10 intents/second defined in contract network-protocol-v1 family 'rate-limit'. The 11th intent (sequence=11, requestId=55555555-5555-4555-a555-55555555555b) is rejected.",
+        "ruleRef": {
+          "factId": "operational.network.session-lifecycle",
+          "paragraph": "contract network-protocol-v1, family rate-limit: max 10 intents/second"
+        }
+      }
+    ],
+    "responseMessages": [],
+    "protocolErrors": [
+      {
+        "code": "RATE_LIMIT_EXCEEDED",
+        "maxIntentsPerSecond": 10,
+        "intentsReceivedInWindow": 11,
+        "rejectedIntentSequence": 11,
+        "rejectedIntentRequestId": "55555555-5555-4555-a555-55555555555b",
+        "sessionId": "c0ffee01-1337-4a7b-bEEf-deadc0de0001",
+        "message": "Rate limit exceeded: client sent 11 submit_intent messages within a 1-second sliding window. The contract-defined maximum is 10 intents/second (network-protocol-v1, family 'rate-limit'). The 11th intent (sequence=11, requestId=55555555-5555-4555-a555-55555555555b) is rejected. Previous 10 intents in this window were accepted. Session remains active; client may retry after the window slides forward.",
+        "sourceContractId": "network-protocol-v1",
+        "sourceFamilyId": "rate-limit"
+      }
+    ],
+    "connectionRejected": false,
+    "intentRejected": true,
+    "ackReturned": true,
+    "sessionCreated": true,    "canonicalStateDelta": {},
+    "playerVisibleDelta": {},
+    "canonicalStateMutated": false
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  },
+  "negativeCase": {
+    "description": "The client, after establishing a session via hello/welcome, sends 11 submit_intent messages in rapid succession within the same 1-second sliding window. Per contract network-protocol-v1 family 'rate-limit': 'Client exceeds rate limit (max 10 intents/second) → rejected'. The server must track intent timestamps per session in a sliding 1-second window. The first 10 intents in the window are accepted (returning ack with status='accepted', events, and updated projection). The 11th intent in the same window causes the rate limit counter to reach 11, exceeding the maximum of 10. The server must reject the 11th intent with diagnostic RATE_LIMIT_EXCEEDED. The rejection is per-intent (not connection-level): the session remains active, the WebSocket connection stays open, and the client may send additional intents once the sliding window advances past the first intent's timestamp. Key contract-sourced value: 'max 10 intents/second' from network-protocol-v1 rate-limit family. All intents have valid monotonically increasing sequences (1 through 11) and valid required envelope fields — the rejection is purely due to rate limiting, not sequence or envelope violations.",
+    "expectedDiagnosticCode": "RATE_LIMIT_EXCEEDED",
+    "expectedSeverity": "error",
+    "violation": "rate-limit-exceeded",
+    "contractValue": "max 10 intents/second",
+    "contractFamilyId": "rate-limit",
+    "contractId": "network-protocol-v1",
+    "intentsSent": 11,
+    "intentsAllowedPerSecond": 10,
+    "excessIntents": 1,
+    "sessionActiveAfterRejection": true,
+    "rateLimitPolicy": "sliding-window",
+    "windowDurationMs": 1000
+  }
+}

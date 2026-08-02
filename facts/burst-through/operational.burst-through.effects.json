@@ -1,0 +1,20 @@
+{
+  "factId": "operational.burst-through.effects",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Einheiten, die per Burst Through durchquert werden, erleiden drei Konsequenzen: (1) Cohesion-Verlust von 1 Punkt — kann Rout ausloesen, falls die Einheit nur noch 1 Cohesion uebrig hatte; (2) Movement Lock — die Einheit darf sich in dieser Sequenz nicht mehr bewegen; (3) Rally Lock — die Einheit darf sich in dieser Sequenz nicht mehr rallyen. Diese Effekte gelten fuer ALLE Truppentypen — Light Troops sind nicht ausgenommen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "burst-through",
+      "location": "§effects",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["burst-through"],
+  "domainTags": ["burst-through", "cohesion"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer", "resolver"] }
+}

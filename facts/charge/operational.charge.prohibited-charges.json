@@ -1,0 +1,20 @@
+{
+  "factId": "operational.charge.prohibited-charges",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Charging is prohibited in three cases: (1) Charging a unit already in melee or in melee support by contacting it on the same edge it is in combat on — a move to provide support or to charge another edge is still allowed. (2) Units in a column cannot be charged on their front edge or corners if they are aligned behind another unit, or on their rear edge or corners if they have a unit aligned behind them. (3) A charge on the flank or rear is prohibited if the charging unit cannot fully conform on the flank or rear due to the presence of enemy ZOCs.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "charge",
+      "location": "§prohibited-charges",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["charge"],
+  "domainTags": ["charge"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

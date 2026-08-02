@@ -1,0 +1,20 @@
+{
+  "factId": "operational.command-and-cp.order-costs",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Each CP allows one move order to a unit or group. Base CP costs: Spontaneous Charge = 0 CP, Uncontrolled Charge = 0 CP, Charge or move within command range = 1 CP, Rally a unit with enemy <4 UD away = 1 CP, Rally a unit in melee or melee support = 2 CP, Prevent an Uncontrolled Charge = 3 CP. Cumulative surcharges (additive, each applied once per order): Out of command range = +1 CP, Difficult manoeuvre = +1 CP, Commander engaged in combat = +1 CP (except when rallying the attached/included unit — engaged surcharge waived). A commander can only give orders to units in his own army corps.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "command-and-cp",
+      "location": "§order-costs",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["command-and-cp"],
+  "domainTags": ["command-and-cp", "order-costs"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

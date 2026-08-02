@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.situation-modifier",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "If the main unit of a melee is situated on the flank or rear of the enemy, it receives a +1 modifier for the melee, even if the conformation is incomplete. This is applied in Stage 3 of the resolution pipeline.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§situation-modifier",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "resolution", "flank"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

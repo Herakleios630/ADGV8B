@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.save-mechanism",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Spiel speichern: Auslöser durch Spieler A per Klick auf 'Spiel speichern'. Server speichert das gesamte Action-Log plus den letzten Snapshot persistent in SQLite. Spiel kann zu jedem späteren Zeitpunkt wieder geladen werden. Es existiert genau ein Spielstand pro Game-ID; erneutes Speichern überschreibt den vorherigen Stand.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§6.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "persistence"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

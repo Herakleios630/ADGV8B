@@ -1,0 +1,20 @@
+{
+  "factId": "operational.burst-through.position-adjustment",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Waehrend eines Burst Through duerfen Einheiten-Positionen angepasst werden, um Platz zu schaffen. Die Positionsanpassung verwendet dieselbe Engine-Logik wie normale Interpenetration: Einheiten werden bei Bedarf verschoben, um die burstende Einheit unterzubringen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "burst-through",
+      "location": "§adjustment",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["burst-through"],
+  "domainTags": ["burst-through", "interpenetration"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

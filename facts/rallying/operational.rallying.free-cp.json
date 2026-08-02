@@ -1,0 +1,23 @@
+{
+  "factId": "operational.rallying.free-cp",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A commander can use his one free command point per game-turn to pay for rallying the unit he is included in or attached to. This consumes the free CP for that game-turn; no other CP are spent on that rally attempt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rallying",
+      "location": "§cp-costs",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["rallying"],
+  "domainTags": ["rallying", "command-and-cp"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

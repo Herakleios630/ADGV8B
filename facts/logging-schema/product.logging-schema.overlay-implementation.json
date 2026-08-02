@@ -1,0 +1,20 @@
+{
+  "factId": "product.logging-schema.overlay-implementation",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "Overlay-Implementierungsprinzipien: (1) Overlays sind reine UI-Komponenten in src/ui/overlays.js — sie lesen State ueber Selectors und rendern DOM-Elemente. (2) Toggle-Zustand lebt in src/state/ui-state.js als Teil des globalen State (Replay-erhaltend). (3) Jedes Overlay hat eigene Opacity: Default 0.4 fuer ZOC/Range, 0.8 fuer Ghosts. (4) Overlays werden in src/debug/debug-overlay.js als OVERLAY_TYPE-Enum und overlayState-Map verwaltet (NUR im Dev-Build).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§5",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "debug", "ui", "overlay"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

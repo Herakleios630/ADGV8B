@@ -1,0 +1,113 @@
+{
+  "listNumber": 32,
+  "listName": "Phoenicians of Cyprus",
+  "dateRange": "1000 - 330 BC",
+  "region": "Early Europe",
+  "commandValue": 3,
+  "terrain": ["Plain", "Forest"],
+  "strategists": [],
+  "troops": [
+    {
+      "entry": "Chariots with 2 horses",
+      "profiles": [
+        { "type": "Light chariot bow", "quality": "ordinary", "points": 9 }
+      ],
+      "sharedPool": { "min": 2, "max": 6 },
+      "abilities": ["add armour +2", "upgrade to elite (max 4) +2"]
+    },
+    {
+      "entry": "Warriors",
+      "profiles": [
+        { "type": "Medium swordsmen", "quality": "ordinary", "points": 6 },
+        { "type": "Medium spearmen", "quality": "ordinary", "points": 7 }
+      ],
+      "sharedPool": { "min": 6, "max": 16 }
+    },
+    {
+      "entry": "Bowmen / Light infantry bow",
+      "profiles": [
+        { "type": "Bowmen", "quality": "ordinary", "points": 7 },
+        { "type": "Light infantry bow", "quality": "ordinary", "points": 4 }
+      ],
+      "sharedPool": { "min": 2, "max": 6 }
+    },
+    {
+      "entry": "Light infantry javelin",
+      "profiles": [
+        { "type": "Light infantry javelin", "quality": "ordinary", "points": 4 }
+      ],
+      "sharedPool": { "min": 0, "max": 3 }
+    },
+    {
+      "entry": "Light infantry sling",
+      "profiles": [
+        { "type": "Light infantry sling", "quality": "ordinary", "points": 4 }
+      ],
+      "sharedPool": { "min": 0, "max": 3 }
+    },
+    {
+      "entry": "Heavy artillery (after 350 BC)",
+      "profiles": [
+        { "type": "Heavy artillery", "quality": "ordinary", "points": 10 }
+      ],
+      "sharedPool": { "min": 0, "max": 2 },
+      "abilities": ["After 350 BC"]
+    },
+    {
+      "entry": "Heavy chariot impact (after 900 BC)",
+      "profiles": [
+        { "type": "Heavy chariot impact", "quality": "ordinary", "points": 11 }
+      ],
+      "sharedPool": { "min": 0, "max": 6 },
+      "abilities": ["After 900 BC — replace all chariots", "upgrade to elite (max 4) +2"]
+    },
+    {
+      "entry": "Medium cavalry (after 900 BC)",
+      "profiles": [
+        { "type": "Medium cavalry", "quality": "ordinary", "points": 7 }
+      ],
+      "sharedPool": { "min": 0, "max": 3 },
+      "abilities": ["After 900 BC", "downgrade to mediocre -2"]
+    },
+    {
+      "entry": "Sardinian and Spanish mercenaries (800-550 BC)",
+      "profiles": [
+        { "type": "Medium swordsmen", "quality": "ordinary", "points": 6 },
+        { "type": "Medium swordsmen impetuous", "quality": "ordinary", "points": 6 }
+      ],
+      "sharedPool": { "min": 0, "max": 4 },
+      "abilities": ["From 800 to 550 BC"]
+    },
+    {
+      "entry": "Spanish cavalry (800-550 BC)",
+      "profiles": [
+        { "type": "Medium cavalry", "quality": "ordinary", "points": 7 }
+      ],
+      "sharedPool": { "min": 0, "max": 2 },
+      "abilities": ["From 800 to 550 BC"]
+    },
+    {
+      "entry": "Warriors after 680 BC",
+      "profiles": [
+        { "type": "Heavy spearmen", "quality": "mediocre", "points": 6 }
+      ],
+      "sharedPool": { "min": 0, "max": 16 },
+      "abilities": ["After 680 BC — replace some warriors"]
+    },
+    {
+      "entry": "Greek mercenaries from Egypt (353 BC)",
+      "profiles": [
+        { "type": "Heavy spearmen", "quality": "ordinary", "points": 8 }
+      ],
+      "sharedPool": { "min": 2, "max": 4 },
+      "abilities": ["from 353 BC", "upgrade to elite (max 1) +2"]
+    }
+  ],
+  "options": [
+    { "condition": "After 900 BC", "description": "Replace all chariots with 2 horses by Heavy chariot impact" }
+  ],
+  "allies": [
+    { "list": "Asiatic Greek allies (List #60 Classical Greek)", "condition": "after 700 BC" }
+  ],
+  "notes": "Only list with Heavy Artillery. Forest terrain. Dated replacement blocks. Sardinian/Spanish/Egyptian mercenaries."
+}

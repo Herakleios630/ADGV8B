@@ -1,0 +1,20 @@
+{
+  "factId": "operational.testing-strategie.replay-code-requirements",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Damit Replays funktionieren, muss der Code vier Anforderungen erfuellen: (1) Deterministisch sein — gleiche Aktion + gleicher State = gleiches Ergebnis, (2) alle Zufallszahlen ueber einen Seed generieren — kein Math.random(), sondern eine Seeded-RNG-Funktion, (3) jede State-Aenderung erzeugt einen Log-Eintrag, (4) State-Hashes berechnen — hashState(state) erzeugt einen kurzen Hash zur Pruefung der Replay-Integritaet.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "testing-strategie",
+      "location": "§Replay-Anforderungen",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["testing-strategie"],
+  "domainTags": ["testing-strategie", "replay"],
+  "taskType": { "primary": "policy", "allowed": ["policy"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.animation-durations",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Animationsdauern und Interpolationstypen pro Bewegungstyp: Advance (2 UD) = 400 ms, Linear; Wheel = 300 ms, Ease-In-Out; Charge-Kontakt = 800 ms, Ease-Out (schneller Start, sanftes Ende); Evade = 600 ms, Linear; Conformation (shifting) = 400 ms, Ease-In-Out; Rout-Bewegung = 500 ms, Linear; Shooting-Pfeil = 200 ms, Instant (Pfeil über Animation); Melee-Kontakt = 300 ms, Instant (Ergebnis-Overlay).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§8.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "animation"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

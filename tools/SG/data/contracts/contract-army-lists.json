@@ -1,0 +1,115 @@
+{
+  "$schema": "../schemas/domain-contract.schema.json",
+  "contractId": "army-lists-v1",
+  "domain": "army-lists",
+  "contractKind": "rule-resolution",
+  "relevantFactIds": [
+    "format.standard-200.army-budget",
+    "format.standard-200.corps-and-commanders",
+    "format.standard-200.camp-cost-baseline"
+  ],
+  "relevantContractIds": [],
+  "relevantAdrIds": [],
+  "scenarioFamilies": [
+    {
+      "familyId": "valid-standard-list",
+      "description": "Korrekte 200pt-Liste besteht Validation",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "point-limit-exceeded",
+      "description": "Gesamt > 200pt → rejected",
+      "variants": ["error"],
+      "expectedDiagnostics": ["POINT_LIMIT_EXCEEDED"],
+      "testFixtures": [
+        {
+          "fixtureId": "army-point-limit-exceeded-01",
+          "variant": "error",
+          "inputRef": "docs/V3/tests/fixtures/army-lists/point-limit-exceeded/army-point-limit-exceeded-01.json"
+        }
+      ]
+    },
+    {
+      "familyId": "corps-below-minimum",
+      "description": "Weniger als 3 Corps → rejected",
+      "variants": ["error"],
+      "expectedDiagnostics": ["CORPS_COUNT_BELOW_MINIMUM"]
+    },
+    {
+      "familyId": "unit-minimum-violation",
+      "description": "Zu wenige Pflicht-Einheiten → rejected",
+      "variants": ["error"],
+      "expectedDiagnostics": ["UNIT_MINIMUM_VIOLATION"]
+    },
+    {
+      "familyId": "unit-maximum-violation",
+      "description": "Zu viele Einheiten eines Typs → rejected",
+      "variants": ["error"],
+      "expectedDiagnostics": ["UNIT_MAXIMUM_VIOLATION"]
+    },
+    {
+      "familyId": "historical-restriction",
+      "description": "Profil nicht in gewählter Periode erlaubt",
+      "variants": ["error"],
+      "expectedDiagnostics": ["RESTRICTION_VIOLATION"]
+    },
+    {
+      "familyId": "shared-pool-valid",
+      "description": "4 Einheiten aus Shared Pool korrekt",
+      "variants": ["legal", "boundary"],
+      "expectedDiagnostics": [],
+      "testFixtures": [
+        {
+          "fixtureId": "army-shared-pool-valid-01",
+          "variant": "legal",
+          "inputRef": "docs/V3/tests/fixtures/army-lists/shared-pool-valid/army-shared-pool-valid-01.json"
+        }
+      ]
+    },
+    {
+      "familyId": "shared-pool-exceeded",
+      "description": "Mehr Einheiten als Shared-Pool-Kapazität",
+      "variants": ["error"],
+      "expectedDiagnostics": ["POOL_CAPACITY_EXCEEDED"]
+    },
+    {
+      "familyId": "unknown-unit-id",
+      "description": "Unbekannte Unit-ID → rejected",
+      "variants": ["error"],
+      "expectedDiagnostics": ["UNIT_UNKNOWN_ID"]
+    },
+    {
+      "familyId": "duplicate-unit",
+      "description": "Gleiche Einheit zweimal in Corps → rejected",
+      "variants": ["error"],
+      "expectedDiagnostics": ["UNIT_DUPLICATE"]
+    },
+    {
+      "familyId": "empty-corps",
+      "description": "Corps ohne Einheiten → rejected",
+      "variants": ["error"],
+      "expectedDiagnostics": ["CORPS_EMPTY"]
+    },
+    {
+      "familyId": "invalid-commander",
+      "description": "Commander nicht im zugewiesenen Corps",
+      "variants": ["error"],
+      "expectedDiagnostics": ["CORPS_INVALID_COMMANDER"]
+    },
+    {
+      "familyId": "dated-replacement-missing",
+      "description": "Pflicht-Replacement nicht angewendet",
+      "variants": ["error"],
+      "expectedDiagnostics": ["DATED_REPLACEMENT_MISSING"]
+    },
+    {
+      "familyId": "pool-underfilled",
+      "description": "Shared Pool nicht vollständig ausgeschöpft (Warnung)",
+      "variants": ["boundary"],
+      "expectedDiagnostics": []
+    }
+  ],
+  "requiredFields": ["corps", "commanders", "units"],
+  "releaseId": "standard-200-core-r1"
+}

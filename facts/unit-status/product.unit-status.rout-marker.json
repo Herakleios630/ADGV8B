@@ -1,0 +1,20 @@
+{
+  "factId": "product.unit-status.rout-marker",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "The Rout marker is placed behind the unit to indicate Rout status. Per the color coding system defined for disorder markers, a Blue or Black marker represents Rout.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-status",
+      "location": "§routed",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-status"],
+  "domainTags": ["unit-status", "routed", "markers"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

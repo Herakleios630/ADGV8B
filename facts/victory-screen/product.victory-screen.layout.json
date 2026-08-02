@@ -1,0 +1,20 @@
+{
+  "factId": "product.victory-screen.layout",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Der Victory Screen besteht aus: Ergebnis-Banner (z.B. '⚔️ SIEG! ⚔️'), Sieger-Text ('[Gewinner] besiegt [Verlierer]'), Verlust-Tabelle mit Spalten fuer beide Armeen (Zeilen: Routed, Disordered, Commander, Camp, Geflohen, GESAMT in pts, Schwelle), Turn-Anzahl, Spiel-Dauer im Format MM:SS, sowie zwei Buttons: [Save Replay] und [Back to Main Menu].",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "victory-screen",
+      "location": "§2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["victory-screen"],
+  "domainTags": ["victory-screen", "layout"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

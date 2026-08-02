@@ -1,0 +1,20 @@
+{
+  "factId": "operational.victory-screen.rout-threshold",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Rout-Schwelle = Anzahl aktiver Einheiten (Commander zaehlen NICHT als Einheiten). Zusaetzlich +1 zur Schwelle wenn die Armee ein Fortified oder Sacred Camp besitzt. Eine Armee routet sobald ihre Verlust-Punkte diese Schwelle erreichen oder ueberschreiten.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "victory-screen",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["victory-screen"],
+  "domainTags": ["victory-screen", "scoring"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

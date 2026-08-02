@@ -1,0 +1,107 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "army-lists.valid-standard-list.error",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "rule-resolution",
+  "description": "Error scenario: Eine ansonsten gueltige 200-Punkte-Armee-Liste hat einen Commander-Kosten-Fehler — der Competent CiC ist mit Kosten 0 statt 3 Punkten deklariert. Armee hat 3 Corps (centre, right-wing, left-wing) mit je einem Commander (einer als CiC), Standard Camp (kostenlos), Punktesumme nominal 189 ≤ 200, aber die Commander-Kosten sind falsch. Erwartet: ruleEvents=[], diagnostics=[COMMANDER_COST_MISMATCH], keine State-Aenderungen.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.standard-200.points-per-army",
+      "operational.standard-200.commander-requirement",
+      "operational.standard-200.camp-cost-model",
+      "operational.army-builder.validation-rules"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": []
+  },
+  "initialState": {
+    "rulesetReleaseId": "standard-200-core-r1",
+    "armyList": {
+      "budget": 200,
+      "totalPointsSpent": 189,
+      "camp": {
+        "type": "standard",
+        "cost": 0
+      },
+      "corps": [
+        {
+          "corpsId": "centre",
+          "name": "Centre",
+          "commanderId": "cmd-centre-cic",
+          "units": [
+            { "unitId": "centre-hi-sword-01", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-hi-sword-02", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-hi-sword-03", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-hi-sword-04", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-cv-hvy-01", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv" },
+            { "unitId": "centre-cv-hvy-02", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv" },
+            { "unitId": "centre-li-01", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI" },
+            { "unitId": "centre-li-02", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI" }
+          ]
+        },
+        {
+          "corpsId": "right-wing",
+          "name": "Right Wing",
+          "commanderId": "cmd-right-wing",
+          "units": [
+            { "unitId": "right-hi-spear-01", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-hi-spear-02", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-hi-spear-03", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-hi-spear-04", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-lh-01", "unitType": "Light Cavalry", "quality": "Ordinary", "cost": 6, "unitClass": "LH" },
+            { "unitId": "right-lh-02", "unitType": "Light Cavalry", "quality": "Ordinary", "cost": 6, "unitClass": "LH" },
+            { "unitId": "right-lmi-jav-01", "unitType": "Javelinmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" },
+            { "unitId": "right-lmi-jav-02", "unitType": "Javelinmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" },
+            { "unitId": "right-cv-med-01", "unitType": "Medium Cavalry", "quality": "Ordinary", "cost": 7, "unitClass": "Cv" }
+          ]
+        },
+        {
+          "corpsId": "left-wing",
+          "name": "Left Wing",
+          "commanderId": "cmd-left-wing",
+          "units": [
+            { "unitId": "left-mi-spear-01", "unitType": "Medium Spearmen", "quality": "Ordinary", "cost": 7, "unitClass": "MI" },
+            { "unitId": "left-mi-spear-02", "unitType": "Medium Spearmen", "quality": "Ordinary", "cost": 7, "unitClass": "MI" },
+            { "unitId": "left-mi-spear-03", "unitType": "Medium Spearmen", "quality": "Ordinary", "cost": 7, "unitClass": "MI" },
+            { "unitId": "left-lmi-bow-01", "unitType": "Bowmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" },
+            { "unitId": "left-lmi-bow-02", "unitType": "Bowmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" },
+            { "unitId": "left-cv-hvy-01", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv" },
+            { "unitId": "left-cv-hvy-02", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv" },
+            { "unitId": "left-el-01", "unitType": "Elephants", "quality": "Ordinary", "cost": 13, "unitClass": "El" }
+          ]
+        }
+      ],
+      "commanders": [
+        { "commanderId": "cmd-centre-cic", "type": "Competent", "corpsId": "centre", "isCic": true, "cost": 0 },
+        { "commanderId": "cmd-right-wing", "type": "Ordinary", "corpsId": "right-wing", "isCic": false, "cost": 0 },
+        { "commanderId": "cmd-left-wing", "type": "Ordinary", "corpsId": "left-wing", "isCic": false, "cost": 0 }
+      ]
+    }
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": []
+  },
+  "intent": {
+    "kind": "validate-army-list",
+    "playerId": "player-a"
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "COMMANDER_COST_MISMATCH",
+        "severity": "error",
+        "message": "Commander 'cmd-centre-cic' (Competent) has cost 0 but expected cost is 3",
+        "ruleRef": { "factId": "operational.standard-200.commander-requirement" }
+      }
+    ],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

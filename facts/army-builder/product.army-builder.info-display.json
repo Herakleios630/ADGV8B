@@ -1,0 +1,20 @@
+{
+  "factId": "product.army-builder.info-display",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "LEFT PANEL zeigt Fließtext mit historischem Kontext und Besonderheiten der gewählten Armee aus dem notes-Feld des Army-JSON sowie Army-List-spezifische Regeln aus der Datei Ancient_Period.md. Der Info-Text wird bei Army-Auswahl aktualisiert.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "army-builder",
+      "location": "§3.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["army-builder"],
+  "domainTags": ["army-builder", "display"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

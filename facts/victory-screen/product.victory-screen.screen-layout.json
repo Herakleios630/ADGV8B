@@ -1,0 +1,20 @@
+{
+  "factId": "product.victory-screen.screen-layout",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Der Victory Screen besteht aus vier Bereichen von oben nach unten: (1) Ergebnis-Header mit Icon und Text ('⚔️ SIEG! ⚔️'/'⚔️ NIEDERLAGE! ⚔️'), (2) Siegerzeile '[Gewinner-Armee] besiegt [Verlierer-Armee]', (3) Verlust-Tabelle mit zwei Spalten fuer beide Armeen und sieben Zeilen (Routed, Disordered, Commander, Camp, Geflohen, GESAMT, Schwelle), (4) Footer mit Turn-Anzahl und Dauer (Format 'Turns: X    Dauer: MM:SS') sowie zwei Buttons: [Save Replay] und [Back to Main Menu].",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "victory-screen",
+      "location": "§2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["victory-screen"],
+  "domainTags": ["victory-screen", "ui", "layout"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

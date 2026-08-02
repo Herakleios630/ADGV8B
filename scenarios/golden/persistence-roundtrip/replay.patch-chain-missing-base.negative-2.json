@@ -1,0 +1,73 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.patch-chain-missing-base.negative-2",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Negative-2 scenario: Grenzfall knapp UEBER Schwelle — baseSnapshot-Feld fehlt komplett, aber baseHashRef in Patches verweist auf existierende (aber nicht eingebettete) Base. Der inputState hat kein baseSnapshot-Feld, nur patchChain mit baseHashRef auf eine externe Referenz. Erwartet: RNG_DRAW_MISSING, fileExists=false. Testet dangling reference — Base wird benoetigt, ist aber weder embedded noch als separates File vorhanden.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.integrity-check",
+      "operational.replay-schema.snapshot-format"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {},
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "load",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "patch-chain-base-neg2-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-patch-chain-base-neg2-01"
+    },
+    "turn": 5,
+    "phase": "combat",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "patchChain": [
+      {
+        "patchId": "patch-001",
+        "baseHashRef": "sha256:dangling-reference-to-missing-base-snapshot-00000000000000000000000000000000",
+        "sequenceNumber": 1,
+        "operation": "intent",
+        "intent": { "intentId": "intent-001", "playerId": "player-a", "type": "move" },
+        "rngDraws": [{ "drawId": "draw-001", "ordinal": 1, "value": 3 }],
+        "canonicalStateDelta": {}
+      },
+      {
+        "patchId": "patch-002",
+        "baseHashRef": "sha256:dangling-reference-to-missing-base-snapshot-00000000000000000000000000000000",
+        "sequenceNumber": 2,
+        "operation": "intent",
+        "intent": { "intentId": "intent-002", "playerId": "player-b", "type": "move" },
+        "rngDraws": [{ "drawId": "draw-002", "ordinal": 2, "value": 5 }],
+        "canonicalStateDelta": {}
+      }
+    ],
+    "rngState": { "rngSessionId": "rng-session-base-neg2-01", "seed": "f1e2d3c4b5a69788796a5b4c3d2e1f00", "drawSequenceNumber": 10 },
+    "drawLog": [
+      { "drawId": "draw-001", "ordinal": 1, "value": 3 }, { "drawId": "draw-002", "ordinal": 2, "value": 5 },
+      { "drawId": "draw-003", "ordinal": 3, "value": 1 }, { "drawId": "draw-004", "ordinal": 4, "value": 6 },
+      { "drawId": "draw-005", "ordinal": 5, "value": 2 }, { "drawId": "draw-006", "ordinal": 6, "value": 4 },
+      { "drawId": "draw-007", "ordinal": 7, "value": 6 }, { "drawId": "draw-008", "ordinal": 8, "value": 3 },
+      { "drawId": "draw-009", "ordinal": 9, "value": 5 }, { "drawId": "draw-010", "ordinal": 10, "value": 1 }
+    ]
+  },
+  "expectedOutput": { "artifactType": "server-canonical-checkpoint", "fileExists": false, "hashMatches": false, "canonicalStateDelta": {} },
+  "integrityCheck": { "hashAlgorithm": "SHA-256", "hashInput": "snapshot+log", "tamperedInput": true, "expectedDiagnosticCode": "RNG_DRAW_MISSING", "failureReason": "patchChain present but baseSnapshot missing — dangling reference" },
+  "expected": {
+    "diagnostics": [{ "code": "RNG_DRAW_MISSING", "severity": "error", "message": "Base snapshot missing for patch chain — dangling baseHashRef cannot be resolved.", "ruleRef": { "factId": "operational.replay-schema.integrity-check" } }],
+    "canonicalStateDelta": {},
+    "ruleEvents": [],
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": { "requiredForReplayIdentity": true }
+}

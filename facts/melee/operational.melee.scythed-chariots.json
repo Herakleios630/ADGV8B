@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.scythed-chariots",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Scythed Chariots (SCh) have CF=0 against all opponents, but in the first melee round when SCh charges or is charged on the front edge: (1) Enemy CF = 0 except LI, LH, LMI, WWg, and Elephants retain their normal CF. (2) The enemy receives no support in the first round. (3) Only Javelin, Missile Support, Stakes, Elephant Impact, Fortifications, and Obstacles count against SCh; all other special abilities have no effect. (4) If the enemy loses the first round, Furious Charge effects are applied. (5) After the first round, enemies regain their normal CF.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§scythed-chariots",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "units", "scythed-chariots"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

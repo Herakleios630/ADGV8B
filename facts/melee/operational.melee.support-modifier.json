@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.support-modifier",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Stage 2 — Support Modifier: A unit may be supported by up to 3 friendly units (one on each flank, one to rear of the enemy). Simple support adds +1 per supporter; melee support adds CF+1 per supporter. Scythed chariots and war wagons follow special support rules.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§support-modifier",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "combat-resolution", "support"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

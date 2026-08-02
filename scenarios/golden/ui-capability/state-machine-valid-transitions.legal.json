@@ -1,0 +1,141 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "ui-capability.state-machine-valid-transitions.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "ui-capability",
+  "description": "UI state machine complete valid flow: idle -> selected (unit clicked, legal moves/charges shown as overlay) -> ghost (movement planned, ghost preview green=legal) -> submitted (intent sent to server, waiting for ack) -> accepted (result displayed, back to idle). All transitions are server-validated. No diagnostics emitted.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ui.state-machine",
+      "operational.ui.projection-to-view-mapping",
+      "operational.ui.glyph-identity-registry"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["ui-capability-v1"],
+    "adrIds": ["005"]
+  },
+  "initialState": {
+    "phase": "battle.corps-activation",
+    "phaseGateStatus": "available",
+    "uiState": "idle",
+    "selectedUnitId": null,
+    "playerId": "p1",
+    "units": [
+      {
+        "unitId": "unit-hi-legion-01",
+        "glyphId": "heavy-infantry-legionary",
+        "unitCategory": "HI",
+        "position": { "xUd": 100.0, "yUd": 200.0 },
+        "facingDegrees": 0,
+        "projectionHash": "sha256-a1b2c3d4e5f6"
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "phaseGateStatus": "available",
+    "visibleUnits": ["unit-hi-legion-01"],
+    "canvasLayers": ["background", "terrain", "units", "overlay"],
+    "legalMovesVisible": true,
+    "uiState": "idle"
+  },
+  "capability": "state-machine-valid-transitions",
+  "preconditions": {
+    "phaseGateStatus": "available",
+    "uiState": "idle",
+    "selectedUnitId": null,
+    "unit": {
+      "unitId": "unit-hi-legion-01",
+      "glyphId": "heavy-infantry-legionary",
+      "unitCategory": "HI",
+      "position": { "xUd": 100.0, "yUd": 200.0 },
+      "facingDegrees": 0,
+      "projectionHash": "sha256-a1b2c3d4e5f6"
+    },
+    "glyphRegistryLookup": {
+      "glyphId": "heavy-infantry-legionary",
+      "fill": "red",
+      "overlay": "none",
+      "unitCategory": "HI"
+    }
+  },
+  "intent": {
+    "playerId": "p1",
+    "type": "movement-order",
+    "payload": {
+      "unitId": "unit-hi-legion-01",
+      "targetCoordinates": { "xUd": 120.0, "yUd": 200.0 },
+      "formation": "line"
+    }
+  },
+  "expected": {
+    "diagnostics": [],
+    "accepted": true,
+    "intentSubmitted": true,
+    "intentSent": true,
+    "allTransitionsValid": true,
+    "ghostPreview": {
+      "visible": true,
+      "color": "green",
+      "path": [
+        { "xUd": 100.0, "yUd": 200.0 },
+        { "xUd": 120.0, "yUd": 200.0 }
+      ],
+      "style": "solid-line"
+    },
+    "selectedAction": {
+      "type": "movement-order",
+      "unitId": "unit-hi-legion-01",
+      "valid": true
+    },
+    "canonicalStateDelta": {
+      "units": {
+        "unit-hi-legion-01": {
+          "position": { "xUd": 120.0, "yUd": 200.0 }
+        }
+      }
+    },
+    "playerVisibleDelta": {
+      "uiState": "idle",
+      "selectedUnitId": null,
+      "ghostPreview": { "visible": false },
+      "unitPositionUpdated": {
+        "unitId": "unit-hi-legion-01",
+        "position": { "xUd": 120.0, "yUd": 200.0 }
+      }
+    }
+  },
+  "expectedRender": {
+    "glyphRendering": {
+      "glyphId": "heavy-infantry-legionary",
+      "fill": "red",
+      "overlay": "none",
+      "unitCategory": "HI",
+      "position": { "xUd": 100.0, "yUd": 200.0 },
+      "canvasLayer": "units",
+      "facingDegrees": 0
+    },
+    "ghostPreview": {
+      "visible": true,
+      "color": "green",
+      "canvasLayer": "overlay",
+      "style": "solid-line",
+      "path": [
+        { "xUd": 100.0, "yUd": 200.0 },
+        { "xUd": 120.0, "yUd": 200.0 }
+      ]
+    },
+    "statusMarkers": {
+      "behindBase": true,
+      "canvasLayer": "units",
+      "markers": []
+    },
+    "canvasLayerOrder": ["background", "terrain", "units", "overlay"],
+    "udCoordinatesOnly": true
+  },
+  "replayCheck": {
+    "description": "Legal UI state machine: idle->selected->ghost->submitted->accepted->idle. All transitions valid per operational.ui.state-machine fact. Unit clicked in idle enters selected state with legal moves overlay. Movement planned shows green ghost preview. Intent submitted to server, waiting for ack. Server returns accepted, result displayed, UI resets to idle. No diagnostics.",
+    "requiredForReplayIdentity": true
+  }
+}

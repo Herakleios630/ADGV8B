@@ -1,0 +1,20 @@
+{
+  "factId": "operational.units-and-bases.pikemen-basing",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Pikemen-Basing: 3-4 Ranks. Alternativ: 3 HI Halb-Tiefe-Bases ODER 2 Standard-Tiefe-Bases. Bei Messungen wird ein 1x1 UD Marker verwendet.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "units-and-bases",
+      "location": "§base-rules",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["units-and-bases"],
+  "domainTags": ["units-and-bases", "basing"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "validator"] }
+}

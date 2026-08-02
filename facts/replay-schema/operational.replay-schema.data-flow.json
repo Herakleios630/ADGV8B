@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.data-flow",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Replay-Modus Datenfluss-Pipeline: Replay-JSON-Datei → Replay-Validator (prüft Version, Hash, Korruptionserkennung) → Replay-Controller (dispatched Aktionen sequenziell) → Snapshot-Stack (sichert alle N Aktionen den State) → Replay-Player (UI: Zeitstrahl, Controls) → Battlefield (passiver Modus: nur Animationen, keine Interaktion).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§1.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "data-flow"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

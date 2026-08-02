@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai-training-data.result-object",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "The result object contains winner (string, player ID), type (string, e.g. 'army_rout'), turns (integer, number of turns played), and finalCohesion (object mapping player IDs to final cohesion integer values, e.g. {'p1': 12, 'p2': 24}).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-training-data",
+      "location": "§1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-training-data"],
+  "domainTags": ["ai-training-data", "format"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

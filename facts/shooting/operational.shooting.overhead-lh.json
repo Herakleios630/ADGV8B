@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.overhead-lh",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "LH can shoot in support over another LH with the same armament if the supporting LH is aligned front corner to rear corner with the main shooting LH and both face the same direction. Shooting range is measured from the front or rear edge of the main shooting unit.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§overhead",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "overhead", "light-cavalry"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

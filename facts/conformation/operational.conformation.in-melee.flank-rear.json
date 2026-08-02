@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.in-melee.flank-rear",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Units that have an enemy in melee on their flank or rear must turn to conform during their own movement phase unless they are already in melee with another enemy on their front edge.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§in-melee",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "in-melee", "flank-rear"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

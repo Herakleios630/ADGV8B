@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee-decision-matrix.stage-ledger",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Melee-Resolution durchlaeuft 7 Stages in exakter Reihenfolge: 1=Combat Factor (Basis-CF aus Profilen + to-0-Branch), 2=Support (Simple Support +1, Melee Support CF+1), 3=Situation (Flank/Rear +1, Impact/Javelin +1, Uncontrolled −1, Disorder −1), 4=Terrain (Penalties, Height Advantage +1, Riverbank +1), 5=Die (Quality-Modifier, dann Differential-Addition), 6=Final-Result (Special-Ability-Result-Modifier z.B. 2HW), 7=Result Mapping (Differential → Cohesion Loss/Rout). Spätere Cards duerfen Einträge innerhalb eines Stages hinzufuegen, aber NIEMALS die Stage-Reihenfolge ändern.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee-decision-matrix",
+      "location": "§stage-ledger",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["melee-decision-matrix"],
+  "domainTags": ["melee-decision-matrix", "melee"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

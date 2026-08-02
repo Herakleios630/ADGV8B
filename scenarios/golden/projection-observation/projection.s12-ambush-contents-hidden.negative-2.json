@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.s12-ambush-contents-hidden.negative-2",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Negative-2 Grenzfall: player-a (owner) sieht ALLE Ambush-Inhalte (ambushContents) — sowohl reale Marker mit Einheiten als auch Fake-Marker. Der canonicalState enthaelt zwei Marker: ambush-a-1 (real, 2 LI-Einheiten) und ambush-a-2 (fake, keine Einheiten). Dieser Grenzfall testet die obere Schwelle: Der Owner sieht die VOLLSTAENDIGE ambushContents-Struktur mit allen Details (unitId, unitType, unitClass, quality, real/fake-Status). visibleFields enthaelt ambushMarkers UND ambushContents; hiddenFields ist leer. Die Projektion muss saemtliche ambushContents-Felder ausliefern.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.two-layer-model",
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.ambush-marker-visibility-model",
+      "operational.hidden-info.ambush-marker-state-fields",
+      "operational.hidden-info.visibility-modes",
+      "operational.setup.ambush-unit-assignment",
+      "operational.setup.ambush-reveal-conditions"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent"
+      }
+    },
+    "visibility": {
+      "ambushMarkers": {
+        "visibleTo": ["all-players"],
+        "description": "Ambush marker positions are public."
+      },
+      "ambushContents": {
+        "visibleTo": ["owner"],
+        "description": "Ambush contents are fully visible to the owning player — all unit details and real/fake status."
+      }
+    },
+    "ambushMarkers": [
+      {
+        "markerId": "ambush-marker-a-1",
+        "ownerId": "player-a",
+        "corpsId": "corps-left-a",
+        "position": { "x": 25, "y": 35 },
+        "terrain": "wood",
+        "terrainId": "wood-1"
+      },
+      {
+        "markerId": "ambush-marker-a-2",
+        "ownerId": "player-a",
+        "corpsId": "corps-centre-a",
+        "position": { "x": 60, "y": 30 },
+        "terrain": "plantation",
+        "terrainId": "plantation-1"
+      }
+    ],
+    "ambushContents": {
+      "player-a": [
+        {
+          "ambushId": "ambush-a-1",
+          "markerId": "ambush-marker-a-1",
+          "real": true,
+          "units": [
+            {
+              "unitId": "unit-a-li-jav-01",
+              "unitType": "Light Infantry Javelinmen",
+              "unitClass": "LI",
+              "quality": "Ordinary"
+            },
+            {
+              "unitId": "unit-a-li-bow-01",
+              "unitType": "Light Infantry Bowmen",
+              "unitClass": "LI",
+              "quality": "Ordinary"
+            }
+          ]
+        },
+        {
+          "ambushId": "ambush-a-2",
+          "markerId": "ambush-marker-a-2",
+          "real": false,
+          "units": []
+        }
+      ]
+    }
+  },
+  "viewerId": "player-a",
+  "expected": {
+    "visibleFields": [
+      "ambushMarkers",
+      "ambushContents"
+    ],
+    "hiddenFields": [],
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Grenzfall negative-2: Owner (player-a) sieht alle Ambush-Inhalte — beide Marker mit vollstaendigen Unit-Details und real/fake-Status. Die obere Schwelle wird getestet: Der Owner erhaelt vollstaendige ambushContents-Transparenz, hiddenFields ist leer.",
+    "requiredForReplayIdentity": true
+  }
+}

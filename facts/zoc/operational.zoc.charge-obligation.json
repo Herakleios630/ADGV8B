@@ -1,0 +1,20 @@
+{
+  "factId": "operational.zoc.charge-obligation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Any charge move by a unit that is in or enters an enemy ZoC must target the Most Threatening Enemy, except in the interposing enemy case where contact with the MTE is impossible because of another interposing enemy. It is possible to protect a unit's flank or rear with the ZoC of other friendly units.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "zoc",
+      "location": "§zoc-movement",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["zoc"],
+  "domainTags": ["zoc", "charge"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

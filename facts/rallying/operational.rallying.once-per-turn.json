@@ -1,0 +1,23 @@
+{
+  "factId": "operational.rallying.once-per-turn",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Each unit may attempt to rally only once per game-turn, regardless of success or failure. A unit that rallies successfully regains exactly one cohesion point; a unit that fails keeps its current cohesion level unchanged.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rallying",
+      "location": "§procedure",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["rallying"],
+  "domainTags": ["rallying"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

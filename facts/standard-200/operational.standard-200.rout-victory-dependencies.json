@@ -1,0 +1,20 @@
+{
+  "factId": "operational.standard-200.rout-victory-dependencies",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Three Standard-200 data points interact with rout and victory logic and must not be stored as isolated roster-only metadata: (1) current army cohesion value, (2) camp type (standard/sacred/fortified), (3) commander/corps structure. These values must be accessible to the rout and victory resolvers at runtime.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "standard-200",
+      "location": "§engine-invariants",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["standard-200"],
+  "domainTags": ["standard-200", "format", "rout", "victory", "architecture"],
+  "taskType": { "primary": "policy", "allowed": ["policy"] }
+}

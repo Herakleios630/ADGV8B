@@ -1,0 +1,20 @@
+{
+  "factId": "operational.hidden-info.ambush-marker-state-fields",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Jeder Ambush-Marker speichert 8 strukturierte State-Felder: (1) marker shell identity, (2) owning player, (3) public footprint, (4) private contents, (5) fake or real truth (wenn verifiziert), (6) reveal state, (7) source status, (8) genuegend strukturierte Daten fuer spaeteres korrektes Spiel. Die Felder (4)-(6) sind visibility-scoped und duerfen dem Gegner nicht ausgeliefert werden.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "hidden-info",
+      "location": "§p3-tournament-battle-plan-ui",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["hidden-info"],
+  "domainTags": ["hidden-info", "ambush", "persistence"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

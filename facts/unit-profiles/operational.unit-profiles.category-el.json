@@ -1,0 +1,23 @@
+{
+  "factId": "operational.unit-profiles.category-el",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Elephants (EL): Base Width 1.0 UD, Base Depth 1.5 UD, Cohesion 3, Protection 0 (keine natürliche Rüstung, Armour optional). Movement: Open 3 UD, Rough 3 UD, Difficult 1 UD, Road +1 UD.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§2.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "categories", "mounted"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

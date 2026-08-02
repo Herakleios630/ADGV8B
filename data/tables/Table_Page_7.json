@@ -1,0 +1,23 @@
+{
+  "tableId": "Table_Page_7",
+  "source": "p.7",
+  "type": "list",
+  "description": "Base Sizes by Troop Category",
+  "data": [
+    { "category": "Light Infantry", "nbFigs": 2, "baseMinMm": "40 × 20", "baseWidthUd": 1.0, "baseDepthUd": 0.5 },
+    { "category": "Medium Infantry", "nbFigs": "6 or 8", "baseMinMm": "40 × 40", "baseWidthUd": 1.0, "baseDepthUd": 1.0 },
+    { "category": "Heavy Infantry", "nbFigs": 8, "baseMinMm": "40 × 30", "baseWidthUd": 1.0, "baseDepthUd": 0.75 },
+    { "category": "Pikemen", "nbFigs": "12 or 16", "baseMinMm": "40 × 40", "baseWidthUd": 1.0, "baseDepthUd": 1.0 },
+    { "category": "Light Cavalry", "nbFigs": 2, "baseMinMm": "40 × 30", "baseWidthUd": 1.0, "baseDepthUd": 0.75 },
+    { "category": "Cavalry and Knights", "nbFigs": 3, "baseMinMm": "40 × 30", "baseWidthUd": 1.0, "baseDepthUd": 0.75 },
+    { "category": "Cataphracts", "nbFigs": "3 or 4", "baseMinMm": "40 × 30", "baseWidthUd": 1.0, "baseDepthUd": 0.75 },
+    { "category": "Levy", "nbFigs": "5 to 8", "baseMinMm": "40 × 30", "baseWidthUd": 1.0, "baseDepthUd": 0.75 },
+    { "category": "Light and Heavy Chariots", "nbFigs": 1, "baseMinMm": "40 × 40", "baseWidthUd": 1.0, "baseDepthUd": 1.0 },
+    { "category": "Elephants and Artillery", "nbFigs": 1, "baseMinMm": "40 × 40", "baseWidthUd": 1.0, "baseDepthUd": 1.0 },
+    { "category": "War Wagons", "nbFigs": 1, "baseMinMm": "40 × 80", "baseWidthUd": 1.0, "baseDepthUd": 2.0 },
+    { "category": "Camp", "nbFigs": "Variable", "baseMinMm": "40 × 40", "baseWidthUd": 1.0, "baseDepthUd": 1.0 }
+  ],
+  "conversionNote": "40 mm = 1 UD. Base-Width uniformly 1 UD. Base-Depth: 20 mm = 0.5 UD, 30 mm = 0.75 UD, 40 mm = 1.0 UD, 80 mm = 2.0 UD.",
+  "note": "War Wagons have special depth of 2.0 UD with 40×80 mm.",
+  "status": "user-transcribed"
+}

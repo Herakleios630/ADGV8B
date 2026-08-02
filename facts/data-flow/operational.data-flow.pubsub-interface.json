@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.pubsub-interface",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Pub/Sub-System (src/state/subscribe.ts) stellt drei Funktionen bereit: subscribe(selector: (GameState) => T, callback: (selected, previous) => void) → Unsubscribe — Callback feuert NUR bei Änderung des selektierten Werts (flacher Vergleich: prevValue !== nextValue bei Primitiven, shallowEqual bei Objekten). dispatch(action: Action): void — benachrichtigt alle Subscriber deren selektierte Werte sich geändert haben. getState(): GameState — gibt aktuellen State-Snapshot zurück.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§Pub/Sub-System / Interface",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "pubsub"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

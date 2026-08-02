@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.impetuous",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Impetuous units gain the Impact ability during the first round of a melee (except Scythed chariots which already have it). The Impact bonus of Impetuous foot is cancelled when charging non-impetuous medium or heavy swordsmen on the front edge, but remains valid against flank or rear. Impetuous units gain the Furious charge ability in the first round of melee. Impetuous troops are also Unmanoeuvrable.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§impetuous",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "impetuous", "combat"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "policy"] }
+}

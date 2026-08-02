@@ -1,0 +1,13 @@
+{
+  "factId": "operational.melee-decision-matrix.infantry-profile-foot-knights",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Foot Knights (I7): Category HI, Cohesion [3], Protection 4. CF-Formel: +2 vs LMI (Open)/LH; sonst +1 vs all. Abilities: Heavy Armour, 2HW. Footnote ** (cancelt Impact of Impetuous Swordsmen bei Front-Charge-Empfang). Protection [3] enthaelt bereits Heavy Armour.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [{ "sourceId": "melee-decision-matrix", "location": "§infantry-profiles", "sourceType": "operation-spec", "version": "2.0" }],
+  "authorityOrder": ["melee-decision-matrix"],
+  "domainTags": ["melee-decision-matrix", "melee", "infantry-profiles"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

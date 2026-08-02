@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.light-infantry.open-terrain",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Light infantry considers open terrain as a penalizing terrain in combat. Therefore, light infantry attacking an enemy partially in rough or difficult terrain are not required to conform if this would take them into open terrain.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§light-infantry",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "light-infantry", "terrain"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,23 @@
+{
+  "factId": "product.ui.panel-collapse",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Panel-Collapse-Verhalten: Left und Right Panel sind unabhaengig voneinander ein- und ausklappbar. Toggle per Pfeil-Button am inneren Rand des jeweiligen Panels (Left: ◀/▶ am rechten Rand; Right: ▶/◀ am linken Rand). Animation: Slide ueber ca. 200ms. Panel-State (offen/geschlossen) wird im Game-State gespeichert und ist serialisierbar. Wenn beide Panels eingeklappt sind, nutzt das Battlefield die volle Bildschirmbreite. Mini-Status-Indikatoren in der Top Bar bei eingeklappten Panels: kleine CP-Pips (●○○○○), kleines Phasen-Icon (⏺), kleine Einheiten-Info bei Selektion.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ui-layout",
+      "location": "§Collapsible Panels",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ui-layout"],
+  "domainTags": ["ui", "layout"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter"]
+  }
+}

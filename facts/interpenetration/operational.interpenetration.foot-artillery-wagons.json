@@ -1,0 +1,20 @@
+{
+  "factId": "operational.interpenetration.foot-artillery-wagons",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Foot units can pass through friendly artillery in any direction. Foot units can also pass through friendly war wagons, but only by their long edge (across the narrowest part of the war wagon base).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "interpenetration",
+      "location": "§permitted",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["interpenetration"],
+  "domainTags": ["interpenetration", "permitted"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

@@ -1,0 +1,23 @@
+{
+  "factId": "operational.groups.max-frontage",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A group cannot have a frontage of more than 6 units wide. The frontage is measured as the maximum count of units spanning the group's front edge across all ranks.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "groups",
+      "location": "§frontage-and-depth",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["groups"],
+  "domainTags": ["groups", "geometry", "validation"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.ambush-automatic-reveal",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Ein Ambush wird automatisch aufgedeckt, wenn: (a) eine feindliche Einheit sich auf 1 UD dem Marker nähert, (b) der Feind eine klare Sichtlinie zum Marker hat (ein Ambush hinter einem Hügel wird aufgedeckt, wenn die Sicht des Feindes nicht durch Horizontlinie oder Kammlinie blockiert ist), oder (c) eine freundliche Einheit den Marker durchquert (Interpenetration).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§ambushes",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "ambush"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

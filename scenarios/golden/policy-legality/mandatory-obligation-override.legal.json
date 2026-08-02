@@ -1,0 +1,175 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "policy-legality.mandatory-obligation-override.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "policy-legality",
+  "description": "P0 mandatory rule-obligation override: An Impetuous Medium Cavalry unit (cv-imp-1) is within charge range of an enemy Light Infantry unit (en-li-1) and has received no orders. Per p.45, 'If the unit or group receives no orders, all Impetuous units that are within charge range of an enemy must make an uncontrolled charge.' The uncontrolled charge costs 0 CP (p.27) and is a rule-enforced consequence, not an AI decision. P0 identifies this compulsory charge obligation BEFORE the AI policy pipeline (P1-P4) evaluates remaining candidates. The compulsory action is selected by P0 with reason 'mandatory-rule-obligation'. After P0 filtering, the remaining 4 candidate actions proceed to P1-P4 priority evaluation.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ai.legal-obligation-filter",
+      "operational.ai.legal-action-set",
+      "operational.ai.policy-priority-order"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["policy-legality-v1"],
+    "adrIds": ["015"]
+  },
+  "playerProjection": {
+    "gameTurn": 2,
+    "phase": "movement",
+    "activePlayerId": "player-1",
+    "activeCorpsId": "corps-1",
+    "activeCorpsCp": 4,
+    "commanderPosition": { "x": 6, "y": 6 },
+    "commandRange": 4,
+    "friendlyUnits": [
+      {
+        "unitId": "cv-imp-1",
+        "unitType": "MCv",
+        "classification": "medium-cavalry",
+        "capabilities": ["impetuous"],
+        "corpsId": "corps-1",
+        "position": { "x": 10, "y": 5 },
+        "facingDegrees": 0,
+        "moveAllowanceUd": 4,
+        "commandStatus": "in-command-range",
+        "receivedOrders": false,
+        "inEnemyZoc": false,
+        "status": "ready",
+        "currentCohesion": "steady"
+      },
+      {
+        "unitId": "hi-1",
+        "unitType": "HI",
+        "classification": "heavy-infantry",
+        "capabilities": [],
+        "corpsId": "corps-1",
+        "position": { "x": 6, "y": 11 },
+        "facingDegrees": 0,
+        "moveAllowanceUd": 2,
+        "commandStatus": "in-command-range",
+        "receivedOrders": false,
+        "inEnemyZoc": false,
+        "status": "ready",
+        "currentCohesion": "steady"
+      },
+      {
+        "unitId": "hi-2",
+        "unitType": "HI",
+        "classification": "heavy-infantry",
+        "capabilities": [],
+        "corpsId": "corps-1",
+        "position": { "x": 6, "y": 14 },
+        "facingDegrees": 0,
+        "moveAllowanceUd": 2,
+        "commandStatus": "in-command-range",
+        "receivedOrders": false,
+        "inEnemyZoc": false,
+        "status": "ready",
+        "currentCohesion": "steady"
+      }
+    ],
+    "visibleEnemyUnits": [
+      {
+        "unitId": "en-li-1",
+        "unitType": "LI",
+        "classification": "light-infantry",
+        "capabilities": ["evade"],
+        "corpsId": "corps-enemy-1",
+        "position": { "x": 14, "y": 5 },
+        "facingDegrees": 180,
+        "status": "ready"
+      }
+    ],
+    "distances": {
+      "cv-imp-1_to_en-li-1_ud": 4
+    }
+  },
+  "legalActionSet": {
+    "phaseConstraint": "movement",
+    "computedFromProjectionHash": true,
+    "actions": [
+      {
+        "actionId": "uncontrolled-charge-cv-imp-1",
+        "actionType": "uncontrolled-charge",
+        "unitId": "cv-imp-1",
+        "targetUnitId": "en-li-1",
+        "cpCost": 0,
+        "ruleReferenceP45": "If the unit or group receives no orders, all Impetuous units that are within charge range of an enemy must make an uncontrolled charge.",
+        "ruleReferenceP27": "No CP for a spontaneous charge or uncontrolled charge.",
+        "obligation": "mandatory-rule-obligation"
+      },
+      {
+        "actionId": "prevent-uncontrolled-charge-cv-imp-1",
+        "actionType": "hold-position",
+        "unitId": "cv-imp-1",
+        "cpCost": 3,
+        "ruleReferenceP27": "3 CPs to prevent an uncontrolled charge.",
+        "obligation": "optional"
+      },
+      {
+        "actionId": "advance-hi-1",
+        "actionType": "advance",
+        "unitId": "hi-1",
+        "cpCost": 1,
+        "distanceUd": 2,
+        "directionDegrees": 0,
+        "ruleReferenceP27": "1 CP to charge or move a unit within command range.",
+        "obligation": "optional"
+      },
+      {
+        "actionId": "advance-hi-2",
+        "actionType": "advance",
+        "unitId": "hi-2",
+        "cpCost": 1,
+        "distanceUd": 2,
+        "directionDegrees": 0,
+        "ruleReferenceP27": "1 CP to charge or move a unit within command range.",
+        "obligation": "optional"
+      },
+      {
+        "actionId": "advance-group-hi-1-hi-2",
+        "actionType": "group-advance",
+        "unitIds": ["hi-1", "hi-2"],
+        "cpCost": 2,
+        "ruleReferenceP27": "1 CP to charge or move a unit within command range; +1 CP for a difficult manoeuvre.",
+        "obligation": "optional"
+      }
+    ],
+    "totalActionCount": 5,
+    "mandatoryObligationCount": 1,
+    "optionalActionCount": 4
+  },
+  "expectedIntent": {
+    "actionId": "uncontrolled-charge-cv-imp-1",
+    "actionType": "uncontrolled-charge",
+    "unitId": "cv-imp-1",
+    "targetUnitId": "en-li-1",
+    "selectionSource": "p0-mandatory-obligation",
+    "selectionReason": "mandatory-rule-obligation",
+    "policyPriority": null
+  },
+  "expected": {
+    "diagnostics": [],
+    "p0Executed": true,
+    "p0Action": "uncontrolled-charge",
+    "selectedAction": {
+      "actionId": "uncontrolled-charge-cv-imp-1",
+      "actionType": "uncontrolled-charge",
+      "unitId": "cv-imp-1",
+      "targetUnitId": "en-li-1",
+      "cpCost": 0,
+      "selectionSource": "p0-mandatory-obligation",
+      "selectionReason": "mandatory-rule-obligation"
+    },
+    "legalIntentCount": 5,
+    "remainingCandidates": 4,
+    "allPrioritiesEvaluated": [false, false, false, false]
+  },
+  "replayCheck": {
+    "description": "P0 mandatory obligation selection must be deterministic: identical state with impetuous unit in charge range and no orders must always select the uncontrolled charge via P0 before P1-P4.",
+    "requiredForReplayIdentity": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.armour-combat-advantage",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit with heavier armour than its opponent gains +1 to its die roll when it loses a combat, applied before determining the combat outcome. The armour hierarchy is: Without Armour < Armour < Heavy armour. The advantage goes to the unit with the best armour in this hierarchy.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§armour-combat",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "armour", "combat"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "product.ai-army-analyzer.army-comparison",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Armee-Vergleich: Side-by-Side-Darstellung zweier Armeen. Zeigt die simulierten Winrates aus der Matchup-Datenbank nebeneinander an.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-army-analyzer",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-army-analyzer"],
+  "domainTags": ["ai-army-analyzer", "visualization"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

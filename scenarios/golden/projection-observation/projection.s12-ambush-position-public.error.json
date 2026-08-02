@@ -1,0 +1,130 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.s12-ambush-position-public.error",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Error scenario: Die Projektion fuer player-b (opponent) unterdrueckt faelschlicherweise die Ambush-Marker-Positionen (ambushMarkers). Der canonicalState enthaelt zwei Ambush-Marker von player-a mit oeffentlichen Positionen und Terrain. Eine fehlerhafte Projektion wuerde ambushMarkers in hiddenFields fuehren statt in visibleFields — dies verstosst gegen ADR-007 und die Regel, dass Marker-Positionen all-players sichtbar sein muessen (erlaubt Bluffen). Das System MUSS diesen Fehler erkennen und den Diagnostic AMBUSH_MARKER_POSITION_SUPPRESSED generieren.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.two-layer-model",
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.ambush-marker-visibility-model",
+      "operational.hidden-info.ambush-marker-state-fields",
+      "operational.setup.ambush-marker-placement"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner",
+        "armyListId": "army-list-a-200pts"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent",
+        "armyListId": "army-list-b-200pts"
+      }
+    },
+    "visibility": {
+      "ambushMarkerPosition": {
+        "visibleTo": ["owner", "opponent"],
+        "description": "Ambush marker positions are visible to all players. Suppressing them from the opponent's view is a violation — the opponent must see marker locations for bluffing."
+      },
+      "ambushContents": {
+        "visibleTo": ["owner"],
+        "description": "Unrevealed Ambush contents are private to the owning player."
+      }
+    },
+    "ambushMarkers": {
+      "player-a": [
+        {
+          "markerId": "ambush-marker-a-1",
+          "playerId": "player-a",
+          "position": { "x": 30, "y": 40 },
+          "terrain": "wood",
+          "terrainId": "wood-1",
+          "size": "1 UD square"
+        },
+        {
+          "markerId": "ambush-marker-a-2",
+          "playerId": "player-a",
+          "position": { "x": 60, "y": 30 },
+          "terrain": "plantation",
+          "terrainId": "plantation-1",
+          "size": "1 UD square"
+        }
+      ],
+      "player-b": []
+    },
+    "terrain": {
+      "pieces": [
+        { "terrainId": "wood-1", "type": "wood", "position": { "x": 30, "y": 40 }, "size": "medium" },
+        { "terrainId": "plantation-1", "type": "plantation", "position": { "x": 60, "y": 30 }, "size": "small" }
+      ]
+    },
+    "camps": {
+      "player-a": {
+        "campId": "camp-a",
+        "type": "standard",
+        "position": { "x": 45, "y": 8 },
+        "fortified": false
+      },
+      "player-b": {
+        "campId": "camp-b",
+        "type": "standard",
+        "position": { "x": 45, "y": 72 },
+        "fortified": false
+      }
+    },
+    "deployment": {
+      "player-a": {
+        "status": "partial",
+        "deployedCorps": ["corps-centre-a"],
+        "undeployedCorps": [],
+        "undeployedUnits": [
+          { "unitId": "unit-a-li-jav-01", "reason": "ambush", "ambushId": "ambush-a-1" },
+          { "unitId": "unit-a-li-bow-01", "reason": "ambush", "ambushId": "ambush-a-1" }
+        ]
+      },
+      "player-b": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-b", "corps-right-b", "corps-left-b"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      }
+    }
+  },
+  "viewerId": "player-b",
+  "expected": {
+    "visibleFields": [
+      "players",
+      "phase",
+      "step",
+      "rulesetReleaseId",
+      "visibility",
+      "ambushMarkers",
+      "terrain",
+      "camps",
+      "deployment"
+    ],
+    "hiddenFields": [],
+    "diagnostics": [
+      "AMBUSH_MARKER_POSITION_SUPPRESSED"
+    ]
+  },
+  "replayCheck": {
+    "description": "Error-Szenario: Falls die Projektion ambushMarkers vor player-b unterdrueckt, muss der Diagnostic AMBUSH_MARKER_POSITION_SUPPRESSED ausgeloest werden. Ambush-Marker-Positionen sind public information und muessen fuer alle Spieler sichtbar sein.",
+    "requiredForReplayIdentity": false
+  }
+}

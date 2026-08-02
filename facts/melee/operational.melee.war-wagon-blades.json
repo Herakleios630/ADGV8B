@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.war-wagon-blades",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "WWg with Blades: Can always charge or contact the enemy. Does NOT have standard WWg restrictions — can make flank/rear attacks and count in melee support. Can participate in multiple attacks but cannot suffer one. Does not conform if in corner-to-corner or flank-to-flank contact (player may spend 1 CP to conform). CF +2 against Mounted including Elephants, +1 against LI. Cancels Impact, Javelin, and Furious Charge of all enemies INCLUDING Elephants. Cannot shoot and cannot become Battle-Ready.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§war-wagons",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "special-rules"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "validator"] }
+}

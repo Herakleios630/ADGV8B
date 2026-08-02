@@ -1,0 +1,86 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "army-lists.shared-pool-valid.negative-2",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "rule-resolution",
+  "description": "Negative-2 boundary scenario: Shared Pool 'Heavy Cavalry' mit 5 Einheiten — 1 ueber dem Maximum von 4. VALIDATION SCHEITERT knapp. Nur eine zusaetzliche HVY ueber dem Limit. Budget 195 ≤ 200, 3 Corps, 3 Commanders. Erwartet: diagnostics=[POOL_CAPACITY_EXCEEDED].",
+  "recordDependencies": {
+    "factIds": [
+      "operational.army-builder.validation-rules",
+      "operational.army-builder.data-model",
+      "operational.standard-200.points-per-army",
+      "operational.army-composition.corps-composition"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": []
+  },
+  "initialState": {
+    "rulesetReleaseId": "standard-200-core-r1",
+    "armyList": {
+      "armyListId": "example-shared-pool",
+      "budget": 200, "totalPointsSpent": 195,
+      "camp": { "type": "standard", "cost": 0 },
+      "sharedPools": [
+        {
+          "entryName": "Heavy Cavalry",
+          "consumed": 5,
+          "selections": [ { "type": "Heavy Cavalry", "count": 5 } ]
+        }
+      ],
+      "corps": [
+        {
+          "corpsId": "centre", "name": "Centre", "commanderId": "cmd-centre-cic",
+          "units": [
+            { "unitId": "centre-hi-sword-01", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-hi-sword-02", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-cv-hvy-pool-01", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv", "sharedPool": "Heavy Cavalry" },
+            { "unitId": "centre-cv-hvy-pool-02", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv", "sharedPool": "Heavy Cavalry" },
+            { "unitId": "centre-cv-hvy-pool-03", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv", "sharedPool": "Heavy Cavalry" },
+            { "unitId": "centre-li-01", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI" }
+          ]
+        },
+        {
+          "corpsId": "right-wing", "name": "Right Wing", "commanderId": "cmd-right-wing",
+          "units": [
+            { "unitId": "right-hi-spear-01", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-hi-spear-02", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-cv-hvy-pool-01", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv", "sharedPool": "Heavy Cavalry" },
+            { "unitId": "right-cv-med-01", "unitType": "Medium Cavalry", "quality": "Ordinary", "cost": 7, "unitClass": "Cv" }
+          ]
+        },
+        {
+          "corpsId": "left-wing", "name": "Left Wing", "commanderId": "cmd-left-wing",
+          "units": [
+            { "unitId": "left-mi-spear-01", "unitType": "Medium Spearmen", "quality": "Ordinary", "cost": 7, "unitClass": "MI" },
+            { "unitId": "left-mi-spear-02", "unitType": "Medium Spearmen", "quality": "Ordinary", "cost": 7, "unitClass": "MI" },
+            { "unitId": "left-cv-hvy-pool-01", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv", "sharedPool": "Heavy Cavalry" },
+            { "unitId": "left-lmi-jav-01", "unitType": "Javelinmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" }
+          ]
+        }
+      ],
+      "commanders": [
+        { "commanderId": "cmd-centre-cic", "type": "Competent", "corpsId": "centre", "isCic": true, "cost": 3 },
+        { "commanderId": "cmd-right-wing", "type": "Ordinary", "corpsId": "right-wing", "isCic": false, "cost": 0 },
+        { "commanderId": "cmd-left-wing", "type": "Ordinary", "corpsId": "left-wing", "isCic": false, "cost": 0 }
+      ]
+    }
+  },
+  "playerViewPreconditions": { "viewerId": "player-a", "visibleUnitIds": [] },
+  "intent": { "kind": "validate-army-list", "playerId": "player-a" },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "POOL_CAPACITY_EXCEEDED",
+        "severity": "error",
+        "message": "Shared pool 'Heavy Cavalry' exceeded: 5 consumed, maximum is 4",
+        "ruleRef": { "factId": "operational.army-builder.validation-rules" }
+      }
+    ],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": { "requiredForReplayIdentity": true }
+}

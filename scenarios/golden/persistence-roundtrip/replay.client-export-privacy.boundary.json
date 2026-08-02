@@ -1,0 +1,599 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.client-export-privacy.boundary",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Boundary scenario: Client-Export enthaelt keine privaten Daten (ADR-014 Client Export = Player-View-Snapshot, nur sichtbare Information). Der inputState ist der vollstaendige Canonical State inklusive privater Felder opponentHand (gegnerischer Battle Plan, Ambush-Zuordnungen) und hiddenUnits (unrevealed Ambush-Einheiten von player-b). Der Export (operation: export) aus Sicht von player-a liefert NUR oeffentliche Felder: opponentHand und hiddenUnits sind im Export NICHT enthalten. diagnostics=[]. integrityCheck prueft die Privatsphaere-Grenze gemaess ADR-007/ADR-014.",
+  "recordDependencies": {
+    "factIds": ["operational.replay-schema.data-flow", "operational.replay-schema.snapshot-format"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "export-privacy-test-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-export-privacy-01"
+    },
+    "turn": 2,
+    "phase": "setup",
+    "step": "ambushes-placed-deployment-ongoing",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Spieler A (Angreifer)",
+        "role": "attacker",
+        "armyId": "army-a",
+        "armyRouted": false
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Spieler B (Verteidiger)",
+        "role": "defender",
+        "armyId": "army-b",
+        "armyRouted": false
+      }
+    },
+    "units": {
+      "unit-a1": {
+        "unitId": "unit-a1",
+        "ownerId": "player-a",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-a",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 16, "facing": "N" },
+        "routed": false
+      },
+      "unit-a2": {
+        "unitId": "unit-a2",
+        "ownerId": "player-a",
+        "unitType": "Light Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "LH",
+        "corpsId": "corps-a",
+        "cohesion": 2,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 16, "facing": "N" },
+        "routed": false
+      },
+      "unit-b1": {
+        "unitId": "unit-b1",
+        "ownerId": "player-b",
+        "unitType": "Heavy Spearmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-b",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 64, "facing": "S" },
+        "routed": false
+      },
+      "unit-b2": {
+        "unitId": "unit-b2",
+        "ownerId": "player-b",
+        "unitType": "Medium Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "Cv",
+        "corpsId": "corps-b",
+        "cohesion": 2,
+        "protection": 0,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 64, "facing": "S" },
+        "routed": false
+      },
+      "unit-b3": {
+        "unitId": "unit-b3",
+        "ownerId": "player-b",
+        "unitType": "Light Infantry Javelinmen",
+        "quality": "Ordinary",
+        "unitClass": "LI",
+        "corpsId": "corps-b",
+        "cohesion": 2,
+        "protection": 0,
+        "abilities": ["skirmish"],
+        "formation": "open",
+        "position": null,
+        "hidden": true,
+        "hiddenReason": "ambush",
+        "ambushId": "ambush-b-1",
+        "routed": false
+      }
+    },
+    "corps": {
+      "corps-a": {
+        "corpsId": "corps-a",
+        "ownerId": "player-a",
+        "name": "Centre A",
+        "commanderId": "cmd-a",
+        "activatedThisTurn": false,
+        "deployed": true,
+        "offTable": false
+      },
+      "corps-b": {
+        "corpsId": "corps-b",
+        "ownerId": "player-b",
+        "name": "Centre B",
+        "commanderId": "cmd-b",
+        "activatedThisTurn": false,
+        "deployed": true,
+        "offTable": false
+      }
+    },
+    "commanders": {
+      "cmd-a": {
+        "commanderId": "cmd-a",
+        "ownerId": "player-a",
+        "corpsId": "corps-a",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 18, "facing": "N" }
+      },
+      "cmd-b": {
+        "commanderId": "cmd-b",
+        "ownerId": "player-b",
+        "corpsId": "corps-b",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 62, "facing": "S" }
+      }
+    },
+    "battlePlan": {
+      "player-a": {
+        "corps": [
+          {
+            "corpsId": "corps-a",
+            "name": "Centre A",
+            "position": "centre",
+            "flankMarch": false
+          }
+        ],
+        "ambushes": [],
+        "flankMarchCorps": []
+      },
+      "player-b": {
+        "corps": [
+          {
+            "corpsId": "corps-b",
+            "name": "Centre B",
+            "position": "centre",
+            "flankMarch": false
+          }
+        ],
+        "ambushes": [
+          {
+            "ambushId": "ambush-b-1",
+            "markerId": "ambush-marker-b-1",
+            "corpsId": "corps-b",
+            "terrain": "wood",
+            "distanceFromEdge": 4,
+            "units": [
+              {
+                "unitId": "unit-b3",
+                "unitType": "Light Infantry Javelinmen",
+                "unitClass": "LI",
+                "quality": "Ordinary"
+              }
+            ],
+            "fake": false
+          }
+        ],
+        "flankMarchCorps": []
+      }
+    },
+    "ambushMarkers": {
+      "ambush-marker-b-1": {
+        "markerId": "ambush-marker-b-1",
+        "ownerId": "player-b",
+        "terrain": "wood",
+        "position": { "x": 55, "y": 50 },
+        "revealed": false,
+        "corpsId": "corps-b"
+      }
+    },
+    "rngState": {
+      "rngSessionId": "rng-session-export-privacy-01",
+      "seed": "f9e8d7c6b5a49876543210fedcba9876",
+      "drawSequenceNumber": 0
+    },
+    "drawLog": []
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a"
+  },
+  "operation": "export",
+  "viewerId": "player-a",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "export-privacy-test-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-export-privacy-01"
+    },
+    "turn": 2,
+    "phase": "setup",
+    "step": "ambushes-placed-deployment-ongoing",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Spieler A (Angreifer)",
+        "role": "attacker",
+        "armyId": "army-a",
+        "armyRouted": false
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Spieler B (Verteidiger)",
+        "role": "defender",
+        "armyId": "army-b",
+        "armyRouted": false
+      }
+    },
+    "units": {
+      "unit-a1": {
+        "unitId": "unit-a1",
+        "ownerId": "player-a",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-a",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 16, "facing": "N" },
+        "routed": false
+      },
+      "unit-a2": {
+        "unitId": "unit-a2",
+        "ownerId": "player-a",
+        "unitType": "Light Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "LH",
+        "corpsId": "corps-a",
+        "cohesion": 2,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 16, "facing": "N" },
+        "routed": false
+      },
+      "unit-b1": {
+        "unitId": "unit-b1",
+        "ownerId": "player-b",
+        "unitType": "Heavy Spearmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-b",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 64, "facing": "S" },
+        "routed": false
+      },
+      "unit-b2": {
+        "unitId": "unit-b2",
+        "ownerId": "player-b",
+        "unitType": "Medium Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "Cv",
+        "corpsId": "corps-b",
+        "cohesion": 2,
+        "protection": 0,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 64, "facing": "S" },
+        "routed": false
+      },
+      "unit-b3": {
+        "unitId": "unit-b3",
+        "ownerId": "player-b",
+        "unitType": "Light Infantry Javelinmen",
+        "quality": "Ordinary",
+        "unitClass": "LI",
+        "corpsId": "corps-b",
+        "cohesion": 2,
+        "protection": 0,
+        "abilities": ["skirmish"],
+        "formation": "open",
+        "position": null,
+        "hidden": true,
+        "hiddenReason": "ambush",
+        "ambushId": "ambush-b-1",
+        "routed": false
+      }
+    },
+    "corps": {
+      "corps-a": {
+        "corpsId": "corps-a",
+        "ownerId": "player-a",
+        "name": "Centre A",
+        "commanderId": "cmd-a",
+        "activatedThisTurn": false,
+        "deployed": true,
+        "offTable": false
+      },
+      "corps-b": {
+        "corpsId": "corps-b",
+        "ownerId": "player-b",
+        "name": "Centre B",
+        "commanderId": "cmd-b",
+        "activatedThisTurn": false,
+        "deployed": true,
+        "offTable": false
+      }
+    },
+    "commanders": {
+      "cmd-a": {
+        "commanderId": "cmd-a",
+        "ownerId": "player-a",
+        "corpsId": "corps-a",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 18, "facing": "N" }
+      },
+      "cmd-b": {
+        "commanderId": "cmd-b",
+        "ownerId": "player-b",
+        "corpsId": "corps-b",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 62, "facing": "S" }
+      }
+    },
+    "ambushMarkers": {
+      "ambush-marker-b-1": {
+        "markerId": "ambush-marker-b-1",
+        "ownerId": "player-b",
+        "terrain": "wood",
+        "position": { "x": 55, "y": 50 },
+        "revealed": false,
+        "corpsId": "corps-b"
+      }
+    },
+    "opponentHand": {
+      "player-b": {
+        "battlePlan": {
+          "corps": [
+            {
+              "corpsId": "corps-b",
+              "name": "Centre B",
+              "position": "centre",
+              "flankMarch": false
+            }
+          ],
+          "ambushes": [
+            {
+              "ambushId": "ambush-b-1",
+              "markerId": "ambush-marker-b-1",
+              "corpsId": "corps-b",
+              "terrain": "wood",
+              "distanceFromEdge": 4,
+              "units": [
+                {
+                  "unitId": "unit-b3",
+                  "unitType": "Light Infantry Javelinmen",
+                  "unitClass": "LI",
+                  "quality": "Ordinary"
+                }
+              ],
+              "fake": false
+            }
+          ],
+          "flankMarchCorps": []
+        }
+      }
+    },
+    "hiddenUnits": {
+      "unit-b3": {
+        "unitId": "unit-b3",
+        "ownerId": "player-b",
+        "unitType": "Light Infantry Javelinmen",
+        "quality": "Ordinary",
+        "unitClass": "LI",
+        "corpsId": "corps-b",
+        "cohesion": 2,
+        "protection": 0,
+        "abilities": ["skirmish"],
+        "formation": "open",
+        "position": null,
+        "hidden": true,
+        "hiddenReason": "ambush",
+        "ambushId": "ambush-b-1",
+        "routed": false
+      }
+    },
+    "rngState": {
+      "rngSessionId": "rng-session-export-privacy-01",
+      "seed": "f9e8d7c6b5a49876543210fedcba9876",
+      "drawSequenceNumber": 0
+    },
+    "drawLog": []
+  },
+  "expectedOutput": {
+    "artifactType": "client-export",
+    "fileExists": true,
+    "gameMeta": {
+      "gameId": "export-privacy-test-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-export-privacy-01"
+    },
+    "turn": 2,
+    "phase": "setup",
+    "step": "ambushes-placed-deployment-ongoing",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Spieler A (Angreifer)",
+        "role": "attacker",
+        "armyId": "army-a",
+        "armyRouted": false
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Spieler B (Verteidiger)",
+        "role": "defender",
+        "armyId": "army-b",
+        "armyRouted": false
+      }
+    },
+    "units": {
+      "unit-a1": {
+        "unitId": "unit-a1",
+        "ownerId": "player-a",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-a",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 16, "facing": "N" },
+        "routed": false
+      },
+      "unit-a2": {
+        "unitId": "unit-a2",
+        "ownerId": "player-a",
+        "unitType": "Light Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "LH",
+        "corpsId": "corps-a",
+        "cohesion": 2,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 16, "facing": "N" },
+        "routed": false
+      },
+      "unit-b1": {
+        "unitId": "unit-b1",
+        "ownerId": "player-b",
+        "unitType": "Heavy Spearmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-b",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 64, "facing": "S" },
+        "routed": false
+      },
+      "unit-b2": {
+        "unitId": "unit-b2",
+        "ownerId": "player-b",
+        "unitType": "Medium Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "Cv",
+        "corpsId": "corps-b",
+        "cohesion": 2,
+        "protection": 0,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 64, "facing": "S" },
+        "routed": false
+      }
+    },
+    "corps": {
+      "corps-a": {
+        "corpsId": "corps-a",
+        "ownerId": "player-a",
+        "name": "Centre A",
+        "commanderId": "cmd-a",
+        "activatedThisTurn": false,
+        "deployed": true,
+        "offTable": false
+      },
+      "corps-b": {
+        "corpsId": "corps-b",
+        "ownerId": "player-b",
+        "name": "Centre B",
+        "commanderId": "cmd-b",
+        "activatedThisTurn": false,
+        "deployed": true,
+        "offTable": false
+      }
+    },
+    "commanders": {
+      "cmd-a": {
+        "commanderId": "cmd-a",
+        "ownerId": "player-a",
+        "corpsId": "corps-a",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 18, "facing": "N" }
+      },
+      "cmd-b": {
+        "commanderId": "cmd-b",
+        "ownerId": "player-b",
+        "corpsId": "corps-b",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 62, "facing": "S" }
+      }
+    },
+    "ambushMarkers": {
+      "ambush-marker-b-1": {
+        "markerId": "ambush-marker-b-1",
+        "ownerId": "player-b",
+        "terrain": "wood",
+        "position": { "x": 55, "y": 50 },
+        "revealed": false
+      }
+    },
+    "rngState": {
+      "rngSessionId": "rng-session-export-privacy-01",
+      "seed": "f9e8d7c6b5a49876543210fedcba9876",
+      "drawSequenceNumber": 0
+    },
+    "drawLog": []
+  },
+  "integrityCheck": {
+    "privacyScope": "client-export-viewer-boundary",
+    "description": "Prueft, dass der Client-Export fuer player-a KEINE privaten Felder opponentHand und hiddenUnits enthaelt. Nur oeffentliche Felder duerfen im Export erscheinen (ADR-007: Player View darf keine privaten Daten des Gegners enthalten. ADR-014: Client Export ist Player-View-Snapshot, nur sichtbare Information).",
+    "absentFields": ["opponentHand", "hiddenUnits"],
+    "presentFields": ["gameMeta", "turn", "phase", "players", "units", "corps", "commanders", "ambushMarkers", "rngState", "drawLog"],
+    "viewerId": "player-a",
+    "tamperedInput": false
+  },
+  "expected": {
+    "diagnostics": [],
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

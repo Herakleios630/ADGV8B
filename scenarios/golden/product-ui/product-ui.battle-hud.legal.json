@@ -1,0 +1,428 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product-ui.battle-hud.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "Battle HUD: phase indicator (Corps-Activation/Shooting/Melee/Rout/End-of-Sequence), active player, CP pool (available/total, per-corps), active corps name, [End Phase] button, turn counter, [In-Game Menu] (Save/Quit). Rendered on layer-overlay (z:3), always visible regardless of zoom/pan. CP values update from projection on every server ack. This scenario verifies: 1) all HUD elements render correctly with proper labels and styling, 2) HUD is on layer-overlay z:3 and unaffected by zoom/pan, 3) [End Phase] button generates END_PHASE intent that transitions Corps-Activation to Shooting, 4) CP values refresh from server projection on ack, 5) [In-Game Menu] button exposes Save/Quit options.",
+  "recordDependencies": {
+    "factIds": [
+      "product.screens.battle-hud",
+      "product.visual.canvas-architecture",
+      "product.visual.board-style"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "battle-hud-test-01",
+      "rulesetReleaseId": "adg-v3-product",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-40x30"
+    },
+    "screen": {
+      "currentScreen": "BATTLE",
+      "previousScreen": "SETUP"
+    },
+    "turn": {
+      "currentTurn": 3,
+      "maxTurns": null
+    },
+    "phase": {
+      "currentPhase": "Corps-Activation",
+      "phaseIndex": 1,
+      "phaseOrder": ["Corps-Activation", "Shooting", "Melee", "Rout", "End-of-Sequence"],
+      "phasingPlayerId": "p1",
+      "sequenceOwnerId": "p1"
+    },
+    "activePlayerId": "p1",
+    "players": {
+      "p1": {
+        "playerId": "p1",
+        "name": "Alexander",
+        "role": "attacker",
+        "armyId": "army-p1",
+        "armyName": "Macedonian Army"
+      },
+      "p2": {
+        "playerId": "p2",
+        "name": "Darius",
+        "role": "defender",
+        "armyId": "army-p2",
+        "armyName": "Persian Army"
+      }
+    },
+    "corps": {
+      "corps-p1": {
+        "corpsId": "corps-p1",
+        "corpsName": "I Corps",
+        "ownerId": "p1",
+        "commander": {
+          "commanderId": "cmd-alexander",
+          "name": "Alexander",
+          "commandValue": 3,
+          "quality": "Brilliant",
+          "strategist": true,
+          "commandRangeUd": 8,
+          "status": "active",
+          "attachedToUnitId": null
+        },
+        "cpRoll": 6,
+        "cpTotal": 6,
+        "cpAvailable": 4,
+        "cpSpent": 2,
+        "activationStatus": "activated",
+        "activatedThisTurn": true
+      },
+      "corps-p2": {
+        "corpsId": "corps-p2",
+        "corpsName": "II Corps",
+        "ownerId": "p1",
+        "commander": {
+          "commanderId": "cmd-parmenion",
+          "name": "Parmenion",
+          "commandValue": 2,
+          "quality": "Competent",
+          "strategist": false,
+          "commandRangeUd": 8,
+          "status": "active",
+          "attachedToUnitId": null
+        },
+        "cpRoll": 4,
+        "cpTotal": 6,
+        "cpAvailable": 4,
+        "cpSpent": 2,
+        "activationStatus": "pending",
+        "activatedThisTurn": false
+      },
+      "corps-p2-opponent": {
+        "corpsId": "corps-p2-opponent",
+        "corpsName": "Royal Corps",
+        "ownerId": "p2",
+        "commander": {
+          "commanderId": "cmd-darius",
+          "name": "Darius",
+          "commandValue": 2,
+          "quality": "Competent",
+          "strategist": false,
+          "commandRangeUd": 8,
+          "status": "active",
+          "attachedToUnitId": null
+        },
+        "cpRoll": 0,
+        "cpTotal": 0,
+        "cpAvailable": 0,
+        "cpSpent": 0,
+        "activationStatus": "not-yet",
+        "activatedThisTurn": false
+      }
+    },
+    "commandPointPool": {
+      "armyTotal": 12,
+      "armyAvailable": 8,
+      "armySpent": 4,
+      "perCorps": {
+        "corps-p1": { "total": 6, "available": 4, "spent": 2 },
+        "corps-p2": { "total": 6, "available": 4, "spent": 2 }
+      }
+    },
+    "activeCorps": {
+      "corpsId": "corps-p1",
+      "corpsName": "I Corps",
+      "commanderName": "Alexander",
+      "displayLabel": "I Corps (Alexander)"
+    },
+    "canvasConfig": {
+      "canvasId": "main-canvas",
+      "geometryPolicy": "standard-table-40x30",
+      "canvasWidthUd": 40,
+      "canvasHeightUd": 30,
+      "coordinateSystem": {
+        "xAxisDirection": "right",
+        "yAxisDirection": "down",
+        "perAdr": "006"
+      },
+      "layers": [
+        { "layerId": "layer-bg", "zIndex": 0, "label": "Background", "content": "static parchment + grid", "dirty": false },
+        { "layerId": "layer-terrain", "zIndex": 1, "label": "Terrain", "content": "topographic features", "dirty": false },
+        { "layerId": "layer-units", "zIndex": 2, "label": "Units", "content": "NATO glyphs + status markers", "dirty": false },
+        { "layerId": "layer-overlay", "zIndex": 3, "label": "Overlay", "content": "selections, ghost preview, legal moves, range circles, HUD", "dirty": false }
+      ],
+      "currentZoom": {
+        "level": 1.0,
+        "range": { "min": 0.5, "max": 3.0 },
+        "transform": "renderer-only",
+        "noStateImpact": true
+      },
+      "currentPan": {
+        "offsetUd": { "x": 0.0, "y": 0.0 },
+        "boundsEnforced": true
+      },
+      "udToPxConversion": {
+        "location": "renderer-only",
+        "inCanonicalState": false,
+        "inResolvers": false
+      }
+    },
+    "hud": {
+      "visible": true,
+      "layer": "layer-overlay",
+      "zIndex": 3,
+      "unaffectedByZoomPan": true,
+      "alwaysVisible": true,
+      "phaseIndicator": {
+        "currentPhase": "Corps-Activation",
+        "phaseLabel": "Corps-Activation",
+        "phaseOrder": ["Corps-Activation", "Shooting", "Melee", "Rout", "End-of-Sequence"],
+        "phaseIndex": 1,
+        "phaseCount": 5
+      },
+      "activePlayerIndicator": {
+        "playerId": "p1",
+        "playerName": "Alexander",
+        "color": "attacker",
+        "label": "Active: Alexander (p1)"
+      },
+      "cpPoolDisplay": {
+        "available": 8,
+        "total": 12,
+        "perCorps": [
+          { "corpsId": "corps-p1", "corpsName": "I Corps", "available": 4, "total": 6 },
+          { "corpsId": "corps-p2", "corpsName": "II Corps", "available": 4, "total": 6 }
+        ],
+        "updateSource": "projection",
+        "updateTrigger": "server-ack"
+      },
+      "activeCorpsDisplay": {
+        "corpsId": "corps-p1",
+        "label": "I Corps (Alexander)",
+        "commanderName": "Alexander",
+        "corpsName": "I Corps"
+      },
+      "endPhaseButton": {
+        "id": "btn-end-phase",
+        "label": "End Phase",
+        "enabled": true,
+        "visible": true,
+        "tooltip": "End current phase and advance to next"
+      },
+      "turnCounter": {
+        "currentTurn": 3,
+        "label": "Turn 3"
+      },
+      "inGameMenuButton": {
+        "id": "btn-in-game-menu",
+        "label": "In-Game Menu",
+        "enabled": true,
+        "visible": true,
+        "menuItems": [
+          { "id": "menu-save", "label": "Save Game", "action": "SAVE_GAME" },
+          { "id": "menu-quit", "label": "Quit to Main Menu", "action": "QUIT_TO_MAIN_MENU" }
+        ]
+      }
+    },
+    "units": {
+      "unit-hi-01": {
+        "unitId": "unit-hi-01",
+        "ownerId": "p1",
+        "unitType": "Heavy Swordsmen",
+        "unitClass": "HI",
+        "corpsId": "corps-p1",
+        "position": { "xUd": 15, "yUd": 18 },
+        "facingDegrees": 0,
+        "moveState": "moved"
+      },
+      "unit-cv-01": {
+        "unitId": "unit-cv-01",
+        "ownerId": "p1",
+        "unitType": "Companion Cavalry",
+        "unitClass": "Cv",
+        "corpsId": "corps-p1",
+        "position": { "xUd": 18, "yUd": 20 },
+        "facingDegrees": 0,
+        "moveState": "not-moved"
+      }
+    }
+  },
+  "intent": {
+    "playerId": "p1",
+    "source": "BATTLE_HUD",
+    "intentKind": "END_PHASE",
+    "trigger": "btn-end-phase",
+    "payload": {
+      "hudElementId": "btn-end-phase",
+      "currentPhase": "Corps-Activation",
+      "targetPhase": "Shooting",
+      "turnNumber": 3,
+      "phasingPlayerId": "p1"
+    }
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "hud-end-phase-corps-activation-to-shooting",
+        "type": "PHASE_TRANSITION",
+        "playerId": "p1",
+        "fromPhase": "Corps-Activation",
+        "toPhase": "Shooting",
+        "turnNumber": 3,
+        "trigger": "btn-end-phase",
+        "sequenceOwnerId": "p1",
+        "phasingPlayerId": "p1"
+      },
+      {
+        "eventId": "hud-projection-update-cp-after-ack",
+        "type": "PROJECTION_UPDATED",
+        "source": "server-ack",
+        "projectionFields": ["commandPointPool", "phase"],
+        "cpAvailableBefore": 8,
+        "cpAvailableAfter": 8,
+        "phaseBefore": "Corps-Activation",
+        "phaseAfter": "Shooting"
+      }
+    ],
+    "diagnostics": [],
+    "canonicalStateDelta": {
+      "phase": {
+        "previousPhase": "Corps-Activation",
+        "currentPhase": "Shooting",
+        "phaseIndex": 2
+      },
+      "commandPointPool": {
+        "previousArmyAvailable": 8,
+        "armyAvailable": 8,
+        "source": "projection-refresh-on-server-ack"
+      },
+      "hud": {
+        "phaseIndicator": {
+          "previousPhase": "Corps-Activation",
+          "currentPhase": "Shooting",
+          "phaseIndex": 2
+        },
+        "endPhaseButton": {
+          "id": "btn-end-phase",
+          "label": "End Phase",
+          "enabled": true,
+          "nextPhase": "Melee"
+        }
+      }
+    },
+    "accepted": true,
+    "intentSubmitted": true,
+    "intentGenerated": true,
+    "intentSent": true,
+    "ackReturned": true,
+    "projectionUpdated": true,
+    "canonicalStateMutated": true,
+    "udPreserved": true,
+    "pxOnlyInRenderer": true,
+    "allTransitionsValid": true,
+    "layersRendered": ["layer-bg", "layer-terrain", "layer-units", "layer-overlay"]
+  },
+  "expectedRender": {
+    "canvasId": "main-canvas",
+    "currentScreen": "BATTLE",
+    "coordinateSystem": {
+      "xAxisDirection": "right",
+      "yAxisDirection": "down",
+      "perAdr": "006"
+    },
+    "layerOrder": ["layer-bg", "layer-terrain", "layer-units", "layer-overlay"],
+    "hud": {
+      "layer": "layer-overlay",
+      "zIndex": 3,
+      "visible": true,
+      "alwaysVisible": true,
+      "unaffectedByZoomPan": true,
+      "styling": {
+        "panelBackground": "#1a1a2e",
+        "panelText": "#e0d5c0",
+        "font": "local sans-serif",
+        "perFact": "product.visual.board-style"
+      },
+      "phaseIndicator": {
+        "label": "Corps-Activation",
+        "phaseIndex": 1,
+        "phaseCount": 5,
+        "highlighted": true,
+        "style": {
+          "textColor": "#e0d5c0",
+          "activeColor": "#f0c040",
+          "inactiveColor": "#7a7a8a"
+        }
+      },
+      "activePlayerIndicator": {
+        "playerId": "p1",
+        "playerName": "Alexander",
+        "label": "Active: Alexander (p1)",
+        "color": "attacker"
+      },
+      "cpPoolDisplay": {
+        "label": "CP",
+        "available": 8,
+        "total": 12,
+        "displayFormat": "CP: 8 / 12",
+        "perCorps": [
+          { "label": "I Corps (Alexander)", "displayFormat": "4 / 6" },
+          { "label": "II Corps (Parmenion)", "displayFormat": "4 / 6" }
+        ],
+        "updateSource": "projection",
+        "updateOn": "server-ack"
+      },
+      "activeCorpsDisplay": {
+        "label": "I Corps (Alexander)",
+        "visible": true
+      },
+      "endPhaseButton": {
+        "label": "End Phase",
+        "visible": true,
+        "enabled": true,
+        "action": "END_PHASE",
+        "style": {
+          "backgroundColor": "#1a1a2e",
+          "textColor": "#e0d5c0",
+          "borderColor": "#c4b599"
+        }
+      },
+      "turnCounter": {
+        "label": "Turn 3",
+        "turnNumber": 3,
+        "visible": true
+      },
+      "inGameMenuButton": {
+        "label": "In-Game Menu",
+        "visible": true,
+        "enabled": true,
+        "menuItems": [
+          { "label": "Save Game", "action": "SAVE_GAME", "icon": "save" },
+          { "label": "Quit to Main Menu", "action": "QUIT_TO_MAIN_MENU", "icon": "quit" }
+        ]
+      }
+    },
+    "postTransition": {
+      "phaseIndicator": {
+        "label": "Shooting",
+        "phaseIndex": 2,
+        "highlighted": true
+      },
+      "endPhaseButton": {
+        "label": "End Phase",
+        "enabled": true,
+        "nextPhase": "Melee"
+      },
+      "cpPoolDisplay": {
+        "available": 8,
+        "total": 12,
+        "refreshedFromProjection": true,
+        "acknowledged": true
+      }
+    }
+  },
+  "replayCheck": {
+    "description": "Battle HUD END_PHASE transition is identity-critical for replay. The END_PHASE intent from btn-end-phase during Corps-Activation (Turn 3, p1 sequence) must produce a deterministic PHASE_TRANSITION event moving from Corps-Activation to Shooting. CP pool display updates from server projection on ack. The HUD render on layer-overlay (z:3) with dark panels (#1a1a2e) and parchment text (#e0d5c0) per product.visual.board-style must be reproducible from the canonical state. HUD is always visible and unaffected by zoom/pan transforms — these are renderer-only properties that do not affect replay identity beyond the fact that the HUD layer is always rendered. Per fact product.screens.battle-hud: 'CP values update from projection on every server ack.' The projection-updated event must be included in the event log for deterministic replay.",
+    "requiredForReplayIdentity": true
+  }
+}

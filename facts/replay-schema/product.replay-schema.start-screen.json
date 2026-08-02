@@ -1,0 +1,20 @@
+{
+  "factId": "product.replay-schema.start-screen",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Startbildschirm enthält unter den bestehenden Buttons [🎮 Neues Spiel], [📂 Szenario laden], [⚙️ Optionen] einen neuen Button [📺 Replay laden] der einen File-Selector öffnet. Darunter eine Liste 'Letzte Replays' mit den 5 zuletzt geladenen Replays aus localStorage, jeweils mit Spielernamen und Datum, einzeln anklickbar zum direkten Nachladen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§9.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "ui", "start-screen"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

@@ -1,0 +1,23 @@
+{
+  "factId": "operational.rallying.ineligible-units",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Units that cannot be rallied under any circumstances: Elephants, Expendable units, and Routed units. Routed units have lost all cohesion points; Elephants and Expendables are excluded by their nature.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rallying",
+      "location": "§ineligible",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["rallying"],
+  "domainTags": ["rallying", "unit-status"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.scenario-builder.battlefield-rotation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Die Rotation einer Einheit wird ueber einen Drehregler im Eigenschaften-Panel (Wertebereich 0°–359°) oder per Shortcut (R-Taste gedrueckt halten + Mausrad) gesteuert. Der Drehregler zeigt eine Vorschau der Rotation.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "battlefield", "rotation"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

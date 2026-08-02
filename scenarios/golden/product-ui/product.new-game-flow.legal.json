@@ -1,0 +1,388 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product.new-game-flow.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "Validates the New Game UseCase flow orchestration: Mode-Select -> Army Selection -> Setup (S1-S15) -> Battle. Each flow step validates prerequisites before unlocking the next step. The UseCase (src/usecases/new-game-flow.ts) returns current step state and next available actions. This scenario exercises the UseCase through Mode-Select (Player vs Player), Army Selection (Republican Rome premade), and Setup entry at S1 — each with explicit prerequisite validation.",
+  "recordDependencies": {
+    "factIds": [
+      "product.flow.new-game",
+      "product.screens.navigation",
+      "product.data.premade-armies",
+      "product.screens.mode-select",
+      "product.screens.setup-deployment"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1", "army-lists-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "appPhase": "NEW_GAME_FLOW_STARTED",
+    "usecaseEntry": {
+      "entryPoint": "START",
+      "trigger": "btn-new-game",
+      "description": "User clicked [New Game] on START screen. NewGameUseCase.enter() called. Flow begins at first step: Mode-Select.",
+      "factRef": "product.flow.new-game",
+      "factStatement": "New Game flow: Mode-Select → Army Selection (premade or custom via Army Builder) → Setup (S1-S15 per AGENTS.md) → Battle (turn-loop with HUD). Each step validates prerequisites before next step unlocks."
+    },
+    "flowState": {
+      "usecaseId": "new-game-flow",
+      "implementation": "src/usecases/new-game-flow.ts",
+      "taskType": "usecase",
+      "currentStep": "MODE_SELECT",
+      "completedSteps": [],
+      "remainingSteps": ["ARMY_SELECTION", "SETUP", "BATTLE"],
+      "flowSteps": [
+        {
+          "stepId": "MODE_SELECT",
+          "screen": "MODE-SELECT",
+          "order": 1,
+          "status": "active",
+          "prerequisites": ["NEW_GAME_TRIGGERED"],
+          "prerequisitesMet": true,
+          "nextAvailableActions": ["SELECT_MODE"],
+          "description": "User selects game mode: Player vs Player (local hotseat), Player vs AI (greyed/inspectable), Online Create Room, or Online Join Room."
+        },
+        {
+          "stepId": "ARMY_SELECTION",
+          "screen": "ARMY_SELECTION",
+          "order": 2,
+          "status": "locked",
+          "prerequisites": ["MODE_SELECTED", "MODE_VALIDATED"],
+          "prerequisitesMet": false,
+          "unlockCondition": "Mode selected and validated",
+          "description": "User selects army: Republican Rome (premade 1), Carthage (premade 2), or Custom (Army Builder). Selected army validated against army-lists contract."
+        },
+        {
+          "stepId": "SETUP_S1",
+          "screen": "SETUP",
+          "subState": "S1",
+          "order": 3,
+          "status": "locked",
+          "prerequisites": ["ARMY_SELECTED", "ARMY_VALIDATED"],
+          "prerequisitesMet": false,
+          "unlockCondition": "Both players' armies selected and validated",
+          "totalSubStates": 15,
+          "subStates": ["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10","S11","S12","S13","S14","S15"],
+          "description": "Setup S1: initial sub-state. S1-S15 progression with [Done] button per sub-state. S15: [Start Battle] transitions to BATTLE."
+        },
+        {
+          "stepId": "BATTLE",
+          "screen": "BATTLE",
+          "order": 4,
+          "status": "locked",
+          "prerequisites": ["SETUP_S1_THROUGH_S15_COMPLETED", "START_BATTLE_TRIGGERED"],
+          "prerequisitesMet": false,
+          "unlockCondition": "All 15 setup sub-states completed and [Start Battle] confirmed",
+          "description": "Battle turn-loop with HUD: Corps Activation → Shooting → Melee → Rout → End-of-Sequence. Victory condition transitions to Victory screen."
+        }
+      ],
+      "validationResults": {
+        "newGameTriggered": { "valid": true, "diagnostic": "none" }
+      }
+    },
+    "modeSelectState": {
+      "screen": "MODE-SELECT",
+      "availableModes": [
+        { "id": "mode-pvp", "label": "Player vs Player", "mode": "local-hotseat", "enabled": true, "hotseatPrivacySwitch": true },
+        { "id": "mode-pvai", "label": "Player vs AI", "mode": "local-solo", "enabled": false, "featureGate": "inspectable", "tooltip": "Coming soon" },
+        { "id": "mode-online-create", "label": "Online: Create Room", "mode": "online-host", "enabled": true },
+        { "id": "mode-online-join", "label": "Online: Join Room", "mode": "online-client", "enabled": true, "roomCodeInput": true }
+      ],
+      "backOption": { "id": "mode-back", "label": "Back to Main Menu", "enabled": true, "targetScreen": "START" },
+      "factRef": "product.screens.mode-select",
+      "factStatement": "Mode-Select screen: shown after New Game from START. Options: [Player vs Player] (local, hotseat with privacy switch), [Player vs AI] (local, inspectable feature-gate — greyed out with tooltip until AI engine ready), [Online: Create Room] (host), [Online: Join Room] (client with roomCode input), [Back to Main Menu]. After mode selection: proceed to Army Selection (premade or custom)."
+    },
+    "armySelectionState": {
+      "screen": "ARMY_SELECTION",
+      "premadeArmies": [
+        {
+          "id": "premade-republican-rome",
+          "name": "Republican Rome",
+          "source": "src/data/premade-armies/republican-rome.json",
+          "dateRange": "Late Republican",
+          "composition": "HI-heavy, 3 corps, Competent CiC, Standard Camp",
+          "pointTotal": 200,
+          "unitCount": "~20 units",
+          "validated": false,
+          "description": "Premade 1 from product.data.premade-armies fact"
+        },
+        {
+          "id": "premade-carthage",
+          "name": "Carthage",
+          "source": "src/data/premade-armies/carthage.json",
+          "dateRange": "Punic Wars era",
+          "composition": "Mixed: Elephants, Cavalry, Light Infantry, 3 corps, Competent CiC, Standard Camp",
+          "pointTotal": 200,
+          "unitCount": "~20 units",
+          "validated": false,
+          "description": "Premade 2 from product.data.premade-armies fact"
+        }
+      ],
+      "customOption": {
+        "id": "custom-army-builder",
+        "label": "Custom (Army Builder)",
+        "enabled": true,
+        "opensStandalone": true,
+        "returnsTo": "ARMY_SELECTION",
+        "description": "Opens full Army Builder in standalone mode. Returns to Army Selection after save."
+      },
+      "factRef": "product.data.premade-armies",
+      "factStatement": "Premade armies: 2 starter army JSONs for quick New Game start. Premade 1: Republican Rome (HI-heavy, 3 corps, Competent CiC, Standard Camp, ~200 points). Premade 2: Carthage (mixed: Elephants, Cavalry, Light Infantry, 3 corps, Competent CiC, Standard Camp, ~200 points). Both stored in src/data/premade-armies/. At New Game: selectable alongside 'Custom (Army Builder)'. Validation: both armies pass army-lists contract validation."
+    },
+    "setupState": {
+      "screen": "SETUP",
+      "subState": "S1",
+      "status": "locked",
+      "subStateProgress": {
+        "total": 15,
+        "completed": 0,
+        "current": null,
+        "pending": ["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10","S11","S12","S13","S14","S15"]
+      },
+      "factRef": "product.screens.setup-deployment",
+      "factStatement": "Setup deployment UI: S1-S15 sub-state progression with visual indicators."
+    }
+  },
+  "intent": {
+    "intentKind": "USECASE_FLOW",
+    "usecaseId": "new-game-flow",
+    "description": "Multi-step New Game UseCase flow: Mode-Select (PvP) → Army Selection (Republican Rome premade) → Setup S1 entry. Each step validates prerequisites before the UseCase unlocks the next step and returns current state with available actions.",
+    "sequence": [
+      {
+        "step": 1,
+        "flowStep": "MODE_SELECT",
+        "action": "SELECT_MODE",
+        "payload": {
+          "selectedMode": "mode-pvp",
+          "modeType": "local-hotseat",
+          "playerCount": 2
+        },
+        "prerequisitesToCheck": ["NEW_GAME_TRIGGERED"],
+        "expectedValidation": "Mode selected is valid and enabled. PvP local hotseat is always available.",
+        "factRef": "product.flow.new-game",
+        "description": "User selects 'Player vs Player' (local hotseat) on Mode-Select screen. UseCase validates mode selection, then unlocks Army Selection step."
+      },
+      {
+        "step": 2,
+        "flowStep": "ARMY_SELECTION",
+        "action": "SELECT_ARMY",
+        "payload": {
+          "selectedArmyId": "premade-republican-rome",
+          "armyName": "Republican Rome",
+          "source": "src/data/premade-armies/republican-rome.json",
+          "validatedAgainstContract": "army-lists-v1"
+        },
+        "prerequisitesToCheck": ["MODE_SELECTED", "MODE_VALIDATED"],
+        "expectedValidation": "Premade army (Republican Rome) passes army-lists contract validation. UseCase confirms army selection is valid.",
+        "factRef": "product.data.premade-armies",
+        "description": "User selects 'Republican Rome' premade army (HI-heavy, 3 corps, Competent CiC, Standard Camp, ~200 points). UseCase validates army against army-lists contract. Upon successful validation, unlocks Setup S1."
+      },
+      {
+        "step": 3,
+        "flowStep": "SETUP_S1",
+        "action": "ENTER_SETUP",
+        "payload": {
+          "targetSubState": "S1",
+          "setupPhase": "SETUP",
+          "totalSubStates": 15
+        },
+        "prerequisitesToCheck": ["ARMY_SELECTED", "ARMY_VALIDATED"],
+        "expectedValidation": "Armies selected and validated. Setup S1 is unlocked. UseCase returns S1 as current sub-state with [Done] as next available action.",
+        "factRef": "product.screens.navigation",
+        "description": "UseCase transitions to Setup S1. Sub-state S1 is current. Progress bar shows S1 active, S2-S15 pending. [Done] button available to advance to S2."
+      }
+    ]
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "flow-mode-select-activated",
+        "type": "FLOW_STEP_ACTIVATED",
+        "flowStep": "MODE_SELECT",
+        "screen": "MODE-SELECT",
+        "prerequisites": ["NEW_GAME_TRIGGERED"],
+        "prerequisitesValid": true,
+        "availableActions": ["SELECT_MODE", "GO_BACK"]
+      },
+      {
+        "eventId": "flow-mode-select-validated",
+        "type": "FLOW_STEP_VALIDATED",
+        "flowStep": "MODE_SELECT",
+        "selectedMode": "mode-pvp",
+        "modeType": "local-hotseat",
+        "validationResult": "valid",
+        "diagnostic": "none"
+      },
+      {
+        "eventId": "flow-mode-select-completed",
+        "type": "FLOW_STEP_COMPLETED",
+        "flowStep": "MODE_SELECT",
+        "nextStepUnlocked": "ARMY_SELECTION"
+      },
+      {
+        "eventId": "flow-army-selection-activated",
+        "type": "FLOW_STEP_ACTIVATED",
+        "flowStep": "ARMY_SELECTION",
+        "screen": "ARMY_SELECTION",
+        "prerequisites": ["MODE_SELECTED", "MODE_VALIDATED"],
+        "prerequisitesValid": true,
+        "availableActions": ["SELECT_PREMADE_1", "SELECT_PREMADE_2", "SELECT_CUSTOM_ARMY_BUILDER"]
+      },
+      {
+        "eventId": "flow-army-selection-validated",
+        "type": "FLOW_STEP_VALIDATED",
+        "flowStep": "ARMY_SELECTION",
+        "selectedArmy": "premade-republican-rome",
+        "armyName": "Republican Rome",
+        "validationContract": "army-lists-v1",
+        "validationResult": "valid",
+        "diagnostic": "none"
+      },
+      {
+        "eventId": "flow-army-selection-completed",
+        "type": "FLOW_STEP_COMPLETED",
+        "flowStep": "ARMY_SELECTION",
+        "nextStepUnlocked": "SETUP_S1"
+      },
+      {
+        "eventId": "flow-setup-s1-activated",
+        "type": "FLOW_STEP_ACTIVATED",
+        "flowStep": "SETUP_S1",
+        "screen": "SETUP",
+        "subState": "S1",
+        "totalSubStates": 15,
+        "prerequisites": ["ARMY_SELECTED", "ARMY_VALIDATED"],
+        "prerequisitesValid": true,
+        "availableActions": ["DONE", "PROGRESS_BAR_NAVIGATE"],
+        "nextSubState": "S2"
+      }
+    ],
+    "diagnostics": [],
+    "allTransitionsValid": true,
+    "accepted": true,
+    "intentGenerated": true,
+    "intentSubmitted": true,
+    "canonicalStateDelta": {
+      "flowState": {
+        "usecaseId": "new-game-flow",
+        "currentStep": "SETUP_S1",
+        "completedSteps": ["MODE_SELECT", "ARMY_SELECTION"],
+        "remainingSteps": ["SETUP_S2_TO_S15", "BATTLE"],
+        "validationResults": {
+          "modeSelect": { "valid": true, "selectedMode": "mode-pvp", "modeType": "local-hotseat", "playerCount": 2 },
+          "armySelection": { "valid": true, "selectedArmy": "premade-republican-rome", "validatedAgainst": "army-lists-v1" },
+          "setupS1Entry": { "valid": true, "prerequisitesMet": true }
+        }
+      },
+      "screen": {
+        "previousScreen": "ARMY_SELECTION",
+        "currentScreen": "SETUP",
+        "currentSubState": "S1",
+        "flowPath": ["MODE-SELECT", "ARMY_SELECTION", "SETUP"],
+        "flowDirection": "forward"
+      },
+      "setup": {
+        "subStateProgress": {
+          "total": 15,
+          "completed": 0,
+          "current": "S1",
+          "pending": ["S2","S3","S4","S5","S6","S7","S8","S9","S10","S11","S12","S13","S14","S15"]
+        },
+        "nextAvailableAction": "DONE",
+        "startBattleEnabled": false
+      },
+      "armies": {
+        "player1": {
+          "armyId": "premade-republican-rome",
+          "name": "Republican Rome",
+          "composition": "HI-heavy, 3 corps, Competent CiC, Standard Camp",
+          "points": 200,
+          "validated": true
+        },
+        "player2": {
+          "status": "pending",
+          "description": "Army Selection for Player 2 not yet executed. Next step in flow after S1 completion may prompt P2 army selection or mirror same army per game mode."
+        }
+      },
+      "useCaseReturnValue": {
+        "currentStep": "SETUP_S1",
+        "currentStepState": "active",
+        "nextAvailableActions": ["DONE"],
+        "flowProgress": {
+          "completed": 2,
+          "totalSteps": 4,
+          "completedStepIds": ["MODE_SELECT", "ARMY_SELECTION"],
+          "activeStepId": "SETUP_S1",
+          "lockedStepIds": ["BATTLE"]
+        },
+        "description": "UseCase returns current step state and next available actions per product.flow.new-game fact. Each step validated prerequisites before unlock."
+      }
+    }
+  },
+  "expectedRender": {
+    "MODE-SELECT": {
+      "rendered": true,
+      "activeDuringFlow": true,
+      "elements": {
+        "modeOptions": {
+          "pvp": { "rendered": true, "enabled": true, "selected": true },
+          "pvai": { "rendered": true, "enabled": false, "greyedOut": true, "tooltip": "Coming soon" },
+          "onlineCreate": { "rendered": true, "enabled": true },
+          "onlineJoin": { "rendered": true, "enabled": true, "roomCodeInput": true }
+        },
+        "backButton": { "rendered": true, "enabled": true, "targetScreen": "START" },
+        "confirmButton": { "rendered": true, "enabled": true, "label": "Proceed to Army Selection" }
+      },
+      "description": "Mode-Select screen renders with 4 mode options. PvP selected and highlighted. PvAI greyed with tooltip. Confirm proceeds to Army Selection. Back returns to START."
+    },
+    "ARMY_SELECTION": {
+      "rendered": true,
+      "activeDuringFlow": true,
+      "elements": {
+        "premadeArmies": [
+          { "name": "Republican Rome", "rendered": true, "selectable": true, "selected": true, "points": 200, "units": "~20", "composition": "HI-heavy" },
+          { "name": "Carthage", "rendered": true, "selectable": true, "selected": false, "points": 200, "units": "~20", "composition": "Mixed: Elephants, Cavalry, Light Infantry" }
+        ],
+        "customOption": { "label": "Custom (Army Builder)", "rendered": true, "enabled": true, "opensStandalone": true },
+        "confirmButton": { "rendered": true, "enabled": true, "label": "Confirm Army Selection" },
+        "backButton": { "rendered": true, "enabled": true, "targetScreen": "MODE-SELECT" },
+        "validationIndicator": { "visible": true, "status": "valid", "description": "Republican Rome passes army-lists contract validation" }
+      },
+      "description": "Army Selection screen renders 2 premade armies + Custom option. Republican Rome selected. Validation indicator green (passes army-lists contract). Confirm proceeds to Setup S1."
+    },
+    "SETUP_S1": {
+      "rendered": true,
+      "activeDuringFlow": true,
+      "elements": {
+        "subStateProgressBar": {
+          "rendered": true,
+          "totalSubStates": 15,
+          "currentSubState": "S1",
+          "completedSubStates": [],
+          "pendingSubStates": ["S2","S3","S4","S5","S6","S7","S8","S9","S10","S11","S12","S13","S14","S15"],
+          "indicators": {
+            "S1": "current",
+            "S2-S15": "pending"
+          }
+        },
+        "doneButton": { "rendered": true, "enabled": true, "nextSubState": "S2" },
+        "startBattleButton": { "rendered": false, "reason": "Only visible at S15" },
+        "initiativePanel": { "rendered": true, "description": "Side panel showing initiative values" }
+      },
+      "description": "Setup screen at S1 renders progress bar (S1-S15), S1 as current, [Done] enabled. [Start Battle] hidden until S15. Each S1-S15 sub-state requires [Done] confirmation before next unlocks."
+    },
+    "flowIntegrity": {
+      "stepValidationBeforeUnlock": true,
+      "validationDiagnosticsDisplayed": false,
+      "currentStepDisplayedCorrectly": true,
+      "nextActionsDisplayedCorrectly": true
+    }
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true,
+    "description": "New Game UseCase flow Mode-Select → Army Selection → Setup S1 is deterministic given the same user intents (mode=mode-pvp, army=premade-republican-rome). The UseCase step validation and unlock sequence is replayable: each step's prerequisite check produces identical results from the same initial state. Flow orchestration (src/usecases/new-game-flow.ts) returns deterministic currentStep and nextAvailableActions. Army validation against army-lists contract is deterministic given identical army data."
+  }
+}

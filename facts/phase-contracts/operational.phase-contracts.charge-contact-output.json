@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.charge-contact-output",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Charge Contact Output ist ein chargeContactState-Objekt mit: status (Enum: 'contact' | 'no-contact' | 'needs-conformation'), contactEvents[] (Array mit je type 'front', chargerId, targetId, conformationRequired Boolean), und followThroughEvents[] (Array, leer wenn keine Follow-Through-Events).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Movement > Charge Contact Output",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "movement", "charge"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

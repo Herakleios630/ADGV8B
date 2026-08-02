@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.initiative-flow",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Initiative-Ablauf: (1) Beide Spieler addieren ihre Initiative-Werte, (2) Beide würfeln 1D6, (3) Der Spieler mit dem höheren Initiative-Wert addiert die Differenz der Initiative-Werte (maximal +4) zu seinem Würfelergebnis, (4) Höchstes Gesamtergebnis gewinnt, (5) Gewinner wählt: Entweder Attacker (und bestimmt die Region) ODER Defender (dann wird der Gegner Attacker und bestimmt die Region).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§initiative-flow",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "initiative"],
+  "taskType": {
+    "primary": "usecase",
+    "allowed": ["usecase"]
+  }
+}

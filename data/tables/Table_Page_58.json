@@ -1,0 +1,18 @@
+{
+  "tableId": "Table_Page_58",
+  "source": "p.58",
+  "type": "list",
+  "description": "Shooting Circumstance Modifiers",
+  "data": [
+    { "circumstance": "LI or LH shooting", "modifier": -1 },
+    { "circumstance": "Target in cover or behind a fortification", "modifier": -1 },
+    { "circumstance": "Shooter is Disordered", "modifier": -1 },
+    { "circumstance": "Shooting from cover or from difficult terrain (except if shooter is LI)", "modifier": -1 },
+    { "circumstance": "For each supporting unit (max +3)", "modifier": 1 },
+    { "circumstance": "LMI, MI, HI with bows, crossbows or firearms shooting at mounted", "modifier": 1, "note": "Light troops, javelinmen, MI with atlatl and WWg do not get this bonus." }
+  ],
+  "notes": [
+    "Units of LMI, MI, HI and mixed units armed with bows, crossbows or firearms and shooting at mounted units have a +1 bonus. This simulates the greater vulnerability of mounted units to the massed volley of infantry units."
+  ],
+  "status": "user-transcribed"
+}

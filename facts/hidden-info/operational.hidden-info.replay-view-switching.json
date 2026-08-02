@@ -1,0 +1,20 @@
+{
+  "factId": "operational.hidden-info.replay-view-switching",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Der Replay-Viewer kann zwischen Omniscient-View (vollstaendige Regel-Wahrheit) und Player-Scoped-View (gefiltert auf das legale Wissen einer Seite zum jeweiligen historischen Zeitpunkt) umschalten, ohne die canonical history zu veraendern. Der Canonical State bleibt in beiden Modi unveraendert.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "hidden-info",
+      "location": "§canonical-state-vs-player-view",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["hidden-info"],
+  "domainTags": ["hidden-info", "replay", "visibility"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

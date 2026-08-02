@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.jump-to-action",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "jumpToAction(targetActionIndex) Algorithmus: 1) Setze Ziel = targetActionIndex; 2) Finde Snapshot mit max(snapshotIndex) < Ziel via binärer Suche im Snapshot-Stack (O(log n)); 3) Lade Snapshot.State; 4) Setze RNG-Seed auf Snapshot.Seed; 5) Spule von snapshot.actionIndex+1 bis Ziel; 6) Gib State zurück.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§4.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "jump"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

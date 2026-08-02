@@ -1,0 +1,605 @@
+{
+    "$schema":  "../../../data/schemas/scenario-contract.schema.json",
+    "schemaVersion":  "1.1",
+    "scenarioId":  "product.integration-orchestrator.legal",
+    "rulesetReleaseId":  "adg-v3-product",
+    "contractKind":  "product-ui",
+    "description":  "Integration orchestrator: 4 integration cards wire all 19 Product Adapters into shell.ts by Wave. Wave 1 (Canvas): board-render-parchment, terrain-render, unit-glyph-render, status-marker-render. Wave 2 (Interaction): unit-select, ghost-state-machine, ghost-render-directive, keyboard-shortcuts, board-zoom-pan. Wave 3 (Screens): start-screen-render, screen-navigation-flow, victory-screen, setup-deployment-ui, hotseat-privacy-switch. Wave 4 (Features): army-builder-ui, game-lobby-ui, options-overlay, accessibility-baseline, battle-hud. Each integration card registers adapters in shell.ts event loop and maintains canvas layer order z0-z4.",
+    "recordDependencies":  {
+                               "factIds":  [
+                                               "product.integration.orchestrator",
+                                               "product.visual.canvas-architecture"
+                                           ],
+                               "procedureIds":  [
+
+                                                ],
+                               "decisionTableIds":  [
+
+                                                    ],
+                               "contractIds":  [
+                                                   "product-ui-v1"
+                                               ],
+                               "adrIds":  [
+                                              "003",
+                                              "005",
+                                              "006"
+                                          ]
+                           },
+    "initialState":  {
+                         "shell":  {
+                                       "entryPoint":  "src/shell.ts",
+                                       "status":  "pre-integration",
+                                       "adapted":  false,
+                                       "adapterCount":  0,
+                                       "eventLoop":  {
+                                                         "registered":  false,
+                                                         "handlerCount":  0
+                                                     }
+                                   },
+                         "integration":  {
+                                             "cards":  {
+                                                           "integration-canvas":  {
+                                                                                      "path":  "src/integration/integration-canvas.ts",
+                                                                                      "registered":  false,
+                                                                                      "wave":  1,
+                                                                                      "adapterCount":  0
+                                                                                  },
+                                                           "integration-interaction":  {
+                                                                                           "path":  "src/integration/integration-interaction.ts",
+                                                                                           "registered":  false,
+                                                                                           "wave":  2,
+                                                                                           "adapterCount":  0
+                                                                                       },
+                                                           "integration-screens":  {
+                                                                                       "path":  "src/integration/integration-screens.ts",
+                                                                                       "registered":  false,
+                                                                                       "wave":  3,
+                                                                                       "adapterCount":  0
+                                                                                   },
+                                                           "integration-features":  {
+                                                                                        "path":  "src/integration/integration-features.ts",
+                                                                                        "registered":  false,
+                                                                                        "wave":  4,
+                                                                                        "adapterCount":  0
+                                                                                    }
+                                                       },
+                                             "totalAdapterCount":  0,
+                                             "waveSequence":  [
+                                                                  1,
+                                                                  2,
+                                                                  3,
+                                                                  4
+                                                              ]
+                                         },
+                         "canvas":  {
+                                        "layers":  [
+
+                                                   ],
+                                        "layerOrderDefined":  false
+                                    },
+                         "systemPhase":  "initializing"
+                     },
+    "intent":  {
+                   "intentKind":  "INITIALIZE_INTEGRATION",
+                   "source":  "SHELL_BOOTSTRAP",
+                   "description":  "shell.ts bootstrap triggers integration orchestrator to wire all 4 integration cards, registering all 19 Product Adapters into the event loop with canvas layer order z0-z4.",
+                   "payload":  {
+                                   "orchestratorAction":  "wireAllCards",
+                                   "waveSequence":  [
+                                                        1,
+                                                        2,
+                                                        3,
+                                                        4
+                                                    ],
+                                   "targetAdapterCount":  19,
+                                   "canvasLayerRange":  {
+                                                            "min":  0,
+                                                            "max":  4
+                                                        },
+                                   "eventLoopRegistration":  true
+                               }
+               },
+    "expected":  {
+                     "ruleEvents":  [
+                                        {
+                                            "eventId":  "integration-wave-1-canvas-registered",
+                                            "type":  "ADAPTER_REGISTRATION",
+                                            "wave":  1,
+                                            "waveName":  "Canvas",
+                                            "integrationCard":  "src/integration/integration-canvas.ts",
+                                            "adaptersRegistered":  [
+                                                                       {
+                                                                           "adapterId":  "board-render-parchment",
+                                                                           "type":  "render",
+                                                                           "layer":  "layer-bg",
+                                                                           "zIndex":  0
+                                                                       },
+                                                                       {
+                                                                           "adapterId":  "terrain-render",
+                                                                           "type":  "render",
+                                                                           "layer":  "layer-terrain",
+                                                                           "zIndex":  1
+                                                                       },
+                                                                       {
+                                                                           "adapterId":  "unit-glyph-render",
+                                                                           "type":  "render",
+                                                                           "layer":  "layer-units",
+                                                                           "zIndex":  2
+                                                                       },
+                                                                       {
+                                                                           "adapterId":  "status-marker-render",
+                                                                           "type":  "render",
+                                                                           "layer":  "layer-units",
+                                                                           "zIndex":  2
+                                                                       }
+                                                                   ],
+                                            "adapterCount":  4,
+                                            "layersEstablished":  [
+                                                                      "layer-bg (z:0)",
+                                                                      "layer-terrain (z:1)",
+                                                                      "layer-units (z:2)"
+                                                                  ],
+                                            "eventLoopRegistered":  true
+                                        },
+                                        {
+                                            "eventId":  "integration-wave-2-interaction-registered",
+                                            "type":  "ADAPTER_REGISTRATION",
+                                            "wave":  2,
+                                            "waveName":  "Interaction",
+                                            "integrationCard":  "src/integration/integration-interaction.ts",
+                                            "adaptersRegistered":  [
+                                                                       {
+                                                                           "adapterId":  "unit-select",
+                                                                           "type":  "interaction",
+                                                                           "layer":  "layer-overlay",
+                                                                           "zIndex":  3
+                                                                       },
+                                                                       {
+                                                                           "adapterId":  "ghost-state-machine",
+                                                                           "type":  "interaction",
+                                                                           "layer":  "layer-overlay",
+                                                                           "zIndex":  3
+                                                                       },
+                                                                       {
+                                                                           "adapterId":  "ghost-render-directive",
+                                                                           "type":  "render",
+                                                                           "layer":  "layer-overlay",
+                                                                           "zIndex":  3
+                                                                       },
+                                                                       {
+                                                                           "adapterId":  "keyboard-shortcuts",
+                                                                           "type":  "interaction",
+                                                                           "layer":  "layer-overlay",
+                                                                           "zIndex":  3
+                                                                       },
+                                                                       {
+                                                                           "adapterId":  "board-zoom-pan",
+                                                                           "type":  "interaction",
+                                                                           "layer":  "layer-overlay",
+                                                                           "zIndex":  3
+                                                                       }
+                                                                   ],
+                                            "adapterCount":  5,
+                                            "layersEstablished":  [
+                                                                      "layer-overlay (z:3)"
+                                                                  ],
+                                            "eventLoopRegistered":  true
+                                        },
+                                        {
+                                            "eventId":  "integration-wave-3-screens-registered",
+                                            "type":  "ADAPTER_REGISTRATION",
+                                            "wave":  3,
+                                            "waveName":  "Screens",
+                                            "integrationCard":  "src/integration/integration-screens.ts",
+                                            "adaptersRegistered":  [
+                                                                       {
+                                                                           "adapterId":  "start-screen-render",
+                                                                           "type":  "render",
+                                                                           "layer":  "layer-ui",
+                                                                           "zIndex":  4
+                                                                       },
+                                                                       {
+                                                                           "adapterId":  "screen-navigation-flow",
+                                                                           "type":  "navigation",
+                                                                           "layer":  "layer-ui",
+                                                                           "zIndex":  4
+                                                                       },
+                                                                       {
+                                                                           "adapterId":  "victory-screen",
+                                                                           "type":  "render",
+                                                                           "layer":  "layer-ui",
+                                                                           "zIndex":  4
+                                                                       },
+                                                                       {
+                                                                           "adapterId":  "setup-deployment-ui",
+                                                                           "type":  "render",
+                                                                           "layer":  "layer-ui",
+                                                                           "zIndex":  4
+                                                                       },
+                                                                       {
+                                                                           "adapterId":  "hotseat-privacy-switch",
+                                                                           "type":  "interaction",
+                                                                           "layer":  "layer-ui",
+                                                                           "zIndex":  4
+                                                                       }
+                                                                   ],
+                                            "adapterCount":  5,
+                                            "layersEstablished":  [
+                                                                      "layer-ui (z:4)"
+                                                                  ],
+                                            "eventLoopRegistered":  true
+                                        },
+                                        {
+                                            "eventId":  "integration-wave-4-features-registered",
+                                            "type":  "ADAPTER_REGISTRATION",
+                                            "wave":  4,
+                                            "waveName":  "Features",
+                                            "integrationCard":  "src/integration/integration-features.ts",
+                                            "adaptersRegistered":  [
+                                                                       {
+                                                                           "adapterId":  "army-builder-ui",
+                                                                           "type":  "render",
+                                                                           "layer":  "layer-ui",
+                                                                           "zIndex":  4
+                                                                       },
+                                                                       {
+                                                                           "adapterId":  "game-lobby-ui",
+                                                                           "type":  "render",
+                                                                           "layer":  "layer-ui",
+                                                                           "zIndex":  4
+                                                                       },
+                                                                       {
+                                                                           "adapterId":  "options-overlay",
+                                                                           "type":  "render",
+                                                                           "layer":  "layer-ui",
+                                                                           "zIndex":  4
+                                                                       },
+                                                                       {
+                                                                           "adapterId":  "accessibility-baseline",
+                                                                           "type":  "accessibility",
+                                                                           "layer":  "layer-ui",
+                                                                           "zIndex":  4
+                                                                       },
+                                                                       {
+                                                                           "adapterId":  "battle-hud",
+                                                                           "type":  "render",
+                                                                           "layer":  "layer-overlay",
+                                                                           "zIndex":  3
+                                                                       }
+                                                                   ],
+                                            "adapterCount":  5,
+                                            "layersEstablished":  [
+                                                                      "layer-ui (z:4)"
+                                                                  ],
+                                            "eventLoopRegistered":  true
+                                        },
+                                        {
+                                            "eventId":  "integration-orchestrator-complete",
+                                            "type":  "ORCHESTRATION_COMPLETE",
+                                            "totalWaves":  4,
+                                            "totalAdapters":  19,
+                                            "canvasLayers":  [
+                                                                 {
+                                                                     "layerId":  "layer-bg",
+                                                                     "zIndex":  0,
+                                                                     "label":  "Background"
+                                                                 },
+                                                                 {
+                                                                     "layerId":  "layer-terrain",
+                                                                     "zIndex":  1,
+                                                                     "label":  "Terrain"
+                                                                 },
+                                                                 {
+                                                                     "layerId":  "layer-units",
+                                                                     "zIndex":  2,
+                                                                     "label":  "Units"
+                                                                 },
+                                                                 {
+                                                                     "layerId":  "layer-overlay",
+                                                                     "zIndex":  3,
+                                                                     "label":  "Overlay"
+                                                                 },
+                                                                 {
+                                                                     "layerId":  "layer-ui",
+                                                                     "zIndex":  4,
+                                                                     "label":  "UI"
+                                                                 }
+                                                             ],
+                                            "layerOrder":  "z0-z4",
+                                            "eventLoopReady":  true,
+                                            "shellAdapted":  true
+                                        }
+                                    ],
+                     "diagnostics":  [
+
+                                     ],
+                     "canonicalStateDelta":  {
+                                                 "shell":  {
+                                                               "previousStatus":  "pre-integration",
+                                                               "currentStatus":  "adapted",
+                                                               "adapterCountBefore":  0,
+                                                               "adapterCountAfter":  19,
+                                                               "eventLoop":  {
+                                                                                 "registeredBefore":  false,
+                                                                                 "registeredAfter":  true,
+                                                                                 "handlerCount":  19
+                                                                             }
+                                                           },
+                                                 "integration":  {
+                                                                     "cards":  {
+                                                                                   "integration-canvas":  {
+                                                                                                              "registered":  true,
+                                                                                                              "adapterCount":  4,
+                                                                                                              "loadOrder":  1
+                                                                                                          },
+                                                                                   "integration-interaction":  {
+                                                                                                                   "registered":  true,
+                                                                                                                   "adapterCount":  5,
+                                                                                                                   "loadOrder":  2
+                                                                                                               },
+                                                                                   "integration-screens":  {
+                                                                                                               "registered":  true,
+                                                                                                               "adapterCount":  5,
+                                                                                                               "loadOrder":  3
+                                                                                                           },
+                                                                                   "integration-features":  {
+                                                                                                                "registered":  true,
+                                                                                                                "adapterCount":  5,
+                                                                                                                "loadOrder":  4
+                                                                                                            }
+                                                                               },
+                                                                     "totalAdapterCount":  19,
+                                                                     "waveCompletionOrder":  [
+                                                                                                 1,
+                                                                                                 2,
+                                                                                                 3,
+                                                                                                 4
+                                                                                             ],
+                                                                     "allCardsRegistered":  true
+                                                                 },
+                                                 "canvas":  {
+                                                                "previousLayerCount":  0,
+                                                                "currentLayerCount":  5,
+                                                                "layers":  [
+                                                                               {
+                                                                                   "layerId":  "layer-bg",
+                                                                                   "zIndex":  0,
+                                                                                   "label":  "Background",
+                                                                                   "content":  "static parchment + grid",
+                                                                                   "adapters":  [
+                                                                                                    "board-render-parchment"
+                                                                                                ]
+                                                                               },
+                                                                               {
+                                                                                   "layerId":  "layer-terrain",
+                                                                                   "zIndex":  1,
+                                                                                   "label":  "Terrain",
+                                                                                   "content":  "topographic features",
+                                                                                   "adapters":  [
+                                                                                                    "terrain-render"
+                                                                                                ]
+                                                                               },
+                                                                               {
+                                                                                   "layerId":  "layer-units",
+                                                                                   "zIndex":  2,
+                                                                                   "label":  "Units",
+                                                                                   "content":  "NATO glyphs + status markers",
+                                                                                   "adapters":  [
+                                                                                                    "unit-glyph-render",
+                                                                                                    "status-marker-render"
+                                                                                                ]
+                                                                               },
+                                                                               {
+                                                                                   "layerId":  "layer-overlay",
+                                                                                   "zIndex":  3,
+                                                                                   "label":  "Overlay",
+                                                                                   "content":  "selections, ghost preview, legal moves, range circles, HUD",
+                                                                                   "adapters":  [
+                                                                                                    "unit-select",
+                                                                                                    "ghost-state-machine",
+                                                                                                    "ghost-render-directive",
+                                                                                                    "board-zoom-pan",
+                                                                                                    "battle-hud",
+                                                                                                    "keyboard-shortcuts"
+                                                                                                ]
+                                                                               },
+                                                                               {
+                                                                                   "layerId":  "layer-ui",
+                                                                                   "zIndex":  4,
+                                                                                   "label":  "UI",
+                                                                                   "content":  "screen renders, navigation, overlays, accessibility",
+                                                                                   "adapters":  [
+                                                                                                    "start-screen-render",
+                                                                                                    "screen-navigation-flow",
+                                                                                                    "victory-screen",
+                                                                                                    "setup-deployment-ui",
+                                                                                                    "hotseat-privacy-switch",
+                                                                                                    "army-builder-ui",
+                                                                                                    "game-lobby-ui",
+                                                                                                    "options-overlay",
+                                                                                                    "accessibility-baseline"
+                                                                                                ]
+                                                                               }
+                                                                           ],
+                                                                "layerOrder":  "z0-z4",
+                                                                "coordinateSystem":  {
+                                                                                         "xAxisDirection":  "right",
+                                                                                         "yAxisDirection":  "down",
+                                                                                         "perAdr":  "006"
+                                                                                     },
+                                                                "udToPxConversion":  "renderer-only",
+                                                                "canvasWidthUd":  40,
+                                                                "canvasHeightUd":  30
+                                                            },
+                                                 "adaptersInventory":  {
+                                                                           "wave1Canvas":  [
+                                                                                               "board-render-parchment",
+                                                                                               "terrain-render",
+                                                                                               "unit-glyph-render",
+                                                                                               "status-marker-render"
+                                                                                           ],
+                                                                           "wave2Interaction":  [
+                                                                                                    "unit-select",
+                                                                                                    "ghost-state-machine",
+                                                                                                    "ghost-render-directive",
+                                                                                                    "keyboard-shortcuts",
+                                                                                                    "board-zoom-pan"
+                                                                                                ],
+                                                                           "wave3Screens":  [
+                                                                                                "start-screen-render",
+                                                                                                "screen-navigation-flow",
+                                                                                                "victory-screen",
+                                                                                                "setup-deployment-ui",
+                                                                                                "hotseat-privacy-switch"
+                                                                                            ],
+                                                                           "wave4Features":  [
+                                                                                                 "army-builder-ui",
+                                                                                                 "game-lobby-ui",
+                                                                                                 "options-overlay",
+                                                                                                 "accessibility-baseline",
+                                                                                                 "battle-hud"
+                                                                                             ],
+                                                                           "totalCount":  19,
+                                                                           "allUnique":  true
+                                                                       }
+                                             },
+                     "accepted":  true,
+                     "allTransitionsValid":  true,
+                     "layersRendered":  [
+                                            "layer-bg",
+                                            "layer-terrain",
+                                            "layer-units",
+                                            "layer-overlay",
+                                            "layer-ui"
+                                        ]
+                 },
+    "expectedRender":  {
+                           "orchestratorStatus":  "all-waves-registered",
+                           "waves":  {
+                                         "wave1":  {
+                                                       "name":  "Canvas",
+                                                       "integrationCard":  "src/integration/integration-canvas.ts",
+                                                       "adapterCount":  4,
+                                                       "adapters":  [
+                                                                        "board-render-parchment",
+                                                                        "terrain-render",
+                                                                        "unit-glyph-render",
+                                                                        "status-marker-render"
+                                                                    ],
+                                                       "status":  "registered"
+                                                   },
+                                         "wave2":  {
+                                                       "name":  "Interaction",
+                                                       "integrationCard":  "src/integration/integration-interaction.ts",
+                                                       "adapterCount":  5,
+                                                       "adapters":  [
+                                                                        "unit-select",
+                                                                        "ghost-state-machine",
+                                                                        "ghost-render-directive",
+                                                                        "keyboard-shortcuts",
+                                                                        "board-zoom-pan"
+                                                                    ],
+                                                       "status":  "registered"
+                                                   },
+                                         "wave3":  {
+                                                       "name":  "Screens",
+                                                       "integrationCard":  "src/integration/integration-screens.ts",
+                                                       "adapterCount":  5,
+                                                       "adapters":  [
+                                                                        "start-screen-render",
+                                                                        "screen-navigation-flow",
+                                                                        "victory-screen",
+                                                                        "setup-deployment-ui",
+                                                                        "hotseat-privacy-switch"
+                                                                    ],
+                                                       "status":  "registered"
+                                                   },
+                                         "wave4":  {
+                                                       "name":  "Features",
+                                                       "integrationCard":  "src/integration/integration-features.ts",
+                                                       "adapterCount":  5,
+                                                       "adapters":  [
+                                                                        "army-builder-ui",
+                                                                        "game-lobby-ui",
+                                                                        "options-overlay",
+                                                                        "accessibility-baseline",
+                                                                        "battle-hud"
+                                                                    ],
+                                                       "status":  "registered"
+                                                   }
+                                     },
+                           "canvasLayerOrder":  {
+                                                    "verified":  true,
+                                                    "order":  [
+                                                                  "layer-bg",
+                                                                  "layer-terrain",
+                                                                  "layer-units",
+                                                                  "layer-overlay",
+                                                                  "layer-ui"
+                                                              ],
+                                                    "zRange":  {
+                                                                   "min":  0,
+                                                                   "max":  4
+                                                               },
+                                                    "eachLayerRenderedInSequence":  true,
+                                                    "adapterToLayerMapping":  {
+                                                                                  "layer-bg (z:0)":  [
+                                                                                                         "board-render-parchment"
+                                                                                                     ],
+                                                                                  "layer-terrain (z:1)":  [
+                                                                                                              "terrain-render"
+                                                                                                          ],
+                                                                                  "layer-units (z:2)":  [
+                                                                                                            "unit-glyph-render",
+                                                                                                            "status-marker-render"
+                                                                                                        ],
+                                                                                  "layer-overlay (z:3)":  [
+                                                                                                              "unit-select",
+                                                                                                              "ghost-state-machine",
+                                                                                                              "ghost-render-directive",
+                                                                                                              "board-zoom-pan",
+                                                                                                              "battle-hud",
+                                                                                                              "keyboard-shortcuts"
+                                                                                                          ],
+                                                                                  "layer-ui (z:4)":  [
+                                                                                                         "start-screen-render",
+                                                                                                         "screen-navigation-flow",
+                                                                                                         "victory-screen",
+                                                                                                         "setup-deployment-ui",
+                                                                                                         "hotseat-privacy-switch",
+                                                                                                         "army-builder-ui",
+                                                                                                         "game-lobby-ui",
+                                                                                                         "options-overlay",
+                                                                                                         "accessibility-baseline"
+                                                                                                     ]
+                                                                              }
+                                                },
+                           "eventLoopVerification":  {
+                                                         "handlerCount":  19,
+                                                         "allRegistered":  true,
+                                                         "waveSequencePreserved":  true,
+                                                         "registrationOrder":  [
+                                                                                   1,
+                                                                                   2,
+                                                                                   3,
+                                                                                   4
+                                                                               ],
+                                                         "shellEntryPoint":  "src/shell.ts",
+                                                         "orchestratorIntegrated":  true
+                                                     },
+                           "adapterInventoryVerification":  {
+                                                                "totalUniqueAdapters":  19,
+                                                                "noDuplicates":  true,
+                                                                "allAdaptersAccountedFor":  true,
+                                                                "wave1Count":  4,
+                                                                "wave2Count":  5,
+                                                                "wave3Count":  5,
+                                                                "wave4Count":  5
+                                                            },
+                           "factStatement":  "Adapter integration orchestration: 4 integration cards wire all 19 Product Adapters into shell.ts. Wave 1 (Canvas): board-render-parchment, terrain-render, unit-glyph-render, status-marker-render → src/integration/integration-canvas.ts. Wave 2 (Interaction): unit-select, ghost-state-machine, ghost-render-directive, keyboard-shortcuts, board-zoom-pan → src/integration/integration-interaction.ts. Wave 3 (Screens): start-screen-render, screen-navigation-flow, victory-screen, setup-deployment-ui, hotseat-privacy-switch → src/integration/integration-screens.ts. Wave 4 (Features): army-builder-ui, game-lobby-ui, options-overlay, accessibility-baseline, battle-hud → src/integration/integration-features.ts. Each integration card imports Wave adapters, registers them in shell.ts event loop, and ensures canvas layer order (z0-z4)."
+                       },
+    "replayCheck":  {
+                        "description":  "Integration orchestrator bootstrap is identity-critical for replay. The 4 integration cards (integration-canvas.ts, integration-interaction.ts, integration-screens.ts, integration-features.ts) wiring all 19 Product Adapters into shell.ts must produce a deterministic adapter registration sequence. Canvas layer order z0-z4 (layer-bg, layer-terrain, layer-units, layer-overlay, layer-ui) must be identical on every replay. Each adapter\u0027s event loop registration must be deterministic. Wave sequence (1→2→3→4) must be preserved. The 19-adapter count, wave composition (4+5+5+5), and layer-to-adapter mapping must be reproducible from the integration orchestrator initialization intent.",
+                        "requiredForReplayIdentity":  true
+                    }
+}

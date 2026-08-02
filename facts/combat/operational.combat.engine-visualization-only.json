@@ -1,0 +1,23 @@
+{
+  "factId": "operational.combat.engine-visualization-only",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Das Combat Breakdown Popup enthält KEINE eigene Regel-Logik. Es ist eine reine Visualisierungsschicht: Alle Faktor-Werte, Würfel-Ergebnisse und Outcome-Entscheidungen (Win/Draw/Loss) werden von Engine-Funktionen berechnet und an die UI übergeben. Das Popup ist nicht anfechtbar — die Engine-Berechnung ist autoritativ. Faktor-Daten stammen ausschließlich aus Engine-Funktionen, nicht aus UI-Logik.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§1, §6 (CB1, CB2)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "architecture"],
+  "taskType": {
+    "primary": "policy",
+    "allowed": ["policy"]
+  }
+}

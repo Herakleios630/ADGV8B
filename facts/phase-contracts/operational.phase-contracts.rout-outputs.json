@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.rout-outputs",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Rout-Phase Outputs: routedUnitIds[] (geflohene Einheiten), armyCohesion (pro Spieler: lost Number, broken Boolean), gameOver (Boolean, true wenn Armee gebrochen), winner (String: 'p1', 'p2', oder null).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Rout > Outputs",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "rout"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

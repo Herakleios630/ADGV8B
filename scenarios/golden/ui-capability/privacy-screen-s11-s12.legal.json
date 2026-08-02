@@ -1,0 +1,145 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "ui-capability.privacy-screen-s11-s12.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "ui-capability",
+  "description": "Privacy screen at S11 (Battle Plan) and S12 (Ambush placement). Per J3.6-ui: 'SETUP: Linearer Wizard, Privacy-Screen bei S11/S12 (Spieler 2, bitte wegschauen)'. Per contract-ui-capability-v1 family privacy-screen-s11-s12: 'Screen shows Player 2, please look away overlay. Screen cleared on player confirmation.' When entering S11 or S12, the UI renders a full-screen privacy overlay with the message 'Player 2, please look away' covering all canvas layers. The 4-layer canvas (background, terrain, units, overlay) per operational.ui.projection-to-view-mapping is fully obscured. On player confirmation, the overlay is dismissed, privacyOverlayActive transitions to false, and the battle plan (S11) or ambush placement (S12) is revealed for player input. UI state machine per operational.ui.state-machine remains idle throughout (privacy screen dismissal is not a game state transition).",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ui.state-machine",
+      "operational.ui.projection-to-view-mapping"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "ui-capability-v1"
+    ],
+    "adrIds": [
+      "005"
+    ]
+  },
+  "capability": "privacy-screen-s11-s12",
+  "initialState": {
+    "phase": "setup",
+    "screenId": "S11",
+    "screenName": "Battle Plan",
+    "screenFlowPosition": "SETUP",
+    "uiStateMachine": "idle",
+    "privacyOverlayActive": true,
+    "privacyOverlayConfig": {
+      "message": "Player 2, please look away",
+      "coversEntireScreen": true,
+      "opaque": true,
+      "dismissibleBy": "player-1"
+    },
+    "canvasLayers": {
+      "background": {
+        "rendered": true,
+        "visibleToPlayer": false,
+        "obscuredBy": "privacy-overlay"
+      },
+      "terrain": {
+        "rendered": true,
+        "visibleToPlayer": false,
+        "obscuredBy": "privacy-overlay"
+      },
+      "units": {
+        "rendered": true,
+        "visibleToPlayer": false,
+        "glyphsHidden": true,
+        "obscuredBy": "privacy-overlay"
+      },
+      "overlay": {
+        "rendered": true,
+        "content": "privacy-screen",
+        "visibleToPlayer": true
+      }
+    },
+    "gameDataReady": {
+      "battlePlan": true,
+      "corpsPositions": "prepared",
+      "ambushComposition": "prepared"
+    }
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-1",
+    "playerRole": "active-player",
+    "currentScreen": "S11",
+    "currentPhase": "setup",
+    "phaseGateStatus": "playable"
+  },
+  "preconditions": {
+    "privacyScreenRequired": true,
+    "applicableScreens": [
+      {
+        "screenId": "S11",
+        "screenName": "Battle Plan",
+        "privacyMessage": "Player 2, please look away"
+      },
+      {
+        "screenId": "S12",
+        "screenName": "Ambush Placement",
+        "privacyMessage": "Player 2, please look away"
+      }
+    ],
+    "privacyMessage": "Player 2, please look away",
+    "coversAllCanvasLayers": true,
+    "dismissedByPlayerConfirmation": true,
+    "activePlayerAcknowledges": true,
+    "sourceSpec": "J3.6-ui",
+    "sourceLocation": "Screen-Flow: 'SETUP: Linearer Wizard, Privacy-Screen bei S11/S12 (Spieler 2, bitte wegschauen)'"
+  },
+  "intent": {
+    "kind": "dismiss-privacy-overlay",
+    "playerId": "player-1",
+    "action": "confirm",
+    "screenId": "S11"
+  },
+  "expected": {
+    "diagnostics": [],
+    "privacyOverlayActive": false,
+    "accepted": true,
+    "playerVisibleDelta": {
+      "privacyOverlayActive": false,
+      "screenContentVisible": true,
+      "battlePlanRevealed": true,
+      "canvasLayersAfterDismissal": {
+        "background": "visible",
+        "terrain": "visible",
+        "units": "visible",
+        "overlay": "cleared"
+      }
+    }
+  },
+  "expectedRender": {
+    "privacyOverlay": {
+      "rendered": true,
+      "messageDisplayed": "Player 2, please look away",
+      "fullScreenCoverage": true,
+      "opaque": true,
+      "zIndex": "topmost"
+    },
+    "glyphsHiddenBehindOverlay": true,
+    "terrainHiddenBehindOverlay": true,
+    "backgroundHiddenBehindOverlay": true,
+    "confirmationControl": {
+      "visible": true,
+      "accessibleToPlayer1": true
+    }
+  },
+  "accessibility": {
+    "privacyMessageScreenReaderText": "Player 2, please look away",
+    "screenReaderAnnouncement": "Privacy screen active. Player 2, please look away.",
+    "screenReaderCompatible": true,
+    "keyboardDismissSupported": true,
+    "confirmationButton": {
+      "label": "OK",
+      "tabbable": true,
+      "activatableByEnter": true
+    }
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

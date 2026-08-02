@@ -1,0 +1,20 @@
+{
+  "factId": "operational.zoc.movement-legal",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "The only movements allowed in the MTE's ZoC are: (1) Stay in place. (2) Charge the MTE — a wheel, quarter-turn, half-turn, or slide is allowed before charging to become more aligned with the MTE; the unit can slide inside the ZoC to align and contact the MTE. (3) Advance, wheel, quarter-turn, or half-turn without charging, subject to geometric restrictions. (4) Extension or contraction, as long as no unit of the group leaves the enemy's ZoC. (5) Retreat to exit the ZoC via the voluntary exit procedures.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "zoc",
+      "location": "§zoc-movement",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["zoc"],
+  "domainTags": ["zoc", "movement"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

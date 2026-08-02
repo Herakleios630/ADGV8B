@@ -1,0 +1,23 @@
+{
+  "factId": "product.setup.privacy-screens",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Zwischen JEDER verdeckten Spieler-Aktion wird ein Privacy-Screen als Vollbild-Overlay eingeblendet. Der Screen zeigt den Namen des aktiven Spielers (z.B. 'SPIELER 1 AKTIV'), die Aufforderung 'Spieler 2: BITTE WEGSCHAUEN / Oder Bildschirm abdecken' und einen Button '[Weiter wenn bereit]', der den Screen schließt. Keine Spiel-Informationen sind während des Privacy-Screens sichtbar. Betroffene States: S3-S5 (Initiative-Prüfung mit verdeckten Commander-Values), S7 (Battle Plans pro Spieler mit Privacy-Screen dazwischen), S12 (private Konfiguration falls implementiert).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§privacy-screens",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "privacy", "ui"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter"]
+  }
+}

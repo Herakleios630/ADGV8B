@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.player-vs-dev-replay",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Spieler-Replay (Analyse): Zielgruppe Spieler, UI mit Replay-Player/Zeitstrahl/Animationen, vollständige Metadaten (Namen, Ergebnis), Geschwindigkeit 0.5x–max, Snapshot-Stack für Vor/Zurück, strenge Fehler-Toleranz (keine Korruption), Export als .adgreplay-Datei. Dev-Replay (Bug-Reproduktion): Zielgruppe Entwickler, UI mit State-Inspector/Breakpoints, nur technische Metadaten (Engine-Version, Seed), Geschwindigkeit max (sofort), Snapshot-Stack für Sprung zu beliebiger Action, tolerante Fehler-Toleranz (auch teilweise geladen), Export als .adgreplay-Datei + JSON-Zeile im Log.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§11.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "architecture"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

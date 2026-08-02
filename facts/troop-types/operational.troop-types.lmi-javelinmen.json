@@ -1,0 +1,20 @@
+{
+  "factId": "operational.troop-types.lmi-javelinmen",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "LMI Javelinmen: Protection=1, Cohesion=3. Combat factor 0 against all except +1 against LI, LH, elephants and scythed chariots. Have the Javelin ability. Can shoot and evade as light infantry. Unlike LI, their tighter formation allows them to stand up to heavy troops without being destroyed.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "troop-types",
+      "location": "§loose-medium-infantry",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["troop-types"],
+  "domainTags": ["troop-types", "infantry", "loose-medium"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

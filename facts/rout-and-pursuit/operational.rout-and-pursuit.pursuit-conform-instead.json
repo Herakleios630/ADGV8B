@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.pursuit-conform-instead",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit which routs its opponent but remains in contact with the front edge of one or more enemies on its flank or rear does not pursue. Instead, it must immediately conform to face one of these flanking/rear enemies of its choice.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§pursuit.conform-instead",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "pursuit"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

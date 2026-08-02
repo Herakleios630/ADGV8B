@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-status.disorder-protection",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "The Protection value of a unit is NOT changed when it becomes Disordered. Protection remains at its original value regardless of disorder status or number of cohesion points lost.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-status",
+      "location": "§disordered",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-status"],
+  "domainTags": ["unit-status", "disordered"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

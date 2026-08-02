@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.setup-end-condition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Setup-Phase End Condition: Die Phase ist abgeschlossen wenn ALLE fuenf Bedingungen erfuellt sind — alle Pflicht-Terrainstuecke platziert, alle Battle Plans deklariert, alle Einheiten deployt, alle Dismounting-Entscheidungen getroffen, und beide Spieler haben CONFIRM_SETUP bestaetigt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Setup > End Condition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "setup"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

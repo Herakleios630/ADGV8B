@@ -1,0 +1,20 @@
+{
+  "factId": "operational.command-and-cp.light-troops-doubled-range",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Light troops operate at double command range: Ordinary = 8 UD, Competent = 12 UD, Brilliant or Strategist = 16 UD. This 2× multiplier applies to the base command range of the commander giving the order, for all light troops in his corps.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "command-and-cp",
+      "location": "§light-troops-range",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["command-and-cp"],
+  "domainTags": ["command-and-cp", "light-troops"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

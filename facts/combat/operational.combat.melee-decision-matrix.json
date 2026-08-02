@@ -1,0 +1,23 @@
+{
+  "factId": "operational.combat.melee-decision-matrix",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Melee Decision Matrix: Differenz (Angreifer-Summe minus Verteidiger-Summe) bestimmt benötigten 2W6-Wurf. +6+ → Win ≤ 9, Draw ≤ 12; +5 → Win ≤ 8, Draw ≤ 11; +4 → Win ≤ 7, Draw ≤ 10; +3 → Win ≤ 6, Draw ≤ 9; +2 → Win ≤ 5, Draw ≤ 8; +1 → Win ≤ 4, Draw ≤ 7; 0 → Win ≤ 3, Draw ≤ 6. Bei negativen Differenzen wird die Matrix entsprechend fortgesetzt (niedrigere Schwellen).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§2.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "melee"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

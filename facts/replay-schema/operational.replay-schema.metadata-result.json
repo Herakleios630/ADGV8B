@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.metadata-result",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Result-Objekt im Metadaten-Header: winner (string, Enum: 'p1' | 'p2' | 'draw'), reason (string, Enum: 'army-rout' | 'points' | 'concede' | 'timeout'), description (string, optional).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§6.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "metadata"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

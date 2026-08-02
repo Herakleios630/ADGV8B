@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adg-online.local/schemas/errata-override.schema.json",
+  "title": "ADG V3 Errata Override",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "status", "errataSource", "statement", "affectedFactIds"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" },
+    "status": { "type": "string", "enum": ["verifier-proposed", "source-locked", "superseded", "rejected"] },
+    "errataSource": { "$ref": "#/$defs/sourceReference" },
+    "statement": { "type": "string", "minLength": 1 },
+    "affectedFactIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" }
+    },
+    "review": { "$ref": "#/$defs/review" }
+  },
+  "$defs": {
+    "sourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId", "location"],
+      "properties": {
+        "sourceId": { "const": "errata-v4-2024-02" },
+        "location": { "type": "string", "minLength": 1 },
+        "quotedText": { "type": "string" }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "approvedOn": { "type": "string", "format": "date" },
+        "approvedBy": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

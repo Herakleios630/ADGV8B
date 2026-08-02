@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adg-online.local/schemas/rule-bundle-v1.1.schema.json",
+  "title": "ADG V3 Rule Bundle v1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "bundleKind", "bundleId", "title", "status", "scope"],
+  "properties": {
+    "$schema": { "type": "string", "description": "Schema reference" },
+    "schemaVersion": { "const": "1.1" },
+    "bundleId": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["proposed", "in-review", "approved", "rejected", "superseded"]
+    },
+    "bundleKind": {
+      "type": "string",
+      "enum": ["rule", "table-only", "index"],
+      "default": "rule",
+      "description": "rule = fact-based bundle. table-only = decision-table-based. index = meta/overview bundle."
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["included"],
+      "properties": {
+        "included": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "excluded": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "factIds": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "decisionTableIds": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "procedureIds": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "dependsOnBundleIds": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Legacy from v1.0: bundle dependencies"
+    },
+    "openQuestionIds": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Legacy from v1.0: open questions"
+    },
+    "requires": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "delivery": {
+      "$ref": "#/$defs/delivery",
+      "description": "Required for rule and table-only bundles. Documents what this bundle delivers."
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewFile": { "type": "string" },
+        "reviewerId": { "type": "string" },
+        "approvedOn": { "type": "string", "format": "date" },
+        "approvedBy": { "type": "string" },
+        "reviewNotes": { "type": "string" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "bundleKind": { "const": "rule" } },
+        "required": ["bundleKind"]
+      },
+      "then": {
+        "properties": { "factIds": { "minItems": 1 } },
+        "required": ["factIds", "delivery"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "bundleKind": { "const": "table-only" } },
+        "required": ["bundleKind"]
+      },
+      "then": {
+        "properties": { "decisionTableIds": { "minItems": 1 } },
+        "required": ["decisionTableIds", "delivery"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "bundleKind": { "const": "index" } },
+        "required": ["bundleKind"]
+      },
+      "then": {
+        "required": []
+      }
+    }
+  ],
+  "$defs": {
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requiredScenarioIds", "architectureOutputs", "implementationGate"],
+      "properties": {
+        "requiredScenarioIds": { "type": "array", "items": { "type": "string" } },
+        "architectureOutputs": { "type": "array", "items": { "type": "string" } },
+        "implementationGate": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "requiresResolver": { "type": "boolean" },
+            "requiresReducer": { "type": "boolean" },
+            "requiresProjection": { "type": "boolean" },
+            "uiCapabilityState": { "type": "string", "enum": ["placeholder", "inspectable", "available", "playable"] }
+          }
+        }
+      }
+    }
+  }
+}

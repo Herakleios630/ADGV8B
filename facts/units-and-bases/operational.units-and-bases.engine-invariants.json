@@ -1,0 +1,20 @@
+{
+  "factId": "operational.units-and-bases.engine-invariants",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Fünf Engine-Invarianten: (1) UI- und Asset-Layer dürfen Unit-Identität anzeigen, aber niemals Legalität entscheiden. (2) Punktkosten, Movement-Allowances, Combat-Factors und Setup-Restriktionen müssen aus autoritativen Daten oder RuleTables stammen, nicht aus UI-Komponenten. (3) Eine UnitInstance darf Default-Qualität oder -Abilities aufgrund von Szenario- oder Roster-Wahl überschreiben, aber dieser Override bleibt aktueller Match-State und wird keine neue globale Definition. (4) Ein Roster darf ungültig sein, während UnitDefinitions vollkommen gültige Katalog-Einträge bleiben. (5) Base-Geometrie muss render-unabhängig bleiben, sodass zukünftige Sprite-Änderungen die Legalität nicht verändern.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "units-and-bases",
+      "location": "§engine-invariants",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["units-and-bases"],
+  "domainTags": ["units-and-bases", "architecture"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

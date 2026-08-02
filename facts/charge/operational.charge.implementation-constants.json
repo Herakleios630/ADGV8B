@@ -1,0 +1,20 @@
+{
+  "factId": "operational.charge.implementation-constants",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Charge implementation uses three constants for contact detection and collision resolution: CONTACT_MIN_OVERLAP_UD = 0.01 UD (minimum overlap of two edges for valid contact), CONTACT_SNAP_TOLERANCE_UD = 0.05 UD (if distance between charger and target is less than this threshold, snap into exact contact), CONTACT_SAMPLE_STEP_UD = 0.5 UD (sampling interval along the charge path for contact detection, ensuring contact is found along the path not just at the end pose).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "charge",
+      "location": "§implementation-constants",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["charge"],
+  "domainTags": ["charge"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

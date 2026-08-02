@@ -1,0 +1,83 @@
+{
+  "listNumber": 17,
+  "listName": "Ancient Bedouin",
+  "dateRange": "3000 - 300 BC",
+  "region": "Middle East",
+  "commandValue": 2,
+  "terrain": ["Desert", "Steppe"],
+  "strategists": [],
+  "troops": [
+    {
+      "entry": "Warriors on foot",
+      "profiles": [
+        { "type": "Javelinmen", "quality": "ordinary", "points": 7 },
+        { "type": "Medium swordsmen", "quality": "ordinary", "points": 6, "note": "from 2500 BC" }
+      ],
+      "sharedPool": { "min": 8, "max": 32 },
+      "abilities": ["downgrade to mediocre (max 8) -2"]
+    },
+    {
+      "entry": "Warriors with swords",
+      "profiles": [
+        { "type": "Medium swordsmen impetuous", "quality": "ordinary", "points": 6 }
+      ],
+      "sharedPool": { "min": 0, "max": 4 }
+    },
+    {
+      "entry": "Light infantry javelin",
+      "profiles": [
+        { "type": "Light infantry javelin", "quality": "ordinary", "points": 4 }
+      ],
+      "sharedPool": { "min": 0, "max": 8 }
+    },
+    {
+      "entry": "Bowmen / Light infantry bow",
+      "profiles": [
+        { "type": "Bowmen", "quality": "ordinary", "points": 7 },
+        { "type": "Light infantry bow", "quality": "ordinary", "points": 4 }
+      ],
+      "sharedPool": { "min": 0, "max": 6 },
+      "abilities": ["downgrade to mediocre -2 on bowmen"]
+    },
+    {
+      "entry": "Light infantry sling",
+      "profiles": [
+        { "type": "Light infantry sling", "quality": "ordinary", "points": 4 }
+      ],
+      "sharedPool": { "min": 0, "max": 4 }
+    },
+    {
+      "entry": "Warriors on camels (after 1000 BC)",
+      "profiles": [
+        { "type": "Medium camelry", "quality": "ordinary", "points": 8 },
+        { "type": "Medium camelry bow", "quality": "mediocre", "points": 8 }
+      ],
+      "sharedPool": { "min": 4, "max": 16 },
+      "abilities": ["replaces some warriors on foot after 1000 BC"]
+    },
+    {
+      "entry": "Scouts on camels",
+      "profiles": [
+        { "type": "Light camelry bow", "quality": "mediocre", "points": 5 }
+      ],
+      "sharedPool": { "min": 0, "max": 4 }
+    },
+    {
+      "entry": "Bowmen with tethered camels",
+      "profiles": [
+        { "type": "Bowmen", "quality": "ordinary", "points": 7 }
+      ],
+      "sharedPool": { "min": 0, "max": 6 },
+      "abilities": ["downgrade to mediocre -2", "add stakes +1"]
+    }
+  ],
+  "options": [
+    { "condition": "After 1000 BC", "description": "Replace some Warriors on foot by warriors on camels" }
+  ],
+  "allies": [
+    { "list": "Mesopotamian allies (List #1 Sumer and Akkad)", "condition": "before 2000 BC" },
+    { "list": "Assyrian allies (List #9 Assyrian Empire and Sargonid)", "condition": "from 681 to 669 BC" },
+    { "list": "Syrian allies (List #18 Syrian City States)", "condition": "before 2200 BC" }
+  ],
+  "notes": "Lowest command value. Only Steppe terrain list. 3 camel types. 2700 year span."
+}

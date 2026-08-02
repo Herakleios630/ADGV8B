@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adg-online.local/schemas/migration-record.schema.json",
+  "title": "ADG V3 Migration Record",
+  "description": "Append-only migration record for schema or kind changes. Never downgrades verification status.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["migrationId", "artifactType", "artifactId", "migratedFrom", "migratedTo", "migratedOn", "migrationType"],
+  "properties": {
+    "migrationId": {
+      "type": "string",
+      "description": "Unique migration event ID (e.g. 'v1.0-to-v1.1-2026-07-15-001')"
+    },
+    "artifactType": {
+      "type": "string",
+      "enum": ["rule-fact", "rule-bundle", "decision-table", "procedure", "release"],
+      "description": "Type of artifact being migrated"
+    },
+    "artifactId": {
+      "type": "string",
+      "description": "ID of the artifact (fact ID, bundle ID, etc.)"
+    },
+    "migratedFrom": {
+      "type": "string",
+      "description": "Original schema version"
+    },
+    "migratedTo": {
+      "type": "string",
+      "description": "Target schema version"
+    },
+    "migratedOn": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO date of migration"
+    },
+    "migrationType": {
+      "type": "string",
+      "enum": ["schema-upgrade", "kind-normalization"],
+      "description": "schema-upgrade = metadata only. kind-normalization = kind value changed."
+    },
+    "changes": {
+      "type": "object",
+      "description": "Map of changed field paths to {from, to}. Empty for schema-upgrade.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to"],
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" }
+        }
+      }
+    },
+    "originalHash": {
+      "type": "string",
+      "description": "SHA-256 hash of the original artifact file before migration"
+    },
+    "archivedPath": {
+      "type": "string",
+      "description": "Relative path to archived original file (only for kind-normalization)"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Human-readable reason for this migration"
+    }
+  }
+}

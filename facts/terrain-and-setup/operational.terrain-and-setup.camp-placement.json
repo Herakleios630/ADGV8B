@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.camp-placement",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Das Camp muss in der eigenen Deployment Zone platziert werden, entweder direkt an der eigenen Tischkante oder neben einem River oder einer Coastal Zone. Ein Fortified Camp kann überall in der Deployment Zone deployt werden. Das Camp darf nur in Open Terrain platziert werden und muss durch einen mindestens 1 UD breiten Durchgang durch Open Terrain zugänglich sein. Das Camp darf nicht auf einer Road platziert werden.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§camps-fortifications",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "setup", "camps"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

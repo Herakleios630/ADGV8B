@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adg-online.local/schemas/replay-file.schema.json",
+  "schemaVersion": "1.0",
+  "title": "ADG V3 Replay/Save File Schema",
+  "description": "Defines the structure of .adg-replay and .adg-save files. Both share the same JSON schema; they differ only in artifactType and lifecycle.",
+  "type": "object",
+  "required": ["artifactType", "schemaVersion", "rulesetReleaseId", "gameId", "initialState", "intents", "events", "rngDraws"],
+  "properties": {
+    "artifactType": { "type": "string", "enum": ["replay", "save"] },
+    "schemaVersion": { "const": "1.0" },
+    "rulesetReleaseId": { "type": "string", "description": "Pinned release ID, e.g. standard-200-core-r1" },
+    "geometryPolicyId": { "type": "string", "description": "ADR-006 geometry coordinate system" },
+    "gameId": { "type": "string", "description": "UUID v4" },
+    "createdAt": { "type": "string", "format": "date-time", "description": "File creation timestamp (excluded from hash)" },
+    "players": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role"],
+        "properties": {
+          "id": { "type": "string" },
+          "role": { "type": "string", "enum": ["attacker", "defender"] }
+        }
+      }
+    },
+    "initialState": { "description": "CanonicalState at game start" },
+    "checkpoints": {
+      "type": "array",
+      "description": "Full state checkpoints (after each phase)",
+      "items": {
+        "type": "object",
+        "required": ["checkpointId", "sequence", "phase", "state"],
+        "properties": {
+          "checkpointId": { "type": "string" },
+          "sequence": { "type": "integer", "minimum": 0 },
+          "phase": { "type": "string" },
+          "state": { "description": "Full CanonicalState at this checkpoint" },
+          "hash": { "type": "string", "description": "SHA-256 of canonicalJson(state)" }
+        }
+      }
+    },
+    "intents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["intentId", "type", "playerId", "sequence"],
+        "properties": {
+          "intentId": { "type": "string" },
+          "type": { "type": "string" },
+          "playerId": { "type": "string" },
+          "payload": { "type": "object" },
+          "sequence": { "type": "integer", "minimum": 1 },
+          "timestamp": { "type": "string", "description": "Excluded from hash" }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["eventId", "type", "sequence"],
+        "properties": {
+          "eventId": { "type": "string" },
+          "type": { "type": "string" },
+          "intentId": { "type": "string" },
+          "sequence": { "type": "integer", "minimum": 1 },
+          "data": { "type": "object" }
+        }
+      }
+    },
+    "rngDraws": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["drawId", "purpose", "sequence", "result"],
+        "properties": {
+          "drawId": { "type": "string" },
+          "purpose": { "type": "string" },
+          "sequence": { "type": "integer", "minimum": 1 },
+          "result": { "type": "integer" },
+          "range": { "type": "object", "properties": { "min": { "type": "integer" }, "max": { "type": "integer" } } }
+        }
+      }
+    },
+    "hash": { "type": "string", "description": "SHA-256 over canonical JSON (hash field excluded). Computed at write time." },
+    "hashAlgorithm": { "const": "sha256" }
+  }
+}

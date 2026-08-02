@@ -1,0 +1,77 @@
+{
+  "$schema": "../schemas/domain-contract.schema.json",
+  "contractId": "playback-ui-v1",
+  "domain": "playback",
+  "contractKind": "playback-ui",
+  "relevantFactIds": [
+    "operational.playback.load",
+    "operational.playback.controls",
+    "operational.playback.speed-control",
+    "operational.playback.timeline-navigation",
+    "operational.playback.projection-consistency"
+  ],
+  "relevantContractIds": ["replay-save-v1", "projection-privacy-v1"],
+  "relevantAdrIds": ["005", "010"],
+  "scenarioFamilies": [
+    {
+      "familyId": "play-pause-cycle",
+      "description": "Replay loaded. Play starts event replay from checkpoint. Pause halts at current event. Resume continues from pause point. Playback reaches end -> stops (no wrap).",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "step-forward",
+      "description": "Step forward advances one event, updates projection. Consecutive steps advance sequentially. Step at last event -> no-op, projection unchanged.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "step-backward",
+      "description": "Step backward retreats one event, recomputes projection from nearest prior checkpoint. Step at first event -> no-op, projection unchanged.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "speed-change",
+      "description": "Speed 1x -> 2x -> 4x cycle. Speed change at event boundary. Projection identical across all speeds at same sequence position.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "jump-to-turn",
+      "description": "Jump-to-Turn loads checkpoint nearest to requested turn number, replays events to turn start. Jump to turn 0 -> initialState. Jump to turn N+1 (beyond replay) -> rejected.",
+      "variants": ["legal", "error"],
+      "expectedDiagnostics": ["TURN_NOT_FOUND"]
+    },
+    {
+      "familyId": "timeline-click-checkpoint",
+      "description": "Click checkpoint marker on timeline -> loads that checkpoint state. Projection matches original game at that point.",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "projection-consistency",
+      "description": "Same sequence position reached via different navigation (play, step, jump, timeline) -> identical projection. Navigation does not mutate replay artifact.",
+      "variants": ["legal", "replay"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "load-error",
+      "description": "Replay file unreadable, wrong format, or corrupt checksum -> diagnostic REPLAY_LOAD_ERROR. UI shows error, no partial state loaded.",
+      "variants": ["error"],
+      "expectedDiagnostics": ["REPLAY_LOAD_ERROR"]
+    },
+    {
+      "familyId": "checkpoint-missing",
+      "description": "Jump-to-Turn requests turn before first checkpoint -> diagnostic CHECKPOINT_NOT_FOUND. Fallback to turn 0 (initialState).",
+      "variants": ["error"],
+      "expectedDiagnostics": ["CHECKPOINT_NOT_FOUND"]
+    },
+    {
+      "familyId": "replay-ended",
+      "description": "Play reaches end of replay (last event). Playback stops. Pause button shown as inactive. Step-forward disabled. Jump-to-Turn and timeline clicks still functional.",
+      "variants": ["boundary"],
+      "expectedDiagnostics": []
+    }
+  ]
+}

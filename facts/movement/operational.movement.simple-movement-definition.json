@@ -1,0 +1,20 @@
+{
+  "factId": "operational.movement.simple-movement-definition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A simple movement is a straight forward advance of a unit or group up to its maximum movement allowance or less. A simple movement can be combined with one or more manoeuvres as long as the restrictions specified for each manoeuvre are respected.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "movement",
+      "location": "§simple-movement",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["movement"],
+  "domainTags": ["movement", "simple"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

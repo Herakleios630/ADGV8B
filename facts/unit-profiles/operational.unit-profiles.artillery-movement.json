@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-profiles.artillery-movement",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Artillery (ART) movement depends on weight class: Heavy Artillery has 0 UD movement allowance and may only Center-Pivot (rotate on the spot with no displacement). Light/Medium Artillery has 2 UD in Open terrain, 1 UD in Rough terrain, and cannot enter Difficult terrain. No road bonus applies to any artillery.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§2.1 footnote ³",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "movement"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

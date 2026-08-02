@@ -1,0 +1,13 @@
+{
+  "factId": "operational.melee-decision-matrix.mounted-profile-medium-knight",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Medium Knight (M5): Category Kn, Cohesion [1], Protection 3. CF-Formel: +2 vs LMI, LH, Cv; 0 vs WWg; +1 vs others. Ability: Armour.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [{ "sourceId": "melee-decision-matrix", "location": "§mounted-profiles", "sourceType": "operation-spec", "version": "2.0" }],
+  "authorityOrder": ["melee-decision-matrix"],
+  "domainTags": ["melee-decision-matrix", "melee", "mounted-profiles"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

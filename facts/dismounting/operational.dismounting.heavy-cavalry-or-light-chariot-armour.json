@@ -1,0 +1,20 @@
+{
+  "factId": "operational.dismounting.heavy-cavalry-or-light-chariot-armour",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Heavy Cavalry or Light Chariot with Armour dismount as follows: With missile weapon (bow, crossbow, handgun) → Bowmen, Crossbowmen, or Handgunner with Armour, or Medium Swordsmen with Missile support and Armour. With Impact ability or Impetuous → Heavy Spearmen Armour with 3 cohesion points. Otherwise (no missile weapon, not Impact, not Impetuous) → Heavy Swordsmen Armour with 3 cohesion points.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "dismounting",
+      "location": "§dismount-types",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["dismounting"],
+  "domainTags": ["dismounting", "heavy-cavalry", "light-chariots", "armour"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

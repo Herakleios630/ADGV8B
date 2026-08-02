@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.replay-reproduce.negative-2",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Negative-2 scenario: Grenzfall knapp UEBER Schwelle — Replay mit langer Intent-Sequenz (10 Intents ueber mehrere Phasen). Der inputState enthaelt 10 Intents (Movement, Shooting, Charge, Combat) mit entsprechendem drawLog (10 Draws). Erwartet: hashMatches=true, diagnostics=[], 10 ruleEvents. Testet Replay-Determinismus bei komplexen Sequenzen — alle Intents muessen in korrekter Reihenfolge und mit korrekten RNG-Draws verarbeitet werden. Gemaess ADR-010: RNG-Sequenz-Determinismus auch ueber viele Draws.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.replay-validation",
+      "operational.replay-schema.integrity-check",
+      "operational.replay-schema.data-flow"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "replay-reproduce-neg2-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-reproduce-neg2-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false },
+      "unit-a2": { "unitId": "unit-a2", "ownerId": "player-a", "unitType": "Light Cavalry", "quality": "Ordinary", "unitClass": "LH", "corpsId": "corps-a", "cohesion": 2, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 18, "y": 16, "facing": "N" }, "routed": false },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 64, "facing": "S" }, "routed": false },
+      "unit-b2": { "unitId": "unit-b2", "ownerId": "player-b", "unitType": "Medium Cavalry", "quality": "Ordinary", "unitClass": "Cv", "corpsId": "corps-b", "cohesion": 2, "protection": 0, "abilities": [], "formation": "line", "position": { "x": 18, "y": 64, "facing": "S" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false },
+      "corps-b": { "corpsId": "corps-b", "ownerId": "player-b", "name": "Centre B", "commanderId": "cmd-b", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } },
+      "cmd-b": { "commanderId": "cmd-b", "ownerId": "player-b", "corpsId": "corps-b", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 62, "facing": "S" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-reproduce-neg2-01", "seed": "c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8", "drawSequenceNumber": 10 },
+    "drawLog": [
+      { "drawId": "d01", "ordinal": 0, "intentId": "i01", "value": 3 },
+      { "drawId": "d02", "ordinal": 1, "intentId": "i02", "value": 5 },
+      { "drawId": "d03", "ordinal": 2, "intentId": "i03", "value": 2 },
+      { "drawId": "d04", "ordinal": 3, "intentId": "i04", "value": 6 },
+      { "drawId": "d05", "ordinal": 4, "intentId": "i05", "value": 4 },
+      { "drawId": "d06", "ordinal": 5, "intentId": "i06", "value": 1 },
+      { "drawId": "d07", "ordinal": 6, "intentId": "i07", "value": 5 },
+      { "drawId": "d08", "ordinal": 7, "intentId": "i08", "value": 2 },
+      { "drawId": "d09", "ordinal": 8, "intentId": "i09", "value": 6 },
+      { "drawId": "d10", "ordinal": 9, "intentId": "i10", "value": 3 }
+    ]
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "replay",
+  "inputState": {
+    "replayMeta": {
+      "replayId": "replay-reproduce-neg2-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "baseSnapshotId": "replay-reproduce-neg2-01",
+      "replaySource": "server-canonical-checkpoint"
+    },
+    "rngState": { "rngSessionId": "rng-session-reproduce-neg2-01", "seed": "c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8", "drawSequenceNumber": 10 },
+    "drawLog": [
+      { "drawId": "d01", "ordinal": 0, "intentId": "i01", "value": 3 },
+      { "drawId": "d02", "ordinal": 1, "intentId": "i02", "value": 5 },
+      { "drawId": "d03", "ordinal": 2, "intentId": "i03", "value": 2 },
+      { "drawId": "d04", "ordinal": 3, "intentId": "i04", "value": 6 },
+      { "drawId": "d05", "ordinal": 4, "intentId": "i05", "value": 4 },
+      { "drawId": "d06", "ordinal": 5, "intentId": "i06", "value": 1 },
+      { "drawId": "d07", "ordinal": 6, "intentId": "i07", "value": 5 },
+      { "drawId": "d08", "ordinal": 7, "intentId": "i08", "value": 2 },
+      { "drawId": "d09", "ordinal": 8, "intentId": "i09", "value": 6 },
+      { "drawId": "d10", "ordinal": 9, "intentId": "i10", "value": 3 }
+    ],
+    "intents": [
+      { "intentId": "i01", "playerId": "player-a", "corpsId": "corps-a", "phase": "movement", "type": "move-unit", "unitId": "unit-a1", "formation": "line", "startPosition": { "x": 12, "y": 16, "facing": "N" }, "destination": { "x": 12, "y": 15, "facing": "N" }, "distance": 1, "manoeuvre": "simple-advance" },
+      { "intentId": "i02", "playerId": "player-a", "corpsId": "corps-a", "phase": "movement", "type": "move-unit", "unitId": "unit-a2", "formation": "line", "startPosition": { "x": 18, "y": 16, "facing": "N" }, "destination": { "x": 18, "y": 15, "facing": "N" }, "distance": 1, "manoeuvre": "simple-advance" },
+      { "intentId": "i03", "playerId": "player-b", "corpsId": "corps-b", "phase": "movement", "type": "move-unit", "unitId": "unit-b1", "formation": "line", "startPosition": { "x": 12, "y": 64, "facing": "S" }, "destination": { "x": 12, "y": 63, "facing": "S" }, "distance": 1, "manoeuvre": "simple-advance" },
+      { "intentId": "i04", "playerId": "player-b", "corpsId": "corps-b", "phase": "movement", "type": "move-unit", "unitId": "unit-b2", "formation": "line", "startPosition": { "x": 18, "y": 64, "facing": "S" }, "destination": { "x": 18, "y": 63, "facing": "S" }, "distance": 1, "manoeuvre": "simple-advance" },
+      { "intentId": "i05", "playerId": "player-a", "corpsId": "corps-a", "phase": "shooting", "type": "shoot", "unitId": "unit-a1", "targetUnitId": "unit-b1" },
+      { "intentId": "i06", "playerId": "player-b", "corpsId": "corps-b", "phase": "shooting", "type": "shoot", "unitId": "unit-b1", "targetUnitId": "unit-a1" },
+      { "intentId": "i07", "playerId": "player-a", "corpsId": "corps-a", "phase": "charge", "type": "charge", "unitId": "unit-a1", "targetUnitId": "unit-b1", "formation": "line", "startPosition": { "x": 12, "y": 15, "facing": "N" }, "destination": { "x": 12, "y": 63, "facing": "N" }, "distance": 48 },
+      { "intentId": "i08", "playerId": "player-a", "corpsId": "corps-a", "phase": "combat", "type": "impact-combat", "unitId": "unit-a1", "targetUnitId": "unit-b1" },
+      { "intentId": "i09", "playerId": "player-a", "corpsId": "corps-a", "phase": "combat", "type": "melee-combat", "unitId": "unit-a1", "targetUnitId": "unit-b1" },
+      { "intentId": "i10", "playerId": "player-b", "corpsId": "corps-b", "phase": "combat", "type": "melee-combat", "unitId": "unit-b1", "targetUnitId": "unit-a1" }
+    ]
+  },
+  "expectedOutput": {
+    "artifactType": "replay-log",
+    "fileExists": true,
+    "hashMatches": true,
+    "canonicalStateDelta": {
+      "units": {
+        "unit-a1": { "position": { "x": 12, "y": 15, "facing": "N" }, "cohesion": 2 },
+        "unit-a2": { "position": { "x": 18, "y": 15, "facing": "N" } },
+        "unit-b1": { "position": { "x": 12, "y": 63, "facing": "S" }, "cohesion": 2 },
+        "unit-b2": { "position": { "x": 18, "y": 63, "facing": "S" } }
+      }
+    }
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot+intents+drawLog",
+    "tamperedInput": false,
+    "expectedDiagnosticCode": ""
+  },
+  "expected": {
+    "ruleEvents": [
+      { "eventId": "e01", "eventType": "unit-moved", "unitId": "unit-a1", "ownerId": "player-a", "from": { "x": 12, "y": 16, "facing": "N" }, "to": { "x": 12, "y": 15, "facing": "N" }, "phase": "movement", "turn": 1 },
+      { "eventId": "e02", "eventType": "unit-moved", "unitId": "unit-a2", "ownerId": "player-a", "from": { "x": 18, "y": 16, "facing": "N" }, "to": { "x": 18, "y": 15, "facing": "N" }, "phase": "movement", "turn": 1 },
+      { "eventId": "e03", "eventType": "unit-moved", "unitId": "unit-b1", "ownerId": "player-b", "from": { "x": 12, "y": 64, "facing": "S" }, "to": { "x": 12, "y": 63, "facing": "S" }, "phase": "movement", "turn": 1 },
+      { "eventId": "e04", "eventType": "unit-moved", "unitId": "unit-b2", "ownerId": "player-b", "from": { "x": 18, "y": 64, "facing": "S" }, "to": { "x": 18, "y": 63, "facing": "S" }, "phase": "movement", "turn": 1 },
+      { "eventId": "e05", "eventType": "shooting-resolved", "unitId": "unit-a1", "targetUnitId": "unit-b1", "phase": "shooting", "turn": 1 },
+      { "eventId": "e06", "eventType": "shooting-resolved", "unitId": "unit-b1", "targetUnitId": "unit-a1", "phase": "shooting", "turn": 1 },
+      { "eventId": "e07", "eventType": "charge-declared", "unitId": "unit-a1", "targetUnitId": "unit-b1", "phase": "charge", "turn": 1 },
+      { "eventId": "e08", "eventType": "impact-resolved", "unitId": "unit-a1", "targetUnitId": "unit-b1", "phase": "combat", "turn": 1 },
+      { "eventId": "e09", "eventType": "melee-resolved", "unitId": "unit-a1", "targetUnitId": "unit-b1", "phase": "combat", "turn": 1 },
+      { "eventId": "e10", "eventType": "melee-resolved", "unitId": "unit-b1", "targetUnitId": "unit-a1", "phase": "combat", "turn": 1 }
+    ],
+    "diagnostics": [],
+    "canonicalStateDelta": {
+      "units": {
+        "unit-a1": { "position": { "x": 12, "y": 15, "facing": "N" }, "cohesion": 2 },
+        "unit-a2": { "position": { "x": 18, "y": 15, "facing": "N" } },
+        "unit-b1": { "position": { "x": 12, "y": 63, "facing": "S" }, "cohesion": 2 },
+        "unit-b2": { "position": { "x": 18, "y": 63, "facing": "S" } }
+      }
+    }
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

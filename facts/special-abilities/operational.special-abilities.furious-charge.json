@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.furious-charge",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Furious charge applies only during the first round of a melee where the unit charges or receives a charge on the front edge. If the unit wins the first round of melee, it inflicts the loss of one additional cohesion point on the enemy. Furious charge applies even if the Impact ability is cancelled; when applied, the defending unit's Armour ability does not apply.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§furious-charge",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "furious-charge", "combat"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

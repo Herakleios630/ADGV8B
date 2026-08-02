@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.sequence-order",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Die Setup-Sequenz besteht aus 16 Schritten in fester Reihenfolge: (1) Format wählen (Standard 200), (2) Armeen wählen (P1 dann P2), (3) Initiative berechnen & würfeln, (4) Attacker/Defender bestimmen, (5) Region wählen (Attacker), (6) Terrain auswählen (gemäß Region), (7) Terrain platzieren (abwechselnd), (8) Roads platzieren (zuletzt), (9) Terrain Adjustments (optional), (10) Camps & Fortifications, (11) Battle Plans deklarieren (privat), (12) Ambush Markers platzieren (privat), (13) Flank March deklarieren (privat), (14) Corps deployen (in Deployment-Zonen), (15) Dismounting-Entscheidungen, (16) Übergang zu Turn 1.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§setup-sequence",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "sequence"],
+  "taskType": {
+    "primary": "usecase",
+    "allowed": ["usecase"]
+  }
+}

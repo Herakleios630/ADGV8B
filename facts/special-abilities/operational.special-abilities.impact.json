@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.impact",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Impact ability grants +1 bonus in the first round of a melee if the unit charges or receives a charge on the front edge (does not apply for subsequent rounds). Foot Impact does NOT apply against mounted troops if the foot unit charges the mounted unit. Medium spearmen, heavy spearmen, and pikemen cancel the Impact ability of mounted troops if they receive a charge on the front edge. Mounted Impact (but not foot Impact) is cancelled if fighting in rough or difficult terrain.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§impact",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "impact", "combat"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "validator"] }
+}

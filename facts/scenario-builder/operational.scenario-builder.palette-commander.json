@@ -1,0 +1,20 @@
+{
+  "factId": "operational.scenario-builder.palette-commander",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Es gibt genau einen Commander pro Spieler (P1, P2). Commander werden per Drag & Drop platziert und koennen an Einheiten attachiert werden (Snap-Modus 'attached').",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "palette", "commander"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

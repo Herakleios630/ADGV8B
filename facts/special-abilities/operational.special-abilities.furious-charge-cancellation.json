@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.furious-charge-cancellation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Furious charge does NOT apply in these five cases: (1) Against WWg — except when an elephant is in combat against a WWg without blades. (2) Against units behind a fortification or obstacle. (3) Against units behind Stakes if charged by a mounted unit. (4) Against foot with Missile support ability when charged by mounted units. (5) If the Furious charge unit is attacked on the flank or rear, or is in terrain that penalises it in combat.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§furious-charge-cancellation",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "furious-charge", "combat"],
+  "taskType": { "primary": "validator", "allowed": ["validator", "resolver"] }
+}

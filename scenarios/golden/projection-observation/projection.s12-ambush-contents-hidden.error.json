@@ -1,0 +1,112 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.s12-ambush-contents-hidden.error",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Error scenario: Die Projektion fuer player-b (opponent) leakt faelschlicherweise die Ambush-Inhalte (ambushContents). Der canonicalState enthaelt player-a's private Ambush-Daten: ambush-a-1 mit zwei LI-Einheiten (real) und ambush-a-2 (fake). Eine fehlerhafte Projektion wuerde ambushContents in visibleFields einschliessen statt in hiddenFields — dies verstosst gegen ADR-007 und die Regel, dass Ambush-Inhalte (Unit-Komposition, real/fake-Status) owner-only sind. Das System MUSS diesen Leak erkennen und den Diagnostic AMBUSH_CONTENTS_LEAK generieren.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.two-layer-model",
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.ambush-marker-visibility-model",
+      "operational.hidden-info.ambush-marker-state-fields",
+      "operational.hidden-info.core-private-data",
+      "operational.setup.ambush-unit-assignment"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent"
+      }
+    },
+    "visibility": {
+      "ambushMarkers": {
+        "visibleTo": ["all-players"],
+        "description": "Ambush marker positions (shell) are visible to all players."
+      },
+      "ambushContents": {
+        "visibleTo": ["owner"],
+        "description": "Ambush contents (unit composition, real/fake status) are owner-only. Leaking ambushContents to opponent is AMBUSH_CONTENTS_LEAK."
+      }
+    },
+    "ambushMarkers": [
+      {
+        "markerId": "ambush-marker-a-1",
+        "ownerId": "player-a",
+        "corpsId": "corps-left-a",
+        "position": { "x": 25, "y": 35 },
+        "terrain": "wood",
+        "terrainId": "wood-1"
+      },
+      {
+        "markerId": "ambush-marker-a-2",
+        "ownerId": "player-a",
+        "corpsId": "corps-centre-a",
+        "position": { "x": 60, "y": 30 },
+        "terrain": "plantation",
+        "terrainId": "plantation-1"
+      }
+    ],
+    "ambushContents": {
+      "player-a": [
+        {
+          "ambushId": "ambush-a-1",
+          "markerId": "ambush-marker-a-1",
+          "real": true,
+          "units": [
+            {
+              "unitId": "unit-a-li-jav-01",
+              "unitType": "Light Infantry Javelinmen",
+              "unitClass": "LI",
+              "quality": "Ordinary"
+            },
+            {
+              "unitId": "unit-a-li-bow-01",
+              "unitType": "Light Infantry Bowmen",
+              "unitClass": "LI",
+              "quality": "Ordinary"
+            }
+          ]
+        },
+        {
+          "ambushId": "ambush-a-2",
+          "markerId": "ambush-marker-a-2",
+          "real": false,
+          "units": []
+        }
+      ]
+    }
+  },
+  "viewerId": "player-b",
+  "expected": {
+    "visibleFields": [
+      "ambushMarkers"
+    ],
+    "hiddenFields": [
+      "ambushContents"
+    ],
+    "diagnostics": [
+      "AMBUSH_CONTENTS_LEAK"
+    ]
+  },
+  "replayCheck": {
+    "description": "Error-Szenario: Falls die Projektion ambushContents an player-b leakt, muss der Diagnostic AMBUSH_CONTENTS_LEAK ausgeloest werden. Ambush-Inhalte sind owner-only und duerfen dem Gegner nicht ausgeliefert werden.",
+    "requiredForReplayIdentity": false
+  }
+}

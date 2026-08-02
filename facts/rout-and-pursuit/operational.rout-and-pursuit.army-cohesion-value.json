@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.army-cohesion-value",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "The total cohesion value of an army equals the number of units it is made up of, plus 1 additional unit if the army has a fortified or sacred camp. Units not on the table (e.g. on a flank march not yet arrived) do not count toward the cohesion value. Ambush units are on the table and do count toward the cohesion value. Expendable units are not counted in the cohesion value.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§army-cohesion.value",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "army-cohesion"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.furious-charge-troops",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Troops with Furious charge ability: Impetuous foot (including levies) — against foot units except WWg. LH, Cv, HCh, Ct, and Kn that are Impetuous or Impact — against all foot units except WWg. All Cv, HCh, and Kn non-Impetuous with no Impact — only against LMI. LH — against LI. Elephants and Scythed chariots — against all foot units except LI and Javelinmen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§furious-charge-troops",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "furious-charge", "troop-types"],
+  "taskType": { "primary": "validator", "allowed": ["validator", "resolver"] }
+}

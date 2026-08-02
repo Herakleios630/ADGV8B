@@ -1,0 +1,15 @@
+﻿{
+  "factId": "operational.options.reduced-motion",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Wenn reducedMotion=true: Ghost-Animationen werden vollständig deaktiviert. Einheiten springen (snap) direkt zur Zielposition, statt mit einer Slide-Animation zu gleiten. Persistiert in localStorage unter reducedMotion als boolean. Default ist false (Off).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    { "sourceId": "options-screen", "location": "§3.3", "sourceType": "operation-spec", "version": "1.0" }
+  ],
+  "authorityOrder": ["options-screen"],
+  "domainTags": ["options", "accessibility"],
+  "taskType": { "primary": "policy", "allowed": ["policy", "adapter"] }
+}

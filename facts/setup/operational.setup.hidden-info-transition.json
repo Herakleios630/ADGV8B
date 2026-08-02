@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.hidden-info-transition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Nach Setup-Übergang zu Turn 1: Der canonicalState enthält ALLE privaten Daten beider Spieler. playerView(pid) filtert die privaten Daten des Gegners heraus. Die UI zeigt NUR playerView(currentPlayerId). Reveal-Trigger (z.B. Ambush-Sichtung) werden per Auto-Detection von der Engine erkannt und als Push an beide Player-Views gesendet.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§hidden-info-transition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "hidden-info"],
+  "taskType": {
+    "primary": "persistence",
+    "allowed": ["persistence"]
+  }
+}

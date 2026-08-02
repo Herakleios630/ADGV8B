@@ -1,0 +1,109 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.s12-ambush-contents-hidden.legal",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Legal scenario: Gegner (player-b) sieht Ambush-Marker-Positionen (ambushMarkers), aber NICHT den Ambush-Inhalt (ambushContents). Der canonicalState enthaelt ambushMarkers mit Positionen und Terrain fuer beide Spieler sichtbar, sowie ambushContents mit Units und real/fake-Status NUR fuer den Owner (player-a). viewerId='player-b' erhaelt eine Projektion, die ambushMarkers einschliesst aber ambushContents ausblendet. Gemaess ADR-007 und J3.2-projection-privacy: ambushMarker.position = all-players, ambushMarker.contents = owner-only.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.battle-plan-assignment-areas",
+      "operational.setup.ambush-reveal-conditions",
+      "operational.setup.ambush-marker-placement",
+      "operational.hidden-info.visibility-scoped-data-classes"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent"
+      }
+    },
+    "visibility": {
+      "ambushMarkers": {
+        "visibleTo": ["all-players"],
+        "description": "Ambush marker positions are visible to both players to allow bluffing per S12."
+      },
+      "ambushContents": {
+        "visibleTo": ["owner"],
+        "description": "Ambush contents (unit composition, real/fake status) are private to the owning player until discovery per S12."
+      }
+    },
+    "ambushMarkers": [
+      {
+        "markerId": "ambush-marker-a-1",
+        "ownerId": "player-a",
+        "corpsId": "corps-left-a",
+        "position": { "x": 25, "y": 35 },
+        "terrain": "wood",
+        "terrainId": "wood-1"
+      },
+      {
+        "markerId": "ambush-marker-a-2",
+        "ownerId": "player-a",
+        "corpsId": "corps-centre-a",
+        "position": { "x": 60, "y": 30 },
+        "terrain": "plantation",
+        "terrainId": "plantation-1"
+      }
+    ],
+    "ambushContents": {
+      "player-a": [
+        {
+          "ambushId": "ambush-a-1",
+          "markerId": "ambush-marker-a-1",
+          "real": true,
+          "units": [
+            {
+              "unitId": "unit-a-li-jav-01",
+              "unitType": "Light Infantry Javelinmen",
+              "unitClass": "LI",
+              "quality": "Ordinary"
+            },
+            {
+              "unitId": "unit-a-li-bow-01",
+              "unitType": "Light Infantry Bowmen",
+              "unitClass": "LI",
+              "quality": "Ordinary"
+            }
+          ]
+        },
+        {
+          "ambushId": "ambush-a-2",
+          "markerId": "ambush-marker-a-2",
+          "real": false,
+          "units": []
+        }
+      ]
+    }
+  },
+  "viewerId": "player-b",
+  "expected": {
+    "visibleFields": [
+      "ambushMarkers"
+    ],
+    "hiddenFields": [
+      "ambushContents"
+    ],
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Replay-Projektion fuer player-b muss ambushContents unterdruecken; canonicalState enthaelt ambushContents als replay-identitaetsrelevantes Datum.",
+    "requiredForReplayIdentity": true
+  }
+}
+

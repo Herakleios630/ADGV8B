@@ -1,0 +1,424 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "playback-ui.timeline-click-checkpoint.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "playback-ui",
+  "description": "Timeline click checkpoint legal: Replay artifact loaded and validated (hash verified, metadata extracted, read-only). Playback paused at turn 0 checkpoint (cp-0, eventIndex 0), showing deployment projection. Timeline rendered with three checkpoint markers: cp-0 (turn 0), cp-5 (turn 1, movement-end), cp-10 (turn 2, combat-end). User clicks on checkpoint marker cp-5 on the timeline. System loads cp-5 checkpoint state directly (no event replay needed; checkpoint contains full snapshot). Projection displayed matches the original game state the owning player saw at turn 1 movement-end (unit-p1-hi-01 advanced to xUd=30.0, unit-p1-cv-01 advanced to xUd=48.0). Timeline current position marker jumps from cp-0 to cp-5. No diagnostics emitted. Replay artifact never mutated (read-only preserved). All controls remain enabled (playback is paused at checkpoint cp-5). Fact operational.playback.timeline-navigation: 'Clicking on a checkpoint loads that checkpoint state.' Fact operational.playback.projection-consistency: 'Projection is always recomputed from the nearest prior checkpoint + events up to N. Navigation never mutates the replay artifact.'",
+  "recordDependencies": {
+    "factIds": [
+      "operational.playback.load",
+      "operational.playback.controls",
+      "operational.playback.speed-control",
+      "operational.playback.timeline-navigation",
+      "operational.playback.projection-consistency"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["playback-ui-v1", "replay-save-v1", "projection-privacy-v1"],
+    "adrIds": ["005", "010"]
+  },
+  "initialState": {
+    "playbackState": "paused",
+    "sequencePosition": 0,
+    "speed": "1x",
+    "replayArtifact": {
+      "loaded": true,
+      "validated": true,
+      "artifactType": "replay",
+      "schemaVersion": "1.1",
+      "rulesetReleaseId": "adg-v3-operational",
+      "gameId": "game-2025-07-19-001",
+      "createdAt": "2025-07-19T10:00:00Z",
+      "turnCount": 2,
+      "duration": "1h30m",
+      "participants": ["p1", "p2"],
+      "hash": "sha256-fa1e2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1",
+      "hashVerified": true,
+      "readOnly": true
+    },
+    "checkpoints": [
+      {
+        "checkpointId": "cp-0",
+        "turnNumber": 0,
+        "eventIndex": 0,
+        "phase": "deployment",
+        "snapshotHash": "sha256-snap-deploy-cp0"
+      },
+      {
+        "checkpointId": "cp-5",
+        "turnNumber": 1,
+        "eventIndex": 5,
+        "phase": "movement.end",
+        "snapshotHash": "sha256-snap-movement-end-cp5"
+      },
+      {
+        "checkpointId": "cp-10",
+        "turnNumber": 2,
+        "eventIndex": 10,
+        "phase": "combat.end",
+        "snapshotHash": "sha256-snap-combat-end-cp10"
+      }
+    ],
+    "intents": [
+      { "intentId": "int-001", "eventIndex": 1, "turnNumber": 1, "playerId": "p1", "type": "corps-activation", "corpsId": "corps-p1-a" },
+      { "intentId": "int-002", "eventIndex": 2, "turnNumber": 1, "playerId": "p1", "type": "movement-order", "unitId": "unit-p1-hi-01", "moveType": "advance" },
+      { "intentId": "int-003", "eventIndex": 3, "turnNumber": 1, "playerId": "p1", "type": "movement-order", "unitId": "unit-p1-cv-01", "moveType": "advance" },
+      { "intentId": "int-004", "eventIndex": 4, "turnNumber": 1, "playerId": "p2", "type": "corps-activation", "corpsId": "corps-p2-a" },
+      { "intentId": "int-005", "eventIndex": 5, "turnNumber": 1, "playerId": "p2", "type": "movement-order", "unitId": "unit-p2-hi-01", "moveType": "advance" },
+      { "intentId": "int-006", "eventIndex": 6, "turnNumber": 2, "playerId": "p2", "type": "movement-order", "unitId": "unit-p2-lh-01", "moveType": "march" },
+      { "intentId": "int-007", "eventIndex": 7, "turnNumber": 2, "playerId": "p1", "type": "combat-declaration", "corpsId": "corps-p1-a", "targetId": "unit-p2-hi-01" },
+      { "intentId": "int-008", "eventIndex": 8, "turnNumber": 2, "playerId": "p2", "type": "corps-activation", "corpsId": "corps-p2-b" },
+      { "intentId": "int-009", "eventIndex": 9, "turnNumber": 2, "playerId": "p1", "type": "combat-declaration", "corpsId": "corps-p1-b", "targetId": "unit-p2-cv-01" }
+    ],
+    "events": [
+      { "eventId": "evt-000", "eventIndex": 0, "turnNumber": 0, "type": "game-start", "phase": "deployment" },
+      { "eventId": "evt-001", "eventIndex": 1, "turnNumber": 1, "type": "turn-start", "activePlayerId": "p1" },
+      { "eventId": "evt-002", "eventIndex": 2, "turnNumber": 1, "type": "corps-activated", "corpsId": "corps-p1-a", "commandResult": "pass" },
+      { "eventId": "evt-003", "eventIndex": 3, "turnNumber": 1, "type": "unit-moved", "unitId": "unit-p1-hi-01", "moveType": "advance", "fromPosition": { "xUd": 20.0, "yUd": 15.0 }, "toPosition": { "xUd": 30.0, "yUd": 15.0 } },
+      { "eventId": "evt-004", "eventIndex": 4, "turnNumber": 1, "type": "unit-moved", "unitId": "unit-p1-cv-01", "moveType": "advance", "fromPosition": { "xUd": 30.0, "yUd": 15.0 }, "toPosition": { "xUd": 48.0, "yUd": 18.0 } },
+      { "eventId": "evt-005", "eventIndex": 5, "turnNumber": 1, "type": "unit-moved", "unitId": "unit-p2-hi-01", "moveType": "advance", "fromPosition": { "xUd": 20.0, "yUd": 65.0 }, "toPosition": { "xUd": 26.0, "yUd": 60.0 } },
+      { "eventId": "evt-006", "eventIndex": 6, "turnNumber": 2, "type": "turn-start", "activePlayerId": "p2" },
+      { "eventId": "evt-007", "eventIndex": 7, "turnNumber": 2, "type": "corps-activated", "corpsId": "corps-p2-a", "commandResult": "pass" },
+      { "eventId": "evt-008", "eventIndex": 8, "turnNumber": 2, "type": "unit-moved", "unitId": "unit-p2-lh-01", "moveType": "march", "fromPosition": { "xUd": 50.0, "yUd": 65.0 }, "toPosition": { "xUd": 60.0, "yUd": 60.0 } },
+      { "eventId": "evt-009", "eventIndex": 9, "turnNumber": 2, "type": "combat-start", "attackerCorpsId": "corps-p1-a", "defenderId": "unit-p2-hi-01", "phase": "combat" },
+      { "eventId": "evt-010", "eventIndex": 10, "turnNumber": 2, "type": "combat-resolution", "result": "defender-disordered", "targetId": "unit-p2-hi-01", "cohesionLoss": 1 }
+    ],
+    "projection": {
+      "computedFromCheckpointId": "cp-0",
+      "eventsApplied": 0,
+      "turnNumber": 0,
+      "eventIndex": 0,
+      "phase": "deployment",
+      "viewerId": "p1",
+      "projectionHash": "sha256-snap-deploy-cp0",
+      "units": {
+        "unit-p1-hi-01": {
+          "unitId": "unit-p1-hi-01",
+          "unitType": "Heavy Swordsmen",
+          "unitClass": "HI",
+          "corpsId": "corps-p1-a",
+          "cohesion": 3,
+          "position": { "xUd": 20.0, "yUd": 15.0 },
+          "facingDegrees": 0,
+          "routed": false
+        },
+        "unit-p1-cv-01": {
+          "unitId": "unit-p1-cv-01",
+          "unitType": "Medium Cavalry",
+          "unitClass": "Cv",
+          "corpsId": "corps-p1-a",
+          "cohesion": 2,
+          "position": { "xUd": 30.0, "yUd": 15.0 },
+          "facingDegrees": 0,
+          "routed": false
+        },
+        "unit-p1-lh-01": {
+          "unitId": "unit-p1-lh-01",
+          "unitType": "Light Horse Archers",
+          "unitClass": "LH",
+          "corpsId": "corps-p1-b",
+          "cohesion": 2,
+          "position": { "xUd": 40.0, "yUd": 10.0 },
+          "facingDegrees": 30,
+          "routed": false
+        },
+        "unit-p2-hi-01": {
+          "unitId": "unit-p2-hi-01",
+          "unitType": "Heavy Spearmen",
+          "unitClass": "HI",
+          "corpsId": "corps-p2-a",
+          "cohesion": 3,
+          "position": { "xUd": 20.0, "yUd": 65.0 },
+          "facingDegrees": 180,
+          "routed": false
+        },
+        "unit-p2-lh-01": {
+          "unitId": "unit-p2-lh-01",
+          "unitType": "Light Cavalry",
+          "unitClass": "LH",
+          "corpsId": "corps-p2-a",
+          "cohesion": 2,
+          "position": { "xUd": 50.0, "yUd": 65.0 },
+          "facingDegrees": 180,
+          "routed": false
+        },
+        "unit-p2-cv-01": {
+          "unitId": "unit-p2-cv-01",
+          "unitType": "Cataphract",
+          "unitClass": "Cv",
+          "corpsId": "corps-p2-b",
+          "cohesion": 3,
+          "position": { "xUd": 60.0, "yUd": 60.0 },
+          "facingDegrees": 210,
+          "routed": false
+        }
+      }
+    },
+    "timeline": {
+      "visible": true,
+      "checkpointMarkers": [
+        { "checkpointId": "cp-0", "eventIndex": 0, "turnNumber": 0, "phase": "deployment", "label": "Turn 0 — Deployment" },
+        { "checkpointId": "cp-5", "eventIndex": 5, "turnNumber": 1, "phase": "movement.end", "label": "Turn 1 — Movement End" },
+        { "checkpointId": "cp-10", "eventIndex": 10, "turnNumber": 2, "phase": "combat.end", "label": "Turn 2 — Combat End" }
+      ],
+      "eventTicks": [
+        { "eventId": "evt-000", "eventIndex": 0 },
+        { "eventId": "evt-001", "eventIndex": 1 },
+        { "eventId": "evt-002", "eventIndex": 2 },
+        { "eventId": "evt-003", "eventIndex": 3 },
+        { "eventId": "evt-004", "eventIndex": 4 },
+        { "eventId": "evt-005", "eventIndex": 5 },
+        { "eventId": "evt-006", "eventIndex": 6 },
+        { "eventId": "evt-007", "eventIndex": 7 },
+        { "eventId": "evt-008", "eventIndex": 8 },
+        { "eventId": "evt-009", "eventIndex": 9 },
+        { "eventId": "evt-010", "eventIndex": 10 }
+      ],
+      "currentPositionMarker": "cp-0",
+      "currentEventIndex": 0,
+      "span": { "start": 0, "end": 10 }
+    }
+  },
+  "capability": "timeline-click-checkpoint",
+  "preconditions": {
+    "replayLoaded": true,
+    "artifactValidated": true,
+    "artifactHashVerified": true,
+    "artifactReadOnly": true,
+    "playbackState": "paused",
+    "currentPosition": { "turnNumber": 0, "eventIndex": 0, "checkpointId": "cp-0" },
+    "playbackSpeed": "1x",
+    "timelineRendered": true,
+    "checkpointMarkersVisible": ["cp-0", "cp-5", "cp-10"],
+    "checkpointMarkersClickable": true,
+    "allControlsEnabled": true
+  },
+  "intent": {
+    "type": "timeline-checkpoint-click",
+    "playerId": "viewer-1",
+    "clickTarget": {
+      "targetType": "checkpoint-marker",
+      "checkpointId": "cp-5",
+      "sequencePosition": { "turnNumber": 1, "eventIndex": 5 },
+      "clickCoordinates": { "xPx": 400, "yPx": 680 }
+    },
+    "fromPosition": {
+      "turnNumber": 0,
+      "eventIndex": 0,
+      "checkpointId": "cp-0"
+    }
+  },
+  "expected": {
+    "diagnostics": [],
+    "ruleEvents": [],
+    "accepted": true,
+    "intentSubmitted": true,
+    "projectionUpdated": true,
+    "canonicalStateMutated": false,
+    "canonicalStateDelta": {
+      "playbackState": "paused",
+      "sequencePosition": {
+        "from": { "turnNumber": 0, "eventIndex": 0, "checkpointId": "cp-0" },
+        "to": { "turnNumber": 1, "eventIndex": 5, "checkpointId": "cp-5" }
+      },
+      "projection": {
+        "computedFromCheckpointId": "cp-5",
+        "eventsApplied": 0,
+        "projectionHash": "sha256-snap-movement-end-cp5",
+        "turnNumber": 1,
+        "eventIndex": 5,
+        "phase": "movement.end",
+        "units": {
+          "unit-p1-hi-01": {
+            "position": { "xUd": 30.0, "yUd": 15.0 },
+            "facingDegrees": 0,
+            "cohesion": 3,
+            "routed": false
+          },
+          "unit-p1-cv-01": {
+            "position": { "xUd": 48.0, "yUd": 18.0 },
+            "facingDegrees": 15,
+            "cohesion": 2,
+            "routed": false
+          },
+          "unit-p2-hi-01": {
+            "position": { "xUd": 26.0, "yUd": 60.0 },
+            "facingDegrees": 180,
+            "cohesion": 3,
+            "routed": false
+          }
+        }
+      },
+      "replayArtifact": {
+        "mutated": false,
+        "readOnly": true,
+        "hashUnchanged": true
+      }
+    },
+    "playerVisibleDelta": {
+      "playbackState": "paused",
+      "timeline": {
+        "currentPositionMarker": "cp-5",
+        "currentEventIndex": 5,
+        "currentTurnNumber": 1,
+        "currentPhase": "movement.end",
+        "previousPositionMarker": "cp-0",
+        "navigationMethod": "checkpoint-click",
+        "noEventReplayRequired": true
+      },
+      "projectionDisplay": {
+        "updated": true,
+        "turnNumber": 1,
+        "phase": "movement.end",
+        "projectionHash": "sha256-snap-movement-end-cp5",
+        "unitsMoved": ["unit-p1-hi-01", "unit-p1-cv-01", "unit-p2-hi-01"],
+        "matchesOriginalGame": true
+      },
+      "controls": {
+        "playEnabled": true,
+        "pauseEnabled": false,
+        "stepForwardEnabled": true,
+        "stepBackwardEnabled": true,
+        "speedSelectorEnabled": true,
+        "jumpToTurnEnabled": true,
+        "timelineCheckpointsClickable": true
+      }
+    }
+  },
+  "expectedRender": {
+    "timeline": {
+      "checkpointMarkers": [
+        { "checkpointId": "cp-0", "eventIndex": 0, "turnNumber": 0, "phase": "deployment", "label": "Turn 0 — Deployment", "active": false },
+        { "checkpointId": "cp-5", "eventIndex": 5, "turnNumber": 1, "phase": "movement.end", "label": "Turn 1 — Movement End", "active": true, "highlighted": true },
+        { "checkpointId": "cp-10", "eventIndex": 10, "turnNumber": 2, "phase": "combat.end", "label": "Turn 2 — Combat End", "active": false }
+      ],
+      "currentPositionIndicator": {
+        "atCheckpoint": "cp-5",
+        "eventIndex": 5,
+        "snappedToMarker": true
+      },
+      "eventTicks": [
+        { "eventId": "evt-000", "eventIndex": 0 },
+        { "eventId": "evt-001", "eventIndex": 1 },
+        { "eventId": "evt-002", "eventIndex": 2 },
+        { "eventId": "evt-003", "eventIndex": 3 },
+        { "eventId": "evt-004", "eventIndex": 4 },
+        { "eventId": "evt-005", "eventIndex": 5 },
+        { "eventId": "evt-006", "eventIndex": 6 },
+        { "eventId": "evt-007", "eventIndex": 7 },
+        { "eventId": "evt-008", "eventIndex": 8 },
+        { "eventId": "evt-009", "eventIndex": 9 },
+        { "eventId": "evt-010", "eventIndex": 10 }
+      ],
+      "span": { "start": 0, "end": 10 },
+      "checkpointMarkersClickable": true
+    },
+    "projectionCanvas": {
+      "turnNumber": 1,
+      "phase": "movement.end",
+      "projectionHash": "sha256-snap-movement-end-cp5",
+      "units": {
+        "unit-p1-hi-01": {
+          "unitId": "unit-p1-hi-01",
+          "unitType": "Heavy Swordsmen",
+          "unitClass": "HI",
+          "corpsId": "corps-p1-a",
+          "position": { "xUd": 30.0, "yUd": 15.0 },
+          "facingDegrees": 0,
+          "cohesion": 3,
+          "routed": false,
+          "glyphId": "heavy-infantry-swordsmen",
+          "canvasLayer": "units"
+        },
+        "unit-p1-cv-01": {
+          "unitId": "unit-p1-cv-01",
+          "unitType": "Medium Cavalry",
+          "unitClass": "Cv",
+          "corpsId": "corps-p1-a",
+          "position": { "xUd": 48.0, "yUd": 18.0 },
+          "facingDegrees": 15,
+          "cohesion": 2,
+          "routed": false,
+          "glyphId": "medium-cavalry",
+          "canvasLayer": "units"
+        },
+        "unit-p1-lh-01": {
+          "unitId": "unit-p1-lh-01",
+          "unitType": "Light Horse Archers",
+          "unitClass": "LH",
+          "corpsId": "corps-p1-b",
+          "position": { "xUd": 40.0, "yUd": 10.0 },
+          "facingDegrees": 30,
+          "cohesion": 2,
+          "routed": false,
+          "glyphId": "light-horse-archers",
+          "canvasLayer": "units"
+        },
+        "unit-p2-hi-01": {
+          "unitId": "unit-p2-hi-01",
+          "unitType": "Heavy Spearmen",
+          "unitClass": "HI",
+          "corpsId": "corps-p2-a",
+          "position": { "xUd": 26.0, "yUd": 60.0 },
+          "facingDegrees": 180,
+          "cohesion": 3,
+          "routed": false,
+          "glyphId": "heavy-infantry-spearmen",
+          "canvasLayer": "units"
+        },
+        "unit-p2-lh-01": {
+          "unitId": "unit-p2-lh-01",
+          "unitType": "Light Cavalry",
+          "unitClass": "LH",
+          "corpsId": "corps-p2-a",
+          "position": { "xUd": 50.0, "yUd": 65.0 },
+          "facingDegrees": 180,
+          "cohesion": 2,
+          "routed": false,
+          "glyphId": "light-cavalry",
+          "canvasLayer": "units"
+        },
+        "unit-p2-cv-01": {
+          "unitId": "unit-p2-cv-01",
+          "unitType": "Cataphract",
+          "unitClass": "Cv",
+          "corpsId": "corps-p2-b",
+          "position": { "xUd": 60.0, "yUd": 60.0 },
+          "facingDegrees": 210,
+          "cohesion": 3,
+          "routed": false,
+          "glyphId": "cataphract",
+          "canvasLayer": "units"
+        }
+      },
+      "canvasLayerOrder": ["background", "terrain", "markers", "units", "overlay", "ui"]
+    },
+    "controls": {
+      "playButton": { "visible": true, "enabled": true, "tooltip": "Play from cp-5 at 1x speed" },
+      "pauseButton": { "visible": true, "enabled": false, "tooltip": "Playback is paused" },
+      "stepForwardButton": { "visible": true, "enabled": true, "tooltip": "Step forward to event 6" },
+      "stepBackwardButton": { "visible": true, "enabled": true, "tooltip": "Step backward to event 4" },
+      "jumpToTurnInput": { "visible": true, "enabled": true, "currentValue": 1, "min": 0, "max": 2 },
+      "speedSelector": { "visible": true, "enabled": true, "currentSpeed": "1x", "options": ["1x", "2x", "4x"] }
+    },
+    "statusBar": {
+      "turnDisplay": "Turn 1 of 2",
+      "phaseDisplay": "Movement End",
+      "eventDisplay": "Event 5 of 10",
+      "playbackStateDisplay": "Paused"
+    },
+    "udCoordinatesOnly": true
+  },
+  "accessibility": {
+    "timelineKeyboardNavigable": true,
+    "checkpointKeyboardFocusable": true,
+    "ariaLabelsPresent": true,
+    "announceNavigationResult": "Loaded checkpoint: Turn 1, Movement End. Event 5 of 10.",
+    "reducedMotionOptionRespected": true
+  },
+  "replayCheck": {
+    "description": "Legal timeline-click-checkpoint: Replay artifact loaded and validated per operational.playback.load (hash verified, metadata extracted, read-only). Playback paused at cp-0 (turn 0, deployment). User clicks checkpoint marker cp-5 on timeline. Per operational.playback.timeline-navigation: 'Clicking on a checkpoint loads that checkpoint state.' System loads cp-5 checkpoint state directly — no event replay needed since checkpoint contains full snapshot. Projection displayed matches original game state at turn 1 movement-end per operational.playback.projection-consistency: 'regardless of navigation method (play, step, jump, timeline click), the projection displayed at sequence position N must be identical to the projection that the owning player saw at that point during the original game.' Timeline current position marker jumps from cp-0 to cp-5. Replay artifact never mutated per operational.playback.load: 'Loaded artifact is read-only; playback never mutates it.' No diagnostics emitted. All controls remain enabled.",
+    "requiredForReplayIdentity": true
+  }
+}

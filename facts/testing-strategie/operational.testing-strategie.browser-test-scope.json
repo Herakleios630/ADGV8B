@@ -1,0 +1,20 @@
+{
+  "factId": "operational.testing-strategie.browser-test-scope",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Browser-Tests pruefen vier Bereiche: (1) Szenarien aus dem Szenario-Builder (Charge Drill, Melee Drill), (2) UI-Interaktionen (Klicks, Drag-and-Drop, Tastatur), (3) Dialog-Flows (Charge → Reaction → Evade → Conformation), (4) visuelle Anzeige (Einheiten an korrekter Position, Overlays sichtbar).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "testing-strategie",
+      "location": "§Browser-Tests",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["testing-strategie"],
+  "domainTags": ["testing-strategie", "browser-tests"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

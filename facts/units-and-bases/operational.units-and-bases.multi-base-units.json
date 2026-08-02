@@ -1,0 +1,20 @@
+{
+  "factId": "operational.units-and-bases.multi-base-units",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Multi-Base-Einheiten: Wenn eine Einheit aus mehreren Bases besteht, sind diese untrennbar. Sie müssen in Kantenkontakt, Ecke-zu-Ecke und in gleicher Richtung platziert werden.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "units-and-bases",
+      "location": "§base-rules",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["units-and-bases"],
+  "domainTags": ["units-and-bases", "basing"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "validator"] }
+}

@@ -1,0 +1,15 @@
+﻿{
+  "factId": "product.army-builder.export-pdf",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Export-PDF-Button (Ctrl+E) erzeugt eine druckbare PDF-Datei (Turnier-kompatibel) mit Dateinamen-Schema 'army_[listname]_[datum].pdf'. PDF-Inhalt in dieser Reihenfolge: (1) Kopf mit Listenname, Listennummer, Datum, Punktzahl; (2) Tabelle mit Corps 1/2/3, Einheiten, Profilen und Kosten; (3) Commander-Sektion: CiC und Corps-Commander mit Kosten; (4) Camp: Typ und Kosten; (5) Summe: Budget-Übersicht; (6) Validierungs-Stempel: 'Geprüft: alle Regeln eingehalten ✅'. PDF-Export ist NUR möglich wenn die Validierung vollständig grün ist.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    { "sourceId": "army-builder", "location": "§7.2", "sourceType": "operation-spec", "version": "1.0" }
+  ],
+  "authorityOrder": ["army-builder"],
+  "domainTags": ["army-builder", "export"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

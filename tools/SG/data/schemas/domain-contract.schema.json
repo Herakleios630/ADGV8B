@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": "1.0",
+  "title": "ADG V3 Domain Contract",
+  "description": "Defines what a domain (Replay, Network, UI, etc.) requires from Scenarios and Task-Cards. Input for the Scenario-Generator.",
+  "type": "object",
+  "required": ["contractId", "domain", "contractKind", "relevantFactIds", "scenarioFamilies"],
+  "properties": {
+    "contractId": { "type": "string", "description": "Unique ID, e.g. replay-save-v1" },
+    "domain": { "type": "string", "enum": ["replay", "projection", "army-lists", "network", "ai", "ui"] },
+    "contractKind": { "type": "string", "enum": ["rule-resolution", "geometry-observation", "projection-observation", "persistence-roundtrip", "network-protocol", "policy-legality", "ui-capability"] },
+    "relevantFactIds": {
+      "type": "array", "items": { "type": "string" },
+      "description": "Fact-IDs this contract depends on"
+    },
+    "scenarioFamilies": {
+      "type": "array",
+      "description": "Scenario families to generate",
+      "items": {
+        "type": "object",
+        "required": ["familyId", "description", "variants"],
+        "properties": {
+          "familyId": { "type": "string" },
+          "description": { "type": "string" },
+          "variants": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["legal", "error", "replay", "boundary"] }
+          },
+          "expectedDiagnostics": {
+            "type": "array", "items": { "type": "string" },
+            "description": "Diagnostic-Codes for error variants"
+          }
+        }
+      }
+    },
+    "requiredFields": {
+      "type": "array", "items": { "type": "string" },
+      "description": "Fields from CanonicalState needed for scenarios"
+    },
+    "releaseId": { "type": "string", "description": "Target release" }
+  }
+}

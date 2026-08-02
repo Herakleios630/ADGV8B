@@ -1,0 +1,20 @@
+{
+  "factId": "product.options.persistence",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "persistence",
+  "statement": "Alle Einstellungen werden clientseitig in localStorage persistiert (keine Server-Persistenz). Speichern: Bei Klick auf [Speichern] → localStorage.setItem('adg-v3-settings', JSON.stringify(settings)). Laden: Bei App-Start → localStorage.getItem('adg-v3-settings') → JSON.parse; für nicht-gespeicherte Werte werden die jeweiligen Defaults verwendet. Das GameSettings-Interface umfasst: playerName (string), playerColor (string), showGrid (boolean), showUnitLabels (boolean), showVignette (boolean), zoomLevel (number), colorBlindMode ('none'|'protanopia'|'deuteranopia'|'tritanopia'), reducedMotion (boolean), keyboardNav (boolean), screenreaderLabels (boolean), language ('en'), masterVolume (number), musicVolume (number), sfxVolume (number).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "options-screen",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["options-screen"],
+  "domainTags": ["options", "persistence"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

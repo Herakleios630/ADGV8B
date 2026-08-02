@@ -1,0 +1,11 @@
+{
+  "tableId": "Table_Page_75",
+  "source": "p.75",
+  "type": "lookup",
+  "description": "Terrain Position Relative to Table Edges by 1D6 Roll",
+  "data": [
+    { "rowKey": "1–4", "terrainPosition": "Must touch one edge of the table or a river or coastline" },
+    { "rowKey": "5–6", "terrainPosition": "Must be at least 2 UD from all edges of the table" }
+  ],
+  "status": "user-transcribed"
+}

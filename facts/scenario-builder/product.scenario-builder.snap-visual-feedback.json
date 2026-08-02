@@ -1,0 +1,20 @@
+{
+  "factId": "product.scenario-builder.snap-visual-feedback",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Visuelles Feedback beim Snap: Beim Ziehen wird eine weisse Snap-Vorschau-Linie zur naechstgelegenen Einheit angezeigt. Kurz vor dem Einrasten leuchtet die Snap-Position kurz auf. Nach dem Snap sind die Einheiten exakt ausgerichtet und ueberlappen sich nicht.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "snap", "visual-feedback"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

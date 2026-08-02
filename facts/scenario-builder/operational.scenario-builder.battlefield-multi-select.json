@@ -1,0 +1,20 @@
+{
+  "factId": "operational.scenario-builder.battlefield-multi-select",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Mehrfach-Selektion wird durch Shift+Klick auf zusaetzliche Einheiten aktiviert. Alle selektierten Einheiten koennen anschliessend als Gruppe gemeinsam bewegt werden.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "battlefield", "selection"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

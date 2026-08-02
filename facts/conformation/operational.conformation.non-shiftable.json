@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.non-shiftable",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "War wagons (including those with blades), heavy artillery and a unit defending a fortification, obstacle or behind stakes cannot be shifted to allow a friendly unit to conform.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§non-shiftable",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "shifting", "special-units"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

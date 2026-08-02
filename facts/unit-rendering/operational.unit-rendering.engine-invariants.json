@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-rendering.engine-invariants",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Sechs Engine-Invarianten für das Unit-Rendering: UR1 = Rendering ist rein visuell, keine Regel-Logik in Rendering-Dateien. UR2 = Alle Farben (Spieler-Farben, Status-Farben) stammen aus Config, nicht hartkodiert. UR3 = Base-Maße sind Konstanten, nicht konfigurierbar. UR4 = Canvas-Operationen sind stateless pro Frame (kein Zustand zwischen Frames). UR5 = NATO-Symbole sind Canvas-Pfade, kein Text (Ausnahmen: EL als 'E' und CMD als '★'). UR6 = Pro Einheit genau ein Canvas; kein globales Battlefield-Canvas für Einheiten.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-rendering",
+      "location": "§12",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-rendering"],
+  "domainTags": ["unit-rendering"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

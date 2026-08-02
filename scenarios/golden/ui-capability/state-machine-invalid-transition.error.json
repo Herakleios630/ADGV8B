@@ -1,0 +1,235 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "ui-capability.state-machine-invalid-transition.error",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "ui-capability",
+  "description": "Error scenario: UI state machine invalid transition — a unit in 'ghost' state (movement planned, ghost preview active) attempts a direct transition to 'accepted' without passing through 'submitted'. Per operational.ui.state-machine: 'UI state machine: idle -> selected -> ghost -> submitted -> accepted/rejected. idle: no unit selected, waiting for input. selected: unit clicked, legal moves/charges shown as overlay. ghost: movement planned, ghost preview (green=legal, red=illegal). submitted: intent sent to server, waiting for ack. accepted: result displayed, back to idle. rejected: diagnostic shown, back to idle or ghost. State transitions are server-validated.' Only valid transitions are: idle↔selected, selected→ghost, ghost→submitted, submitted→accepted, submitted→rejected, accepted→idle, rejected→idle. Ghost→accepted is explicitly NOT a valid transition. The intent is rejected with UI_INVALID_TRANSITION. The UI state remains in 'ghost' — unit position unchanged, ghost preview still active.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ui.state-machine"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "ui-capability-v1"
+    ],
+    "adrIds": [
+      "005"
+    ]
+  },
+  "initialState": {
+    "phase": "battle.corps-activation",
+    "phaseGateStatus": "available",
+    "uiState": "ghost",
+    "selectedUnitId": "unit-hi-legion-01",
+    "playerId": "p1",
+    "units": {
+      "unit-hi-legion-01": {
+        "unitId": "unit-hi-legion-01",
+        "glyphId": "heavy-infantry-legionary",
+        "unitCategory": "HI",
+        "ownerId": "p1",
+        "unitType": "Heavy Infantry",
+        "quality": "Ordinary",
+        "cohesion": 4,
+        "protection": 1,
+        "formation": "line",
+        "position": {
+          "xUd": 100.0,
+          "yUd": 200.0
+        },
+        "facingDegrees": 0
+      }
+    },
+    "ghostPreview": {
+      "unitId": "unit-hi-legion-01",
+      "visible": true,
+      "color": "green",
+      "path": [
+        { "xUd": 100.0, "yUd": 200.0 },
+        { "xUd": 140.0, "yUd": 200.0 }
+      ],
+      "style": "solid-line"
+    }
+  },
+  "playerViewPreconditions": {
+    "phaseGateStatus": "available",
+    "visibleUnits": [
+      "unit-hi-legion-01"
+    ],
+    "canvasLayers": [
+      "background",
+      "terrain",
+      "units",
+      "overlay"
+    ],
+    "uiState": "ghost",
+    "ghostPreviewActive": true,
+    "selectedUnitId": "unit-hi-legion-01",
+    "submitButtonEnabled": true,
+    "legalMovesVisible": false
+  },
+  "capability": "state-machine-invalid-transition",
+  "preconditions": {
+    "unit": {
+      "unitId": "unit-hi-legion-01",
+      "glyphId": "heavy-infantry-legionary",
+      "unitCategory": "HI",
+      "ownerId": "p1",
+      "unitType": "Heavy Infantry",
+      "quality": "Ordinary",
+      "cohesion": 4,
+      "protection": 1,
+      "formation": "line",
+      "position": {
+        "xUd": 100.0,
+        "yUd": 200.0
+      },
+      "facingDegrees": 0
+    },
+    "uiStateBefore": "ghost",
+    "description": "Unit in 'ghost' state: movement has been planned via drag on the canvas. A green ghost preview line is rendered from (100,200) to (140,200) showing the planned movement path. Per the UI state machine definition, the ONLY valid next state from 'ghost' is 'submitted' (via the submit button). The set of all valid transitions is: idle↔selected, selected→ghost, ghost→submitted, submitted→accepted, submitted→rejected, accepted→idle, rejected→idle. Transitioning directly from 'ghost' to 'accepted' (skipping 'submitted') is not in this set and must be rejected.",
+    "validTransitions": [
+      "idle↔selected",
+      "selected→ghost",
+      "ghost→submitted",
+      "submitted→accepted",
+      "submitted→rejected",
+      "accepted→idle",
+      "rejected→idle"
+    ],
+    "invalidTransitionAttempted": "ghost→accepted"
+  },
+  "intent": {
+    "playerId": "p1",
+    "type": "accept-movement",
+    "payload": {
+      "unitId": "unit-hi-legion-01",
+      "fromState": "ghost",
+      "targetState": "accepted",
+      "targetCoordinates": {
+        "xUd": 140.0,
+        "yUd": 200.0
+      },
+      "skipSubmit": true
+    }
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "UI_INVALID_TRANSITION",
+        "severity": "error",
+        "message": "Invalid state transition: cannot transition from 'ghost' directly to 'accepted'. Valid next state from 'ghost' is 'submitted' only.",
+        "ruleRef": {
+          "factId": "operational.ui.state-machine",
+          "paragraph": "UI-State-Machine"
+        }
+      }
+    ],
+    "accepted": false,
+    "intentSubmitted": false,
+    "intentRejected": true,
+    "intentSent": false,
+    "intentGenerated": true,
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {
+      "uiState": "ghost",
+      "selectedUnitId": "unit-hi-legion-01",
+      "ghostPreview": {
+        "unitId": "unit-hi-legion-01",
+        "visible": true,
+        "color": "green",
+        "path": [
+          { "xUd": 100.0, "yUd": 200.0 },
+          { "xUd": 140.0, "yUd": 200.0 }
+        ],
+        "style": "solid-line"
+      }
+    },
+    "ghostPreview": {
+      "unitId": "unit-hi-legion-01",
+      "visible": true,
+      "color": "green",
+      "path": [
+        { "xUd": 100.0, "yUd": 200.0 },
+        { "xUd": 140.0, "yUd": 200.0 }
+      ],
+      "style": "solid-line"
+    },
+    "selectedAction": {
+      "type": "accept-movement",
+      "unitId": "unit-hi-legion-01",
+      "valid": false
+    },
+    "allTransitionsValid": false,
+    "layersRendered": [
+      "background",
+      "terrain",
+      "units",
+      "overlay"
+    ],
+    "glyphFound": true,
+    "udPreserved": true,
+    "pxOnlyInRenderer": true,
+    "projectionUpdated": false,
+    "canonicalStateMutated": false
+  },
+  "expectedRender": {
+    "uiState": "ghost",
+    "canvasLayers": {
+      "background": {
+        "rendered": true,
+        "description": "Static background layer unchanged."
+      },
+      "terrain": {
+        "rendered": true,
+        "description": "Terrain features unchanged."
+      },
+      "units": {
+        "rendered": true,
+        "description": "Unit glyph for unit-hi-legion-01 remains at original position (100,200). No movement applied because the intent was rejected.",
+        "glyphsRendered": [
+          {
+            "glyphId": "heavy-infantry-legionary",
+            "unitId": "unit-hi-legion-01",
+            "unitCategory": "HI",
+            "fill": "red",
+            "facingDegrees": 0,
+            "position": {
+              "xUd": 100.0,
+              "yUd": 200.0
+            }
+          }
+        ]
+      },
+      "overlay": {
+        "rendered": true,
+        "description": "Ghost preview persists on overlay layer because state remains 'ghost'. A diagnostic toast appears showing UI_INVALID_TRANSITION.",
+        "ghostPreviewVisible": true,
+        "diagnosticToastVisible": true
+      }
+    },
+    "ghostPreview": {
+      "visible": true,
+      "color": "green",
+      "canvasLayer": "overlay",
+      "style": "solid-line",
+      "path": [
+        { "xUd": 100.0, "yUd": 200.0 },
+        { "xUd": 140.0, "yUd": 200.0 }
+      ]
+    },
+    "diagnosticToast": {
+      "visible": true,
+      "code": "UI_INVALID_TRANSITION",
+      "severity": "error",
+      "message": "Invalid state transition: cannot transition from 'ghost' directly to 'accepted'. Valid next state from 'ghost' is 'submitted' only."
+    }
+  },
+  "replayCheck": {
+    "description": "Invalid state machine transition (ghost→accepted) is identity-critical: the UI_INVALID_TRANSITION diagnostic must be deterministically reproducible. Per operational.ui.state-machine: 'State transitions are server-validated.' The state machine must only accept valid transitions: idle↔selected, selected→ghost, ghost→submitted, submitted→accepted, submitted→rejected, accepted→idle, rejected→idle. Ghost→accepted (skipping submitted) must always be rejected. This scenario verifies that: (1) the invalid transition is detected by the state machine validator, (2) the diagnostic UI_INVALID_TRANSITION is emitted, (3) the intent is rejected (accepted=false, intentRejected=true), (4) the canonical state is not mutated (canonicalStateDelta={}), and (5) the UI state remains in 'ghost' with the ghost preview intact.",
+    "requiredForReplayIdentity": true
+  }
+}

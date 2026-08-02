@@ -1,0 +1,20 @@
+{
+  "factId": "operational.burst-through.triggers",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Burst Through kann in zwei Situationen auftreten: (1) Uncontrolled Charge — eine Einheit fuehrt eine unkontrollierte Charge durch befreundete Einheiten durch; (2) Flank March Arrival — eine Einheit flieht aufgrund der Ankunft eines Flankenmarsches.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "burst-through",
+      "location": "§triggers",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["burst-through"],
+  "domainTags": ["burst-through", "charge", "terrain-and-setup"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "validator"] }
+}

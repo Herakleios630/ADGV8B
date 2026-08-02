@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai.headless-performance",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Headless-Mode-Performance-Ziel: mindestens 1000 simulierte Spielzuege (Turns) pro Sekunde.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "simulation"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

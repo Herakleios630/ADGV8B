@@ -1,0 +1,20 @@
+{
+  "factId": "operational.dismounting.light-camelry",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Light Camelry (LH Camelry) dismount as follows: With bow → Light Infantry Bow, and the Mediocre quality of camel-mounted bowmen is removed (the dismounted unit is NOT Mediocre). With Impact → Light Infantry Javelin.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "dismounting",
+      "location": "§dismount-types",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["dismounting"],
+  "domainTags": ["dismounting", "light-camelry"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

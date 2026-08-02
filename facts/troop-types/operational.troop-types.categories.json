@@ -1,0 +1,20 @@
+{
+  "factId": "operational.troop-types.categories",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Foot categories (6): Light Infantry (LI), Loose Medium Infantry (LMI), Medium Infantry (MI), Heavy Infantry (HI), War Wagons (WWg), Artillery (Art). Mounted categories (7): Light Cavalry (LH), Cavalry (Cv), Heavy Chariots (HCh), Cataphracts (Ct), Knights (Kn), Scythed Chariots (SCh), Elephants (El). Light troops are LI and LH only; all other 11 categories are heavy troops.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "troop-types",
+      "location": "§category",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["troop-types"],
+  "domainTags": ["troop-types", "categories"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

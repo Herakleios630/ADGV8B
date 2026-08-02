@@ -1,0 +1,20 @@
+{
+  "factId": "operational.dismounting.medium-camelry",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Medium Camelry dismount as follows: With bow → Bowmen, and the Mediocre quality of camel-mounted bowmen is removed (the dismounted unit is NOT Mediocre). Impetuous → Medium Swordsmen Impetuous. Otherwise (no bow, not Impetuous) → Medium Swordsmen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "dismounting",
+      "location": "§dismount-types",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["dismounting"],
+  "domainTags": ["dismounting", "medium-camelry"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

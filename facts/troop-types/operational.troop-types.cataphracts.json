@@ -1,0 +1,20 @@
+{
+  "factId": "operational.troop-types.cataphracts",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Cataphracts (Ct): Protection=[2] includes Heavy armour, Cohesion=3. Automatically have Heavy armour and Impact abilities. Combat factor +2 against LMI and LH; +1 against other troops except WWg (0 vs WWg). The Impact ability of cataphracts does NOT count in frontal combat against knights with Impact ability; it counts only if the knights do not have Impact ability or are attacked on flank or rear. Manoeuvrability: same restrictions as pikemen; NOT unmanoeuvrable.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "troop-types",
+      "location": "§cataphracts",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["troop-types"],
+  "domainTags": ["troop-types", "cataphracts"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

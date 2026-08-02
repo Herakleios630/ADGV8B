@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.melee-outputs",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Melee-Phase Outputs: fightsResolved[] (Liste aller ausgefuehrten Kaempfe), cohesionLosses (Kohesion-Verluste pro Einheit), routedUnitIds[] (zerstoerte Einheiten), pursuitMoves[] (Verfolgungs-Bewegungen, falls anwendbar).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Melee > Outputs",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "melee"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

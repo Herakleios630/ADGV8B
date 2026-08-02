@@ -1,0 +1,20 @@
+{
+  "factId": "operational.contacting-enemy.sliding-already-in-contact",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit is allowed to slide along the flank or rear of an enemy when the sliding unit is already in contact with this enemy at the beginning of its move and either: (a) is no longer in contact at the end of its movement, (b) charges, (c) contacts another enemy, or (d) pursues.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "contacting-enemy",
+      "location": "§sliding (case 2)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["contacting-enemy"],
+  "domainTags": ["contacting-enemy", "sliding"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

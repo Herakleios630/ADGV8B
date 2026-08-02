@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.s12-ambush-position-public.negative-1",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Negative-1 Grenzfall: player-b sieht die Ambush-Marker-Position selbst dann, wenn der Marker an einer extremen Brett-Position platziert ist (Rand des Spielfelds bei x=5, y=5, terrain=plantation). Der Grenzfall testet die untere Schwelle der Public-Visibility-Regel: Selbst Marker an ungewoehnlichen oder extremen Positionen muessen fuer den Gegner sichtbar sein. Die Projektion muss ambushMarkers in visibleFields fuehren — die Position ist tabellen-oeffentlich, unabhaengig von ihrer Lage.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.two-layer-model",
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.ambush-marker-visibility-model",
+      "operational.hidden-info.ambush-marker-state-fields",
+      "operational.setup.ambush-marker-placement"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner",
+        "armyListId": "army-list-a-200pts"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent",
+        "armyListId": "army-list-b-200pts"
+      }
+    },
+    "visibility": {
+      "ambushMarkerPosition": {
+        "visibleTo": ["owner", "opponent"],
+        "description": "Ambush marker positions are public regardless of table location. Even markers at extreme board edges must be visible to the opponent."
+      },
+      "ambushContents": {
+        "visibleTo": ["owner"],
+        "description": "Unrevealed Ambush contents are private to the owning player."
+      }
+    },
+    "ambushMarkers": {
+      "player-a": [
+        {
+          "markerId": "ambush-marker-a-1",
+          "playerId": "player-a",
+          "position": { "x": 5, "y": 5 },
+          "terrain": "plantation",
+          "terrainId": "plantation-1",
+          "size": "1 UD square"
+        }
+      ],
+      "player-b": []
+    },
+    "terrain": {
+      "pieces": [
+        { "terrainId": "plantation-1", "type": "plantation", "position": { "x": 5, "y": 5 }, "size": "small" }
+      ]
+    },
+    "camps": {
+      "player-a": {
+        "campId": "camp-a",
+        "type": "standard",
+        "position": { "x": 45, "y": 8 },
+        "fortified": false
+      },
+      "player-b": {
+        "campId": "camp-b",
+        "type": "standard",
+        "position": { "x": 45, "y": 72 },
+        "fortified": false
+      }
+    },
+    "deployment": {
+      "player-a": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-a", "corps-left-a", "corps-right-a"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      },
+      "player-b": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-b", "corps-right-b", "corps-left-b"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      }
+    }
+  },
+  "viewerId": "player-b",
+  "expected": {
+    "visibleFields": [
+      "players",
+      "phase",
+      "step",
+      "rulesetReleaseId",
+      "visibility",
+      "ambushMarkers",
+      "terrain",
+      "camps",
+      "deployment"
+    ],
+    "hiddenFields": [],
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Grenzfall negative-1: Marker an extremer Brett-Position (x=5, y=5) bleibt fuer player-b sichtbar. Die untere Schwelle der Public-Visibility wird getestet — keine Position ist 'zu extrem' um versteckt zu werden.",
+    "requiredForReplayIdentity": true
+  }
+}

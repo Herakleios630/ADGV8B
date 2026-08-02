@@ -1,0 +1,23 @@
+{
+  "factId": "operational.unit-profiles.category-cv",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Cavalry Medium/Heavy (Cv): Base Width 1.0 UD, Base Depth 1.0 UD, Cohesion 3, Protection 0–[1] (unarmoured 0, armoured [1] inkludiert Armour). Movement: Open 4 UD, Rough 3 UD, Difficult 1 UD, Road +1 UD.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§2.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "categories", "mounted"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

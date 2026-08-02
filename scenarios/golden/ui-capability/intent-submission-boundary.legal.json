@@ -1,0 +1,246 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "ui-capability.intent-submission-boundary.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "ui-capability",
+  "description": "Intent submission boundary: UI constructs intent {playerId, type, payload} but never executes directly. All intents sent to server via submit_intent WebSocket message. Server validates (server-side only) and returns accepted ack. Ghost preview is local-only and NOT included in intent payload. Client shows server response (accepted). Per operational.ui.intent-submission-boundary: UI must not pre-validate beyond basic structure (non-empty playerId, known type). Full rule validation happens server-side only.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ui.intent-submission-boundary",
+      "operational.ui.state-machine"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["ui-capability-v1"],
+    "adrIds": ["005"]
+  },
+  "initialState": {
+    "phase": "battle.corps-activation",
+    "phaseGateStatus": "available",
+    "uiState": "ghost",
+    "selectedUnitId": "unit-cv-medium-02",
+    "playerId": "p2",
+    "units": [
+      {
+        "unitId": "unit-cv-medium-02",
+        "glyphId": "cavalry-medium",
+        "unitCategory": "Cv",
+        "position": { "xUd": 150.0, "yUd": 300.0 },
+        "facingDegrees": 45,
+        "projectionHash": "sha256-7a8b9c0d1e2f"
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "phaseGateStatus": "available",
+    "visibleUnits": ["unit-cv-medium-02"],
+    "canvasLayers": ["background", "terrain", "units", "overlay"],
+    "legalMovesVisible": true,
+    "uiState": "ghost",
+    "ghostPreviewActive": true,
+    "ghostPreview": {
+      "visible": true,
+      "color": "green",
+      "path": [
+        { "xUd": 150.0, "yUd": 300.0 },
+        { "xUd": 180.0, "yUd": 340.0 }
+      ],
+      "style": "solid-line"
+    }
+  },
+  "capability": "intent-submission-boundary",
+  "preconditions": {
+    "phaseGateStatus": "available",
+    "uiState": "ghost",
+    "selectedUnitId": "unit-cv-medium-02",
+    "unit": {
+      "unitId": "unit-cv-medium-02",
+      "glyphId": "cavalry-medium",
+      "unitCategory": "Cv",
+      "position": { "xUd": 150.0, "yUd": 300.0 },
+      "facingDegrees": 45,
+      "projectionHash": "sha256-7a8b9c0d1e2f"
+    },
+    "glyphRegistryLookup": {
+      "glyphId": "cavalry-medium",
+      "fill": "blue",
+      "overlay": "diagonal",
+      "unitCategory": "Cv"
+    },
+    "ghostPreview": {
+      "visible": true,
+      "color": "green",
+      "canvasLayer": "overlay",
+      "style": "solid-line",
+      "path": [
+        { "xUd": 150.0, "yUd": 300.0 },
+        { "xUd": 180.0, "yUd": 340.0 }
+      ],
+      "localOnly": true
+    },
+    "clientValidation": {
+      "maxPreValidation": "basic-structure",
+      "checksApplied": ["non-empty-playerId", "known-type"],
+      "ruleValidationDeferredTo": "server"
+    }
+  },
+  "intent": {
+    "playerId": "p2",
+    "type": "movement-order",
+    "payload": {
+      "unitId": "unit-cv-medium-02",
+      "targetCoordinates": { "xUd": 180.0, "yUd": 340.0 },
+      "formation": "column"
+    }
+  },
+  "messageSequence": [
+    {
+      "step": 1,
+      "direction": "client->server",
+      "messageType": "submit_intent",
+      "transport": "websocket",
+      "envelope": {
+        "clientId": "p2",
+        "sessionToken": "tok-gst-preview-abcdef",
+        "sequence": 3,
+        "timestamp": "2026-07-18T14:05:00.000Z"
+      },
+      "payload": {
+        "playerId": "p2",
+        "type": "movement-order",
+        "payload": {
+          "unitId": "unit-cv-medium-02",
+          "targetCoordinates": { "xUd": 180.0, "yUd": 340.0 },
+          "formation": "column"
+        }
+      },
+      "ghostPreviewInPayload": false,
+      "description": "UI sends submit_intent to server. Intent payload contains only {playerId, type, payload}. Ghost preview data (path, color, style) is NOT included in the submit_intent payload — ghost preview is local-only per operational.ui.intent-submission-boundary."
+    },
+    {
+      "step": 2,
+      "direction": "server->client",
+      "messageType": "intent_ack",
+      "transport": "websocket",
+      "envelope": {
+        "clientId": "p2",
+        "sessionToken": "tok-gst-preview-abcdef",
+        "sequence": 4,
+        "timestamp": "2026-07-18T14:05:00.150Z"
+      },
+      "payload": {
+        "status": "accepted",
+        "intentId": "int-gst-preview-cafe01",
+        "canonicalStateDelta": {
+          "units": {
+            "unit-cv-medium-02": {
+              "position": { "xUd": 180.0, "yUd": 340.0 }
+            }
+          }
+        },
+        "events": [
+          {
+            "eventType": "unit-moved",
+            "unitId": "unit-cv-medium-02",
+            "from": { "xUd": 150.0, "yUd": 300.0 },
+            "to": { "xUd": 180.0, "yUd": 340.0 }
+          }
+        ],
+        "diagnostics": []
+      },
+      "description": "Server validates intent (full rule validation server-side), runs resolvers, updates Canonical State, records replay, returns accepted ack with events and projection. Client never directly mutates Canonical State."
+    }
+  ],
+  "expected": {
+    "diagnostics": [],
+    "intentSubmitted": true,
+    "intentSent": true,
+    "localOnly": true,
+    "accepted": true,
+    "intentRejected": false,
+    "ackReturned": true,
+    "intentGenerated": true,
+    "noCanonicalStateAccess": true,
+    "ghostPreview": {
+      "visible": true,
+      "color": "green",
+      "canvasLayer": "overlay",
+      "style": "solid-line",
+      "path": [
+        { "xUd": 150.0, "yUd": 300.0 },
+        { "xUd": 180.0, "yUd": 340.0 }
+      ],
+      "inIntentPayload": false,
+      "localOnly": true,
+      "description": "Ghost preview is rendered locally on the overlay canvas layer. It is NEVER serialized into the submit_intent payload. Server never receives or stores ghost preview data."
+    },
+    "selectedAction": {
+      "type": "movement-order",
+      "unitId": "unit-cv-medium-02",
+      "valid": true
+    },
+    "canonicalStateDelta": {
+      "units": {
+        "unit-cv-medium-02": {
+          "position": { "xUd": 180.0, "yUd": 340.0 }
+        }
+      }
+    },
+    "playerVisibleDelta": {
+      "uiState": "idle",
+      "selectedUnitId": null,
+      "ghostPreview": { "visible": false },
+      "serverAck": {
+        "status": "accepted",
+        "intentId": "int-gst-preview-cafe01",
+        "shownToPlayer": true
+      },
+      "unitPositionUpdated": {
+        "unitId": "unit-cv-medium-02",
+        "position": { "xUd": 180.0, "yUd": 340.0 }
+      }
+    }
+  },
+  "expectedRender": {
+    "glyphRendering": {
+      "glyphId": "cavalry-medium",
+      "fill": "blue",
+      "overlay": "diagonal",
+      "unitCategory": "Cv",
+      "position": { "xUd": 150.0, "yUd": 300.0 },
+      "canvasLayer": "units",
+      "facingDegrees": 45
+    },
+    "ghostPreview": {
+      "visible": true,
+      "color": "green",
+      "canvasLayer": "overlay",
+      "style": "solid-line",
+      "path": [
+        { "xUd": 150.0, "yUd": 300.0 },
+        { "xUd": 180.0, "yUd": 340.0 }
+      ],
+      "localOnly": true,
+      "note": "Ghost preview is rendered exclusively on client. Not included in any server-bound message. Cleared after server ack received and accepted."
+    },
+    "statusMarkers": {
+      "behindBase": true,
+      "canvasLayer": "units",
+      "markers": []
+    },
+    "canvasLayerOrder": ["background", "terrain", "units", "overlay"],
+    "udCoordinatesOnly": true,
+    "serverAckDisplay": {
+      "visible": true,
+      "status": "accepted",
+      "canvasLayer": "overlay",
+      "durationMs": 2000,
+      "description": "Client displays server ack (accepted) as overlay notification. After display, UI resets to idle state."
+    }
+  },
+  "replayCheck": {
+    "description": "Intent submission boundary: UI in ghost state (movement planned, green ghost preview on overlay canvas layer). Player confirms movement — UI constructs intent {playerId: 'p2', type: 'movement-order', payload: {unitId, targetCoordinates, formation}}. Intent sent to server via submit_intent WebSocket message (step 1). Ghost preview data (path, color, style) is NOT in payload — ghost preview is local-only, per operational.ui.intent-submission-boundary. Server validates (step 2), runs resolvers, updates Canonical State, returns accepted ack with events. Client displays ack, clears ghost preview, resets to idle. UI never executed intent directly — full rule validation is server-side only. Client never mutates Canonical State directly. No diagnostics.",
+    "requiredForReplayIdentity": true
+  }
+}

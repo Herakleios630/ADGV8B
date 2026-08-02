@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai.legal-actions-performance",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "getLegalActions muss O(n)-Komplexitaet haben und unveraenderliche Ergebnisse cachen. Die Funktion wird bei MCTS tausendfach pro Zug aufgerufen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "enumeration"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

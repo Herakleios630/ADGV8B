@@ -1,0 +1,19 @@
+{
+  "tableId": "Table_Page_81_Top",
+  "source": "p.81 (Top)",
+  "type": "lookup",
+  "description": "Budget: Commander and Camp Costs (100/200/300 Points)",
+  "data": [
+    { "rowKey": "Strategist Commander", "cost100Pts": 6, "cost200Pts": 10, "cost300Pts": 16 },
+    { "rowKey": "Brilliant Commander", "cost100Pts": 4, "cost200Pts": 6, "cost300Pts": 10 },
+    { "rowKey": "Competent Commander", "cost100Pts": 2, "cost200Pts": 3, "cost300Pts": 5 },
+    { "rowKey": "Ordinary Commander", "cost100Pts": 0, "cost200Pts": 0, "cost300Pts": 0 },
+    { "rowKey": "Allied or Unreliable Commander", "cost100Pts": -2, "cost200Pts": -3, "cost300Pts": -5 },
+    { "rowKey": "Commander Included (in unit)", "cost100Pts": -2, "cost200Pts": -3, "cost300Pts": -5 },
+    { "rowKey": "Fortifications (per piece)", "cost100Pts": 1, "cost200Pts": 1, "cost300Pts": 1 },
+    { "rowKey": "Obstacles (per piece)", "cost100Pts": "1 or 2", "cost200Pts": "1 or 2", "cost300Pts": "1 or 2" },
+    { "rowKey": "Fortified Camp", "cost100Pts": 3, "cost200Pts": 6, "cost300Pts": 9 },
+    { "rowKey": "Sacred Camp", "cost100Pts": 2, "cost200Pts": 2, "cost300Pts": 2 }
+  ],
+  "status": "user-transcribed"
+}

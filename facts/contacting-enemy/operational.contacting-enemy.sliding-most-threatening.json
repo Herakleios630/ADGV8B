@@ -1,0 +1,20 @@
+{
+  "factId": "operational.contacting-enemy.sliding-most-threatening",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit charging the most threatening enemy is allowed to slide along the front edge of another, less threatening enemy. This is the only case in which a unit may slide along an enemy's front edge.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "contacting-enemy",
+      "location": "§sliding (case 3)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["contacting-enemy"],
+  "domainTags": ["contacting-enemy", "sliding"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

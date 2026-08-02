@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.selectors",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Selectors sind pure Funktionen (State rein, berechneter Wert raus), definiert in src/state/selectors.js. UI verwendet NUR Selectors für State-Zugriff, niemals direkten State-Zugriff (state.units.filter(...)). Definierte Selectors: getUnitsByOwner(state, ownerId) filtert nach owner, getActiveCorpsUnits(state) filtert nach corpsId === activeCorpsId, getEnemyUnitsForUnit(state, unitId) filtert units mit anderem owner, getAvailableCp(state) berechnet cpAvailable − cpSpent.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§Selectors (abgeleitete State-Zugriffe)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "state"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

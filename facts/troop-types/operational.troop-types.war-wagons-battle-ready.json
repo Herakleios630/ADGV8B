@@ -1,0 +1,20 @@
+{
+  "factId": "operational.troop-types.wwg-battle-ready",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Battle-ready (WWg except Mediocre): Costs 1 CP to become Battle-ready; WWg must not be in melee. May simultaneously make a quarter or half turn on the spot (+1 CP). A Battle-ready WWg has +1 bonus in melee against all enemies. To move, a Battle-ready WWg must first spend 1 CP to recover stakes, chains and mantelets; it can then move during the same phase but cannot become Battle-ready again in the same phase.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "troop-types",
+      "location": "§war-wagons",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["troop-types"],
+  "domainTags": ["troop-types", "war-wagons"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

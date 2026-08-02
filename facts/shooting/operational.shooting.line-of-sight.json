@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.line-of-sight",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit must be able to see its target to shoot. Units in ambush or out of line of sight cannot be targeted. Valid line of sight requires tracing two straight lines from the two corners of the shooter's shooting edge to a single point on one edge of the target's base. These lines must not be blocked by terrain or by other friendly or enemy units.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§line-of-sight",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "line-of-sight"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

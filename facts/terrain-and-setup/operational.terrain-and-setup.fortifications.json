@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.fortifications",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Fortifications und Obstacles werden in der Deployment Zone für Heavy Troops platziert, in jedem Geländetyp außer Marshes, River oder Coastal Zone. Fortifications und Obstacles müssen sich berühren und miteinander ausgerichtet sein ODER mindestens 1 UD voneinander entfernt sein, um die Bewegung einer Einheit dahinter zu ermöglichen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§camps-fortifications",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "setup", "fortifications"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

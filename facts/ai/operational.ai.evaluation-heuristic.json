@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai.evaluation-heuristic",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "evaluateState-Heuristik fuer Zwischenzustaende gewichtet: Army Cohesion Delta (enemyLosses - ownLosses) × 50, Flankenposition +20 pro Einheit, bestrafendes Terrain -15 pro Einheit, Hoehenvorteil +10 pro Einheit, verfuegbare CP × 5, proximityBonus(ownUnits, enemyUnits) als Naehe-Bonus.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§5",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "evaluation"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

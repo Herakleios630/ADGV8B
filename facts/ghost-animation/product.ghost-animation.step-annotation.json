@@ -1,0 +1,26 @@
+{
+  "factId": "product.ghost-animation.step-annotation",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Each evade step is color-coded: Blue = free action with 0 UD cost (Reorientation, Light Troops End-Half-Turn), Orange = optional action with movement cost deducted (Direction Wheel, Obstacle Avoidance), Green = mandatory step (Adjusted Distance), Green/Red = binary outcome (Catch-Check: SAFE vs CAUGHT). Each step displays a tooltip with a short justification and an @rule source reference (e.g., \"Front-Charge → Half-Turn, §4\"). Live distance updates with each step showing cumulative remaining distance from Movement Allowance.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ghost-animation",
+      "location": "§2.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    },
+    {
+      "sourceId": "ghost-animation",
+      "location": "§3 (G4)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ghost-animation"],
+  "domainTags": ["ghost-animation", "ui", "evade"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

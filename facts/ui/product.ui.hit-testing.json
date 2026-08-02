@@ -1,0 +1,26 @@
+{
+  "factId": "product.ui.hit-testing",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "runtime",
+  "statement": "Hit-Testing auf dem Units-Layer (Layer 3): Klicks triggern screenToWorld(event.offsetX, event.offsetY, viewport) zur Koordinatentransformation, dann hitTestUnits(worldPos, units, spatialGrid) zur Einheitensuche. Spatial Grid verwendet grid.getUnitsNear(worldX, worldY, 0.5) als Vorauswahl, exakter Test via isPointInRotatedRectangle(point, unitPose, unitBase). Bei Treffer: dispatch({ type: 'SELECT_UNIT', unitId }). Rechtsklick (contextmenu-Event mit preventDefault): dispatch({ type: 'DESELECT_UNIT' }).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ui-layout",
+      "location": "§Hit-Testing Strategie",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    },
+    {
+      "sourceId": "ui-layout",
+      "location": "§Spatial Grid fuer Hit-Testing",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ui-layout"],
+  "domainTags": ["ui", "rendering", "interaction"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.scenario-builder.modes",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Der Szenario-Baukasten hat zwei Nutzungs-Modi, die dieselbe Oberflaeche verwenden: Spieler-Modus (Uebungs-Szenarien, freie Schlachten) und Entwickler-Modus (Test-Szenarien fuer Browser-Tests und Replays). Der Entwickler-Modus bietet zusaetzliche Optionen: Random Seed, erwartete Ergebnisse, Assertion-Generierung und Replay-Vorschau.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "modes"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.limitations",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Shooting limitations: (1) Medium and heavy artillery that moved or wheeled during a player's sequence cannot shoot in the same sequence. (2) Other units including light artillery can shoot after a move only if they have NOT made a second or third move. (3) A unit that charged, evaded, disengaged, or retreated out of an enemy ZoC cannot shoot during the same sequence. (4) A unit engaged in melee or supporting a friend in melee cannot shoot. (5) A unit cannot shoot at an enemy engaged in melee or supporting another unit in melee, even if full conformation was not possible. (6) Units in contact with an enemy but not providing melee support can still shoot and be targeted.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§limitations",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "limitations"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

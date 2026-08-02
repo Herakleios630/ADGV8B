@@ -1,0 +1,20 @@
+{
+  "factId": "product.ghost-animation.distance-display",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Distance display is always visible during drag, showing the format \"X.X / Y UD\" where X.X is the distance the ghost has traveled from start and Y is the unit's Movement Allowance. The display updates in real-time as the ghost position changes. Applies to Movement, Charge, and Evade ghost types.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ghost-animation",
+      "location": "§3 (G6)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ghost-animation"],
+  "domainTags": ["ghost-animation", "ui"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

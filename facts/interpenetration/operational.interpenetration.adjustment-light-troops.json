@@ -1,0 +1,20 @@
+{
+  "factId": "operational.interpenetration.adjustment-light-troops",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "If the unit passing through is light troops or a non-included commander, it is advanced the minimum distance necessary to fully cross the friendly unit.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "interpenetration",
+      "location": "§adjusting-positions",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["interpenetration"],
+  "domainTags": ["interpenetration", "position-adjustment", "light-troops"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

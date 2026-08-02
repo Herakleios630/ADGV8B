@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product.board-zoom-pan.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "Scroll wheel zooms 0.5x-3.0x. Middle-click-drag pans board. Zoom does not affect state, only renderer. Zoom outside range clamped. Pan bounds keep board visible.",
+  "recordDependencies": {
+    "factIds": ["product.interaction.board-controls", "product.visual.canvas-architecture"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "zoom-pan-test-01",
+      "rulesetReleaseId": "adg-v3-product",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-40x30"
+    },
+    "turn": 1,
+    "phase": "battle",
+    "step": "movement-phase",
+    "activePlayerId": "p1",
+    "players": {
+      "p1": { "playerId": "p1", "name": "Player 1", "role": "attacker", "armyId": "army-p1" },
+      "p2": { "playerId": "p2", "name": "Player 2", "role": "defender", "armyId": "army-p2" }
+    },
+    "canvasConfig": {
+      "canvasId": "main-canvas",
+      "geometryPolicy": "standard-table-40x30",
+      "canvasWidthUd": 40,
+      "canvasHeightUd": 30,
+      "coordinateSystem": { "xAxisDirection": "right", "yAxisDirection": "down", "perAdr": "006" },
+      "layers": [
+        { "layerId": "layer-bg", "zIndex": 0, "label": "Background", "content": "static parchment + grid" },
+        { "layerId": "layer-terrain", "zIndex": 1, "label": "Terrain", "content": "topographic features" },
+        { "layerId": "layer-units", "zIndex": 2, "label": "Units", "content": "NATO glyphs + status markers" },
+        { "layerId": "layer-overlay", "zIndex": 3, "label": "Overlay", "content": "selections, ghost preview, legal moves, range circles" }
+      ],
+      "currentZoom": {
+        "level": 1.0,
+        "range": { "min": 0.5, "max": 3.0 },
+        "transform": "renderer-only",
+        "noStateImpact": true,
+        "inputMethod": "scroll-wheel"
+      },
+      "currentPan": {
+        "offsetUd": { "x": 0.0, "y": 0.0 },
+        "inputMethod": "middle-click-drag",
+        "boundsEnforced": true,
+        "boardMustStayVisible": true
+      },
+      "udToPxConversion": { "location": "renderer-only", "inCanonicalState": false, "inResolvers": false }
+    },
+    "units": {},
+    "corps": {},
+    "terrain": {}
+  },
+  "intent": {
+    "playerId": "p1",
+    "type": "board-interaction",
+    "payload": {
+      "canvasId": "main-canvas",
+      "zoom": {
+        "action": "zoom",
+        "inputMethod": "scroll-wheel",
+        "targetLevel": 2.0,
+        "previousLevel": 1.0
+      },
+      "pan": {
+        "action": "pan",
+        "inputMethod": "middle-click-drag",
+        "targetOffsetUd": { "x": 5.0, "y": 3.0 },
+        "previousOffsetUd": { "x": 0.0, "y": 0.0 }
+      }
+    }
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "zoom-applied-2.0x",
+        "type": "ZOOM_APPLIED",
+        "canvasId": "main-canvas",
+        "zoomLevel": 2.0,
+        "previousZoomLevel": 1.0,
+        "inputMethod": "scroll-wheel",
+        "withinRange": true,
+        "clamped": false
+      },
+      {
+        "eventId": "pan-applied-5-3",
+        "type": "PAN_APPLIED",
+        "canvasId": "main-canvas",
+        "offsetUd": { "x": 5.0, "y": 3.0 },
+        "previousOffsetUd": { "x": 0.0, "y": 0.0 },
+        "inputMethod": "middle-click-drag",
+        "boardVisible": true
+      }
+    ],
+    "diagnostics": [],
+    "canonicalStateDelta": {},
+    "accepted": true,
+    "canonicalStateMutated": false,
+    "udPreserved": true,
+    "pxOnlyInRenderer": true,
+    "zoomLevel": 2.0,
+    "intentGenerated": true,
+    "intentSent": true,
+    "layersRendered": ["layer-bg", "layer-terrain", "layer-units", "layer-overlay"]
+  },
+  "expectedRender": {
+    "canvasId": "main-canvas",
+    "canvasWidthUd": 40,
+    "canvasHeightUd": 30,
+    "zoomLevel": 2.0,
+    "zoomRange": { "min": 0.5, "max": 3.0 },
+    "zoomClamped": false,
+    "zoomTransform": "renderer-only",
+    "panOffsetUd": { "x": 5.0, "y": 3.0 },
+    "boardVisible": true,
+    "coordinateSystem": { "xAxisDirection": "right", "yAxisDirection": "down", "perAdr": "006" },
+    "layerOrder": ["layer-bg", "layer-terrain", "layer-units", "layer-overlay"],
+    "layersTransformed": ["layer-bg", "layer-terrain", "layer-units", "layer-overlay"],
+    "udToPxConversion": { "location": "renderer-only", "inCanonicalState": false }
+  },
+  "replayCheck": {
+    "description": "Zoom and pan are renderer-only transforms with no canonical state impact. Replay identity depends on zoom/pan being deterministically reproducible from the same input sequence. Scroll-wheel zoom delta and middle-click-drag pan offset must produce identical viewport transforms.",
+    "requiredForReplayIdentity": true
+  }
+}

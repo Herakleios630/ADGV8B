@@ -1,0 +1,23 @@
+{
+  "factId": "operational.geometry.shooting-edge-as-front",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "War Wagon (WWg) and Light Horse (LH) units substitute their current shooting edge for the orientation-defined front edge when determining which enemy units are 'directly in front'. This substitution applies for shooting purposes only and does not affect charge, ZOC, melee, or any other non-shooting geometry calculations.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "geometry",
+      "location": "§directly-in-front",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["geometry"],
+  "domainTags": ["geometry", "shooting"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

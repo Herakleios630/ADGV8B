@@ -1,0 +1,23 @@
+{
+  "factId": "product.ui.in-game-menu",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "runtime",
+  "statement": "In-Game Menu per ESC waehrend BATTLE: Enthaelt [Fortsetzen], [Speichern], [Laden], [Optionen], [Aufgeben / Neues Spiel], [Zum Hauptmenue]. Spiel pausiert waehrend Menue offen (Timer freeze, kein Input). Save speichert kompletten GameState als JSON inklusive RNG-Seed. 'Aufgeben' und 'Zum Hauptmenue' benoetigen Bestaetigungs-Dialog. ESC schliesst das Menue (= Fortsetzen).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ui-layout",
+      "location": "§In-Game Menu",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ui-layout"],
+  "domainTags": ["ui", "menu"],
+  "taskType": {
+    "primary": "usecase",
+    "allowed": ["usecase"]
+  }
+}

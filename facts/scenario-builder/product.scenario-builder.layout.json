@@ -1,0 +1,20 @@
+{
+  "factId": "product.scenario-builder.layout",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Die UI besteht aus: Top Bar (Titel 'Szenario-Baukasten' + [Export] [Test]-Buttons), Palette links (200px breit), Battlefield in der Mitte (Drag & Drop-Zone), Eigenschaften-Panel rechts (250px breit), und Minimap unten im Battlefield-Bereich.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "ui", "layout"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

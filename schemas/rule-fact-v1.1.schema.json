@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adg-online.local/schemas/rule-fact-v1.1.schema.json",
+  "title": "ADG V3 Rule Fact v1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "ruleset", "kind", "statement", "sources", "verification"],
+  "properties": {
+    "$schema": { "type": "string", "description": "Schema reference" },
+    "schemaVersion": { "const": "1.1" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" },
+    "ruleset": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$" },
+    "kind": {
+      "type": "string",
+      "description": "Primary normative rule role. Domain context via domainTags.",
+      "enum": [
+        "definition", "constraint", "value", "formula", "classification", "exception",
+        "procedure-summary", "modifier", "permission", "timing",
+        "prohibition", "condition", "optional-rule",
+        "effect", "cost", "obligation", "priority",
+        "table-reference"
+      ]
+    },
+    "statement": { "type": "string", "minLength": 1 },
+    "value": {},
+    "domainTags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string" },
+      "description": "Domains this fact applies to (e.g. charge, movement, zoc)"
+    },
+    "sourceFormTags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string" },
+      "description": "Source form classification (e.g. table-derived, errata-amended)"
+    },
+    "migration": {
+      "$ref": "#/$defs/migrationRecord",
+      "description": "Present only if this fact was migrated from an earlier schema version"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/sourceReference" }
+    },
+    "errata": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" }
+    },
+    "verification": { "$ref": "#/$defs/verification" },
+    "testReferences": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "implementationNotes": {
+      "type": "string",
+      "description": "Legacy field preserved from v1.0"
+    }
+  },
+  "$defs": {
+    "sourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId", "location"],
+      "properties": {
+        "sourceId": { "type": "string", "minLength": 1 },
+        "location": { "type": "string", "minLength": 1 },
+        "quotedText": { "type": "string" },
+        "evidenceId": { "type": "string", "description": "Legacy evidence ID from v1.0" }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["raw", "ocr-question", "conflict", "verifier-proposed", "source-locked", "superseded", "rejected"]
+        },
+        "proposedOn": { "type": "string", "format": "date" },
+        "approvedOn": { "type": "string", "format": "date" },
+        "approvedBy": { "type": "string" },
+        "reviewNote": { "type": "string" }
+      }
+    },
+    "migrationRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["migratedFrom", "migratedTo", "migratedOn", "migrationType"],
+      "properties": {
+        "migratedFrom": { "type": "string", "description": "Original schema version (e.g. '1.0')" },
+        "migratedTo": { "type": "string", "description": "Target schema version (e.g. '1.1')" },
+        "migratedOn": { "type": "string", "format": "date", "description": "ISO date of migration" },
+        "migrationType": { "enum": ["schema-upgrade", "kind-normalization"] },
+        "changes": {
+          "type": "object",
+          "description": "Map of changed fields. Empty for schema-upgrade."
+        },
+        "originalHash": { "type": "string", "description": "SHA-256 of original v1.0 fact file" },
+        "archivedPath": { "type": "string", "description": "Path to archived v1.0 original (only for kind-normalization)" },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}

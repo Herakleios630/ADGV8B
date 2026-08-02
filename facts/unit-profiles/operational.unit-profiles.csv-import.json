@@ -1,0 +1,23 @@
+{
+  "factId": "operational.unit-profiles.csv-import",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "TroopTypes.csv wird beim Build geparst und in ein strukturiertes JS-Objekt überführt (auto-generated src/data/generated/unit-profiles.js). Jedes generierte Profil enthält: id (z.B. mi-swordsmen-ordinary), category, name, type, quality, properties-Array, cost, cohesion, protection, movement (open/rough/difficult/road), reco. Es entstehen etwa 130 Kombinationen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§10",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "data-import", "csv"],
+  "taskType": {
+    "primary": "persistence",
+    "allowed": ["persistence"]
+  }
+}

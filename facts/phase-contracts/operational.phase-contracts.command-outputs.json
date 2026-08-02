@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.command-outputs",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Command-Phase Outputs: cpGenerated (Number, gewuerfelte CP), cpAvailable (Number, verfuegbar nach Abzug), cpSpent (Number, ausgegeben in dieser Phase), freeCommanderCp (Boolean, Commander hat freien CP verfuegbar), inCommandUnitIds[] (Einheiten in Range), outOfCommandUnitIds[] (Einheiten ausserhalb Range), commanderPose (neue Commander-Position), corpsActivated (Boolean).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Command > Outputs",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "command"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

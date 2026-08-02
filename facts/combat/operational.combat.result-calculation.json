@@ -1,0 +1,23 @@
+{
+  "factId": "operational.combat.result-calculation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Phase-2-Ergebnisberechnung: Angreifer Total = Faktoren-Summe + 2W6-Wurf + Elite/Mediocre-Modifikator. Verteidiger Total = Faktoren-Summe + 2W6-Wurf + Elite/Mediocre-Modifikator. Differenz = Angreifer Total - Verteidiger Total. Ergebnis (Win/Draw/Loss) durch Vergleich mit Melee Decision Matrix. Zusätzlich im Ergebnis-Block angezeigt: Armour Save des Verteidigers reduziert Cohesion-Schaden um 1.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "melee"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

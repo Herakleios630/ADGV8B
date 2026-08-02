@@ -1,0 +1,85 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.patch-chain-valid.replay",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Replay scenario: Deterministische Patch-Chain-Validierung. Eine korrekte Patch-Kette (baseSnapshot + 2 Patches mit korrekten Hashes) wird zweimal geladen. Beide Lauefe muessen identisch hashMatches=true und diagnostics=[] liefern. Prueft Determinismus der Hash-Chain-Validierung.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.integrity-check",
+      "operational.replay-schema.snapshot-format"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "patch-chain-replay-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-patch-chain-replay-01"
+    },
+    "turn": 1,
+    "phase": "combat",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 1, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-patch-chain-replay-01", "seed": "f1e2d3c4b5a60718293a4b5c6d7e8f90", "drawSequenceNumber": 1 },
+    "drawLog": [
+      { "drawId": "draw-shooting-01", "purpose": "shooting-damage", "sequence": 1, "result": 4 }
+    ]
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "load",
+  "inputState": {
+    "artifactType": "save",
+    "schemaVersion": "1.0",
+    "rulesetReleaseId": "standard-200-core-r1",
+    "gameId": "patch-chain-replay-01",
+    "geometryPolicyId": "standard-table-120x80",
+    "baseSnapshot": {
+      "checkpointId": "cp-movement-turn1",
+      "sequence": 0,
+      "phase": "movement",
+      "state": {
+        "units": { "unit-a1": { "unitId": "unit-a1", "cohesion": 3, "position": { "x": 12, "y": 16, "facing": "N" } } },
+        "rngState": { "drawSequenceNumber": 0 },
+        "drawLog": []
+      },
+      "hash": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2"
+    },
+    "patchChain": [
+      {
+        "patchId": "patch-shooting-turn1",
+        "parentHash": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2",
+        "sequence": 1,
+        "phase": "shooting",
+        "delta": { "units": { "unit-a1": { "cohesion": 1 } }, "rngState": { "drawSequenceNumber": 1 } },
+        "resultingHash": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3"
+      }
+    ],
+    "hash": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3",
+    "hashAlgorithm": "sha256"
+  },
+  "expectedOutput": { "artifactType": "save", "fileExists": true, "hashMatches": true, "canonicalStateDelta": {} },
+  "integrityCheck": { "tamperedInput": false, "expectedDiagnosticCode": "" },
+  "expected": { "diagnostics": [], "playerVisibleDelta": {} },
+  "replayCheck": {
+    "description": "Determinismus: Zwei Loads derselben Patch-Kette muessen identische Hash-Validierung liefern.",
+    "requiredForReplayIdentity": true
+  }
+}

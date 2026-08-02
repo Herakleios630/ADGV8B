@@ -1,0 +1,54 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "geometry-contact.orientation-vocabulary.legal",
+  "rulesetReleaseId": "adg-v4-standard-200-foundation-r3",
+  "description": "Unit orientation: front/rear/flank edge centers correct. Tests a Heavy Infantry unit (40x30mm base, widthUd=1.0, depthUd=0.75 at 15mm scale where UD=4cm) placed at (10.0, 10.0) UD and facing 0 degrees (+X/right). Per ADR-006: +X is right, +Y is down, 0=right, 90=down, 180=left, 270=up, positive rotation is clockwise. Forward vector f=(cos(theta), sin(theta)), right-lateral vector r=(-sin(theta), cos(theta)). Front centre: pos + f*(d/2). Rear centre: pos - f*(d/2). Right flank centre: pos + r*(w/2). Left flank centre: pos - r*(w/2).",
+  "contractKind": "geometry-observation",
+  "recordDependencies": {
+        "factIds": [
+      "operational.geometry.orientation",
+      "operational.units-and-bases.base-profile-schema"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["006"]
+  },
+  "initialState": {
+    "geometryPolicyId": "adr-006-geometry-coordinate-system",
+    "units": [
+      {
+        "unitId": "hi-heavy-spearmen-01",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 10.0 },
+        "facingDegrees": 0
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": ["hi-heavy-spearmen-01"]
+  },
+  "observationRequest": {
+    "kind": "derive-edge-centers",
+    "unitIds": ["hi-heavy-spearmen-01"]
+  },
+  "expected": {
+    "observationResult": {
+      "geometryPolicyId": "adr-006-geometry-coordinate-system",
+      "edgeCenters": [
+        {
+          "unitId": "hi-heavy-spearmen-01",
+          "frontCenter": { "xUd": 10.375, "yUd": 10.0 },
+          "rearCenter": { "xUd": 9.625, "yUd": 10.0 },
+          "rightFlankCenter": { "xUd": 10.0, "yUd": 10.5 },
+          "leftFlankCenter": { "xUd": 10.0, "yUd": 9.5 }
+        }
+      ]
+    }
+  },
+  "replayCheck": {
+    "description": "Edge center derivation must be deterministic from unit pose and base profile dimensions per ADR-006. widthUd=1.0, depthUd=0.75 for HI 40x30mm at UD=4cm.",
+    "requiredForReplayIdentity": true
+  }
+}

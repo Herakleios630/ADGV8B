@@ -1,0 +1,20 @@
+{
+  "factId": "product.army-builder.rule-check-display",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "RIGHT PANEL zeigt 10 Live-Regelprüfungen mit Status-Icons (✅ bestanden, ❌ Fehler, ⚠️ Warnung): Corps-Anzahl (3/3 ✅ oder 2/3 ❌), CiC gesetzt (✅ oder ❌), Corps nicht leer (✅ oder ❌ CORPS_EMPTY), Budget ≤200 (✅ oder ❌ POINT_LIMIT_EXCEEDED), Shared-Pool-Max nicht überschritten (✅ oder ❌ SHARED_POOL_EXCEEDED), Shared-Pool-Min erreicht (✅ oder ⚠️ POOL_UNDERFILLED), Entry-Min erfüllt (✅ oder ❌ UNIT_MINIMUM_VIOLATION), Entry-Max nicht überschritten (✅ oder ❌ UNIT_MAXIMUM_VIOLATION), historische Datums-Restriktion eingehalten (✅ oder ❌ HISTORICAL_RESTRICTION_VIOLATION), Commander-Kosten korrekt (✅ oder ❌ COMMANDER_COST_MISMATCH).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "army-builder",
+      "location": "§5.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["army-builder"],
+  "domainTags": ["army-builder", "validation", "display"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.cancellation-by-troop-type",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "When receiving a charge on the front edge, the following cancellations apply: Medium/Heavy Spearmen and Pikemen cancel Impact (not Furious Charge) of Mounted except Elephants. Non-Impetuous Medium/Heavy Swordsmen cancel Impact (not Furious Charge) of Impetuous Foot. War Wagons cancel Impact, Javelin, and Furious Charge of all troops except Elephants (always). WWg with Blades additionally cancel these of Elephants.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§flank-rear",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "abilities", "cancellation"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

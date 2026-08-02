@@ -1,0 +1,20 @@
+{
+  "factId": "operational.victory-screen.rout-threshold-camp-bonus",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Die Rout-Schwelle einer Armee erhoeht sich um +1, wenn die Armee ein Fortified Camp oder Sacred Camp besitzt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "victory-screen",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["victory-screen"],
+  "domainTags": ["victory-screen", "threshold"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

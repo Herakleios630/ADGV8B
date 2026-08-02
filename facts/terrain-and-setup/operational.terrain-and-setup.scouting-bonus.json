@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.scouting-bonus",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Scouting-Bonus: +1 falls die Armee 2 LH (oder Äquivalent) enthält, +2 falls sie 6 LH (oder Äquivalent) enthält. Je 3 LI zählen als 1 LH. Beispiel: Eine Armee mit 2 LH und 12 LI erhält +2 für Scouting.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§initiative",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "setup", "initiative"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

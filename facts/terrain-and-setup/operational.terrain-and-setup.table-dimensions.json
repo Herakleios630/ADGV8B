@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.table-dimensions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "product",
+  "statement": "Standard-Tischabmessungen: 120 × 80 cm für 6–15 mm Figuren (UD = 4 cm); 180 × 120 cm für 20–28 mm Figuren (UD = 6 cm).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§game-preparation",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "setup"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.save-load-roundtrip.negative-1",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Negative-1 scenario: Grenzfall knapp UNTER Schwelle — Save-Load mit minimalem State (eine Einheit, keine Corps-Commander). Der inputState enthaelt exakt die requiredFields (gameMeta, turn, phase, players, units) aber nur minimalen Inhalt: 1 unit, 0 corps, 0 commanders, rngState mit drawSequenceNumber=0 und leerem drawLog. Dieser Grenzfall testet, ob der Roundtrip auch bei minimaler Datenmenge korrekt funktioniert (hashMatches=true, canonicalStateDelta={}, diagnostics=[]).",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.snapshot-format",
+      "operational.replay-schema.snapshot-serialization"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "save-load-neg1-test-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-save-load-neg1-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-save-load-neg1-01", "seed": "f1e2d3c4b5a69788091a2b3c4d5e6f7a8", "drawSequenceNumber": 0 },
+    "drawLog": []
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "save",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "save-load-neg1-test-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-save-load-neg1-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-save-load-neg1-01", "seed": "f1e2d3c4b5a69788091a2b3c4d5e6f7a8", "drawSequenceNumber": 0 },
+    "drawLog": []
+  },
+  "expectedOutput": {
+    "artifactType": "server-canonical-checkpoint",
+    "fileExists": true,
+    "hashMatches": true,
+    "canonicalStateDelta": {}
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot+log",
+    "tamperedInput": false,
+    "expectedDiagnosticCode": ""
+  },
+  "expected": {
+    "diagnostics": [],
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

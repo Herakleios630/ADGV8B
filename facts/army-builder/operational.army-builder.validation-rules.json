@@ -1,0 +1,20 @@
+{
+  "factId": "operational.army-builder.validation-rules",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "10 Validierungsregeln mit Fehlercodes: (1) Corps-Anzahl: MUSS genau 3 sein → CORPS_COUNT_BELOW_MINIMUM bei <3. (2) CiC: Genau 1 CiC MUSS gesetzt sein. (3) Corps nicht leer: Jedes Corps MUSS ≥1 Unit enthalten → CORPS_EMPTY bei 0 Units. (4) Budget: TotalPoints ≤ 200 → POINT_LIMIT_EXCEEDED bei >200. (5) Shared-Pool-Max: Summe über alle Corps pro Entry ≤ sharedPool.max → SHARED_POOL_EXCEEDED bei Überschreitung. (6) Shared-Pool-Min: Summe pro Entry ≥ sharedPool.min → POOL_UNDERFILLED bei Unterschreitung. (7) Entry-Min: Pro Entry ≥ entry.min → UNIT_MINIMUM_VIOLATION. (8) Entry-Max: Pro Entry ≤ entry.max → UNIT_MAXIMUM_VIOLATION. (9) Historische Restriktion: Datum-abhängige Verfügbarkeit → HISTORICAL_RESTRICTION_VIOLATION. (10) Commander-Kosten: Kosten MÜSSEN mit Commander-Qualität übereinstimmen → COMMANDER_COST_MISMATCH.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "army-builder",
+      "location": "§5.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["army-builder"],
+  "domainTags": ["army-builder", "validation", "rules"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

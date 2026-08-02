@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-profiles.mounted-categories",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "product",
+  "statement": "Mounted unit base categories with stats (Base W×D in UD, Cohesion, Protection, Movement Open/Rough/Difficult in UD, Road bonus in UD): LH: 1.0×1.0, Coh=2, Prot=1, Open=5/Rough=4/Diff=2, Road=+1. Cv: 1.0×1.0, Coh=3, Prot=0–[1] (bracket value includes Armour), Open=4/Rough=3/Diff=1, Road=+1. HCh: 1.0×1.5, Coh=3, Prot=[1] (includes Armour), Open=3/Rough=1/Diff=none, Road=none. Ct: 1.0×1.0, Coh=3, Prot=[2] (includes Armour), Open=3/Rough=1/Diff=none, Road=none. Kn: 1.0×1.0, Coh=3, Prot=[1]–[2] (Medium/Heavy, bracket value includes Armour), Open=3/Rough=2/Diff=1, Road=+1. EL: 1.0×1.5, Coh=3, Prot=0, Open=3/Rough=3/Diff=1, Road=+1. SCh: 1.0×1.5, Coh=1, Prot=0, Open=4/Rough=2/Diff=none, Road=none. CAM_L: 1.0×1.0, Coh=2, Prot=1, Open=5/Rough=4/Diff=2, Road=+1. CAM_M: 1.0×1.0, Coh=3, Prot=0, Open=4/Rough=3/Diff=1, Road=+1. CH_L: 1.0×1.5, Coh=3, Prot=0, Open=4/Rough=2/Diff=none, Road=none.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§2.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "categories"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence", "resolver"] }
+}

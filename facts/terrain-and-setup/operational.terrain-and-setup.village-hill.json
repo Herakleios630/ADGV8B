@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.village-hill",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Erlaubt es die Region, kann der Spieler das Village auf einem Gentle oder Steep Hill platzieren. In diesem Fall wird der Hügel vollständig vom Village bedeckt. Der Hill zählt als zusätzliches Geländestück, wird aber zusammen mit dem Village als ein einzelnes Geländestück platziert: Es wird nur ein einziger Platzierungswurf für beide Elemente ausgeführt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§village",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "terrain", "village", "hills"],
+  "taskType": { "primary": "runner", "allowed": ["runner", "validator"] }
+}

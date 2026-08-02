@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.client-state-model",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Client verwendet internes State-Model mit Action-Dispatch-Pattern. Im Multiplayer-Modus: Actions werden NICHT lokal ausgeführt, sondern via WebSocket an den Server gesendet. Client aktualisiert seinen State ausschließlich nach Erhalt eines STATE_UPDATE vom Server. Replay funktioniert identisch zum Einzelspieler: Action-Log wird sequentiell abgespielt, um den State zu rekonstruieren.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§5.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "client"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer", "adapter"] }
+}

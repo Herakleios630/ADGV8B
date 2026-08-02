@@ -1,0 +1,23 @@
+{
+  "factId": "operational.geometry.nearest-unit",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "The nearest enemy unit is the one where the minimum Euclidean distance from any point on that enemy's base to any point on the front edge of the player's unit is the smallest compared to all other enemy units. The measurement uses point-to-point distance between the two sets: enemy base (polygon) and player front edge (line segment).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "geometry",
+      "location": "§nearest-unit",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["geometry"],
+  "domainTags": ["geometry"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

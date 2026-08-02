@@ -1,0 +1,14 @@
+{
+  "tableId": "Table_Page_73",
+  "source": "p.73",
+  "type": "list",
+  "description": "Compulsory Terrain by Region",
+  "data": [
+    { "region": "Plain", "compulsoryTerrain": "Field" },
+    { "region": "Forest", "compulsoryTerrain": "Wood" },
+    { "region": "Mountain", "compulsoryTerrain": "Steep Hill" },
+    { "region": "Desert", "compulsoryTerrain": "Sand Dune" },
+    { "region": "Steppes", "compulsoryTerrain": "Gentle Hill" }
+  ],
+  "status": "user-transcribed"
+}

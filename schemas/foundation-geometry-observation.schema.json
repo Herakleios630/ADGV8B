@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adg-online.local/schemas/foundation-geometry-observation.schema.json",
+  "title": "ADG V3 Foundation Geometry Observation Profile",
+  "type": "object",
+  "$defs": {
+    "pointUd": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["xUd", "yUd"],
+      "properties": {
+        "xUd": { "type": "number" },
+        "yUd": { "type": "number" }
+      }
+    },
+    "unitPose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unitId", "baseProfileId", "position", "facingDegrees"],
+      "properties": {
+        "unitId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" },
+        "baseProfileId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" },
+        "position": { "$ref": "#/$defs/pointUd" },
+        "facingDegrees": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 }
+      }
+    }
+  },
+  "properties": {
+    "initialState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["geometryPolicyId", "units"],
+      "properties": {
+        "geometryPolicyId": { "const": "adr-006-geometry-coordinate-system" },
+        "units": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/unitPose" }
+        }
+      }
+    },
+    "playerViewPreconditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["viewerId", "visibleUnitIds"],
+      "properties": {
+        "viewerId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" },
+        "visibleUnitIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" }
+        }
+      }
+    },
+    "observationRequest": {
+      "type": "object",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "required": ["kind", "unitIds"],
+          "properties": {
+            "kind": { "const": "derive-edge-centers" },
+            "unitIds": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" }
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["kind", "observerUnitId", "candidateUnitIds"],
+          "properties": {
+            "kind": { "const": "classify-relative-positions" },
+            "observerUnitId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" },
+            "candidateUnitIds": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" }
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["kind", "unitIds"],
+          "properties": {
+            "kind": { "const": "lookup-base-profiles" },
+            "unitIds": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" }
+            }
+          }
+        }
+      ]
+    },
+    "observationResult": {
+      "type": "object",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "required": ["geometryPolicyId", "edgeCenters"],
+          "properties": {
+            "geometryPolicyId": { "const": "adr-006-geometry-coordinate-system" },
+            "edgeCenters": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["unitId", "frontCenter", "rearCenter", "rightFlankCenter", "leftFlankCenter"],
+                "properties": {
+                  "unitId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" },
+                  "frontCenter": { "$ref": "#/$defs/pointUd" },
+                  "rearCenter": { "$ref": "#/$defs/pointUd" },
+                  "rightFlankCenter": { "$ref": "#/$defs/pointUd" },
+                  "leftFlankCenter": { "$ref": "#/$defs/pointUd" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["geometryPolicyId", "relativePositions", "mostInFrontUnitId", "nearestUnitId"],
+          "properties": {
+            "geometryPolicyId": { "const": "adr-006-geometry-coordinate-system" },
+            "relativePositions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["candidateUnitId", "onFlank", "onRear", "directlyInFront"],
+                "properties": {
+                  "candidateUnitId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" },
+                  "onFlank": { "type": "boolean" },
+                  "onRear": { "type": "boolean" },
+                  "directlyInFront": { "type": "boolean" }
+                }
+              }
+            },
+            "mostInFrontUnitId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" },
+            "nearestUnitId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["baseProfiles"],
+          "properties": {
+            "baseProfiles": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["unitId", "baseProfileId", "widthUd", "depthUd"],
+                "properties": {
+                  "unitId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" },
+                  "baseProfileId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" },
+                  "widthUd": { "type": "number" },
+                  "depthUd": { "type": "number" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

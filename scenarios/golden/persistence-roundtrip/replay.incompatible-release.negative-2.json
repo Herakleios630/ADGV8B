@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.incompatible-release.negative-2",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Negative-2 scenario: Grenzfall knapp UEBER Schwelle — Release-ID knapp inkompatibel (aehnliche aber andere Major-Version). Der inputState verwendet rulesetReleaseId='standard-201-core-r1' — eine zukuenftige Major-Release mit nur einem Versionsunterschied. Die Engine kennt nur 'standard-200-core-r1'. Erwartet: RELEASE_INCOMPATIBLE, hashMatches=false. Testet die Fail-Closed-Grenze: selbst minimale Major-Differenz fuehrt zur Ablehnung.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.version-compatibility"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "operation": "load",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "incompatible-release-neg2-01",
+      "rulesetReleaseId": "standard-201-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-incompat-release-neg2-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 64, "facing": "S" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false },
+      "corps-b": { "corpsId": "corps-b", "ownerId": "player-b", "name": "Centre B", "commanderId": "cmd-b", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } },
+      "cmd-b": { "commanderId": "cmd-b", "ownerId": "player-b", "corpsId": "corps-b", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 62, "facing": "S" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-incompat-neg2-01", "seed": "f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4", "drawSequenceNumber": 0 },
+    "drawLog": []
+  },
+  "expectedOutput": {
+    "artifactType": "server-canonical-checkpoint",
+    "fileExists": true,
+    "hashMatches": false,
+    "canonicalStateDelta": {}
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot+log",
+    "tamperedInput": false,
+    "expectedDiagnosticCode": "RELEASE_INCOMPATIBLE"
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "RELEASE_INCOMPATIBLE",
+        "severity": "error",
+        "message": "Unknown ruleset release: 'standard-201-core-r1' is not recognized. Only 'standard-200-core-r1' is supported by this engine.",
+        "ruleRef": { "factId": "operational.replay-schema.version-compatibility" }
+      }
+    ],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

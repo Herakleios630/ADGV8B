@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee-decision-matrix.basis-lookup",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Combat-Factor-Lookup in Stage 1 erfolgt in 4 Schritten: (1) Unit-Type-Profil des Angreifers aus §combat-factor-profiles laden, (2) CF-Formel gegen Defender-Type plus Bedingungen (Terrain, Edge, Round) evaluieren, (3) Fussnoten pruefen auf Ability-Cancellation und First-Round-Boni, (4) Ergebnis = Basis-CF vor Support/Situation/Terrain Stages.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee-decision-matrix",
+      "location": "§basis-lookup",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["melee-decision-matrix"],
+  "domainTags": ["melee-decision-matrix", "melee"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

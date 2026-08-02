@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.command-cp-costs",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "CP-Kosten pro Order: Advance kostet 1 CP (In Command) oder 2 CP (Out of Command). Charge kostet 1 CP (In Command) oder 2 CP (Spontaneous/Out of Command). Reform kostet 1 CP (unconditional). Difficult Manoeuvre kostet +1 CP zusaetzlich zur Order. Commander Move kostet 0 CP (kostenlos, 5 UD). Rally kostet 1 CP pro Versuch.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Command > CP-Kosten-Tabelle",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "command", "cp"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "validator"] }
+}

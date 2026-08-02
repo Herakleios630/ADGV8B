@@ -1,0 +1,20 @@
+{
+  "factId": "product.army-builder.army-selection",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Army-Auswahl-Dropdown mit 4 eingebauten Armeen: 09 Assyrian Empire and Sargonid (745-609 BC, Ancient), 17 Ancient Bedouin (3000-300 BC, Middle East), 32 Phoenicians of Cyprus (1200-700 BC, Mediterranean), 34 Indus Valley (2500-1000 BC, Indian) — plus weitere per JSON-Import. Bei Auswahl werden Name, Nummer, Region, Command-Value, Terrain (read-only) und Datum (Dropdown innerhalb dateRange) automatisch befüllt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "army-builder",
+      "location": "§3.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["army-builder"],
+  "domainTags": ["army-builder", "army-selection"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

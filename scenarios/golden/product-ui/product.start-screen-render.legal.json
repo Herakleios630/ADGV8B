@@ -1,0 +1,264 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product.start-screen-render.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "START screen renders with exactly 6 menu buttons: New Game, Army Builder, Load Game, Replay, Options, Quit. AI Match has been removed per product update. Each button generates correct navigation intent. New Game navigates to MODE-SELECT screen (not SETUP). Panel styling: dark (#1a1a2e) with parchment text (#e0d5c0).",
+  "recordDependencies": {
+    "factIds": [
+      "product.screens.navigation",
+      "product.screens.mode-select",
+      "product.visual.board-style"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "appPhase": "START",
+    "screen": {
+      "currentScreen": "START",
+      "buttonCount": 6,
+      "availableButtons": [
+        {
+          "id": "btn-new-game",
+          "label": "New Game",
+          "enabled": true,
+          "targetScreen": "MODE-SELECT",
+          "action": "NAVIGATE",
+          "factRef": "product.screens.navigation",
+          "factStatement": "[New Game] -> SCREEN:MODE-SELECT"
+        },
+        {
+          "id": "btn-army-builder",
+          "label": "Army Builder",
+          "enabled": true,
+          "targetScreen": "ARMY_BUILDER",
+          "action": "NAVIGATE",
+          "navigationType": "standalone-roundtrip",
+          "returnsTo": "START",
+          "factRef": "product.screens.navigation",
+          "factStatement": "[Army Builder] -> standalone Army Builder"
+        },
+        {
+          "id": "btn-load-game",
+          "label": "Load Game",
+          "enabled": true,
+          "targetScreen": "BATTLE",
+          "action": "NAVIGATE",
+          "restoreMode": true,
+          "factRef": "product.screens.navigation",
+          "factStatement": "[Load Game] -> SCREEN:BATTLE (restored)"
+        },
+        {
+          "id": "btn-replay",
+          "label": "Replay",
+          "enabled": true,
+          "targetScreen": "REPLAY_VIEWER",
+          "action": "NAVIGATE",
+          "factRef": "product.screens.navigation",
+          "factStatement": "[Replay] -> Replay Viewer"
+        },
+        {
+          "id": "btn-options",
+          "label": "Options",
+          "enabled": true,
+          "targetScreen": "OPTIONS_OVERLAY",
+          "action": "OPEN_OVERLAY",
+          "overlayBehavior": "renders-on-top-of-START",
+          "factRef": "product.screens.navigation",
+          "factStatement": "[Options] -> Options Overlay"
+        },
+        {
+          "id": "btn-quit",
+          "label": "Quit",
+          "enabled": true,
+          "targetAction": "CLOSE_APP",
+          "action": "SYSTEM",
+          "factRef": "product.screens.navigation",
+          "factStatement": "[Quit] -> close app"
+        }
+      ],
+      "removedButtons": [
+        {
+          "id": "btn-ai-match",
+          "label": "AI Match",
+          "status": "removed",
+          "reason": "AI Match removed per product update; 6-button START screen per product.screens.navigation fact"
+        }
+      ]
+    },
+    "visualStyle": {
+      "panel": {
+        "backgroundColor": "#1a1a2e",
+        "textColor": "#e0d5c0",
+        "font": "local sans-serif"
+      },
+      "source": {
+        "factId": "product.visual.board-style",
+        "statement": "Panels: #1a1a2e (dark), text #e0d5c0 (light parchment). Font: local sans-serif for panels, no external font dependency for glyphs."
+      }
+    },
+    "navigationRules": {
+      "currentScreen": "START",
+      "forwardFlow": ["START", "MODE-SELECT", "ARMY_SELECTION", "SETUP", "BATTLE", "VICTORY"],
+      "factRef": "product.screens.navigation",
+      "factStatement": "Screen navigation: APP_START -> SCREEN:START (main menu)."
+    }
+  },
+  "intent": {
+    "intentKind": "NAVIGATE",
+    "source": "START",
+    "trigger": "btn-new-game",
+    "payload": {
+      "targetScreen": "MODE-SELECT"
+    },
+    "description": "User clicks [New Game] from START screen. Navigates to MODE-SELECT screen per product.screens.navigation fact: '[New Game] -> SCREEN:MODE-SELECT'."
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "nav-start-to-mode-select",
+        "type": "SCREEN_TRANSITION",
+        "from": "START",
+        "to": "MODE-SELECT",
+        "trigger": "btn-new-game",
+        "direction": "forward"
+      }
+    ],
+    "diagnostics": [],
+    "intentGenerated": true,
+    "intentSent": true,
+    "accepted": true,
+    "allTransitionsValid": true,
+    "canonicalStateDelta": {
+      "screen": {
+        "previousScreen": "START",
+        "currentScreen": "MODE-SELECT"
+      },
+      "appPhase": "MODE_SELECTION"
+    },
+    "layersRendered": [
+      "layer-background",
+      "layer-panel",
+      "layer-ui"
+    ]
+  },
+  "expectedRender": {
+    "START": {
+      "rendered": true,
+      "panelStyle": {
+        "backgroundColor": "#1a1a2e",
+        "textColor": "#e0d5c0",
+        "font": "local sans-serif"
+      },
+      "buttonCount": 6,
+      "buttons": [
+        {
+          "id": "btn-new-game",
+          "label": "New Game",
+          "rendered": true,
+          "enabled": true,
+          "targetScreen": "MODE-SELECT",
+          "navigationIntentCorrect": true
+        },
+        {
+          "id": "btn-army-builder",
+          "label": "Army Builder",
+          "rendered": true,
+          "enabled": true,
+          "targetScreen": "ARMY_BUILDER",
+          "navigationIntentCorrect": true
+        },
+        {
+          "id": "btn-load-game",
+          "label": "Load Game",
+          "rendered": true,
+          "enabled": true,
+          "targetScreen": "BATTLE",
+          "navigationIntentCorrect": true
+        },
+        {
+          "id": "btn-replay",
+          "label": "Replay",
+          "rendered": true,
+          "enabled": true,
+          "targetScreen": "REPLAY_VIEWER",
+          "navigationIntentCorrect": true
+        },
+        {
+          "id": "btn-options",
+          "label": "Options",
+          "rendered": true,
+          "enabled": true,
+          "targetScreen": "OPTIONS_OVERLAY",
+          "navigationIntentCorrect": true
+        },
+        {
+          "id": "btn-quit",
+          "label": "Quit",
+          "rendered": true,
+          "enabled": true,
+          "targetAction": "CLOSE_APP",
+          "navigationIntentCorrect": true
+        }
+      ],
+      "aiMatchButton": {
+        "rendered": false,
+        "present": false,
+        "reason": "AI Match button removed per product update. START screen has exactly 6 buttons."
+      },
+      "allButtonsCorrectlyMapped": true,
+      "allButtonsClickable": true,
+      "keyboardNavigable": true,
+      "focusIndicatorsVisible": true
+    },
+    "MODE-SELECT": {
+      "renderedAfterNavigation": true,
+      "source": {
+        "factId": "product.screens.mode-select",
+        "statement": "Mode-Select screen: shown after New Game from START."
+      },
+      "options": [
+        {
+          "id": "mode-pvp",
+          "label": "Player vs Player",
+          "enabled": true,
+          "mode": "local-hotseat"
+        },
+        {
+          "id": "mode-pvai",
+          "label": "Player vs AI",
+          "enabled": false,
+          "featureGate": "inspectable",
+          "tooltip": "Coming soon"
+        },
+        {
+          "id": "mode-online-create",
+          "label": "Online: Create Room",
+          "enabled": true,
+          "mode": "online-host"
+        },
+        {
+          "id": "mode-online-join",
+          "label": "Online: Join Room",
+          "enabled": true,
+          "mode": "online-client",
+          "roomCodeInput": true
+        },
+        {
+          "id": "mode-back",
+          "label": "Back to Main Menu",
+          "enabled": true,
+          "targetScreen": "START"
+        }
+      ]
+    }
+  },
+  "replayCheck": {
+    "description": "START screen render with exactly 6 menu buttons is identity-critical for replay. The button set (New Game, Army Builder, Load Game, Replay, Options, Quit) and their navigation targets must be deterministic. New Game -> MODE-SELECT transition is deterministic given the same intent. Removal of AI Match must be reflected in replay to match product state.",
+    "requiredForReplayIdentity": true
+  }
+}

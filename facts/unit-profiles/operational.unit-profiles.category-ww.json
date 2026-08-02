@@ -1,0 +1,23 @@
+{
+  "factId": "operational.unit-profiles.category-ww",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "War Wagons (WW): Base Width 1.0 UD, Base Depth 1.5 UD, Cohesion 4, Protection 2. Movement: Open 2 UD, Rough 1 UD, Difficult – (keine Bewegung in Difficult), Road – (kein Road-Bonus).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§2.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "categories", "foot"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

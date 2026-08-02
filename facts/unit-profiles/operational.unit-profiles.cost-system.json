@@ -1,0 +1,23 @@
+{
+  "factId": "operational.unit-profiles.cost-system",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Die Basis-Kosten einer Einheit werden aus TroopTypes.csv entnommen (category + type + quality). Die finalen Punktkosten berechnen sich als: totalCost = basisCost + sum(property.costDelta). Kombinationen, die nicht in der CSV existieren, werden im Baukasten nicht angeboten.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§6.1, §6.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "costs"],
+  "taskType": {
+    "primary": "usecase",
+    "allowed": ["usecase"]
+  }
+}

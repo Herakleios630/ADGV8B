@@ -1,0 +1,20 @@
+{
+  "factId": "operational.naming-conventions.action-type-rules",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Action-Types folgen dem Schema VERB_OBJEKT in SCREAMING_CASE: SELECT_UNIT, BEGIN_ADVANCE_PREVIEW, CONFIRM_MOVEMENT, END_SHOOTING. Das Verb steht zuerst (SELECT, BEGIN, CONFIRM, CANCEL, END, TOGGLE). Kein Phasen-Praefix wie MOVEMENT_ oder ACTION_ vor dem Type. Kein camelCase fuer Action-Types (nicht selectUnit).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "naming-conventions",
+      "location": "§Action-Types",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["naming-conventions"],
+  "domainTags": ["naming-conventions", "architecture"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

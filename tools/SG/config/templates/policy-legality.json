@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "{{SCENARIO_ID}}",
+  "rulesetReleaseId": "{{RELEASE_ID}}",
+  "contractKind": "policy-legality",
+  "description": "{{DESCRIPTION}}",
+  "recordDependencies": {
+    "factIds": {{FACT_IDS}},
+    "procedureIds": [],
+    "decisionTableIds": {{TABLE_IDS}}
+  },
+  "initialState": {{INITIAL_STATE}},
+  "playerViewPreconditions": {{PLAYER_VIEW_PRECONDITIONS}},
+  "playerProjection": {{PLAYER_PROJECTION}},
+  "legalActionSet": {{LEGAL_ACTION_SET}},
+  "constraints": {{CONSTRAINTS}},
+  "expected": {
+    "expectedIntent": {{EXPECTED_INTENT}},
+    "isLegal": {{IS_LEGAL}},
+    "diagnostics": {{DIAGNOSTICS}},
+    "playerVisibleDelta": {{PLAYER_VISIBLE_DELTA}}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  },
+  "negativeCase": {
+    "errorIntent": {{ERROR_INTENT}},
+    "expectedDiagnosticCode": "{{ERROR_DIAGNOSTIC_CODE}}",
+    "expectedSeverity": "{{ERROR_SEVERITY}}"
+  }
+}

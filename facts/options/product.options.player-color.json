@@ -1,0 +1,23 @@
+{
+  "factId": "product.options.player-color",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "PLAYER-Sektion enthält das Feld 'Player Color': Radio-Button-Gruppe mit 6 Farben. Farbpalette: Rot (#c0392b), Blau (#2980b9), Grün (#27ae60), Gelb (#d4a017), Lila (#8e44ad), Weiß (#ecf0f1). Default-Farbe ist Rot (#c0392b). Die gewählte Farbe wird als Border-Color um die Unit-Base jeder Einheit des Spielers verwendet. Persistiert in localStorage unter playerColor.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "options-screen",
+      "location": "§3.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["options-screen"],
+  "domainTags": ["options", "player"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter", "persistence"]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "tableId": "Table_Page_29",
+  "source": "p.29",
+  "type": "lookup",
+  "description": "Movement Allowance by Troop Type and Terrain",
+  "data": [
+    { "rowKey": "Light Infantry (LI)", "open": 3, "rough": 3, "difficult": 3 },
+    { "rowKey": "Medium Infantry (MI)", "open": 3, "rough": 3, "difficult": 2 },
+    { "rowKey": "Heavy Infantry (HI) and Foot Knights", "open": "2/3*", "rough": 2, "difficult": 1, "note": "HI in open terrain may advance 3 UD instead of 2 UD if it starts its movement in the operational zone." },
+    { "rowKey": "Light Cavalry (LH)", "open": 5, "rough": 4, "difficult": 2 },
+    { "rowKey": "Medium and Heavy Cavalry (Cv)", "open": 4, "rough": 3, "difficult": 1 },
+    { "rowKey": "Medium and Heavy Knights (Kn)", "open": 3, "rough": 2, "difficult": 1 },
+    { "rowKey": "Light Chariots and Scythed Chariots", "open": 4, "rough": 2, "difficult": null },
+    { "rowKey": "Heavy Chariots (HCh) and Cataphracts (Ct)", "open": 3, "rough": 1, "difficult": null },
+    { "rowKey": "Elephants (El)", "open": 3, "rough": 3, "difficult": 1 },
+    { "rowKey": "War Wagons (WWg) and Mobile Artillery", "open": 2, "rough": 1, "difficult": null }
+  ],
+  "rules": [
+    { "condition": "Road", "effect": "All troops use Open-Terrain-Allowance + optional +1 UD Bonus." },
+    { "condition": "Chariots/Cataphracts/War Wagons in Difficult", "effect": "Not allowed (null = no movement possible)." }
+  ],
+  "status": "user-transcribed"
+}

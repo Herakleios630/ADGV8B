@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.flank-rear-zoc",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "When conforming against enemy flank or rear, units must consider all enemy Zones of Control. It is forbidden to attack an enemy on its flank or rear if the unit cannot fully conform due to enemy ZoCs.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§flank-rear-zoc",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "flank-rear", "zoc"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

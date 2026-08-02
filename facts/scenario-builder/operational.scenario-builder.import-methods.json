@@ -1,0 +1,20 @@
+{
+  "factId": "operational.scenario-builder.import-methods",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Drei Import-Methoden: JSON-Datei hochladen (Datei-Upload), Share-Link einfuegen (Base64-dekodiert aus der URL), oder aus der Liste gespeicherter Szenarien laden (lokale Auswahl).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§6",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "import"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

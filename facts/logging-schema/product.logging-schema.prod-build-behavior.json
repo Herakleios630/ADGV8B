@@ -1,0 +1,20 @@
+{
+  "factId": "product.logging-schema.prod-build-behavior",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "Prod-Build-Verhalten: (1) src/debug/ wird nicht ausgeliefert — Vite rollupOptions.external: mode === 'production' ? [/src\\/debug\\//] : []. (2) Nur ERROR und WARN werden geloggt (__LOG_LEVEL__=0). (3) src/state/error-handler.js bleibt aktiv (ERROR+WARN logging). (4) Action-Log fuer Replay bleibt aktiv (ist kein Debug-Feature, sondern State-Feature).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§6",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "build", "configuration"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

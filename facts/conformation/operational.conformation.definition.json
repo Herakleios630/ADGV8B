@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.definition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Conformation is a special movement in which units are more neatly aligned against their opponents before combat is resolved. Conformation can take place whenever a unit is in contact with the enemy, even by only one corner.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§definition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "core"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

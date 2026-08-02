@@ -1,0 +1,23 @@
+{
+  "factId": "operational.army-composition.allied-contingent",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "At most one of the three corps may be an allied contingent drawn from a different army list than the main army. The remaining two (or all three) corps must belong to the player's primary army list. More than one allied corps is invalid.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "army-composition",
+      "location": "§allied-contingent",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["army-composition"],
+  "domainTags": ["army-composition", "allied"],
+  "taskType": {
+    "primary": "usecase",
+    "allowed": ["usecase", "validator"]
+  }
+}

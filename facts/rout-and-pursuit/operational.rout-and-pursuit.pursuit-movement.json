@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.pursuit-movement",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A pursuit is a move directly forward of a maximum of 1 UD, ignoring enemy Zone of Control. Elephants and Impetuous units that do pursue must move directly forward exactly 1 complete UD (not less).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§pursuit.movement",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "pursuit"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

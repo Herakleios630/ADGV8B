@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai-training-data.state-snapshot-fields",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "The stateSnapshot object contains 5 fields captured AFTER the action: evaluation (float, range -1.0 to +1.0, heuristic evaluation from acting player's perspective), ownCohesion (int, acting player's current army cohesion), enemyCohesion (int, opponent's current army cohesion), unitsInContact (int, number of own units currently in enemy contact), cpAvailable (int, available CP in the active corps).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-training-data",
+      "location": "§1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-training-data"],
+  "domainTags": ["ai-training-data", "format"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

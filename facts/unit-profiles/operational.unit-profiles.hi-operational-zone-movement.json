@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-profiles.hi-operational-zone-movement",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "HI and KNI_FT (Foot Knights) in Open terrain: movement allowance is 3 UD when the unit starts its move inside its own Operational Zone. Otherwise, movement allowance is 2 UD. This modifier applies per individual move.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§2.1 footnote ¹",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "movement"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

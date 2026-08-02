@@ -1,0 +1,20 @@
+{
+  "factId": "product.replay-schema.timeline",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Zeitstrahl: horizontale Leiste unter den Steuerungen. Jede Aktion als dünner vertikaler Strich. Snapshots als dickere Markierung (●). Im Fokus stehende Aktion wird farblich hervorgehoben. Klickbar: Klick auf eine Position springt zur nächstgelegenen Aktion. Scrollrad auf dem Zeitstrahl zoomt in/aus (feinere Auflösung). Aktuelles Segment zwischen zwei Snapshots wird farblich hinterlegt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§7.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "ui"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

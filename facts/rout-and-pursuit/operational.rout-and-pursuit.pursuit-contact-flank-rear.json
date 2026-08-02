@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.pursuit-contact-flank-rear",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "If a pursuing unit (other than LI/LH) contacts an enemy on its flank or rear while that enemy is already in melee or melee support, the contacted enemy loses 1 cohesion point. If this routs the enemy, there is no subsequent pursuit. Errata V4: during pursuit, if the unit contacts an enemy's flank, (1) it conforms frontally if it was not in a flanking position at the start of the pursuit; (2) it conforms in a simple support position, flank against flank, if the contacted unit is already in melee.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§pursuit-contact.flank-rear",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "pursuit-contact"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

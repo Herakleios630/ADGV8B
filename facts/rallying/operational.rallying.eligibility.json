@@ -1,0 +1,29 @@
+{
+  "factId": "operational.rallying.eligibility",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Only Disordered units can attempt to rally — they regain one cohesion point on success. Good Order units have no cohesion to regain and cannot rally. Routed units have lost all cohesion points and cannot rally. Ineligible unit types: Elephants and Expendable units can never rally under any circumstances.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rallying",
+      "location": "§overview",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    },
+    {
+      "sourceId": "rallying",
+      "location": "§ineligible",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["rallying"],
+  "domainTags": ["rallying", "unit-status"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

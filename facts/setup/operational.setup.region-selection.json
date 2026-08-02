@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.region-selection",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Der Attacker wählt eine Region aus den legalen Regionen seiner Armee-Liste. Die gewählte Region bestimmt das Compulsory Terrain und die verfügbaren optionalen Terrain-Typen. Action: SELECT_REGION.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§region",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "region"],
+  "taskType": {
+    "primary": "usecase",
+    "allowed": ["usecase"]
+  }
+}

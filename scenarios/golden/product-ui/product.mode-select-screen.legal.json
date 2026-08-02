@@ -1,0 +1,275 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product.mode-select-screen.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "Mode-Select screen renders after New Game from START. Shows exactly 4 mode options: Player vs Player (active), Player vs AI (inspectable/greyed, tooltip 'Coming soon'), Online Create Room, Online Join Room (with roomCode input). Back button returns to START. Selecting Player vs Player navigates to Army Selection per product.screens.navigation flow.",
+  "recordDependencies": {
+    "factIds": [
+      "product.screens.mode-select",
+      "product.screens.navigation",
+      "product.visual.board-style"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "appPhase": "MODE_SELECTION",
+    "screen": {
+      "currentScreen": "MODE-SELECT",
+      "previousScreen": "START",
+      "entryTrigger": "btn-new-game",
+      "modeOptionCount": 4,
+      "modeOptions": [
+        {
+          "id": "mode-pvp",
+          "label": "Player vs Player",
+          "enabled": true,
+          "mode": "local-hotseat",
+          "featureGate": "available",
+          "description": "Local hotseat with privacy switch between players",
+          "targetScreen": "ARMY_SELECTION",
+          "factRef": "product.screens.mode-select",
+          "factStatement": "[Player vs Player] (local, hotseat with privacy switch)"
+        },
+        {
+          "id": "mode-pvai",
+          "label": "Player vs AI",
+          "enabled": false,
+          "mode": "local-solo",
+          "featureGate": "inspectable",
+          "tooltip": "Coming soon",
+          "greyedOut": true,
+          "selectable": false,
+          "description": "Local play against AI opponent — inspectable feature-gate per ADR-005 until AI engine ready",
+          "factRef": "product.screens.mode-select",
+          "factStatement": "[Player vs AI] (local, inspectable feature-gate — greyed out with tooltip until AI engine ready)"
+        },
+        {
+          "id": "mode-online-create",
+          "label": "Online: Create Room",
+          "enabled": true,
+          "mode": "online-host",
+          "featureGate": "available",
+          "description": "Host an online game session, receive roomCode to share",
+          "targetScreen": "GAME_LOBBY",
+          "factRef": "product.screens.mode-select",
+          "factStatement": "[Online: Create Room] (host)"
+        },
+        {
+          "id": "mode-online-join",
+          "label": "Online: Join Room",
+          "enabled": true,
+          "mode": "online-client",
+          "featureGate": "available",
+          "requiresInput": true,
+          "inputField": {
+            "id": "roomCode-input",
+            "type": "text",
+            "label": "Room Code",
+            "maxLength": "ALPHANUMERIC_SHORT_CODE",
+            "placeholder": "Enter room code",
+            "required": true
+          },
+          "description": "Join an online game session by entering a roomCode",
+          "targetScreen": "GAME_LOBBY",
+          "factRef": "product.screens.mode-select",
+          "factStatement": "[Online: Join Room] (client with roomCode input)"
+        }
+      ],
+      "backButton": {
+        "id": "mode-back",
+        "label": "Back to Main Menu",
+        "enabled": true,
+        "targetScreen": "START",
+        "action": "NAVIGATE_BACK",
+        "factRef": "product.screens.mode-select",
+        "factStatement": "[Back to Main Menu]"
+      }
+    },
+    "visualStyle": {
+      "panel": {
+        "backgroundColor": "#1a1a2e",
+        "textColor": "#e0d5c0",
+        "font": "local sans-serif"
+      },
+      "source": {
+        "factId": "product.visual.board-style",
+        "statement": "Panels: #1a1a2e (dark), text #e0d5c0 (light parchment). Font: local sans-serif for panels, no external font dependency for glyphs."
+      }
+    },
+    "navigationContext": {
+      "currentScreen": "MODE-SELECT",
+      "forwardFlow": ["START", "MODE-SELECT", "ARMY_SELECTION", "SETUP", "BATTLE", "VICTORY"],
+      "backNavigationOnlyViaExplicitMenu": true,
+      "factRef": "product.screens.navigation",
+      "factStatement": "Screen navigation: APP_START -> SCREEN:START (main menu). START offers: [New Game] -> SCREEN:MODE-SELECT... MODE-SELECT offers: Player vs Player (local), Player vs AI (local, inspectable until AI ready), Online Create Room, Online Join Room, Back to START."
+    },
+    "adr005FeatureGateModel": {
+      "source": "architecture/ADR-005-progressive-ui-shell-and-feature-gates.md",
+      "levels": ["placeholder", "inspectable", "available", "playable"],
+      "pvpGate": "available",
+      "pvaiGate": "inspectable",
+      "onlineCreateGate": "available",
+      "onlineJoinGate": "available",
+      "factRef": "product.screens.mode-select",
+      "factStatement": "Player vs AI (inspectable feature-gate — greyed out with tooltip until AI engine ready)"
+    }
+  },
+  "intent": {
+    "intentKind": "NAVIGATE",
+    "source": "MODE-SELECT",
+    "trigger": "mode-pvp",
+    "payload": {
+      "selectedMode": "local-hotseat",
+      "targetScreen": "ARMY_SELECTION"
+    },
+    "description": "User selects [Player vs Player] from MODE-SELECT screen. This is the active/enabled local hotseat option. Navigation proceeds to Army Selection (premade or custom) per product.screens.mode-select fact: 'After mode selection: proceed to Army Selection (premade or custom).'"
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "nav-mode-select-to-army-selection",
+        "type": "SCREEN_TRANSITION",
+        "from": "MODE-SELECT",
+        "to": "ARMY_SELECTION",
+        "trigger": "mode-pvp",
+        "selectedMode": "local-hotseat",
+        "direction": "forward"
+      }
+    ],
+    "diagnostics": [],
+    "intentGenerated": true,
+    "intentSent": true,
+    "accepted": true,
+    "allTransitionsValid": true,
+    "canonicalStateDelta": {
+      "screen": {
+        "previousScreen": "MODE-SELECT",
+        "currentScreen": "ARMY_SELECTION"
+      },
+      "appPhase": "ARMY_SELECTION",
+      "selectedMode": "local-hotseat",
+      "selectedModeLabel": "Player vs Player"
+    },
+    "layersRendered": [
+      "layer-background",
+      "layer-panel",
+      "layer-ui"
+    ]
+  },
+  "expectedRender": {
+    "MODE-SELECT": {
+      "rendered": true,
+      "source": {
+        "factId": "product.screens.mode-select",
+        "statement": "Mode-Select screen: shown after New Game from START. Options: [Player vs Player] (local, hotseat with privacy switch), [Player vs AI] (local, inspectable feature-gate — greyed out with tooltip until AI engine ready), [Online: Create Room] (host), [Online: Join Room] (client with roomCode input), [Back to Main Menu]. After mode selection: proceed to Army Selection (premade or custom)."
+      },
+      "panelStyle": {
+        "backgroundColor": "#1a1a2e",
+        "textColor": "#e0d5c0",
+        "font": "local sans-serif",
+        "factRef": "product.visual.board-style"
+      },
+      "modeOptionCount": 4,
+      "options": [
+        {
+          "id": "mode-pvp",
+          "label": "Player vs Player",
+          "rendered": true,
+          "enabled": true,
+          "mode": "local-hotseat",
+          "featureGate": "available",
+          "greyedOut": false,
+          "tooltip": null,
+          "selectable": true,
+          "targetScreen": "ARMY_SELECTION",
+          "navigationIntentCorrect": true
+        },
+        {
+          "id": "mode-pvai",
+          "label": "Player vs AI",
+          "rendered": true,
+          "enabled": false,
+          "mode": "local-solo",
+          "featureGate": "inspectable",
+          "greyedOut": true,
+          "tooltip": "Coming soon",
+          "selectable": false,
+          "targetScreen": null,
+          "renderedCorrectlyAsInspectable": true
+        },
+        {
+          "id": "mode-online-create",
+          "label": "Online: Create Room",
+          "rendered": true,
+          "enabled": true,
+          "mode": "online-host",
+          "featureGate": "available",
+          "greyedOut": false,
+          "tooltip": null,
+          "selectable": true,
+          "targetScreen": "GAME_LOBBY",
+          "navigationIntentCorrect": true
+        },
+        {
+          "id": "mode-online-join",
+          "label": "Online: Join Room",
+          "rendered": true,
+          "enabled": true,
+          "mode": "online-client",
+          "featureGate": "available",
+          "greyedOut": false,
+          "tooltip": null,
+          "selectable": true,
+          "targetScreen": "GAME_LOBBY",
+          "hasRoomCodeInput": true,
+          "roomCodeInput": {
+            "rendered": true,
+            "label": "Room Code",
+            "maxLength": "ALPHANUMERIC_SHORT_CODE",
+            "placeholder": "Enter room code",
+            "required": true,
+            "visibleWhenOptionSelected": true
+          },
+          "navigationIntentCorrect": true
+        }
+      ],
+      "backButton": {
+        "id": "mode-back",
+        "label": "Back to Main Menu",
+        "rendered": true,
+        "enabled": true,
+        "targetScreen": "START",
+        "navigationIntentCorrect": true
+      },
+      "allOptionsCorrectlyMapped": true,
+      "pvpActiveAndClickable": true,
+      "pvaiInspectableAndGreyedOut": true,
+      "pvaiTooltipShowsComingSoon": true,
+      "onlineJoinHasRoomCodeInput": true,
+      "keyboardNavigable": true,
+      "focusIndicatorsVisible": true
+    },
+    "ARMY_SELECTION": {
+      "renderedAfterNavigation": true,
+      "source": {
+        "factId": "product.screens.mode-select",
+        "statement": "After mode selection: proceed to Army Selection (premade or custom)."
+      },
+      "transition": {
+        "from": "MODE-SELECT",
+        "to": "ARMY_SELECTION",
+        "trigger": "mode-pvp",
+        "selectedMode": "local-hotseat"
+      }
+    }
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true,
+    "description": "Mode-Select screen render with exactly 4 mode options is identity-critical for replay. The option set (Player vs Player, Player vs AI/inspectable, Online Create Room, Online Join Room with roomCode input) and their feature-gate states must be deterministic. Back button returning to START must be deterministic. Selecting Player vs Player -> Army Selection transition is deterministic given the same intent. PvAI inspectable state with 'Coming soon' tooltip must be preserved in replay to match product ADR-005 feature-gate state."
+  }
+}

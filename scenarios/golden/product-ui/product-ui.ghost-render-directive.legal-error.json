@@ -1,0 +1,441 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product-ui.ghost-render-directive.legal-error",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "Ghost render directive covering BOTH variants in one scenario: Legal move = blue semi-transparent ghost (HI glyph X, 3px stroke, layer-overlay z:3). Illegal move = red semi-transparent ghost with diagnostic text 'MOVE_DISTANCE_EXCEEDED' next to ghost, same layer-overlay z:3, same glyph shape. Per fact product.interaction.board-controls: 'Ghost (ADR-003): Drag shows blue semi-transparent unit at target. Commit sends intent. Reset discards preview, unit snaps back. Illegal move: red unit + diagnostic text.' Per fact product.visual.canvas-architecture: ghost on layer-overlay (z:3). Per fact product.visual.unit-glyphs: HI = X (2 diagonal lines), 3px stroke. Both cases evaluated simultaneously via EVALUATE_ALL_GHOSTS intent.",
+  "recordDependencies": {
+    "factIds": [
+      "product.interaction.board-controls",
+      "product.visual.canvas-architecture",
+      "product.visual.unit-glyphs"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "product-ui-v1"
+    ],
+    "adrIds": [
+      "003",
+      "005",
+      "006"
+    ]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "ghost-render-directive-test-01",
+      "rulesetReleaseId": "adg-v3-product",
+      "schemaVersion": "1.1"
+    },
+    "turn": 1,
+    "phase": "battle",
+    "step": "movement-phase",
+    "activePlayerId": "p1",
+    "players": {
+      "p1": {
+        "playerId": "p1",
+        "name": "Player 1",
+        "role": "attacker",
+        "armyId": "army-p1"
+      },
+      "p2": {
+        "playerId": "p2",
+        "name": "Player 2",
+        "role": "defender",
+        "armyId": "army-p2"
+      }
+    },
+    "board": {
+      "widthUd": 40,
+      "heightUd": 30,
+      "coordinateSystem": {
+        "xAxisDirection": "right",
+        "yAxisDirection": "down",
+        "perAdr": "006"
+      }
+    },
+    "corps": {
+      "corps-p1": {
+        "corpsId": "corps-p1",
+        "ownerId": "p1",
+        "commander": {
+          "commanderId": "cmd-p1",
+          "commandRangeUd": 4
+        }
+      }
+    },
+    "units": {
+      "unit-hi-legal": {
+        "unitId": "unit-hi-legal",
+        "ownerId": "p1",
+        "unitType": "Heavy Swordsmen",
+        "unitClass": "HI",
+        "quality": "Ordinary",
+        "equipment": "sword+shield",
+        "cohesion": 4,
+        "maxCohesion": 4,
+        "corpsId": "corps-p1",
+        "formation": "line",
+        "status": "good-order",
+        "position": {
+          "xUd": 10,
+          "yUd": 15
+        },
+        "facingDegrees": 0,
+        "moveState": "not-moved",
+        "movementAllowance": {
+          "open": 3,
+          "rough": 2,
+          "difficult": 1
+        }
+      },
+      "unit-hi-illegal": {
+        "unitId": "unit-hi-illegal",
+        "ownerId": "p1",
+        "unitType": "Heavy Spearmen",
+        "unitClass": "HI",
+        "quality": "Ordinary",
+        "equipment": "spear+shield",
+        "cohesion": 4,
+        "maxCohesion": 4,
+        "corpsId": "corps-p1",
+        "formation": "line",
+        "status": "good-order",
+        "position": {
+          "xUd": 10,
+          "yUd": 20
+        },
+        "facingDegrees": 0,
+        "moveState": "not-moved",
+        "movementAllowance": {
+          "open": 3,
+          "rough": 2,
+          "difficult": 1
+        }
+      }
+    },
+    "ui": {
+      "selectedUnitId": null,
+      "moveMode": "advance",
+      "canvasLayers": {
+        "layer-bg": {
+          "zIndex": 0,
+          "visible": true,
+          "description": "Static parchment + grid"
+        },
+        "layer-terrain": {
+          "zIndex": 1,
+          "visible": true,
+          "description": "Topographic features"
+        },
+        "layer-units": {
+          "zIndex": 2,
+          "visible": true,
+          "dirty": false,
+          "description": "NATO glyphs + status markers"
+        },
+        "layer-overlay": {
+          "zIndex": 3,
+          "visible": true,
+          "dirty": true,
+          "description": "Selections, ghost preview, legal moves, range circles"
+        }
+      },
+      "ghostPreviews": [
+        {
+          "caseId": "legal-advance",
+          "variant": "legal",
+          "active": true,
+          "unitId": "unit-hi-legal",
+          "unitClass": "HI",
+          "originPosition": {
+            "xUd": 10,
+            "yUd": 15
+          },
+          "targetPosition": {
+            "xUd": 13,
+            "yUd": 15
+          },
+          "facingDegrees": 0,
+          "path": "straight-advance",
+          "distanceUd": 3,
+          "movementAllowanceUd": 3,
+          "withinAllowance": true,
+          "obstacleAtTarget": false,
+          "enemyAtTarget": false,
+          "legality": "legal",
+          "color": "blue",
+          "opacity": "semi-transparent",
+          "diagnosticText": null,
+          "committed": false
+        },
+        {
+          "caseId": "illegal-advance-exceeded",
+          "variant": "error",
+          "active": true,
+          "unitId": "unit-hi-illegal",
+          "unitClass": "HI",
+          "originPosition": {
+            "xUd": 10,
+            "yUd": 20
+          },
+          "targetPosition": {
+            "xUd": 15,
+            "yUd": 20
+          },
+          "facingDegrees": 0,
+          "path": "straight-advance",
+          "distanceUd": 5,
+          "movementAllowanceUd": 3,
+          "withinAllowance": false,
+          "obstacleAtTarget": false,
+          "enemyAtTarget": false,
+          "legality": "illegal",
+          "color": "red",
+          "opacity": "semi-transparent",
+          "diagnosticText": "MOVE_DISTANCE_EXCEEDED",
+          "committed": false
+        }
+      ]
+    }
+  },
+  "intent": {
+    "intentKind": "EVALUATE_ALL_GHOSTS",
+    "playerId": "p1",
+    "trigger": "drag-update",
+    "source": "mouse",
+    "payload": {
+      "ghostPreviews": [
+        {
+          "unitId": "unit-hi-legal",
+          "target": {
+            "xUd": 13,
+            "yUd": 15
+          },
+          "distanceUd": 3,
+          "facingDegrees": 0,
+          "moveType": "advance"
+        },
+        {
+          "unitId": "unit-hi-illegal",
+          "target": {
+            "xUd": 15,
+            "yUd": 20
+          },
+          "distanceUd": 5,
+          "facingDegrees": 0,
+          "moveType": "advance"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "ghost-render-eval-legal",
+        "type": "GHOST_RENDER_EVALUATED",
+        "unitId": "unit-hi-legal",
+        "playerId": "p1",
+        "variant": "legal",
+        "result": "legal-move",
+        "distanceUd": 3,
+        "movementAllowanceUd": 3,
+        "withinAllowance": true
+      },
+      {
+        "eventId": "ghost-render-eval-illegal",
+        "type": "GHOST_RENDER_EVALUATED",
+        "unitId": "unit-hi-illegal",
+        "playerId": "p1",
+        "variant": "error",
+        "result": "illegal-move",
+        "distanceUd": 5,
+        "movementAllowanceUd": 3,
+        "withinAllowance": false
+      }
+    ],
+    "diagnostics": [],
+    "canonicalStateDelta": {
+      "ui": {
+        "ghostPreviews": [
+          {
+            "caseId": "legal-advance",
+            "variant": "legal",
+            "active": true,
+            "unitId": "unit-hi-legal",
+            "legality": "legal",
+            "color": "blue",
+            "opacity": "semi-transparent",
+            "diagnosticText": null
+          },
+          {
+            "caseId": "illegal-advance-exceeded",
+            "variant": "error",
+            "active": true,
+            "unitId": "unit-hi-illegal",
+            "legality": "illegal",
+            "color": "red",
+            "opacity": "semi-transparent",
+            "diagnosticText": "MOVE_DISTANCE_EXCEEDED"
+          }
+        ]
+      }
+    },
+    "accepted": false,
+    "intentSubmitted": true,
+    "intentSent": true,
+    "intentGenerated": true,
+    "ghostPreview": {
+      "legal": {
+        "caseId": "legal-advance",
+        "unitId": "unit-hi-legal",
+        "unitClass": "HI",
+        "glyphShape": "X",
+        "strokeWidthPx": 3,
+        "targetPosition": {
+          "xUd": 13,
+          "yUd": 15
+        },
+        "originPosition": {
+          "xUd": 10,
+          "yUd": 15
+        },
+        "color": "blue",
+        "fill": "semi-transparent-blue",
+        "opacity": "semi-transparent",
+        "layer": "layer-overlay",
+        "layerZIndex": 3,
+        "legality": "legal",
+        "diagnosticText": null,
+        "committed": false,
+        "glyphConstruction": {
+          "shape": "X",
+          "description": "2 diagonal lines intersecting at center",
+          "strokeWidthPx": 3,
+          "baseCategory": "HI",
+          "perFact": "product.visual.unit-glyphs"
+        }
+      },
+      "error": {
+        "caseId": "illegal-advance-exceeded",
+        "unitId": "unit-hi-illegal",
+        "unitClass": "HI",
+        "glyphShape": "X",
+        "strokeWidthPx": 3,
+        "targetPosition": {
+          "xUd": 15,
+          "yUd": 20
+        },
+        "originPosition": {
+          "xUd": 10,
+          "yUd": 20
+        },
+        "color": "red",
+        "fill": "semi-transparent-red",
+        "opacity": "semi-transparent",
+        "layer": "layer-overlay",
+        "layerZIndex": 3,
+        "legality": "illegal",
+        "diagnosticText": "MOVE_DISTANCE_EXCEEDED",
+        "diagnosticPosition": "next-to-red-ghost",
+        "committed": false,
+        "glyphConstruction": {
+          "shape": "X",
+          "description": "2 diagonal lines intersecting at center",
+          "strokeWidthPx": 3,
+          "baseCategory": "HI",
+          "perFact": "product.visual.unit-glyphs"
+        }
+      }
+    },
+    "canonicalStateMutated": false,
+    "udPreserved": true,
+    "pxOnlyInRenderer": true,
+    "layersRendered": [
+      "layer-bg",
+      "layer-terrain",
+      "layer-units",
+      "layer-overlay"
+    ]
+  },
+  "expectedRender": {
+    "ghostPreview": {
+      "legalCase": {
+        "unitId": "unit-hi-legal",
+        "unitClass": "HI",
+        "glyphShape": "X",
+        "strokeWidthPx": 3,
+        "targetPositionUd": {
+          "xUd": 13,
+          "yUd": 15
+        },
+        "originPositionUd": {
+          "xUd": 10,
+          "yUd": 15
+        },
+        "color": "blue",
+        "fill": "semi-transparent-blue",
+        "opacity": "semi-transparent",
+        "layer": "layer-overlay",
+        "layerZIndex": 3,
+        "legality": "legal",
+        "diagnosticText": null,
+        "diagnosticVisible": false
+      },
+      "errorCase": {
+        "unitId": "unit-hi-illegal",
+        "unitClass": "HI",
+        "glyphShape": "X",
+        "strokeWidthPx": 3,
+        "targetPositionUd": {
+          "xUd": 15,
+          "yUd": 20
+        },
+        "originPositionUd": {
+          "xUd": 10,
+          "yUd": 20
+        },
+        "color": "red",
+        "fill": "semi-transparent-red",
+        "opacity": "semi-transparent",
+        "layer": "layer-overlay",
+        "layerZIndex": 3,
+        "legality": "illegal",
+        "diagnosticText": "MOVE_DISTANCE_EXCEEDED",
+        "diagnosticVisible": true,
+        "diagnosticPlacement": "adjacent-to-red-ghost"
+      }
+    },
+    "boardInteraction": {
+      "selectedUnitId": null,
+      "ghostActive": true,
+      "activeGhostCount": 2,
+      "commitKey": "Enter",
+      "resetKey": "Escape",
+      "legalGhostColor": "blue",
+      "illegalGhostColor": "red"
+    },
+    "canvasLayers": {
+      "layer-overlay": {
+        "zIndex": 3,
+        "visible": true,
+        "dirty": true,
+        "content": [
+          "legal-ghost-blue-unit-hi-legal",
+          "illegal-ghost-red-unit-hi-illegal",
+          "diagnostic-overlay-MOVE_DISTANCE_EXCEEDED"
+        ]
+      }
+    },
+    "coordinateSystem": {
+      "xAxisDirection": "right",
+      "yAxisDirection": "down",
+      "perAdr": "006"
+    }
+  },
+  "replayCheck": {
+    "description": "Ghost render directive is identity-critical for replay. The rendering of ghost previews (color, opacity, layer, glyph shape, diagnostic text) must be deterministic given the same intent and state. Legal ghost = blue semi-transparent HI glyph X on layer-overlay z:3. Illegal ghost = red semi-transparent HI glyph X on layer-overlay z:3 with diagnostic text 'MOVE_DISTANCE_EXCEEDED' rendered adjacent to the red ghost. Per product.interaction.board-controls: 'Ghost (ADR-003): Drag shows blue semi-transparent unit at target. ... Illegal move: red unit + diagnostic text.' Per product.visual.canvas-architecture: 'layer-overlay ... ghost preview ... z:3'. Per product.visual.unit-glyphs: 'HI: X (2 diagonal lines), 3px stroke.' Replay must reproduce identical render output.",
+    "requiredForReplayIdentity": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.logging-schema.log-entry-schema",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "LogEntry Schema: timestamp (string, ISO-8601, z.B. '2025-07-11T14:30:25.123Z'), level (number, 0-4), levelName (string, 'ERROR'|'WARN'|'INFO'|'DEBUG'|'TRACE'), module (string, z.B. 'movement'/'charge'/'state'/'ui'/'system'), code (string, kebab-case, z.B. 'advance-confirmed'/'zoc-violation'), message (string), phase? (string, optional, z.B. 'movement'/'shooting'), playerId? (number, optional), data? (Record<string, unknown>, optional), stack? (string, optional, nur bei ERROR), perf? ({ durationMs: number, label: string }, optional, nur bei TRACE).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "logging"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

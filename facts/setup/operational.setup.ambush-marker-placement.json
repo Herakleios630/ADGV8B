@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.ambush-marker-placement",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Ambush Markers: Maximale Anzahl gemäß Armee-Liste und Terrain (p.72 Ambush-Spalte). Platzierung NUR in legalem Terrain (Woods, Fields, Plantations und ähnliche Geländearten). Mindestabstand zum Gegner: 4 UD (außer in special cases). Action: PLACE_AMBUSH_MARKER.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§marker-placement",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "ambush"],
+  "taskType": {
+    "primary": "usecase",
+    "allowed": ["usecase"]
+  }
+}

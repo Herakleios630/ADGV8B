@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.server-authority",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Server ist vollständig autoritativ: Der Client sendet lediglich Actions (z.B. ADVANCE), der Server validiert jede Action gegen die Spielregeln und sendet STATE_UPDATE an alle Clients. Das Action-Log ist die gemeinsame Wahrheit (Single Source of Truth). Kein Client-seitiges Vorberechnen von Zufallsergebnissen; alle Zufälle werden vom Server generiert.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§4.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "game-loop"],
+  "taskType": { "primary": "validator", "allowed": ["validator", "resolver"] }
+}

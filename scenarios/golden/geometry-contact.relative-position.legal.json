@@ -1,0 +1,142 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "geometry-contact.relative-position.legal",
+  "rulesetReleaseId": "adg-v4-standard-200-foundation-r3",
+  "description": "Classify relative positions: front/flank/rear classification. Observer HI at (10,10) facing 0° (+X/right). Six candidate HIs placed at various positions: directly in front (hi-front-1 at 100%, hi-front-2 at ~90%, hi-nearest at ~37%), on the right flank (hi-right-flank), on the left flank (hi-left-flank), and on the rear (hi-rear). Tests the five classification dimensions: directlyInFront, onFlank, onRear, mostInFrontUnitId, and nearestUnitId. Per ADR-006: +X=right, +Y=down, 0°=right clockwise. All units HI 40×30mm → widthUd=1.0, depthUd=0.75 at UD=4cm. Directly-in-front zone is 1 UD wide corridor extending forward from front edge (x≥10.375, y∈[9.5,10.5]).",
+  "contractKind": "geometry-observation",
+  "recordDependencies": {
+        "factIds": [
+      "operational.geometry.orientation",
+      "operational.geometry.directly-in-front",
+      "operational.geometry.on-the-flank",
+      "operational.geometry.on-the-rear",
+      "operational.geometry.nearest-unit",
+      "operational.geometry.most-in-front"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["006"]
+  },
+  "initialState": {
+    "geometryPolicyId": "adr-006-geometry-coordinate-system",
+    "units": [
+      {
+        "unitId": "hi-observer",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 10.0 },
+        "facingDegrees": 0
+      },
+      {
+        "unitId": "hi-front-1",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 12.0, "yUd": 10.0 },
+        "facingDegrees": 0
+      },
+      {
+        "unitId": "hi-front-2",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 13.0, "yUd": 10.2 },
+        "facingDegrees": 0
+      },
+      {
+        "unitId": "hi-right-flank",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 12.5 },
+        "facingDegrees": 0
+      },
+      {
+        "unitId": "hi-left-flank",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 7.5 },
+        "facingDegrees": 0
+      },
+      {
+        "unitId": "hi-rear",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 8.0, "yUd": 10.0 },
+        "facingDegrees": 0
+      },
+      {
+        "unitId": "hi-nearest",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 11.0, "yUd": 10.6 },
+        "facingDegrees": 0
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": [
+      "hi-observer",
+      "hi-front-1",
+      "hi-front-2",
+      "hi-right-flank",
+      "hi-left-flank",
+      "hi-rear",
+      "hi-nearest"
+    ]
+  },
+  "observationRequest": {
+    "kind": "classify-relative-positions",
+    "observerUnitId": "hi-observer",
+    "candidateUnitIds": [
+      "hi-front-1",
+      "hi-front-2",
+      "hi-right-flank",
+      "hi-left-flank",
+      "hi-rear",
+      "hi-nearest"
+    ]
+  },
+  "expected": {
+    "observationResult": {
+      "geometryPolicyId": "adr-006-geometry-coordinate-system",
+      "relativePositions": [
+        {
+          "candidateUnitId": "hi-front-1",
+          "onFlank": false,
+          "onRear": false,
+          "directlyInFront": true
+        },
+        {
+          "candidateUnitId": "hi-front-2",
+          "onFlank": false,
+          "onRear": false,
+          "directlyInFront": true
+        },
+        {
+          "candidateUnitId": "hi-right-flank",
+          "onFlank": true,
+          "onRear": false,
+          "directlyInFront": false
+        },
+        {
+          "candidateUnitId": "hi-left-flank",
+          "onFlank": true,
+          "onRear": false,
+          "directlyInFront": false
+        },
+        {
+          "candidateUnitId": "hi-rear",
+          "onFlank": true,
+          "onRear": true,
+          "directlyInFront": false
+        },
+        {
+          "candidateUnitId": "hi-nearest",
+          "onFlank": false,
+          "onRear": false,
+          "directlyInFront": true
+        }
+      ],
+      "mostInFrontUnitId": "hi-front-1",
+      "nearestUnitId": "hi-nearest"
+    },
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Relative position classification must be deterministic from unit poses and base profile dimensions per ADR-006. widthUd=1.0, depthUd=0.75 for HI 40×30mm at UD=4cm. Directly-in-front zone extends 1 UD wide forward from front edge. Flank/rear areas derived from base geometry. Nearest-unit distance is Euclidean minimum from candidate base to observer front-edge line segment.",
+    "requiredForReplayIdentity": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.game-creation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Spieler A erstellt ein Multiplayer-Spiel durch Auswahl eines Szenarios und einer Armee. Der Server instanziiert das Spiel und generiert einen Room-Code.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "lobby"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

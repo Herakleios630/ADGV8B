@@ -1,0 +1,51 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "geometry-contact.orientation-vocabulary.negative-1",
+  "rulesetReleaseId": "adg-v4-standard-200-foundation-r3",
+  "description": "Boundary case: Edge center derivation at facingDegrees=45 (diagonal, half-way between cardinal axes). Tests that the trigonometric computation is correct at non-cardinal angles. HI 40x30mm base (widthUd=1.0, depthUd=0.75 at 15mm scale UD=4cm). Per ADR-006: f=(cos(45), sin(45))=(0.707107, 0.707107), r=(-sin(45), cos(45))=(-0.707107, 0.707107). Front centre=(10+0.707107*0.375, 10+0.707107*0.375)=(10.265165, 10.265165). Rear centre=(10-0.707107*0.375, 10-0.707107*0.375)=(9.734835, 9.734835). Right flank=(10+(-0.707107)*0.5, 10+0.707107*0.5)=(9.646447, 10.353553). Left flank=(10-(-0.707107)*0.5, 10-0.707107*0.5)=(10.353553, 9.646447).",
+  "contractKind": "geometry-observation",
+  "recordDependencies": {
+    "factIds": [
+      "operational.geometry.orientation",
+      "operational.units-and-bases.base-profile-schema"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["006"]
+  },
+  "initialState": {
+    "geometryPolicyId": "adr-006-geometry-coordinate-system",
+    "units": [
+      {
+        "unitId": "hi-diagonal-45",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 10.0 },
+        "facingDegrees": 45
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": ["hi-diagonal-45"]
+  },
+  "observationRequest": {
+    "kind": "derive-edge-centers",
+    "unitIds": ["hi-diagonal-45"]
+  },
+  "expected": {
+    "observationResult": {
+      "geometryPolicyId": "adr-006-geometry-coordinate-system",
+      "edgeCenters": [
+        {
+          "unitId": "hi-diagonal-45",
+          "frontCenter": { "xUd": 10.265165, "yUd": 10.265165 },
+          "rearCenter": { "xUd": 9.734835, "yUd": 9.734835 },
+          "rightFlankCenter": { "xUd": 9.646447, "yUd": 10.353553 },
+          "leftFlankCenter": { "xUd": 10.353553, "yUd": 9.646447 }
+        }
+      ]
+    },
+    "diagnostics": []
+  }
+}

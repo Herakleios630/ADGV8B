@@ -1,0 +1,401 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "ui-capability.keyboard-shortcuts.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "ui-capability",
+  "description": "Keyboard shortcuts legal scenario: 1 selects corps 1, Tab cycles to next unit, R toggles rally mode (green indicator on overlay), Arrow keys pan camera (renderer only), Spacebar submits current intent (rally order), ESC deselects back to idle. All shortcuts recognized, correct behavior for each. Per operational.ui.keyboard-shortcuts: 'Keyboard shortcuts: 1-9 select corps (by corps index, 1-based). ESC deselects current unit or action. R toggles rally mode for selected unit. Spacebar confirms current ghost action (submit intent). Tab cycles through selectable units in current corps. Arrow keys pan camera (renderer only). Shortcuts are defined in input-capability spec, not hardcoded in resolvers.' Per operational.ui.state-machine: 'UI state machine: idle -> selected -> ghost -> submitted -> accepted/rejected. idle: no unit selected, waiting for input. selected: unit clicked, legal moves/charges shown as overlay. ghost: movement planned, ghost preview (green=legal, red=illegal). submitted: intent sent to server, waiting for ack. accepted: result displayed, back to idle. rejected: diagnostic shown, back to idle or ghost. State transitions are server-validated.' Per 300DPI p.3246: 'Rally tests are made by rolling 1D6. [...] If successful, the unit regains one cohesion point.'",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ui.keyboard-shortcuts",
+      "operational.ui.state-machine",
+      "operational.ui.projection-to-view-mapping",
+      "operational.ui.glyph-identity-registry"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["ui-capability-v1"],
+    "adrIds": ["005"]
+  },
+  "initialState": {
+    "phase": "battle.corps-activation",
+    "phaseGateStatus": "playable",
+    "uiState": "idle",
+    "selectedUnitId": null,
+    "selectedCorpsId": null,
+    "playerId": "p1",
+    "camera": {
+      "offsetXPx": 0,
+      "offsetYPx": 0,
+      "zoom": 1.0
+    },
+    "corps": {
+      "corps-p1-centre": {
+        "corpsId": "corps-p1-centre",
+        "ownerId": "p1",
+        "name": "Centre Corps",
+        "corpsIndex": 1,
+        "commanderId": "cmd-p1c",
+        "activatedThisTurn": true,
+        "unitIds": [
+          "unit-hi-legion-01",
+          "unit-cv-medium-02",
+          "unit-li-archer-03"
+        ]
+      },
+      "corps-p1-right": {
+        "corpsId": "corps-p1-right",
+        "ownerId": "p1",
+        "name": "Right Wing",
+        "corpsIndex": 2,
+        "commanderId": "cmd-p1r",
+        "activatedThisTurn": false,
+        "unitIds": ["unit-cv-heavy-04"]
+      },
+      "corps-p1-left": {
+        "corpsId": "corps-p1-left",
+        "ownerId": "p1",
+        "name": "Left Wing",
+        "corpsIndex": 3,
+        "commanderId": "cmd-p1l",
+        "activatedThisTurn": false,
+        "unitIds": ["unit-li-slinger-05"]
+      }
+    },
+    "units": {
+      "unit-hi-legion-01": {
+        "unitId": "unit-hi-legion-01",
+        "glyphId": "heavy-infantry-legionary",
+        "unitCategory": "HI",
+        "unitClass": "HI",
+        "ownerId": "p1",
+        "corpsId": "corps-p1-centre",
+        "position": { "xUd": 45.0, "yUd": 30.0 },
+        "facingDegrees": 0,
+        "cohesion": 3,
+        "maxCohesion": 3,
+        "status": "good-order",
+        "statusMarkers": [],
+        "projectionHash": "sha256-a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6"
+      },
+      "unit-cv-medium-02": {
+        "unitId": "unit-cv-medium-02",
+        "glyphId": "cavalry-medium-line",
+        "unitCategory": "Cv",
+        "unitClass": "Cv",
+        "ownerId": "p1",
+        "corpsId": "corps-p1-centre",
+        "position": { "xUd": 55.0, "yUd": 35.0 },
+        "facingDegrees": 0,
+        "cohesion": 3,
+        "maxCohesion": 3,
+        "status": "good-order",
+        "statusMarkers": [],
+        "projectionHash": "sha256-b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7"
+      },
+      "unit-li-archer-03": {
+        "unitId": "unit-li-archer-03",
+        "glyphId": "li-archer-open",
+        "unitCategory": "LI",
+        "unitClass": "LI",
+        "ownerId": "p1",
+        "corpsId": "corps-p1-centre",
+        "position": { "xUd": 38.0, "yUd": 40.0 },
+        "facingDegrees": 0,
+        "cohesion": 1,
+        "maxCohesion": 2,
+        "status": "disordered",
+        "statusMarkers": ["disorder-dot"],
+        "cohesionLoss": 1,
+        "projectionHash": "sha256-c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8"
+      },
+      "unit-cv-heavy-04": {
+        "unitId": "unit-cv-heavy-04",
+        "glyphId": "cavalry-heavy-line",
+        "unitCategory": "Cv",
+        "unitClass": "Cv",
+        "ownerId": "p1",
+        "corpsId": "corps-p1-right",
+        "position": { "xUd": 70.0, "yUd": 20.0 },
+        "facingDegrees": 0,
+        "cohesion": 3,
+        "maxCohesion": 3,
+        "status": "good-order",
+        "statusMarkers": [],
+        "projectionHash": "sha256-d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9"
+      },
+      "unit-li-slinger-05": {
+        "unitId": "unit-li-slinger-05",
+        "glyphId": "li-slinger-open",
+        "unitCategory": "LI",
+        "unitClass": "LI",
+        "ownerId": "p1",
+        "corpsId": "corps-p1-left",
+        "position": { "xUd": 15.0, "yUd": 50.0 },
+        "facingDegrees": 0,
+        "cohesion": 2,
+        "maxCohesion": 2,
+        "status": "good-order",
+        "statusMarkers": [],
+        "projectionHash": "sha256-e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0"
+      }
+    }
+  },
+  "playerViewPreconditions": {
+    "viewerId": "p1",
+    "viewerIsActivePlayer": true,
+    "phaseGateStatus": "playable",
+    "visibleUnits": [
+      "unit-hi-legion-01",
+      "unit-cv-medium-02",
+      "unit-li-archer-03",
+      "unit-cv-heavy-04",
+      "unit-li-slinger-05"
+    ],
+    "canvasLayers": ["background", "terrain", "units", "overlay"],
+    "uiState": "idle",
+    "keyboardMappingLoaded": true,
+    "shortcutKeysActive": true
+  },
+  "capability": "keyboard-shortcuts",
+  "preconditions": {
+    "description": "Player 1 is the active player during the corps-activation step. Corps 1 (corps-p1-centre, corpsIndex=1) has been activated and contains 3 selectable units: unit-hi-legion-01 (HI, good-order), unit-cv-medium-02 (Cv, good-order), unit-li-archer-03 (LI, disordered, cohesion 1/2). The disordered LI unit is eligible for rally. The keyboard shortcut mapping is loaded from the input-capability spec. Per operational.ui.keyboard-shortcuts: 'Keyboard shortcuts: 1-9 select corps (by corps index, 1-based). ESC deselects current unit or action. R toggles rally mode for selected unit. Spacebar confirms current ghost action (submit intent). Tab cycles through selectable units in current corps. Arrow keys pan camera (renderer only). Shortcuts are defined in input-capability spec, not hardcoded in resolvers.'",
+    "corpsIndexMapping": {
+      "1": "corps-p1-centre",
+      "2": "corps-p1-right",
+      "3": "corps-p1-left"
+    },
+    "unitCycleOrderCorps1": [
+      "unit-hi-legion-01",
+      "unit-cv-medium-02",
+      "unit-li-archer-03"
+    ],
+    "disorderedUnitsEligibleForRally": ["unit-li-archer-03"],
+      },
+  "intent": {
+    "playerId": "p1",
+    "type": "keyboard-input-sequence",
+    "payload": {
+      "sequence": [
+        {
+          "step": 1,
+          "key": "1",
+          "action": "select-corps",
+          "corpsIndex": 1,
+          "expectedResult": {
+            "selectedCorpsId": "corps-p1-centre",
+            "selectedUnitId": "unit-hi-legion-01",
+            "uiState": "selected"
+          }
+        },
+        {
+          "step": 2,
+          "key": "Tab",
+          "action": "cycle-unit-forward",
+          "expectedResult": {
+            "selectedCorpsId": "corps-p1-centre",
+            "selectedUnitId": "unit-cv-medium-02",
+            "uiState": "selected"
+          }
+        },
+        {
+          "step": 3,
+          "key": "Tab",
+          "action": "cycle-unit-forward",
+          "expectedResult": {
+            "selectedCorpsId": "corps-p1-centre",
+            "selectedUnitId": "unit-li-archer-03",
+            "uiState": "selected"
+          }
+        },
+        {
+          "step": 4,
+          "key": "R",
+          "action": "toggle-rally",
+          "expectedResult": {
+            "selectedCorpsId": "corps-p1-centre",
+            "selectedUnitId": "unit-li-archer-03",
+            "rallyToggled": true,
+            "uiState": "ghost"
+          }
+        },
+        {
+          "step": 5,
+          "key": "ArrowRight",
+          "action": "pan-camera",
+          "direction": "right",
+          "expectedResult": {            "cameraOffsetYPx": 0,
+            "rendererOnly": true,
+            "udCoordinatesUnchanged": true
+          }
+        },
+        {
+          "step": 6,
+          "key": "Spacebar",
+          "action": "submit-intent",
+          "expectedResult": {
+            "uiState": "submitted",
+            "intentSubmitted": {
+              "type": "rally-order",
+              "unitId": "unit-li-archer-03"
+            },
+            "serverAck": "accepted",
+            "finalUiState": "idle"
+          }
+        },
+        {
+          "step": 7,
+          "key": "Escape",
+          "action": "deselect",
+          "expectedResult": {
+            "selectedCorpsId": null,
+            "selectedUnitId": null,
+            "uiState": "idle"
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "diagnostics": [],
+    "accepted": true,
+    "intentSubmitted": true,
+    "intentSent": true,
+    "allTransitionsValid": true,
+    "selectedCorpsId": "corps-p1-centre",
+    "hoveredUnitId": "unit-li-archer-03",
+    "selectedAction": {
+      "type": "rally-order",
+      "unitId": "unit-li-archer-03",
+      "valid": true
+    },
+    "canonicalStateDelta": {
+      "units": {
+        "unit-li-archer-03": {
+          "cohesion": 2,
+          "maxCohesion": 2,
+          "status": "good-order",
+          "statusMarkers": [],
+          "cohesionLoss": 0
+        }
+      }
+    },
+    "playerVisibleDelta": {
+      "uiState": "idle",
+      "selectedUnitId": null,
+      "selectedCorpsId": null,      "cameraOffsetYPx": 0,
+      "rallyIndicatorVisible": false,
+      "shortcutSequenceCompleted": true,
+      "allShortcutsRecognized": true,
+      "shortcutResults": {
+        "key-1": "corps-1-selected-unit-hi-legion-01-auto-selected",
+        "key-Tab-1": "cycled-to-unit-cv-medium-02",
+        "key-Tab-2": "cycled-to-unit-li-archer-03",
+        "key-R": "rally-toggled-on-for-unit-li-archer-03",
+        "key-ArrowRight": "camera-panned-right-renderer-only",
+        "key-Spacebar": "rally-intent-submitted-server-accepted-cohesion-restored-to-2",
+        "key-Escape": "deselected-returned-to-idle"
+      }
+    },
+    "zoomLevel": 1.0,
+    "intentRejected": false,
+    "pxOnlyInRenderer": true,
+    "udPreserved": true
+  },
+  "expectedRender": {
+    "canvasId": "main-canvas",
+    "canvasLayerOrder": ["background", "terrain", "units", "overlay"],
+    "sequenceRenderOutputs": [
+      {
+        "step": 1,
+        "key": "1",
+        "corpsHighlighted": "corps-p1-centre",
+        "unitHighlighted": "unit-hi-legion-01",
+        "overlayVisible": true,
+        "overlayContent": "selection-highlight-legal-moves"
+      },
+      {
+        "step": 2,
+        "key": "Tab",
+        "unitHighlighted": "unit-cv-medium-02",
+        "previousUnitHighlightRemoved": true,
+        "corpsHighlighted": "corps-p1-centre"
+      },
+      {
+        "step": 3,
+        "key": "Tab",
+        "unitHighlighted": "unit-li-archer-03",
+        "previousUnitHighlightRemoved": true,
+        "corpsHighlighted": "corps-p1-centre"
+      },
+      {
+        "step": 4,
+        "key": "R",
+        "rallyIndicator": {
+          "visible": true,
+          "unitId": "unit-li-archer-03",
+          "color": "green",
+          "canvasLayer": "overlay",
+          "glyphId": "li-archer-open",
+          "unitCategory": "LI"
+        }
+      },
+      {
+        "step": 5,
+        "key": "ArrowRight",
+        "cameraPanned": true,        "udCoordinatesUnchanged": true,
+        "allLayersRepositioned": true,
+        "rendererOnly": true
+      },
+      {
+        "step": 6,
+        "key": "Spacebar",
+        "intentSubmitted": true,
+        "serverAckReceived": true,
+        "rallyIndicatorCleared": true,
+        "unitUpdated": {
+          "unitId": "unit-li-archer-03",
+          "glyphId": "li-archer-open",
+          "unitCategory": "LI",
+          "cohesion": 2,
+          "maxCohesion": 2,
+          "status": "good-order",
+          "statusMarkers": [],
+          "disorderDotRemoved": true
+        }
+      },
+      {
+        "step": 7,
+        "key": "Escape",
+        "allSelectionsCleared": true,
+        "rallyIndicatorVisible": false,
+        "overlayCleared": true,
+        "uiState": "idle",
+        "selectedUnitId": null,
+        "selectedCorpsId": null
+      }
+    ],
+    "allShortcutsRecognized": true,
+    "noRenderErrors": true,
+    "diagnostics": {
+      "toastVisible": false,
+      "tooltipVisible": false,
+      "persistent": false
+    }
+  },
+  "replayCheck": {
+    "description": "Keyboard shortcut inputs are identity-critical for replay: each key press must produce deterministic UI state changes captured in the replay event stream. The keyboard mapping (1-9→corps by 1-based index, Tab→cycle units forward, R→toggle rally mode, Arrow keys→pan camera renderer-only, Spacebar→submit intent to server, Escape→deselect all) is defined in the input-capability spec and pinned to the rulesetReleaseId (adg-v3-operational), ensuring replay consistency across runs. Camera pan offset is recorded in pixel coordinates in the replay artifact (renderer-only) while UD coordinates remain unchanged in canonical state. Rally result (cohesion restored from 1 to 2, disorder marker removed per 300DPI p.3246: 'the unit regains one cohesion point') is a server-validated state change visible in replay. The full shortcut sequence (1→Tab→Tab→R→ArrowRight→Spacebar→Escape) must be replayable deterministically.",
+    "requiredForReplayIdentity": true
+  },
+  "accessibility": {
+    "keyboardNavigation": {
+      "fullyKeyboardAccessible": true,
+      "shortcutsDocumented": true,
+      "description": "All core interactions are keyboard-accessible: 1-9 to select corps (1-based index), Tab to cycle through selectable units in current corps, R to toggle rally mode for selected unit, Arrow keys to pan camera (renderer only), Spacebar to submit current ghost action, Escape to deselect current unit or action. No mouse or pointer input is required for these operations."
+    },
+    "screenReader": {
+      "shortcutAnnouncements": true,
+      "description": "Each shortcut action announces its result via screen reader: 'Corps 1 selected. Heavy Infantry Legionary highlighted.', 'Cycled to Medium Cavalry.', 'Cycled to Light Infantry Archers. Disordered.', 'Rally toggled on.', 'Camera panned right.', 'Rally intent submitted. Server accepted. Cohesion restored.', 'Deselected.'"
+    }
+  }
+}

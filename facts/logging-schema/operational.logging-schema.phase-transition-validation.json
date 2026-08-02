@@ -1,0 +1,20 @@
+{
+  "factId": "operational.logging-schema.phase-transition-validation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "validatePhaseTransition(currentPhase, targetPhase, state) prüft zwei Bedingungen und gibt DiagnosticsResult zurück: (1) isValidTransition(currentPhase, targetPhase) — bei ungültigem Übergang error mit code 'invalid-phase-transition', text enthält beide Phasen-Namen, rule verweist auf phase-protocol.md. (2) targetPhase === 'movement' && !hasActiveCorps(state) — error mit code 'no-active-corps', text 'Kein aktives Corps für die Movement-Phase.'. Bei allen checks OK: okResult().",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "error-handling", "phase-protocol"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

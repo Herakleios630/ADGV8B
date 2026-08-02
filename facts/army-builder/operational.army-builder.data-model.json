@@ -1,0 +1,15 @@
+﻿{
+  "factId": "operational.army-builder.data-model",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Datenmodell: ArmyBuilderState { selectedList: ArmyList|null, selectedDate: {from, to}, corps: CorpsBuilder[3], commanderChoices: CommanderChoice[], campChoice: CampChoice, validation: ValidationResult }. CorpsBuilder { name: string, units: BuilderUnit[] }. BuilderUnit { entryName: string, profileType: string, count: number, points: number, bonuses: string[] }. CommanderChoice { corpsId: 1|2|3, quality: 'ordinary'|'competent'|'brilliant', isCic: boolean, cost: number }. Genau 1 CommanderChoice MUSS isCic=true haben.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    { "sourceId": "army-builder", "location": "§8", "sourceType": "operation-spec", "version": "1.0" }
+  ],
+  "authorityOrder": ["army-builder"],
+  "domainTags": ["army-builder", "data-model"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

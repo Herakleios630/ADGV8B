@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-status.good-order-to-disordered",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Good Order → Disordered transition: triggered when a unit loses one or more cohesion points from shooting or melee. The unit enters the Disordered state immediately upon losing ≥1 cohesion point.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-status",
+      "location": "§good-order",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-status"],
+  "domainTags": ["unit-status", "good-order"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

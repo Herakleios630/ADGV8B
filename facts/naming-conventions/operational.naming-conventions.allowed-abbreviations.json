@@ -1,0 +1,20 @@
+{
+  "factId": "operational.naming-conventions.allowed-abbreviations",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Ausschliesslich diese 9 Abkuerzungen sind im gesamten Projekt erlaubt: UD (Unit of Distance, engine/state/ui), Px (Pixel, NUR ui), CP (Command Points, engine/state/ui), ZOC (Zone of Control, engine/state/ui), LOS (Line of Sight, engine), RNG (Random Number Generator, engine), CF (Combat Factor, engine/melee), ID (Identifier, ueberall), P1/P2 (Player 1/Player 2, state/ui). Jede nicht im Glossar stehende Abkuerzung MUSS ausgeschrieben werden.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "naming-conventions",
+      "location": "§Glossar (erlaubte Abkürzungen)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["naming-conventions"],
+  "domainTags": ["naming-conventions", "architecture"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

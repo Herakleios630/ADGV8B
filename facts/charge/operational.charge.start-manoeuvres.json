@@ -1,0 +1,20 @@
+{
+  "factId": "operational.charge.start-manoeuvres",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "At the beginning of a charge only, the unit or group can make ONE of three combinations: Option A — one wheel, no slide, no quarter/half-turn. Option B — no wheel, one slide, no quarter/half-turn. Option C — one quarter-turn or half-turn first, then optionally one wheel, no slide. Options A and B are mutually exclusive (wheel OR slide, not both). The unit then advances straight ahead in the specified direction. Direction cannot be changed once the charge has started. Extension or contraction bringing the front of one or more units into contact with the enemy is also considered a charge. A wheel, quarter turn, half turn or slide is always allowed to become more aligned with the most threatening enemy before charging it.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "charge",
+      "location": "§charge-start-manoeuvres",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["charge"],
+  "domainTags": ["charge"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

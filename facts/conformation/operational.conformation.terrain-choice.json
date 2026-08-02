@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.terrain-choice",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit must conform as fully as possible; otherwise there is an incomplete conformation. A unit does not have to enter terrain in which the unit is penalised in melee to fully conform, but it may choose to do so.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§definition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "terrain"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

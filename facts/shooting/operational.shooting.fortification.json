@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.fortification",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit shooting from behind a fortification does NOT suffer the −1 'Shooting from cover' penalty (errata clarification). However, a fortification still provides cover to the target: the 'Target in cover or behind a fortification' modifier of −1 still applies when shooting AT a unit protected by a fortification.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§fortification",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "fortification"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

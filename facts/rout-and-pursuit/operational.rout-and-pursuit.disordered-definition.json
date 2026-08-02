@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.disordered-definition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A Disordered unit is one that has lost at least 1 cohesion point but has not yet reached zero cohesion points. It counts as 1 pt of army cohesion losses regardless of how many cohesion points it has lost (as long as it has not routed).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§notes.disordered-definition",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "unit-status"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

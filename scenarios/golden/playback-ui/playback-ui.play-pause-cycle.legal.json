@@ -1,0 +1,195 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "playback-ui.play-pause-cycle.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "playback-ui",
+  "description": "Play-pause cycle legal: Replay artifact loaded and validated at checkpoint 0 (turn 0 start). User presses Play — event replay begins from checkpoint 0 at 1x speed. After 3 events replayed, user presses Pause — playback halts at event 3, projection frozen at current event. User presses Play again — playback resumes from event 3 without skipping or repeating events. Events continue replaying until the last event (event 8). Playback reaches end of replay and stops automatically (no wrap to beginning). All playback commands accepted, no diagnostics emitted. Replay artifact remains read-only throughout.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.playback.load",
+      "operational.playback.controls",
+      "operational.playback.speed-control",
+      "operational.playback.timeline-navigation",
+      "operational.playback.projection-consistency"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["playback-ui-v1"],
+    "adrIds": ["005", "010"]
+  },
+  "initialState": {
+    "replayArtifact": {
+      "loaded": true,
+      "validated": true,
+      "artifactType": "replay",
+      "schemaVersion": "1.0",
+      "rulesetReleaseId": "adg-v3-core",
+      "hashValid": true,
+      "readOnly": true,
+      "metadata": {
+        "gameId": "game-j37-001",
+        "createdAt": "2025-07-19",
+        "turnCount": 3,
+        "duration": "PT45M",
+        "participants": ["p1", "p2"]
+      }
+    },
+    "playbackPosition": {
+      "turnNumber": 0,
+      "eventIndex": 0,
+      "checkpointId": "cpk-000",
+      "sequencePosition": "start"
+    },
+    "playbackState": "stopped",
+    "speed": "1x",
+    "totalEvents": 8,
+    "checkpoints": [
+      { "checkpointId": "cpk-000", "turnNumber": 0, "eventIndex": 0 },
+      { "checkpointId": "cpk-003", "turnNumber": 1, "eventIndex": 3 },
+      { "checkpointId": "cpk-006", "turnNumber": 2, "eventIndex": 6 }
+    ],
+    "projection": {
+      "computed": true,
+      "sourceCheckpointId": "cpk-000",
+      "eventsApplied": 0,
+      "projectionHash": "sha256-projection-cpk000-e0"
+    }
+  },
+  "capability": "play-pause-cycle",
+  "preconditions": {
+    "replayLoaded": true,
+    "replayValidated": true,
+    "hashIntegrity": "verified",
+    "checkpoint0Loaded": true,
+    "playbackState": "stopped",
+    "speed": "1x",
+    "readOnlyArtifact": true,
+    "timelineRendered": true,
+    "controlBarVisible": true
+  },
+  "intent": {
+    "type": "playback-control-sequence",
+    "playerId": "viewer-1",
+    "commands": [
+      {
+        "sequenceId": 1,
+        "command": "play",
+        "targetSpeed": "1x",
+        "fromCheckpointId": "cpk-000",
+        "fromEventIndex": 0
+      },
+      {
+        "sequenceId": 2,
+        "command": "pause",
+        "haltedAtEventIndex": 3
+      },
+      {
+        "sequenceId": 3,
+        "command": "play",
+        "targetSpeed": "1x",
+        "fromCheckpointId": "cpk-003",
+        "fromEventIndex": 3
+      }
+    ]
+  },
+  "expected": {
+    "diagnostics": [],
+    "accepted": true,
+    "intentSubmitted": true,
+    "intentSent": true,
+    "projectionUpdated": true,
+    "allTransitionsValid": true,
+    "udPreserved": true,
+    "canonicalStateMutated": false,
+    "canonicalStateDelta": {
+      "playbackState": {
+        "from": "stopped",
+        "to": "stopped",
+        "transitions": ["stopped->playing", "playing->paused", "paused->playing", "playing->stopped"],
+        "allTransitionsValid": true
+      },
+      "playbackPosition": {
+        "finalEventIndex": 8,
+        "finalTurnNumber": 2,
+        "endReached": true,
+        "autoStopTriggered": true,
+        "noWrapOccurred": true
+      },
+      "eventsReplayed": {
+        "totalReplayed": 8,
+        "firstSegment": { "fromEvent": 0, "toEvent": 3, "count": 3 },
+        "secondSegment": { "fromEvent": 3, "toEvent": 8, "count": 5 },
+        "noEventSkipped": true,
+        "noEventRepeated": true
+      },
+      "replayArtifact": {
+        "mutated": false,
+        "readOnly": true,
+        "hashUnchanged": true
+      },
+      "projection": {
+        "finalProjectionHash": "sha256-projection-cpk006-e8",
+        "finalSourceCheckpointId": "cpk-006",
+        "finalEventsApplied": 2,
+        "consistentWithDirectJump": true
+      }
+    },
+    "playerVisibleDelta": {
+      "controlBar": {
+        "playButton": { "visible": true, "enabled": false },
+        "pauseButton": { "visible": true, "enabled": false },
+        "stepForwardButton": { "visible": true, "enabled": false },
+        "stepBackwardButton": { "visible": true, "enabled": true },
+        "jumpToTurnInput": { "visible": true, "enabled": true },
+        "speedSelector": { "visible": true, "enabled": true, "currentSpeed": "1x" }
+      },
+      "timeline": {
+        "visible": true,
+        "currentPositionMarker": "end",
+        "currentEventIndex": 8,
+        "endReachedIndicator": true
+      },
+      "projectionDisplay": {
+        "frozenAtLastEvent": true,
+        "autoStopOverlay": "visible"
+      }
+    }
+  },
+  "expectedRender": {
+    "finalFrame": {
+      "projectionAtEventIndex": 8,
+      "turnNumber": 2,
+      "frozen": true
+    },
+    "endOfReplayOverlay": {
+      "visible": true,
+      "message": "End of replay",
+      "dismissible": false
+    },
+    "timeline": {
+      "checkpoints": [
+        { "checkpointId": "cpk-000", "turnNumber": 0, "eventIndex": 0 },
+        { "checkpointId": "cpk-003", "turnNumber": 1, "eventIndex": 3 },
+        { "checkpointId": "cpk-006", "turnNumber": 2, "eventIndex": 6 }
+      ],
+      "events": 8,
+      "currentPositionMarker": 8,
+      "span": "full-replay",
+      "endIndicator": "visible"
+    },
+    "controlBar": {
+      "playButton": { "visible": true, "enabled": false, "tooltip": "End of replay" },
+      "pauseButton": { "visible": true, "enabled": false, "tooltip": "Playback stopped" },
+      "stepForwardButton": { "visible": true, "enabled": false, "tooltip": "At last event" },
+      "stepBackwardButton": { "visible": true, "enabled": true, "tooltip": "Step backward" },
+      "jumpToTurn": { "visible": true, "enabled": true },
+      "speedSelector": { "visible": true, "enabled": true, "currentSpeed": "1x" }
+    },
+    "udCoordinatesOnly": true
+  },
+  "replayCheck": {
+    "description": "Legal play-pause cycle: Replay artifact loaded and validated per operational.playback.load (hash verified, metadata extracted). User presses Play — event replay begins from checkpoint 0 at 1x speed per operational.playback.controls. User presses Pause at event 3 — playback halts, projection frozen at current event. User presses Play again — playback resumes from checkpoint nearest to event 3 (cpk-003), replaying events 3-8 without skip or repeat. Playback reaches last event (event 8) and stops automatically — no wrap to beginning per operational.playback.controls. Replay artifact never mutated per operational.playback.load and operational.playback.projection-consistency. All commands accepted, no diagnostics emitted.",
+    "requiredForReplayIdentity": true
+  }
+}

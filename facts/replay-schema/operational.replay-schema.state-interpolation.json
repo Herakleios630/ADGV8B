@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.state-interpolation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "State-Interpolation zwischen zwei States: function interpolateState(stateA, stateB, progress) mit progress 0.0 (stateA) bis 1.0 (stateB). Interpoliert für jede Einheit: xUd via lerp(unitA.xUd, unitB.xUd, progress), yUd via lerp(unitA.yUd, unitB.yUd, progress), rotationRadians via lerpAngle(unitA.rotationRadians, unitB.rotationRadians, progress).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§8.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "animation"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

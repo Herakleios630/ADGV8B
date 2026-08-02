@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "playback-ui.checkpoint-missing.error",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "playback-ui",
+  "description": "Checkpoint-missing error: Replay artifact loaded and validated (hash verified, read-only). Replay contains turnCount=3 (turns 0, 1, 2) but checkpoints exist only at turn 1 (cp-1, sequencePosition 12) and turn 2 (cp-2, sequencePosition 24). No checkpoint exists at turn 0 — the earliest stored checkpoint is at turn 1. Playback is paused at sequence position 24 (turn 2, cp-2). User enters turn number 0 in the Jump-to-Turn input and submits. System searches for the checkpoint nearest to turn 0. Since the earliest available checkpoint is cp-1 at turn 1 (sequencePosition 12), no checkpoint exists at or before the requested turn 0. System emits diagnostic CHECKPOINT_NOT_FOUND with severity error. System falls back to turn 0 (initialState from replay artifact — the initial canonical state at sequencePosition 0, embedded in the replay artifact header). Timeline marker resets to position 0. Projection shows initial game state. Jump-to-Turn input remains enabled for valid turns. Replay artifact not mutated (read-only). Error notification displayed to user.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.playback.load",
+      "operational.playback.controls",
+      "operational.playback.speed-control",
+      "operational.playback.timeline-navigation",
+      "operational.playback.projection-consistency"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["playback-ui-v1", "replay-save-v1", "projection-privacy-v1"],
+    "adrIds": ["005", "010"]
+  },
+  "initialState": {
+    "playbackState": "paused",
+    "sequencePosition": 24,
+    "speed": "1x",
+    "replayArtifact": {
+      "artifactType": "replay",
+      "schemaVersion": "1.1",
+      "rulesetReleaseId": "adg-v3-operational",
+      "gameId": "game-2025-06-15-001",
+      "createdAt": "2025-06-15T14:30:00Z",
+      "turnCount": 3,
+      "duration": "2h15m",
+      "participants": ["p1", "p2"],
+      "hash": "sha256-abc123def4567890011223344556677889900",
+      "hashVerified": true,
+      "readOnly": true,
+      "initialCanonicalState": {
+        "turn": 0,
+        "phase": "game.start",
+        "sequencePosition": 0,
+        "units": {
+          "unit-cav-01": { "position": { "xUd": 100.0, "yUd": 100.0 }, "facingDegrees": 90, "cohesion": "steady" },
+          "unit-hi-01": { "position": { "xUd": 80.0, "yUd": 80.0 }, "facingDegrees": 0, "cohesion": "steady" },
+          "unit-hi-02": { "position": { "xUd": 120.0, "yUd": 120.0 }, "facingDegrees": 180, "cohesion": "steady" }
+        }
+      }
+    },
+    "checkpoints": [
+      { "checkpointId": "cp-1", "turn": 1, "phase": "battle.corps-activation", "sequencePosition": 12 },
+      { "checkpointId": "cp-2", "turn": 2, "phase": "battle.corps-activation", "sequencePosition": 24 }
+    ],
+    "events": [
+      { "eventId": "evt-001", "sequencePosition": 1, "turn": 1, "type": "movement-order", "unitId": "unit-cav-01" },
+      { "eventId": "evt-002", "sequencePosition": 2, "turn": 1, "type": "movement-order", "unitId": "unit-hi-01" },
+      { "eventId": "evt-003", "sequencePosition": 3, "turn": 1, "type": "shooting-resolution", "attackerId": "unit-cav-01", "targetId": "unit-hi-02" },
+      { "eventId": "evt-004", "sequencePosition": 4, "turn": 1, "type": "cohesion-test", "unitId": "unit-hi-02", "result": "disordered" },
+      { "eventId": "evt-005", "sequencePosition": 5, "turn": 1, "type": "charge-order", "unitId": "unit-cav-01" },
+      { "eventId": "evt-006", "sequencePosition": 6, "turn": 1, "type": "movement-order", "unitId": "unit-hi-02" },
+      { "eventId": "evt-007", "sequencePosition": 7, "turn": 1, "type": "rally-test", "unitId": "unit-hi-02", "result": "passed" },
+      { "eventId": "evt-008", "sequencePosition": 8, "turn": 1, "type": "movement-order", "unitId": "unit-cav-01" },
+      { "eventId": "evt-009", "sequencePosition": 9, "turn": 2, "type": "movement-order", "unitId": "unit-cav-01" },
+      { "eventId": "evt-010", "sequencePosition": 10, "turn": 2, "type": "movement-order", "unitId": "unit-hi-01" },
+      { "eventId": "evt-011", "sequencePosition": 11, "turn": 2, "type": "shooting-resolution", "attackerId": "unit-hi-01", "targetId": "unit-cav-01" }
+    ],
+    "projection": {
+      "sequencePosition": 24,
+      "computedFromCheckpoint": "cp-2",
+      "eventsApplied": 0,
+      "units": {
+        "unit-cav-01": { "position": { "xUd": 200.0, "yUd": 180.0 }, "facingDegrees": 45, "cohesion": "steady" },
+        "unit-hi-01": { "position": { "xUd": 150.0, "yUd": 220.0 }, "facingDegrees": 0, "cohesion": "steady" },
+        "unit-hi-02": { "position": { "xUd": 220.0, "yUd": 280.0 }, "facingDegrees": 135, "cohesion": "steady" }
+      }
+    },
+    "timeline": {
+      "checkpointMarkers": [
+        { "checkpointId": "cp-1", "sequencePosition": 12, "turn": 1, "phase": "battle.corps-activation" },
+        { "checkpointId": "cp-2", "sequencePosition": 24, "turn": 2, "phase": "battle.corps-activation" }
+      ],
+      "eventTicks": [
+        { "eventId": "evt-001", "sequencePosition": 1 },
+        { "eventId": "evt-002", "sequencePosition": 2 },
+        { "eventId": "evt-003", "sequencePosition": 3 },
+        { "eventId": "evt-004", "sequencePosition": 4 },
+        { "eventId": "evt-005", "sequencePosition": 5 },
+        { "eventId": "evt-006", "sequencePosition": 6 },
+        { "eventId": "evt-007", "sequencePosition": 7 },
+        { "eventId": "evt-008", "sequencePosition": 8 },
+        { "eventId": "evt-009", "sequencePosition": 9 },
+        { "eventId": "evt-010", "sequencePosition": 10 },
+        { "eventId": "evt-011", "sequencePosition": 11 }
+      ],
+      "currentPosition": 24,
+      "lastSequencePosition": 24,
+      "earliestCheckpointPosition": 12,
+      "earliestCheckpointTurn": 1
+    }
+  },
+  "capability": "jump-to-turn",
+  "preconditions": {
+    "replayLoaded": true,
+    "hashVerified": true,
+    "replayArtifactReadOnly": true,
+    "playbackState": "paused",
+    "currentSequencePosition": 24,
+    "currentTurn": 2,
+    "speed": "1x",
+    "jumpToTurnEnabled": true,
+    "jumpToTurnInputVisible": true,
+    "validTurnRange": { "min": 0, "max": 2 },
+    "turnCount": 3,
+    "lastTurn": 2,
+    "earliestCheckpointTurn": 1,
+    "checkpointsAvailableAtTurns": [1, 2],
+    "noCheckpointAtTurn0": true,
+    "initialCanonicalStateAvailable": true
+  },
+  "intent": {
+    "playerId": "p1",
+    "type": "jump-to-turn",
+    "payload": {
+      "targetTurn": 0
+    }
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "CHECKPOINT_NOT_FOUND",
+        "severity": "error",
+        "message": "No checkpoint found at or before turn 0. The earliest available checkpoint is at turn 1 (cp-1, sequencePosition 12). Checkpoint coverage may be incomplete — earlier checkpoints were compacted, expired, or never recorded. Falling back to initial state (turn 0).",
+        "ruleRef": {
+          "factId": "operational.playback.controls",
+          "paragraph": "Jump-to-Turn"
+        },
+        "context": {
+          "requestedTurn": 0,
+          "earliestCheckpointTurn": 1,
+          "earliestCheckpointId": "cp-1",
+          "earliestCheckpointPosition": 12,
+          "checkpointsAvailable": ["cp-1", "cp-2"],
+          "fallbackApplied": true,
+          "fallbackTarget": "initialCanonicalState",
+          "fallbackTurn": 0
+        }
+      }
+    ],
+    "accepted": false,
+    "intentSubmitted": true,
+    "intentRejected": true,
+    "projectionUpdated": true,
+    "canonicalStateMutated": false,
+    "canonicalStateDelta": {
+      "sequencePosition": 0,
+      "playbackState": "paused",
+      "jumpTargetTurn": 0,
+      "jumpRejected": true,
+      "rejectionReason": "CHECKPOINT_NOT_FOUND",
+      "fallbackApplied": true,
+      "fallbackTarget": "initialCanonicalState",
+      "fallbackTurn": 0,
+      "checkpointSearchResult": {
+        "requestedTurn": 0,
+        "earliestAvailableCheckpoint": {
+          "checkpointId": "cp-1",
+          "turn": 1,
+          "phase": "battle.corps-activation",
+          "sequencePosition": 12
+        },
+        "checkpointFound": false,
+        "reason": "no checkpoint exists at or before requested turn 0; earliest checkpoint is cp-1 at turn 1, sequencePosition 12"
+      },
+      "timeline": {
+        "currentPosition": 0,
+        "previousPosition": 24
+      },
+      "projection": {
+        "sequencePosition": 0,
+        "computedFrom": "initialCanonicalState",
+        "eventsApplied": 0,
+        "units": {
+          "unit-cav-01": { "position": { "xUd": 100.0, "yUd": 100.0 }, "facingDegrees": 90, "cohesion": "steady" },
+          "unit-hi-01": { "position": { "xUd": 80.0, "yUd": 80.0 }, "facingDegrees": 0, "cohesion": "steady" },
+          "unit-hi-02": { "position": { "xUd": 120.0, "yUd": 120.0 }, "facingDegrees": 180, "cohesion": "steady" }
+        }
+      },
+      "replayArtifact": {
+        "mutated": false,
+        "readOnly": true
+      }
+    },
+    "playerVisibleDelta": {
+      "playbackState": "paused",
+      "sequencePosition": 0,
+      "currentTurn": 0,
+      "timelineCurrentPosition": 0,
+      "projectionUpdated": true,
+      "jumpToTurnEnabled": true,
+      "jumpToTurnRange": { "min": 0, "max": 2 },
+      "errorNotification": {
+        "code": "CHECKPOINT_NOT_FOUND",
+        "message": "No checkpoint found for turn 0. Loaded initial state instead.",
+        "severity": "warning",
+        "dismissible": true
+      },
+      "projection": {
+        "sequencePosition": 0,
+        "turn": 0,
+        "units": {
+          "unit-cav-01": { "position": { "xUd": 100.0, "yUd": 100.0 }, "facingDegrees": 90, "cohesion": "steady" },
+          "unit-hi-01": { "position": { "xUd": 80.0, "yUd": 80.0 }, "facingDegrees": 0, "cohesion": "steady" },
+          "unit-hi-02": { "position": { "xUd": 120.0, "yUd": 120.0 }, "facingDegrees": 180, "cohesion": "steady" }
+        }
+      }
+    }
+  },
+  "expectedRender": {
+    "timeline": {
+      "currentPosition": 0,
+      "previousPosition": 24,
+      "lastSequencePosition": 24,
+      "checkpointMarkers": [
+        { "checkpointId": "cp-1", "sequencePosition": 12, "turn": 1 },
+        { "checkpointId": "cp-2", "sequencePosition": 24, "turn": 2 }
+      ],
+      "eventTicks": [
+        { "eventId": "evt-001", "sequencePosition": 1 },
+        { "eventId": "evt-002", "sequencePosition": 2 },
+        { "eventId": "evt-003", "sequencePosition": 3 },
+        { "eventId": "evt-004", "sequencePosition": 4 },
+        { "eventId": "evt-005", "sequencePosition": 5 },
+        { "eventId": "evt-006", "sequencePosition": 6 },
+        { "eventId": "evt-007", "sequencePosition": 7 },
+        { "eventId": "evt-008", "sequencePosition": 8 },
+        { "eventId": "evt-009", "sequencePosition": 9 },
+        { "eventId": "evt-010", "sequencePosition": 10 },
+        { "eventId": "evt-011", "sequencePosition": 11 }
+      ],
+      "activeCheckpointMarker": null,
+      "positionResetToStart": true,
+      "noCheckpointAtRequestedTurn": true,
+      "earliestCheckpointAtTurn1": true
+    },
+    "projection": {
+      "sequencePosition": 0,
+      "turn": 0,
+      "phase": "game.start",
+      "units": {
+        "unit-cav-01": { "position": { "xUd": 100.0, "yUd": 100.0 }, "facingDegrees": 90, "cohesion": "steady" },
+        "unit-hi-01": { "position": { "xUd": 80.0, "yUd": 80.0 }, "facingDegrees": 0, "cohesion": "steady" },
+        "unit-hi-02": { "position": { "xUd": 120.0, "yUd": 120.0 }, "facingDegrees": 180, "cohesion": "steady" }
+      }
+    },
+    "controls": {
+      "jumpToTurnEnabled": true,
+      "jumpToTurnInputValue": "",
+      "stepForwardEnabled": true,
+      "stepBackwardEnabled": false,
+      "playEnabled": true,
+      "pauseEnabled": false,
+      "speedControlEnabled": true
+    },
+    "errorOverlay": {
+      "visible": true,
+      "diagnosticCode": "CHECKPOINT_NOT_FOUND",
+      "message": "No checkpoint found for turn 0. Loaded initial state instead.",
+      "severity": "warning",
+      "dismissible": true,
+      "actionHint": "First available checkpoint is at turn 1. Jump-to-Turn available for turns 1-2."
+    },
+    "playbackIndicator": "paused",
+    "sequencePositionDisplay": "0 / 24",
+    "turnDisplay": "Turn 0 (Initial State)"
+  },
+  "replayCheck": {
+    "description": "Error checkpoint-missing: Replay artifact loaded and validated per operational.playback.load (hash verified, metadata extracted, read-only). Replay contains turnCount=3 (turns 0, 1, 2) but checkpoints exist only at turn 1 (cp-1, sequencePosition 12) and turn 2 (cp-2, sequencePosition 24). No checkpoint at turn 0 — the cp-0 checkpoint was either compacted per operational.replay.snapshot-compaction, expired by retention policy, or never recorded due to late recording start. The initial canonical state at turn 0 is embedded in the replay artifact header (not as a checkpoint). Playback is paused at turn 2, sequencePosition 24 (cp-2). User submits jump-to-turn for target turn 0 per operational.playback.controls: 'Jump-to-Turn loads the checkpoint nearest to the requested turn number and replays events up to that turn's start.' System searches for a checkpoint at or before turn 0 — none found (cp-1 at turn 1 is the earliest). Per contract family 'checkpoint-missing': diagnostic CHECKPOINT_NOT_FOUND is emitted with severity error. System falls back to turn 0 (initialState) — the initial canonical state embedded in the replay artifact. Projection is reset to initial game state (pre-setup units at their deployment positions). Timeline marker resets to position 0. Replay artifact never mutated (read-only) per operational.playback.projection-consistency: 'Navigation never mutates the replay artifact.' Error notification overlay displayed to user with action hint. Jump-to-Turn remains enabled for valid turns (1-2). Step-backward disabled at position 0.",
+    "requiredForReplayIdentity": true
+  }
+}

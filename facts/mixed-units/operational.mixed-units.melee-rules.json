@@ -1,0 +1,23 @@
+{
+  "factId": "operational.mixed-units.melee-rules",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Mixed Units fight in melee as their close combat troop type (swordsmen or spearmen) but at one quality level lower than their base quality: Ordinary downgrades to Mediocre, Elite downgrades to Ordinary.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "mixed-units",
+      "location": "§melee",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["mixed-units"],
+  "domainTags": ["mixed-units", "melee"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

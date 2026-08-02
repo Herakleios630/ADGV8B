@@ -1,0 +1,20 @@
+{
+  "factId": "operational.hidden-info.visibility-modes",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Das System unterstuetzt 7 Visibility-Modi: (1) canonical — vollstaendige Engine-Wahrheit fuer Validation/Persistence/Judge-Inspektion, (2) player-one-view — nur was Spieler 1 legal wissen darf, (3) player-two-view — nur was Spieler 2 legal wissen darf, (4) hotseat-handoff — temporaere uebergabesichere Sicht ohne Leak privater Daten beim Weiterreichen, (5) replay-omniscient — vollstaendige Post-Game-Review-Sicht, (6) replay-player-view — Replay gefiltert auf legales Wissen einer Seite pro historischem Moment, (7) ai-side-view — zukuenftige AI-Konsumflaeche, beschraenkt auf dasselbe legale Wissen wie ihre Seite.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "hidden-info",
+      "location": "§visibility-modes",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["hidden-info"],
+  "domainTags": ["hidden-info", "visibility", "architecture"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

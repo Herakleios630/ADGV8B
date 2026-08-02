@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": "1.0",
+  "title": "Army Validation Fixture",
+  "description": "Validates input/expected for Army List validation fixtures (rule-resolution contractKind).",
+  "type": "object",
+  "required": ["input", "expected"],
+  "properties": {
+    "input": {
+      "type": "object",
+      "required": ["armyListId", "selections", "corps", "commanders"],
+      "properties": {
+        "armyListId": { "type": "string", "description": "e.g. '09-assyrian-empire-sargonid'" },
+        "historicalPeriod": { "type": "string", "description": "e.g. '745-609 BC'" },
+        "selections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["profileId", "count"],
+            "properties": {
+              "profileId": { "type": "string", "description": "Matching entry from the Army List profiles[]" },
+              "count": { "type": "integer", "minimum": 0 },
+              "upgrades": { "type": "array", "items": { "type": "string" } },
+              "downgrades": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "sharedPools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["entryName", "consumed"],
+            "properties": {
+              "entryName": { "type": "string", "description": "Matches the entry name from the Army List" },
+              "consumed": { "type": "integer", "minimum": 0 },
+              "selections": {
+                "type": "array", "items": { "type": "object", "required": ["type", "count"], "properties": { "type": { "type": "string" }, "count": { "type": "integer" } } }
+              }
+            }
+          }
+        },
+        "corps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["corpsId", "unitProfileIds"],
+            "properties": {
+              "corpsId": { "type": "string" },
+              "unitProfileIds": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "commanders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["commanderId", "corpsId", "quality"],
+            "properties": {
+              "commanderId": { "type": "string" },
+              "corpsId": { "type": "string" },
+              "quality": { "type": "string", "enum": ["ordinary", "competent", "brilliant", "strategist"] },
+              "strategist": { "type": "boolean" }
+            }
+          }
+        },
+        "totalPoints": { "type": "integer", "description": "Calculated total — used for point-limit checks" }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "required": ["valid"],
+      "properties": {
+        "valid": { "type": "boolean" },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code"],
+            "properties": {
+              "code": { "type": "string" },
+              "severity": { "type": "string", "enum": ["blocker", "error", "warning", "info"] },
+              "field": { "type": "string" }
+            }
+          }
+        },
+        "pointBreakdown": {
+          "type": "object",
+          "properties": {
+            "units": { "type": "integer" },
+            "commanders": { "type": "integer" },
+            "camp": { "type": "integer" },
+            "upgrades": { "type": "integer" },
+            "downgrades": { "type": "integer" },
+            "total": { "type": "integer" }
+          }
+        }
+      }
+    }
+  }
+}

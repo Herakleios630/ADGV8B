@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.pubsub-performance",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Pub/Sub Performance-Garantien: (1) Flacher Vergleich: prevValue !== nextValue bei Primitiven, shallowEqual bei Objekten. (2) Batch-Notification: Mehrere Subscriptions werden synchron in einem Tick abgearbeitet. (3) Kein Re-Rendering-Loop: Callbacks feuern keine automatischen Re-Dispatches. (4) Throttle für Mouse-Move: Preview-Updates (Drag & Drop) werden auf 60fps gedrosselt. (5) Unsubscribe-Leak-Schutz: Im Dev-Mode Warnung bei mehr als 100 aktiven Subscriptions.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§Pub/Sub-System / Performance-Garantien",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "pubsub"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

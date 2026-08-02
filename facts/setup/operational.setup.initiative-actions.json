@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.initiative-actions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "State-Machine-Actions der Initiative-Phase: CALCULATE_INITIATIVE (automatische Berechnung basierend auf Commanders), ROLL_INITIATIVE (Würfeln mit seeded RNG), CHOOSE_ROLE (Gewinner wählt Attacker oder Defender).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§initiative-actions",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "initiative"],
+  "taskType": {
+    "primary": "reducer",
+    "allowed": ["reducer"]
+  }
+}

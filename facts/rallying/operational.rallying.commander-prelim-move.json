@@ -1,0 +1,23 @@
+{
+  "factId": "operational.rallying.commander-prelim-move",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A commander can move and attach itself to a unit before that unit attempts to rally, in order to grant the +1 die roll bonus. The commander uses its normal movement allowance of 5 UD for individually-based commanders. This movement occurs during the same movement phase, prior to the rally test.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rallying",
+      "location": "§commander-bonus",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["rallying"],
+  "domainTags": ["rallying", "command-and-cp"],
+  "taskType": {
+    "primary": "usecase",
+    "allowed": ["usecase"]
+  }
+}

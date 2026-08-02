@@ -1,0 +1,98 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "network-protocol.envelope-fields-valid.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "network-protocol",
+  "description": "Client sends a hello message with all required envelope fields present and valid: protocolVersion '1.0', messageType 'hello' (from approved catalog), sessionId (uuid-v4), requestId (uuid-v4), sequence (integer), payload (object). Server accepts the message and responds with a welcome containing sessionToken, current projection, and sequence=0.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.network.message-envelope-fields",
+      "operational.network.message-transport",
+      "operational.network.message-types",
+      "operational.network.session-lifecycle",
+      "operational.network.message-sequence"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "network-protocol-v1"
+    ],
+    "adrIds": [
+      "013"
+    ]
+  },
+  "serverState": {
+    "activeSessions": {},
+    "activeRooms": {}
+  },
+  "messageSequence": [
+    {
+      "direction": "client->server",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "hello",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+        "sequence": 0,
+        "payload": {
+          "clientId": "player-1"
+        }
+      }
+    },
+    {
+      "direction": "server->client",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+          "projection": {},
+          "sequence": 0
+        }
+      }
+    }
+  ],
+  "expectedResponses": [
+    {
+      "messageType": "welcome",
+      "correlatesTo": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+      "direction": "server->client"
+    }
+  ],
+  "expected": {
+    "diagnostics": [],
+    "responseMessages": [
+      {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+          "projection": {},
+          "sequence": 0
+        }
+      }
+    ],
+    "accepted": true,
+    "sessionCreated": true
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

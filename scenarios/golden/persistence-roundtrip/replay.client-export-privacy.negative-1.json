@@ -1,0 +1,121 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.client-export-privacy.negative-1",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Negative-1 scenario: Grenzfall knapp UNTER Schwelle — Export mit teilweise sichtbaren Gegnerdaten (ambush markers sind sichtbar, aber nicht die Einheit dahinter). Der inputState enthaelt ambushMarkers (oeffentlich sichtbar) aber keine hiddenUnits und kein opponentHand. Der Export darf ambushMarkers enthalten (sie sind fuer beide Spieler sichtbar), aber keine privaten Felder. Erwartet: diagnostics=[], ambushMarkers im Output, aber kein opponentHand/hiddenUnits.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.snapshot-serialization",
+      "operational.replay-schema.metadata-schema"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "export-privacy-neg1-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-export-privacy-neg1-01"
+    },
+    "turn": 2,
+    "phase": "setup",
+    "step": "ambushes-placed-deployment-ongoing",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 64, "facing": "S" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false },
+      "corps-b": { "corpsId": "corps-b", "ownerId": "player-b", "name": "Centre B", "commanderId": "cmd-b", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } },
+      "cmd-b": { "commanderId": "cmd-b", "ownerId": "player-b", "corpsId": "corps-b", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 62, "facing": "S" } }
+    },
+    "ambushMarkers": {
+      "ambush-marker-b-1": { "markerId": "ambush-marker-b-1", "ownerId": "player-b", "terrain": "wood", "position": { "x": 55, "y": 50 }, "revealed": false, "corpsId": "corps-b" }
+    },
+    "rngState": { "rngSessionId": "rng-session-export-privacy-neg1-01", "seed": "f9e8d7c6b5a49876543210fedcba9876", "drawSequenceNumber": 0 },
+    "drawLog": []
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "export",
+  "viewerId": "player-a",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "export-privacy-neg1-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-export-privacy-neg1-01"
+    },
+    "turn": 2,
+    "phase": "setup",
+    "step": "ambushes-placed-deployment-ongoing",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 64, "facing": "S" }, "routed": false }
+    },
+    "ambushMarkers": {
+      "ambush-marker-b-1": { "markerId": "ambush-marker-b-1", "ownerId": "player-b", "terrain": "wood", "position": { "x": 55, "y": 50 }, "revealed": false }
+    },
+    "rngState": { "rngSessionId": "rng-session-export-privacy-neg1-01", "seed": "f9e8d7c6b5a49876543210fedcba9876", "drawSequenceNumber": 0 },
+    "drawLog": []
+  },
+  "expectedOutput": {
+    "artifactType": "client-export",
+    "fileExists": true,
+    "gameMeta": {
+      "gameId": "export-privacy-neg1-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-export-privacy-neg1-01"
+    },
+    "turn": 2,
+    "phase": "setup",
+    "step": "ambushes-placed-deployment-ongoing",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 64, "facing": "S" }, "routed": false }
+    },
+    "ambushMarkers": {
+      "ambush-marker-b-1": { "markerId": "ambush-marker-b-1", "ownerId": "player-b", "terrain": "wood", "position": { "x": 55, "y": 50 }, "revealed": false }
+    }
+  },
+  "integrityCheck": {
+    "privacyScope": "client-export-viewer-boundary",
+    "description": "Ambush-Marker (oeffentlich sichtbar) ist im Export erlaubt. Aber opponentHand und hiddenUnits (privat) duerfen NICHT im Export erscheinen.",
+    "absentFields": ["opponentHand", "hiddenUnits"],
+    "presentFields": ["gameMeta", "turn", "phase", "players", "units", "ambushMarkers", "rngState", "drawLog"],
+    "viewerId": "player-a",
+    "tamperedInput": false
+  },
+  "expected": {
+    "diagnostics": [],
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

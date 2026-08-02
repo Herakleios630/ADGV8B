@@ -1,0 +1,20 @@
+{
+  "factId": "operational.testing-strategie.test-pyramid",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Die Test-Pyramide besteht aus vier Schichten (von unten nach oben): Engine-Tests (pure Funktionen, der groesste Teil), State-Tests (Reducer, Selektoren), Integrations-Tests (Phasen-Übergaenge, kompletter Spielzug), Browser-Tests (UI, was der Benutzer sieht). Hoehere Schichten bauen auf niedrigeren auf; Engine-Tests sind die zahlreichsten und wichtigsten.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "testing-strategie",
+      "location": "§Test-Pyramide",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["testing-strategie"],
+  "domainTags": ["testing-strategie", "test-pyramid"],
+  "taskType": { "primary": "policy", "allowed": ["policy"] }
+}

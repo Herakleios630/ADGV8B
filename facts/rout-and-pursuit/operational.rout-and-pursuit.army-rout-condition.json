@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.army-rout-condition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "An army is routed when its total losses (from the losses table in §army-cohesion-losses.table) are equal to or greater than its cohesion value (number of units plus camp bonus per §army-cohesion.value).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§army-rout.condition",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "army-rout"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

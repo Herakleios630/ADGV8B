@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.melee-inputs",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Melee-Phase Inputs: units[] (alle Einheiten beider Spieler), contacts[] (alle Kontakt-Paare aus Charge + Conformation), meleeGroups[] (gruppierte Kaempfe, z.B. 2v1, Support).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Melee > Inputs",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "melee"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.scenario-builder.export-format",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Das Export-Format ist JSON mit folgenden Feldern: scenarioId (String), scenarioName (String), battlefield ({ widthUd: Number, heightUd: Number }), units[] (Array mit Objekten: id, profileId, xUd, yUd, rotationRadians, owner), expectedOutcome ({ contactType, chargerId, targetId }). Koordinaten sind in UD, Rotation in Radiant.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§6",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "export", "format"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

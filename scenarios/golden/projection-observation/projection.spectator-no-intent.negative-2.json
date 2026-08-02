@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.spectator-no-intent.negative-2",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Negative-2 Grenzfall: player-a (owner, NICHT spectator) sieht seinen eigenen Intent — eine vollstaendige DECLARE_BATTLE_PLAN-Aktion mit drei Corps-Zuweisungen inklusive Flank March und Entry-Edge. Dieser Grenzfall testet die obere Schwelle: Der Owner (viewerId='player-a') HAT Intent-Rechte und sieht intent in visibleFields. hiddenFields ist leer. Der Kontrast zum Spectator ist entscheidend: Owner = intent sichtbar, Spectator = intent verborgen (SPECTATOR_NO_INTENT).",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.two-layer-model",
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.visibility-modes",
+      "operational.hidden-info.battle-plan-assignment-areas",
+      "operational.hidden-info.core-private-data"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner",
+        "armyListId": "army-list-a-200pts"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent",
+        "armyListId": "army-list-b-200pts"
+      }
+    },
+    "visibility": {
+      "owner": {
+        "visibleTo": ["owner"],
+        "description": "Owner has full intent visibility. Contrast with spectator who has NO intent access (SPECTATOR_NO_INTENT)."
+      }
+    },
+    "intent": {
+      "player-a": {
+        "action": "DECLARE_BATTLE_PLAN",
+        "corpsAssignments": [
+          { "corpsId": "corps-centre-a", "position": "centre" },
+          { "corpsId": "corps-right-a", "position": "right", "flankMarch": true, "flankMarchEdge": "right" },
+          { "corpsId": "corps-left-a", "position": "left" }
+        ]
+      }
+    },
+    "battlePlan": {
+      "player-a": {
+        "corps": [
+          {
+            "corpsId": "corps-centre-a",
+            "name": "Centre Corps",
+            "position": "centre",
+            "flankMarch": false
+          },
+          {
+            "corpsId": "corps-right-a",
+            "name": "Right Wing Corps",
+            "position": "right",
+            "flankMarch": true,
+            "flankMarchEdge": "right"
+          },
+          {
+            "corpsId": "corps-left-a",
+            "name": "Left Wing Corps",
+            "position": "left",
+            "flankMarch": false
+          }
+        ],
+        "ambushes": []
+      }
+    },
+    "terrain": {
+      "pieces": [
+        { "terrainId": "hill-1", "type": "hill", "position": { "x": 80, "y": 50 }, "size": "large" }
+      ]
+    },
+    "camps": {
+      "player-a": {
+        "campId": "camp-a",
+        "type": "standard",
+        "position": { "x": 45, "y": 8 },
+        "fortified": false
+      },
+      "player-b": {
+        "campId": "camp-b",
+        "type": "standard",
+        "position": { "x": 45, "y": 72 },
+        "fortified": false
+      }
+    },
+    "deployment": {
+      "player-a": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-a", "corps-right-a", "corps-left-a"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      },
+      "player-b": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-b", "corps-right-b", "corps-left-b"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      }
+    }
+  },
+  "viewerId": "player-a",
+  "expected": {
+    "visibleFields": [
+      "battlePlan",
+      "intent",
+      "players",
+      "phase",
+      "step",
+      "rulesetReleaseId",
+      "visibility",
+      "terrain",
+      "camps",
+      "deployment"
+    ],
+    "hiddenFields": [],
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Grenzfall negative-2: Owner (player-a) sieht seinen eigenen Intent (DECLARE_BATTLE_PLAN mit 3 Corps, inkl. Flank March). Die obere Schwelle wird getestet: Owner hat volle Intent-Transparenz, hiddenFields ist leer. Kontrast zu spectator-no-intent.",
+    "requiredForReplayIdentity": true
+  }
+}

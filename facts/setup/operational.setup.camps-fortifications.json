@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.camps-fortifications",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Jede Armee MUSS ein Camp platzieren (Standard 200). Camp-Typen: Fortified, Sacred, Unfortified. Fortifications, Obstacles und Stakes werden nach der Camp-Platzierung gesetzt. Alle Platzierungen erfolgen in der eigenen Deployment-Hälfte. Actions: PLACE_CAMP, PLACE_FORTIFICATION, PLACE_OBSTACLE, PLACE_STAKES.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§camps-fortifications",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "camps"],
+  "taskType": {
+    "primary": "usecase",
+    "allowed": ["usecase"]
+  }
+}

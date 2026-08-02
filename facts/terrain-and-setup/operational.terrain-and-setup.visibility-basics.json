@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.visibility-basics",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Alle physisch auf dem Tisch befindlichen Einheiten gelten für den Gegner als sichtbar und bekannt. Eine Einheit hinter einem Hügel kann angegriffen (charged) werden, auch wenn der Angreifer zu Beginn seiner Bewegung keine Sichtlinie hat. Einige Geländetypen blockieren Sicht und erlauben Verstecken: Ein Ambush-Marker muss vollständig innerhalb sichtblockierenden Geländes oder hinter der Horizontlinie/Kammlinie eines Hügels platziert sein.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§visibility-and-ambush",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "terrain", "visibility"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "validator"] }
+}

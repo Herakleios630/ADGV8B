@@ -1,0 +1,324 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.missing-rng-draw.error",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Error scenario: Fehlender RNG-Draw -> abgelehnt. Der inputState enthaelt ein leeres drawLog ([]), aber der replay Intent (charge) benoetigt einen RNG-Draw (z.B. fuer charge-reaction oder adjusted-charge-distance). Die replay-engine sucht im drawLog nach dem noetigen Draw (sequence=1), findet keinen Eintrag und emittiert RNG_DRAW_MISSING. Gemaess ADR-014 muss jeder intent, der Zufallszuege benoetigt, einen korrespondierenden Eintrag im drawLog haben. ADR-010 legt fest, dass Replay-Files einen vollstaendigen drawLog fuehren muessen. Das replay wird abgelehnt, keine Events generiert, kein Output-File produziert.",
+  "recordDependencies": {
+    "factIds": ["operational.replay-schema.snapshot-format"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "missing-rng-test-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-missing-rng-01"
+    },
+    "turn": 2,
+    "phase": "charge",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A",
+        "role": "attacker",
+        "armyId": "army-a",
+        "armyRouted": false
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B",
+        "role": "defender",
+        "armyId": "army-b",
+        "armyRouted": false
+      }
+    },
+    "units": {
+      "unit-a1": {
+        "unitId": "unit-a1",
+        "ownerId": "player-a",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-a",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 24, "facing": "S" },
+        "routed": false
+      },
+      "unit-a2": {
+        "unitId": "unit-a2",
+        "ownerId": "player-a",
+        "unitType": "Light Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "LH",
+        "corpsId": "corps-a",
+        "cohesion": 2,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 24, "facing": "S" },
+        "routed": false
+      },
+      "unit-b1": {
+        "unitId": "unit-b1",
+        "ownerId": "player-b",
+        "unitType": "Heavy Spearmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-b",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 56, "facing": "N" },
+        "routed": false
+      },
+      "unit-b2": {
+        "unitId": "unit-b2",
+        "ownerId": "player-b",
+        "unitType": "Medium Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "Cv",
+        "corpsId": "corps-b",
+        "cohesion": 2,
+        "protection": 0,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 56, "facing": "N" },
+        "routed": false
+      }
+    },
+    "corps": {
+      "corps-a": {
+        "corpsId": "corps-a",
+        "ownerId": "player-a",
+        "name": "Centre A",
+        "commanderId": "cmd-a",
+        "activatedThisTurn": true
+      },
+      "corps-b": {
+        "corpsId": "corps-b",
+        "ownerId": "player-b",
+        "name": "Centre B",
+        "commanderId": "cmd-b",
+        "activatedThisTurn": false
+      }
+    },
+    "commanders": {
+      "cmd-a": {
+        "commanderId": "cmd-a",
+        "ownerId": "player-a",
+        "corpsId": "corps-a",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 26, "facing": "S" }
+      },
+      "cmd-b": {
+        "commanderId": "cmd-b",
+        "ownerId": "player-b",
+        "corpsId": "corps-b",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 54, "facing": "N" }
+      }
+    },
+    "rngState": {
+      "rngSessionId": "rng-session-missing-rng-01",
+      "seed": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7",
+      "drawSequenceNumber": 0
+    },
+    "drawLog": []
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a"
+  },
+  "operation": "replay",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "missing-rng-test-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-missing-rng-01"
+    },
+    "turn": 2,
+    "phase": "charge",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A",
+        "role": "attacker",
+        "armyId": "army-a",
+        "armyRouted": false
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B",
+        "role": "defender",
+        "armyId": "army-b",
+        "armyRouted": false
+      }
+    },
+    "units": {
+      "unit-a1": {
+        "unitId": "unit-a1",
+        "ownerId": "player-a",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-a",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 24, "facing": "S" },
+        "routed": false
+      },
+      "unit-a2": {
+        "unitId": "unit-a2",
+        "ownerId": "player-a",
+        "unitType": "Light Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "LH",
+        "corpsId": "corps-a",
+        "cohesion": 2,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 24, "facing": "S" },
+        "routed": false
+      },
+      "unit-b1": {
+        "unitId": "unit-b1",
+        "ownerId": "player-b",
+        "unitType": "Heavy Spearmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-b",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 56, "facing": "N" },
+        "routed": false
+      },
+      "unit-b2": {
+        "unitId": "unit-b2",
+        "ownerId": "player-b",
+        "unitType": "Medium Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "Cv",
+        "corpsId": "corps-b",
+        "cohesion": 2,
+        "protection": 0,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 56, "facing": "N" },
+        "routed": false
+      }
+    },
+    "corps": {
+      "corps-a": {
+        "corpsId": "corps-a",
+        "ownerId": "player-a",
+        "name": "Centre A",
+        "commanderId": "cmd-a",
+        "activatedThisTurn": true
+      },
+      "corps-b": {
+        "corpsId": "corps-b",
+        "ownerId": "player-b",
+        "name": "Centre B",
+        "commanderId": "cmd-b",
+        "activatedThisTurn": false
+      }
+    },
+    "commanders": {
+      "cmd-a": {
+        "commanderId": "cmd-a",
+        "ownerId": "player-a",
+        "corpsId": "corps-a",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 26, "facing": "S" }
+      },
+      "cmd-b": {
+        "commanderId": "cmd-b",
+        "ownerId": "player-b",
+        "corpsId": "corps-b",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 54, "facing": "N" }
+      }
+    },
+    "rngState": {
+      "rngSessionId": "rng-session-missing-rng-01",
+      "seed": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7",
+      "drawSequenceNumber": 0
+    },
+    "drawLog": []
+  },
+  "intent": {
+    "intentId": "intent-charge-01",
+    "type": "charge",
+    "playerId": "player-a",
+    "payload": {
+      "unitId": "unit-a1",
+      "targetUnitId": "unit-b1",
+      "route": [
+        { "x": 12, "y": 24 },
+        { "x": 12, "y": 54 }
+      ]
+    },
+    "sequence": 1
+  },
+  "expectedOutput": {
+    "artifactType": "server-canonical-checkpoint",
+    "fileExists": false,
+    "hashMatches": false,
+    "canonicalStateDelta": {}
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot+log",
+    "tamperedInput": false,
+    "expectedDiagnosticCode": "RNG_DRAW_MISSING"
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "RNG_DRAW_MISSING",
+        "severity": "error",
+        "message": "Required RNG draw not found in log",
+        "ruleRef": {
+          "factId": "operational.replay-schema.snapshot-format"
+        }
+      }
+    ],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}
+
+

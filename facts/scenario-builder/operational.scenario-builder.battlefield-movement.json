@@ -1,0 +1,20 @@
+{
+  "factId": "operational.scenario-builder.battlefield-movement",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Einheiten auf dem Battlefield werden durch Drag frei verschoben (Drag = direkte Positionsaenderung). Beim Loslassen (Drop) wird die Snap-Logik ausgefuehrt, die die Einheit an nahegelegenen Einheiten ausrichtet. Wird kein Snap-Ziel innerhalb der Snap-Distanz gefunden, bleibt die Einheit an der Drop-Position.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "battlefield", "movement"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

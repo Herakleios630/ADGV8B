@@ -1,0 +1,147 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.spectator-no-intent.legal",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Legal scenario: Ein Spectator (viewerId='spectator') sieht oeffentliche Daten — players, phase, step, rulesetReleaseId, visibility, terrain, camps, und deployment — aber KEINE privaten Daten (battlePlan, ambushContents) und KEINE Intent-bezogenen Felder. Der canonicalState enthaelt player-a's vollstaendige private Daten, die fuer den Spectator gefiltert werden. Spectator hat laut ADR-007 und den 7 Visibility-Modi (Mode 7: ai-side-view sinngemaess) keinen Zugriff auf spieler-spezifische Intents. Assertion: spectator sees public fields only, no intent data, no private owner data.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.two-layer-model",
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.visibility-modes",
+      "operational.hidden-info.core-private-data",
+      "operational.hidden-info.visibility-scoped-data-classes"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner",
+        "armyListId": "army-list-a-200pts"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent",
+        "armyListId": "army-list-b-200pts"
+      }
+    },
+    "visibility": {
+      "spectator": {
+        "visibleTo": ["spectator"],
+        "description": "Spectator view: public fields only — players, phase, terrain, camps, deployment. No intent data, no private owner data (battlePlan, ambushContents)."
+      }
+    },
+    "battlePlan": {
+      "player-a": {
+        "corps": [
+          {
+            "corpsId": "corps-centre-a",
+            "name": "Centre Corps",
+            "position": "centre",
+            "flankMarch": false
+          },
+          {
+            "corpsId": "corps-right-a",
+            "name": "Right Wing Corps",
+            "position": "right",
+            "flankMarch": true,
+            "flankMarchEdge": "right"
+          },
+          {
+            "corpsId": "corps-left-a",
+            "name": "Left Wing Corps",
+            "position": "left",
+            "flankMarch": false
+          }
+        ],
+        "ambushes": [
+          {
+            "ambushId": "ambush-a-1",
+            "markerId": "ambush-marker-a-1",
+            "corpsId": "corps-left-a",
+            "terrain": "wood",
+            "distanceFromEdge": 4,
+            "units": [
+              { "unitId": "unit-a-li-jav-01", "unitType": "Light Infantry Javelinmen", "unitClass": "LI", "quality": "Ordinary" },
+              { "unitId": "unit-a-li-bow-01", "unitType": "Light Infantry Bowmen", "unitClass": "LI", "quality": "Ordinary" }
+            ],
+            "fake": false
+          }
+        ]
+      }
+    },
+    "terrain": {
+      "pieces": [
+        { "terrainId": "wood-1", "type": "wood", "position": { "x": 30, "y": 40 }, "size": "medium" },
+        { "terrainId": "hill-1", "type": "hill", "position": { "x": 80, "y": 50 }, "size": "large" }
+      ]
+    },
+    "camps": {
+      "player-a": {
+        "campId": "camp-a",
+        "type": "standard",
+        "position": { "x": 45, "y": 8 },
+        "fortified": false
+      },
+      "player-b": {
+        "campId": "camp-b",
+        "type": "standard",
+        "position": { "x": 45, "y": 72 },
+        "fortified": false
+      }
+    },
+    "deployment": {
+      "player-a": {
+        "status": "partial",
+        "deployedCorps": ["corps-centre-a", "corps-left-a"],
+        "undeployedCorps": [
+          { "corpsId": "corps-right-a", "reason": "flank-march" }
+        ],
+        "undeployedUnits": [
+          { "unitId": "unit-a-li-jav-01", "reason": "ambush", "ambushId": "ambush-a-1" },
+          { "unitId": "unit-a-li-bow-01", "reason": "ambush", "ambushId": "ambush-a-1" }
+        ]
+      },
+      "player-b": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-b", "corps-right-b", "corps-left-b"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      }
+    }
+  },
+  "viewerId": "spectator",
+  "expected": {
+    "visibleFields": [
+      "players",
+      "phase",
+      "step",
+      "rulesetReleaseId",
+      "visibility",
+      "terrain",
+      "camps",
+      "deployment"
+    ],
+    "hiddenFields": [
+      "battlePlan",
+      "ambushContents",
+      "intent"
+    ],
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Legal spectator view: Sieht nur oeffentliche Daten. battlePlan, ambushContents und intent sind verborgen. Gemaess ADR-007 und den 7 Visibility-Modi.",
+    "requiredForReplayIdentity": true
+  }
+}

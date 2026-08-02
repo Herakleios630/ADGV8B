@@ -1,0 +1,20 @@
+{
+  "factId": "operational.testing-strategie.ci-file-size-check",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Der Dateigroessen-Check (npm run size:check) prueft alle .ts-Dateien in src/ gegen eine maximale Zeilenanzahl von 200 Zeilen. Ausgeschlossen sind: src/data/, src/constants/ und .test.ts-Dateien. Ueberschreitungen setzen den Exit-Code auf 1 und geben Fehlermeldung mit Dateiname und Zeilenanzahl aus.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "testing-strategie",
+      "location": "§Dateigrößen-Check",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["testing-strategie"],
+  "domainTags": ["testing-strategie", "ci-cd"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

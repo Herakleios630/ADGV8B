@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.duration",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A melee may last one or more turns and ceases when all units of the same side are routed or disengage from combat.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§general",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "timing"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

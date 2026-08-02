@@ -1,0 +1,17 @@
+{
+  "tableId": "Table_Page_24",
+  "source": "p.24",
+  "type": "list",
+  "description": "Commander Quality Values",
+  "data": [
+    { "quality": "Ordinary", "value": 0 },
+    { "quality": "Competent", "value": 1 },
+    { "quality": "Brilliant", "value": 2 },
+    { "quality": "Strategist", "value": 3 }
+  ],
+  "notes": [
+    "Command Value wird zum 1D6-Wurf addiert, dann durch 2 geteilt und aufgerundet = CP für das Corps.",
+    "Strategist: Zusätzlich +1 freier CP, +1 Initiative, Bonus bei Terrain Adjustment und Ambush-Platzierung."
+  ],
+  "status": "user-transcribed"
+}

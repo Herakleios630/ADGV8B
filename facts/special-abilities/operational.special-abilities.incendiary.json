@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.incendiary",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Incendiary weapons have a shooting range of 1 UD. Protection against incendiary weapons is 0 for all targets except light troops (whose open order provides some protection). Incendiary weapons grant +1 bonus for both shooting and fighting against elephants and war wagons.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§incendiary",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "incendiary", "missile", "combat"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

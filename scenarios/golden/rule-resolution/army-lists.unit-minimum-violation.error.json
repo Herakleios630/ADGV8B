@@ -1,0 +1,101 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "army-lists.unit-minimum-violation.error",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "rule-resolution",
+  "description": "Error scenario: Eine Armee mit 3 Corps und Budget ≤ 200, aber ein Corps (left-wing) hat zu wenige Einheiten eines Pflicht-Typs. Die Regel aus 300DPI p.10: 'Each corps has a commander and must include one or more units.' und 'The second part of these rules present army lists that specify the minimum and maximum numbers of each unit type available.' Das Left-Wing-Corps hat nur 1× Light Infantry (LI) statt der per Army List geforderten Mindestanzahl an Einheiten dieses Typs. Budget: 200, Standard Camp (kostenlos, p.81), 3 Commanders (Competent CiC +3, 2× Ordinary +0). Centre (58 pts) und Right Wing (65 pts) sind korrekt befüllt. Left Wing (4 pts) ist unter dem Minimum. Punktesumme 130 ≤ 200. Erwartet: diagnostics=['UNIT_MINIMUM_VIOLATION'], ruleEvents=[], keine State-Änderungen.",
+  "recordDependencies": {
+    "factIds": [
+        "operational.standard-200.points-per-army",
+        "operational.standard-200.corps-per-army",
+        "operational.army-composition.structure"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": []
+  },
+  "initialState": {
+    "rulesetReleaseId": "standard-200-core-r1",
+    "armyList": {
+      "budget": 200,
+      "totalPointsSpent": 130,
+      "camp": {
+        "type": "standard",
+        "cost": 0
+      },
+      "corps": [
+        {
+          "corpsId": "centre",
+          "name": "Centre",
+          "commanderId": "cmd-centre-cic",
+          "units": [
+            { "unitId": "centre-hi-sword-01", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-hi-sword-02", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-hi-sword-03", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-hi-sword-04", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-cv-hvy-01", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv" },
+            { "unitId": "centre-cv-hvy-02", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv" },
+            { "unitId": "centre-li-01", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI" },
+            { "unitId": "centre-li-02", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI" }
+          ]
+        },
+        {
+          "corpsId": "right-wing",
+          "name": "Right Wing",
+          "commanderId": "cmd-right-wing",
+          "units": [
+            { "unitId": "right-hi-spear-01", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-hi-spear-02", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-hi-spear-03", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-hi-spear-04", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-lh-01", "unitType": "Light Cavalry", "quality": "Ordinary", "cost": 6, "unitClass": "LH" },
+            { "unitId": "right-lh-02", "unitType": "Light Cavalry", "quality": "Ordinary", "cost": 6, "unitClass": "LH" },
+            { "unitId": "right-lmi-jav-01", "unitType": "Javelinmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" },
+            { "unitId": "right-lmi-jav-02", "unitType": "Javelinmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" },
+            { "unitId": "right-cv-med-01", "unitType": "Medium Cavalry", "quality": "Ordinary", "cost": 7, "unitClass": "Cv" }
+          ]
+        },
+        {
+          "corpsId": "left-wing",
+          "name": "Left Wing",
+          "commanderId": "cmd-left-wing",
+          "units": [
+            { "unitId": "left-li-01", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI" }
+          ]
+        }
+      ],
+      "commanders": [
+        { "commanderId": "cmd-centre-cic", "type": "Competent", "corpsId": "centre", "isCic": true, "cost": 3 },
+        { "commanderId": "cmd-right-wing", "type": "Ordinary", "corpsId": "right-wing", "isCic": false, "cost": 0 },
+        { "commanderId": "cmd-left-wing", "type": "Ordinary", "corpsId": "left-wing", "isCic": false, "cost": 0 }
+      ]
+    }
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": []
+  },
+  "intent": {
+    "kind": "validate-army-list",
+    "playerId": "player-a"
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "UNIT_MINIMUM_VIOLATION",
+        "severity": "error",
+        "message": "Corps 'left-wing' has fewer than the minimum required units of type Light Infantry (minimum 2, found 1)",
+        "ruleRef": {
+          "factId": "operational.standard-200.corps-per-army"
+        }
+      }
+    ],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

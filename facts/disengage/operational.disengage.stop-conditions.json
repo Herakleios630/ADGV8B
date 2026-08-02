@@ -1,0 +1,20 @@
+{
+  "factId": "operational.disengage.stop-conditions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A disengaging unit stops its backward movement if it meets any of: an enemy unit, a friendly unit that cannot be interpenetrated, impassable terrain, a table edge, or an enemy Zone of Control.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "disengage",
+      "location": "§move-execution",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["disengage"],
+  "domainTags": ["disengage", "execution"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

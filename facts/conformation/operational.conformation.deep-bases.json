@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.deep-bases",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Units deeper than 1 UD, or based on non-standard bases, may have difficulty conforming. If necessary, the bases of such units can be temporarily replaced with a marker of standard dimensions to allow conformation.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§deep-bases",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "special-cases"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

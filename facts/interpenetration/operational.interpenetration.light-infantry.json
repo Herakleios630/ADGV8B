@@ -1,0 +1,20 @@
+{
+  "factId": "operational.interpenetration.light-infantry",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Light infantry can pass through all other friendly troops in any direction, including lateral sliding.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "interpenetration",
+      "location": "§permitted",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["interpenetration"],
+  "domainTags": ["interpenetration", "light-infantry"],
+  "taskType": { "primary": "validator", "allowed": ["validator", "resolver"] }
+}

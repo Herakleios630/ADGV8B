@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.fortifications",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit defending a fortification, obstacle or that has placed its Stakes does not conform against a unit attacking through them.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§fortifications",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "special-units"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

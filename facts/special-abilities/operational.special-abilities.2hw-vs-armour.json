@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.2hw-vs-armour",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "The 2HW bonus (+1 when winning) may be offset by the opponent's armour bonus (+1 when losing): (a) If both units have bonuses that cancel each other, neither bonus effectively changes the result. (b) If the 2HW unit has heavier armour than its opponent, the opponent's armour no longer provides an advantage, allowing the 2HW bonus to take full effect. (c) If a unit with 2HW ties against heavy Spearmen with Armour and Missile support, the +1 for 2HW and +1 for Armour cancel, returning to a tie — Missile support is not counted on a tie.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§two-handed-weapon-vs-armour",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "2hw", "armour", "combat"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,631 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "ui-capability.projection-to-view-render.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "ui-capability",
+  "description": "Legal projection-to-view-render scenario: A PlayerProjection containing units in various operational states (good order, disordered, charging, routed) is mapped to the 4-layer canvas. Per operational.ui.projection-to-view-mapping: 'Projection to view mapping: PlayerProjection -> Canvas rendering. 4-layer canvas: background (static), terrain, units (glyphs + markers), overlay (selections, legal moves, ghosts). Unit position: xUd/yUd -> pixel (UD_TO_PX conversion, renderer only). Facing: facingDegrees -> canvas rotation. Status markers: rendered behind unit base (charge arrow, rout X, disorder dot). Diagnostics: shown as toast/tooltip, never persistent.' Per operational.ui.coordinate-conversion-boundary: 'UD-to-pixel conversion is renderer-only. UD coordinates (xUd, yUd) exist ONLY in CanonicalState, events, scenarios, and replay artifacts. Pixel coordinates exist ONLY in Canvas rendering layer.' Per operational.ui.unit-category-visual-semantics: 'Heavy Infantry: red, solid fill. Light Infantry/Levy: green, solid fill. Cavalry/Knights/Cataphracts: blue, diagonal overlay. Chariots: orange, chevron overlay. Elephants/Artillery: purple, solid.' Per 300DPI p.547: 'Disorder is best indicated by placing a marker behind the unit, bearing the number of lost cohesion points.' Per 300DPI p.559: 'The rout is indicated by the placement of a rout marker behind the unit.' The scenario verifies: (1) all 4 canvas layers rendered in order, (2) glyphs rendered with category-correct colors and facingDegrees rotation, (3) status markers (disorder dot, charge arrow, rout X) rendered behind unit base on the units layer, (4) UD coordinates preserved in canonical state — no pixel values present, (5) UD_TO_PX conversion occurs only in the renderer, (6) diagnostics array is empty because rendering succeeded. Per contract-ui-capability-v1 family projection-to-view-render: 'PlayerProjection mapped to 4-layer canvas: background, terrain, units (glyphs + markers), overlay. Status markers behind base. UD_TO_PX renderer-only.'",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ui.projection-to-view-mapping",
+      "operational.ui.coordinate-conversion-boundary",
+      "operational.ui.unit-category-visual-semantics",
+      "operational.ui.glyph-identity-registry"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "ui-capability-v1"
+    ],
+    "adrIds": [
+      "005",
+      "006"
+    ]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "projection-view-render-test-01",
+      "rulesetReleaseId": "adg-v3-operational",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80"
+    },
+    "turn": 2,
+    "phase": "battle",
+    "step": "movement-phase",
+    "activePlayerId": "p1",
+    "players": {
+      "p1": {
+        "playerId": "p1",
+        "name": "Player 1 (Attacker)",
+        "role": "attacker",
+        "armyId": "army-p1"
+      },
+      "p2": {
+        "playerId": "p2",
+        "name": "Player 2 (Defender)",
+        "role": "defender",
+        "armyId": "army-p2"
+      }
+    },
+    "units": {
+      "unit-hi-legion-01": {
+        "unitId": "unit-hi-legion-01",
+        "ownerId": "p1",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-p1-centre",
+        "cohesion": 3,
+        "maxCohesion": 3,
+        "protection": 1,
+        "abilities": ["impact"],
+        "formation": "line",
+        "status": "good-order",
+        "position": { "xUd": 45.0, "yUd": 30.0 },
+        "facingDegrees": 0,
+        "routed": false,
+        "statusMarkers": [],
+        "glyphId": "heavy-infantry-swordsmen-line"
+      },
+      "unit-cv-medium-02": {
+        "unitId": "unit-cv-medium-02",
+        "ownerId": "p1",
+        "unitType": "Medium Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "Cv",
+        "corpsId": "corps-p1-right",
+        "cohesion": 2,
+        "maxCohesion": 3,
+        "protection": 0,
+        "abilities": ["impact"],
+        "formation": "line",
+        "status": "charging",
+        "position": { "xUd": 58.0, "yUd": 25.0 },
+        "facingDegrees": 90,
+        "routed": false,
+        "statusMarkers": ["charge-arrow"],
+        "glyphId": "cavalry-medium-line"
+      },
+      "unit-li-archer-03": {
+        "unitId": "unit-li-archer-03",
+        "ownerId": "p1",
+        "unitType": "Archers",
+        "quality": "Ordinary",
+        "unitClass": "LI",
+        "corpsId": "corps-p1-left",
+        "cohesion": 1,
+        "maxCohesion": 2,
+        "protection": 0,
+        "abilities": ["shoot"],
+        "formation": "open",
+        "status": "disordered",
+        "cohesionLoss": 1,
+        "position": { "xUd": 20.0, "yUd": 48.0 },
+        "facingDegrees": 135,
+        "routed": false,
+        "statusMarkers": ["disorder-dot"],
+        "glyphId": "li-archer-open"
+      },
+      "unit-el-war-04": {
+        "unitId": "unit-el-war-04",
+        "ownerId": "p1",
+        "unitType": "War Elephants",
+        "quality": "Elite",
+        "unitClass": "El",
+        "corpsId": "corps-p1-centre",
+        "cohesion": 2,
+        "maxCohesion": 4,
+        "protection": 2,
+        "abilities": ["furious-charge", "impact"],
+        "formation": "line",
+        "status": "disordered",
+        "cohesionLoss": 2,
+        "position": { "xUd": 35.0, "yUd": 65.0 },
+        "facingDegrees": 270,
+        "routed": false,
+        "statusMarkers": ["disorder-dot"],
+        "glyphId": "elephant-war-line"
+      },
+      "unit-ch-light-05": {
+        "unitId": "unit-ch-light-05",
+        "ownerId": "p2",
+        "unitType": "Light Chariots",
+        "quality": "Ordinary",
+        "unitClass": "Ch",
+        "corpsId": "corps-p2-right",
+        "cohesion": 2,
+        "maxCohesion": 2,
+        "protection": 0,
+        "abilities": ["shoot"],
+        "formation": "line",
+        "status": "disordered",
+        "cohesionLoss": 1,
+        "position": { "xUd": 72.0, "yUd": 55.0 },
+        "facingDegrees": 315,
+        "routed": false,
+        "statusMarkers": ["disorder-dot"],
+        "glyphId": "chariot-light-line"
+      },
+      "unit-hi-spear-06": {
+        "unitId": "unit-hi-spear-06",
+        "ownerId": "p2",
+        "unitType": "Heavy Spearmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-p2-centre",
+        "cohesion": 0,
+        "maxCohesion": 3,
+        "protection": 1,
+        "abilities": ["long-spear"],
+        "formation": "line",
+        "status": "routed",
+        "position": { "xUd": 50.0, "yUd": 70.0 },
+        "facingDegrees": 225,
+        "routed": true,
+        "statusMarkers": ["rout-x"],
+        "glyphId": "heavy-infantry-spearmen-line"
+      }
+    },
+    "corps": {
+      "corps-p1-centre": {
+        "corpsId": "corps-p1-centre",
+        "ownerId": "p1",
+        "name": "Centre P1",
+        "commanderId": "cmd-p1c",
+        "activatedThisTurn": true
+      },
+      "corps-p1-right": {
+        "corpsId": "corps-p1-right",
+        "ownerId": "p1",
+        "name": "Right Wing P1",
+        "commanderId": "cmd-p1r",
+        "activatedThisTurn": true
+      },
+      "corps-p1-left": {
+        "corpsId": "corps-p1-left",
+        "ownerId": "p1",
+        "name": "Left Wing P1",
+        "commanderId": "cmd-p1l",
+        "activatedThisTurn": false
+      },
+      "corps-p2-centre": {
+        "corpsId": "corps-p2-centre",
+        "ownerId": "p2",
+        "name": "Centre P2",
+        "commanderId": "cmd-p2c",
+        "activatedThisTurn": false
+      },
+      "corps-p2-right": {
+        "corpsId": "corps-p2-right",
+        "ownerId": "p2",
+        "name": "Right Wing P2",
+        "commanderId": "cmd-p2r",
+        "activatedThisTurn": false
+      }
+    },
+    "terrain": {
+      "hill-north": {
+        "terrainId": "hill-north",
+        "type": "hill",
+        "difficulty": "rough",
+        "vertices": [
+          { "xUd": 30.0, "yUd": 10.0 },
+          { "xUd": 55.0, "yUd": 10.0 },
+          { "xUd": 55.0, "yUd": 25.0 },
+          { "xUd": 30.0, "yUd": 25.0 }
+        ]
+      },
+      "woods-west": {
+        "terrainId": "woods-west",
+        "type": "woods",
+        "difficulty": "difficult",
+        "vertices": [
+          { "xUd": 5.0, "yUd": 35.0 },
+          { "xUd": 18.0, "yUd": 35.0 },
+          { "xUd": 18.0, "yUd": 55.0 },
+          { "xUd": 5.0, "yUd": 55.0 }
+        ]
+      }
+    },
+    "canvasState": {
+      "canvasId": "main-canvas",
+      "geometryPolicy": "standard-table-120x80",
+      "backgroundRendered": true
+    }
+  },
+  "playerViewPreconditions": {
+    "viewerId": "p1",
+    "viewerIsActivePlayer": true,
+    "activePlayerId": "p1",
+    "viewerRole": "active-player",
+    "description": "Player 1 (attacker) is the active player viewing the battlefield during the movement phase. The PlayerProjection for p1 contains all visible units from both players with their current positions, facing angles, and status markers. The projection must be rendered to the 4-layer canvas per the projection-to-view-mapping specification.",
+    "projectionVersion": 14,
+    "projectionHash": "a3f8e2d1c4b5a6f7e8d9c0b1a2f3e4d5",
+    "visibleUnitIds": [
+      "unit-hi-legion-01",
+      "unit-cv-medium-02",
+      "unit-li-archer-03",
+      "unit-el-war-04",
+      "unit-ch-light-05",
+      "unit-hi-spear-06"
+    ]
+  },
+  "capability": "projection-to-view-render",
+  "preconditions": {
+    "description": "Player projection contains units in various operational states (good order, charging, disordered, routed) with different status markers. The projection data uses UD coordinates (xUd/yUd) and facingDegrees. No pixel values exist in the projection. The renderer must perform UD_TO_PX conversion solely within the rendering pipeline. Per operational.ui.projection-to-view-mapping: 'Unit position: xUd/yUd -> pixel (UD_TO_PX conversion, renderer only). Facing: facingDegrees -> canvas rotation. Status markers: rendered behind unit base (charge arrow, rout X, disorder dot).'",
+    "sourceSpec": "J3.6-ui",
+    "sourceLocation": "§Architektur: 4-layer canvas, UD_TO_PX renderer-only boundary",
+    "unitsInProjection": [
+      {
+        "unitId": "unit-hi-legion-01",
+        "unitCategory": "HI",
+        "status": "good-order",
+        "glyphId": "heavy-infantry-swordsmen-line",
+        "position": { "xUd": 45.0, "yUd": 30.0 },
+        "facingDegrees": 0,
+        "statusMarkers": [],
+        "expectedFill": "red",
+        "expectedOverlay": "none"
+      },
+      {
+        "unitId": "unit-cv-medium-02",
+        "unitCategory": "Cv",
+        "status": "charging",
+        "glyphId": "cavalry-medium-line",
+        "position": { "xUd": 58.0, "yUd": 25.0 },
+        "facingDegrees": 90,
+        "statusMarkers": ["charge-arrow"],
+        "expectedFill": "blue",
+        "expectedOverlay": "diagonal"
+      },
+      {
+        "unitId": "unit-li-archer-03",
+        "unitCategory": "LI",
+        "status": "disordered",
+        "glyphId": "li-archer-open",
+        "position": { "xUd": 20.0, "yUd": 48.0 },
+        "facingDegrees": 135,
+        "statusMarkers": ["disorder-dot"],
+        "expectedFill": "green",
+        "expectedOverlay": "none"
+      },
+      {
+        "unitId": "unit-el-war-04",
+        "unitCategory": "El",
+        "status": "disordered",
+        "glyphId": "elephant-war-line",
+        "position": { "xUd": 35.0, "yUd": 65.0 },
+        "facingDegrees": 270,
+        "statusMarkers": ["disorder-dot"],
+        "expectedFill": "purple",
+        "expectedOverlay": "none"
+      },
+      {
+        "unitId": "unit-ch-light-05",
+        "unitCategory": "Ch",
+        "status": "disordered",
+        "glyphId": "chariot-light-line",
+        "position": { "xUd": 72.0, "yUd": 55.0 },
+        "facingDegrees": 315,
+        "statusMarkers": ["disorder-dot"],
+        "expectedFill": "orange",
+        "expectedOverlay": "chevron"
+      },
+      {
+        "unitId": "unit-hi-spear-06",
+        "unitCategory": "HI",
+        "status": "routed",
+        "glyphId": "heavy-infantry-spearmen-line",
+        "position": { "xUd": 50.0, "yUd": 70.0 },
+        "facingDegrees": 225,
+        "statusMarkers": ["rout-x"],
+        "expectedFill": "red",
+        "expectedOverlay": "none"
+      }
+    ],
+    "glyphRegistryLookups": [
+      {
+        "glyphId": "heavy-infantry-swordsmen-line",
+        "unitCategory": "HI",
+        "fill": "red",
+        "overlay": "none",
+        "registryValid": true
+      },
+      {
+        "glyphId": "cavalry-medium-line",
+        "unitCategory": "Cv",
+        "fill": "blue",
+        "overlay": "diagonal",
+        "registryValid": true
+      },
+      {
+        "glyphId": "li-archer-open",
+        "unitCategory": "LI",
+        "fill": "green",
+        "overlay": "none",
+        "registryValid": true
+      },
+      {
+        "glyphId": "elephant-war-line",
+        "unitCategory": "El",
+        "fill": "purple",
+        "overlay": "none",
+        "registryValid": true
+      },
+      {
+        "glyphId": "chariot-light-line",
+        "unitCategory": "Ch",
+        "fill": "orange",
+        "overlay": "chevron",
+        "registryValid": true
+      },
+      {
+        "glyphId": "heavy-infantry-spearmen-line",
+        "unitCategory": "HI",
+        "fill": "red",
+        "overlay": "none",
+        "registryValid": true
+      }
+    ],
+    "noPixelValuesInProjection": true,
+    "udCoordinatesOnly": true
+  },
+  "intent": {
+    "playerId": "p1",
+    "type": "render-canvas",
+    "payload": {
+      "canvasId": "main-canvas",
+      "projectionVersion": 14,
+      "projectionHash": "a3f8e2d1c4b5a6f7e8d9c0b1a2f3e4d5",
+      "requestLayers": ["background", "terrain", "units", "overlay"],
+      "udToPxConversion": "renderer-only"
+    }
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {
+      "canvasUpdated": true,
+      "allLayersRendered": true,
+      "allGlyphsFound": true,
+      "facingRotationApplied": true,
+      "statusMarkersBehindBase": true,
+      "noPixelValuesInState": true
+    },
+    "layersRendered": ["background", "terrain", "units", "overlay"],
+    "glyphFound": true,
+    "udPreserved": true,
+    "pxOnlyInRenderer": true,
+    "accepted": true,
+    "intentSubmitted": false,
+    "projectionUpdated": true,
+    "canonicalStateMutated": false
+  },
+  "expectedRender": {
+    "canvasId": "main-canvas",
+    "geometryPolicy": "standard-table-120x80",
+    "canvasLayerOrder": ["background", "terrain", "units", "overlay"],
+    "udToPxConversion": {
+      "performedInRenderer": true,
+      "rendererOnly": true,
+      "constantName": "UD_TO_PX",
+      "noPixelValuesInCanonicalState": true,
+      "noPixelValuesInEvents": true,
+      "noPixelValuesInReplay": true,
+      "description": "Per operational.ui.coordinate-conversion-boundary: UD_TO_PX is a renderer constant and must never appear in resolvers, reducers, AI evaluations, or persistence logic. UD values rounded to max 6 decimal places. Pixel values are integers."
+    },
+    "background": {
+      "rendered": true,
+      "layerIndex": 0,
+      "static": true,
+      "description": "Static background layer. Table surface rendered using standard geometry policy (120x80 UD). This layer does not change between frames except on screen resize.",
+      "content": "table-surface"
+    },
+    "terrain": {
+      "rendered": true,
+      "layerIndex": 1,
+      "features": [
+        {
+          "terrainId": "hill-north",
+          "type": "hill",
+          "difficulty": "rough",
+          "rendered": true,
+          "verticesInUd": [
+            { "xUd": 30.0, "yUd": 10.0 },
+            { "xUd": 55.0, "yUd": 10.0 },
+            { "xUd": 55.0, "yUd": 25.0 },
+            { "xUd": 30.0, "yUd": 25.0 }
+          ]
+        },
+        {
+          "terrainId": "woods-west",
+          "type": "woods",
+          "difficulty": "difficult",
+          "rendered": true,
+          "verticesInUd": [
+            { "xUd": 5.0, "yUd": 35.0 },
+            { "xUd": 18.0, "yUd": 35.0 },
+            { "xUd": 18.0, "yUd": 55.0 },
+            { "xUd": 5.0, "yUd": 55.0 }
+          ]
+        }
+      ],
+      "description": "Terrain features rendered from projection data. All terrain coordinates are in UD — pixels computed only by renderer via UD_TO_PX."
+    },
+    "units": {
+      "rendered": true,
+      "layerIndex": 2,
+      "description": "Unit glyphs and status markers rendered on the units layer. Each glyph is looked up from the glyph identity registry by glyphId, rotated by facingDegrees on the canvas, and positioned via UD_TO_PX conversion (renderer only). Status markers (disorder dot, charge arrow, rout X) are rendered behind the unit base per operational.ui.projection-to-view-mapping: 'Status markers: rendered behind unit base (charge arrow, rout X, disorder dot).'",
+      "glyphsRendered": [
+        {
+          "unitId": "unit-hi-legion-01",
+          "glyphId": "heavy-infantry-swordsmen-line",
+          "unitCategory": "HI",
+          "fill": "red",
+          "overlay": "none",
+          "canvasRotationDegrees": 0,
+          "positionUd": { "xUd": 45.0, "yUd": 30.0 },
+          "statusMarkers": [],
+          "registryLookupSucceeded": true
+        },
+        {
+          "unitId": "unit-cv-medium-02",
+          "glyphId": "cavalry-medium-line",
+          "unitCategory": "Cv",
+          "fill": "blue",
+          "overlay": "diagonal",
+          "canvasRotationDegrees": 90,
+          "positionUd": { "xUd": 58.0, "yUd": 25.0 },
+          "statusMarkers": [
+            {
+              "type": "charge-arrow",
+              "position": "behind-unit-base",
+              "rendered": true,
+              "description": "Charge arrow marker rendered behind the cavalry unit base, indicating the unit is currently executing a charge"
+            }
+          ],
+          "registryLookupSucceeded": true
+        },
+        {
+          "unitId": "unit-li-archer-03",
+          "glyphId": "li-archer-open",
+          "unitCategory": "LI",
+          "fill": "green",
+          "overlay": "none",
+          "canvasRotationDegrees": 135,
+          "positionUd": { "xUd": 20.0, "yUd": 48.0 },
+          "statusMarkers": [
+            {
+              "type": "disorder-dot",
+              "color": "green",
+              "cohesionLoss": 1,
+              "position": "behind-unit-base",
+              "rendered": true,
+              "description": "Green disorder dot marker rendered behind the archer unit base. Per 300DPI p.547: 'Disorder is best indicated by placing a marker behind the unit.' Per 300DPI p.550: 'Green = 1 cohesion point loss.'"
+            }
+          ],
+          "registryLookupSucceeded": true
+        },
+        {
+          "unitId": "unit-el-war-04",
+          "glyphId": "elephant-war-line",
+          "unitCategory": "El",
+          "fill": "purple",
+          "overlay": "none",
+          "canvasRotationDegrees": 270,
+          "positionUd": { "xUd": 35.0, "yUd": 65.0 },
+          "statusMarkers": [
+            {
+              "type": "disorder-dot",
+              "color": "yellow",
+              "cohesionLoss": 2,
+              "position": "behind-unit-base",
+              "rendered": true,
+              "description": "Yellow disorder dot marker rendered behind the elephant unit base. Per 300DPI p.551: 'Yellow = 2 cohesion points loss.'"
+            }
+          ],
+          "registryLookupSucceeded": true
+        },
+        {
+          "unitId": "unit-ch-light-05",
+          "glyphId": "chariot-light-line",
+          "unitCategory": "Ch",
+          "fill": "orange",
+          "overlay": "chevron",
+          "canvasRotationDegrees": 315,
+          "positionUd": { "xUd": 72.0, "yUd": 55.0 },
+          "statusMarkers": [
+            {
+              "type": "disorder-dot",
+              "color": "green",
+              "cohesionLoss": 1,
+              "position": "behind-unit-base",
+              "rendered": true,
+              "description": "Green disorder dot marker rendered behind the chariot unit base. Per 300DPI p.550: 'Green = 1 cohesion point loss.'"
+            }
+          ],
+          "registryLookupSucceeded": true
+        },
+        {
+          "unitId": "unit-hi-spear-06",
+          "glyphId": "heavy-infantry-spearmen-line",
+          "unitCategory": "HI",
+          "fill": "red",
+          "overlay": "none",
+          "canvasRotationDegrees": 225,
+          "positionUd": { "xUd": 50.0, "yUd": 70.0 },
+          "statusMarkers": [
+            {
+              "type": "rout-x",
+              "color": "blue",
+              "position": "behind-unit-base",
+              "rendered": true,
+              "description": "Rout X marker rendered behind the spearmen unit base. Per 300DPI p.559: 'The rout is indicated by the placement of a rout marker behind the unit.' Per 300DPI p.552-553: 'Red = 3 cohesion points loss, Blue or Black = rout.'"
+            }
+          ],
+          "registryLookupSucceeded": true
+        }
+      ],
+      "allGlyphsFound": true,
+      "allStatusMarkersBehindBase": true,
+      "allFacingRotationsCorrect": true,
+      "allRegistryLookupsValid": true,
+      "noPixelValuesInGlyphPositions": true
+    },
+    "overlay": {
+      "rendered": true,
+      "layerIndex": 3,
+      "description": "Overlay layer for selections, legal moves, and ghost previews. In this render frame, the overlay is minimal — no unit is selected and no legal moves are being displayed. Per operational.ui.projection-to-view-mapping: 'overlay (selections, legal moves, ghosts).'",
+      "selectionActive": false,
+      "selectedUnitId": null,
+      "legalMovesVisible": false,
+      "ghostPreviewVisible": false,
+      "inspectPanelVisible": false
+    },
+    "diagnostics": {
+      "toastVisible": false,
+      "tooltipVisible": false,
+      "persistent": false,
+      "description": "No diagnostics emitted — all layers rendered successfully. Per operational.ui.projection-to-view-mapping: 'Diagnostics: shown as toast/tooltip, never persistent.'"
+    },
+    "coordinateBoundaryCheck": {
+      "udCoordinatesInCanonicalState": true,
+      "pixelCoordinatesOnlyInRenderer": true,
+      "udToPxConstantLocation": "renderer-only",
+      "udRoundedMax6DecimalPlaces": true,
+      "pixelValuesAreIntegers": true,
+      "noPixelLeakToState": true,
+      "noPixelLeakToEvents": true,
+      "description": "Per operational.ui.coordinate-conversion-boundary: UD coordinates (xUd, yUd) exist ONLY in projection data. Pixel coordinates exist ONLY in Canvas rendering layer. This boundary is verified."
+    }
+  },
+  "replayCheck": {
+    "description": "The projection-to-view-render mapping is identity-critical for replay: the 4-layer canvas must be deterministically reconstructed from any canonical state snapshot. Every replay frame must produce identical rendering given the same projection data. Key verification points: (1) glyph IDs are permanent and unchanging per glyph identity registry — same glyphId always resolves to same visual, (2) UD_TO_PX is a renderer constant — pixel output is deterministic for a given UD input, (3) facingDegrees rotation is deterministic, (4) status markers are always rendered behind the unit base in a consistent z-order, (5) the 4-layer compositing order (background, terrain, units, overlay) is invariant across all replays. Per operational.ui.coordinate-conversion-boundary: UD values rounded to max 6 decimal places ensure floating-point determinism across replay runs.",
+    "requiredForReplayIdentity": true
+  },
+  "accessibility": {
+    "colorBlindMode": {
+      "supported": true,
+      "description": "Glyphs use distinct shapes and overlay patterns (diagonal for cavalry, chevron for chariots) in addition to category colors, providing redundant visual encoding per operational.ui.unit-category-visual-semantics. Status markers use distinct shapes (dot, arrow, X) in addition to color."
+    },
+    "screenReader": {
+      "unitInfoExposed": true,
+      "description": "Unit type, category, status, facing direction, and cohesion state are exposed to screen readers. Status markers announced as 'disordered: 1 point', 'charging', or 'routed'."
+    },
+    "keyboardNavigation": {
+      "supported": true,
+      "description": "Arrow keys pan camera across rendered canvas. Tab cycles between visible units."
+    },
+    "zoomSupport": {
+      "minZoom": 0.5,
+      "maxZoom": 3.0,
+      "currentZoom": 1.0,
+      "description": "Zoom range 0.5x to 3.0x supported. All layers scale proportionally. No clipping at any zoom level."
+    },
+    "highContrastMode": {
+      "supported": true,
+      "description": "High contrast mode increases glyph outline thickness and marker saturation for visibility."
+    }
+  }
+}

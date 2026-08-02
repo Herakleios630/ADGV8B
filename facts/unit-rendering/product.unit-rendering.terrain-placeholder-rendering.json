@@ -1,0 +1,20 @@
+{
+  "factId": "product.unit-rendering.terrain-placeholder-rendering",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Gelände-Rendering (Kurz-Konzept, wird in Phase 12 detailliert, vorher abstrakte Platzhalter): Brush = grüne Fläche mit Textur; Woods = dunkelgrüne Fläche mit Baum-Symbolen; Marsh = blau-grüne Fläche mit Sumpf-Symbolen; Hills = Höhenlinien (2–3 Linien), zentraler höchster Punkt markiert; River = blaues Band, 1–2 UD breit; Coastal Zone = blaue Fläche an Spielfeldkante, 4 UD breit; Road = braunes Band, 0.5 UD breit; Village = kleine Rechteck-Häuser auf hellbrauner Fläche; Gully = graue gestrichelte Linien (Senke).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-rendering",
+      "location": "§10",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-rendering"],
+  "domainTags": ["unit-rendering", "terrain"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

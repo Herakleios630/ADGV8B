@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.overhead-higher-ground",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Troops entirely situated higher on a hill can shoot over friendly units that are lower, provided the target is at least 1 UD away from those friendly units.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§overhead",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "overhead", "terrain"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,23 @@
+{
+  "factId": "product.ai-elo-ranking.leaderboard-army-stats-endpoint",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "network-protocol",
+  "statement": "GET /api/army-stats akzeptiert Query-Parameter list (String, z.B. 'late-roman') und gibt ein Objekt mit games (Integer, Gesamtspiele), winRate (Float, 0.0–1.0), bestMatchup (Objekt mit vs und winRate) und worstMatchup (Objekt mit vs und winRate) zurueck.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-elo-ranking",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-elo-ranking"],
+  "domainTags": ["ai-elo-ranking", "leaderboard"],
+  "taskType": {
+    "primary": "usecase",
+    "allowed": ["usecase", "adapter"]
+  }
+}

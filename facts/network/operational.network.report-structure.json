@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.report-structure",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Report-JSON-Struktur: {gameId (string), scenario (string, z.B. 'Open Battle (Standard 200 pts)'), playerA (string, Format 'Spielername (Armee)'), playerB (string, Format 'Spielername (Armee)'), winner ('A'|'B'), turns (integer), cohesionLostA (integer), cohesionLostB (integer), date (ISO-8601 timestamp), replayUrl (string, Pfad z.B. '/replays/abc-123.json')}.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§7.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "reports"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

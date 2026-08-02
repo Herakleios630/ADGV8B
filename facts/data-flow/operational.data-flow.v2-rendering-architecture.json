@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.v2-rendering-architecture",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "V2 Rendering-Architektur (Abgrenzung zu V1): V2 nutzt Pub/Sub-getriggerte selektive Canvas-Updates statt V1's container.innerHTML = '...' (kompletter DOM-Neuaufbau). Nur geänderte Einheiten werden neu gezeichnet (nicht alle Einheiten bei jedem Klick). Canvas-Zustand wird im State gehalten, nicht manuell in battlefieldUiMemory. Selector-Granularität bestimmt den Render-Scope — keine Trennung zwischen 'was hat sich geändert' und 'alles rendern'.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§Pub/Sub-System / Abgrenzung zu V1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "ui", "architecture"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

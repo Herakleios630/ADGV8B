@@ -1,0 +1,15 @@
+{
+  "tableId": "Table_Page_48",
+  "source": "p.48",
+  "type": "lookup",
+  "description": "Adjusted Evade Distance by D6 Roll",
+  "data": [
+    { "rowKey": "1–2", "adjustedEvadeDistance": "Movement −1 UD" },
+    { "rowKey": "3–4", "adjustedEvadeDistance": "Normal Movement" },
+    { "rowKey": "5–6", "adjustedEvadeDistance": "Movement +1 UD" }
+  ],
+  "notes": [
+    "Unlike Charge, HI retains NO exception here – the reduction on 1–2 applies to all."
+  ],
+  "status": "user-transcribed"
+}

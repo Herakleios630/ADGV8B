@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee-decision-matrix.terrain-stage",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Terrain-Stage (Stage 4) Modifier: Penalizing Terrain −1 (Einheit teilweise in penalisierendem Terrain), Height Advantage +1 (hoehere Position: vollstaendig auf Huegel, Crest hinter Front-Edge), Riverbank Defense +1 (Verteidiger am Ufer, Angreifer teilweise im Fluss). Zusatzeffekte fuer Mounted in Penalizing Terrain: verlieren Impact, verlieren Furious Charge, kein Auto-Destroy von LI.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee-decision-matrix",
+      "location": "§terrain-stage",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["melee-decision-matrix"],
+  "domainTags": ["melee-decision-matrix", "melee", "terrain"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

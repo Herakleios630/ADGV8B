@@ -1,0 +1,20 @@
+{
+  "factId": "operational.orchestration-usecases.ai-headless-contracts",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "AI-Headless Contracts: (a) getAction(state, legalActions) → Promise<Action> — waehlt beste Aktion aus legalen Optionen. (b) simulateAction(state, action) → GameState — simuliert Auswirkung einer Aktion auf den State. (c) evaluateState(state, playerId) → number — bewertet einen GameState aus Sicht eines Spielers mit numerischem Score.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "orchestration-usecases",
+      "location": "§2.5",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["orchestration-usecases"],
+  "domainTags": ["orchestration-usecases", "ai-headless"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

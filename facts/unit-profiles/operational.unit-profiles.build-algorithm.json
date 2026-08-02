@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-profiles.build-algorithm",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "The buildUnitProfile(category, unitType, quality, properties) function executes 6 steps: (1) Validate the {category, type, quality} combination against TroopTypes.csv — reject if not found. (2) Calculate totalCost = baseCost from CSV for the combination + sum of each selected property's costDelta. (3) Determine Movement Allowance: Open, Rough, Difficult values from the category's movement table (Table_Page_29), applying special rules for HI Operational Zone, artillery weight class, and LMI/MI road bonus. (4) Determine Cohesion from the category's base cohesion value (Table_Page_22). (5) Set combat factors based on category and selected properties. (6) Return a complete unitProfile object containing all computed values.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§7",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "engine"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase", "resolver"] }
+}

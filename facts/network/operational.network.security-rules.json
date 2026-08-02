@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.security-rules",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Vier Sicherheitsregeln: (1) Server-seitige Validierung aller Aktionen — kein Client-seitiges Vorberechnen von regelrelevanten Entscheidungen. (2) Seed-basiertes RNG: Server generiert alle Zufalls-Seeds; Clients können keine Würfe eigenständig durchführen. (3) State-Hash-Vergleich: Server vergleicht bei jedem STATE_UPDATE den Client-State-Hash mit dem eigenen, um Manipulation zu erkennen. (4) Action-Rate-Limiting: maximal 20 Aktionen pro Sekunde pro Client.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§8",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "security"],
+  "taskType": { "primary": "validator", "allowed": ["validator", "runner"] }
+}

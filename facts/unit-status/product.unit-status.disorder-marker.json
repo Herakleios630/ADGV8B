@@ -1,0 +1,20 @@
+{
+  "factId": "product.unit-status.disorder-marker",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Disorder markers are placed behind the unit and display the number of lost cohesion points: 1, 2, or 3. Alternatively, colored markers encode the same information: Green = 1 cohesion point loss, Yellow = 2 cohesion points loss, Red = 3 cohesion points loss, Blue or Black = Rout.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-status",
+      "location": "§disordered",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-status"],
+  "domainTags": ["unit-status", "disordered", "markers"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

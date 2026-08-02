@@ -1,0 +1,20 @@
+{
+  "factId": "product.ui.left-panel",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Left Panel: standardmaessig sichtbar, einklappbar auf 0px, Breite 350px. Toggle ueber ◀/▶ Pfeil-Button am rechten Rand. Inhalt NUR phasen-abhaengige Aktions-Buttons — Movement: Advance, Wheel, Slide, Charge, Stay → Confirm/Cancel; Shooting: Select Shooter → Select Target → Shoot → Confirm; Melee: Select Fight → Roll → OK; Setup: Terrain-Platzierung, Deployment-Schritte. Keine Status-Infos, keine Einheiten-Details.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ui-layout",
+      "location": "§Panel-Definitionen - Left Panel",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ui-layout"],
+  "domainTags": ["ui", "layout"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

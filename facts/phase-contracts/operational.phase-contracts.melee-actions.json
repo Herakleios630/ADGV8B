@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.melee-actions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Melee-Phase hat 7 Actions: SELECT_FIGHT (Kampf auf dem Battlefield auswaehlen), OPEN_FIGHT_DIALOG (Kampf-Detailansicht oeffnen mit beiden Seiten und Modifiern), TOGGLE_COMMANDER_PARTICIPATION (Commander nimmt teil ja/nein, falls erlaubt), ROLL_MELEE (wuerfeln fuer beide Seiten, automatisch), CONFIRM_FIGHT (Kampfergebnis bestaetigen, Kohesion-Effekte anwenden), NEXT_FIGHT (naechsten Kampf auswaehlen), END_MELEE (alle Kaempfe abgeschlossen).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Melee > Actions",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "melee"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

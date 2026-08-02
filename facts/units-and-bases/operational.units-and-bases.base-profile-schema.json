@@ -1,0 +1,20 @@
+{
+  "factId": "operational.units-and-bases.base-profile-schema",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "BaseProfile hält wiederverwendbare Messungs-Fakten, die von vielen Einheiten geteilt werden. Felder: id, widthUd (Breite in UD), depthUd (Tiefe in UD), shape (Form), sourceRefs. Base-Dimensionen müssen aus geteilten Profilen oder einem kleinen geteilten Katalog stammen, nicht aus wiederholten Magic Numbers in Roster- und Engine-Code.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "units-and-bases",
+      "location": "§base-profile",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["units-and-bases"],
+  "domainTags": ["units-and-bases", "data-model"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

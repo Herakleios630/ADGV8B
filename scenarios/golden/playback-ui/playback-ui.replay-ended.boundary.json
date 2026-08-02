@@ -1,0 +1,251 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "playback-ui.replay-ended.boundary",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "playback-ui",
+  "description": "Replay-ended boundary: Replay artifact loaded, hash verified, artifact read-only. Playback is in-progress at sequence position 3 (cp-1, turn 1 start) at 1x speed. Play continues, replaying events 4 (cohesion-test: unit-hi-02 disordered), 5 (charge-order: unit-cav-01), and 6 (melee-resolution: unit-hi-02 broken). Playback reaches last event (position 6 of 6) and auto-stops — no wrap to beginning. At end: Play button disabled (cannot play past end), Pause button shown as inactive (playback already stopped), Step-forward disabled (no further events), Step-backward enabled. Jump-to-Turn input functional. Timeline checkpoints and event ticks remain clickable. Speed selector remains functional. Projection frozen at position 6. Replay artifact never mutated. End-of-replay overlay visible. No diagnostics emitted.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.playback.load",
+      "operational.playback.controls",
+      "operational.playback.speed-control",
+      "operational.playback.timeline-navigation",
+      "operational.playback.projection-consistency"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["playback-ui-v1", "replay-save-v1", "projection-privacy-v1"],
+    "adrIds": ["005", "010"]
+  },
+  "initialState": {
+    "playbackState": "playing",
+    "sequencePosition": 3,
+    "speed": "1x",
+    "replayArtifact": {
+      "artifactType": "replay",
+      "schemaVersion": "1.1",
+      "rulesetReleaseId": "adg-v3-operational",
+      "gameId": "game-2025-06-15-002",
+      "createdAt": "2025-06-15T16:00:00Z",
+      "turnCount": 2,
+      "duration": "1h30m",
+      "participants": ["p1", "p2"],
+      "hash": "sha256-def789abc12345678900112233445566778899",
+      "hashVerified": true,
+      "readOnly": true
+    },
+    "checkpoints": [
+      { "checkpointId": "cp-0", "turn": 0, "phase": "game.start", "sequencePosition": 0 },
+      { "checkpointId": "cp-1", "turn": 1, "phase": "battle.corps-activation", "sequencePosition": 3 }
+    ],
+    "events": [
+      { "eventId": "evt-001", "sequencePosition": 1, "turn": 1, "type": "movement-order", "unitId": "unit-cav-01" },
+      { "eventId": "evt-002", "sequencePosition": 2, "turn": 1, "type": "movement-order", "unitId": "unit-hi-01" },
+      { "eventId": "evt-003", "sequencePosition": 3, "turn": 1, "type": "shooting-resolution", "attackerId": "unit-cav-01", "targetId": "unit-hi-02" },
+      { "eventId": "evt-004", "sequencePosition": 4, "turn": 1, "type": "cohesion-test", "unitId": "unit-hi-02", "result": "disordered" },
+      { "eventId": "evt-005", "sequencePosition": 5, "turn": 1, "type": "charge-order", "unitId": "unit-cav-01", "targetId": "unit-hi-02" },
+      { "eventId": "evt-006", "sequencePosition": 6, "turn": 1, "type": "melee-resolution", "attackerId": "unit-cav-01", "targetId": "unit-hi-02", "result": "target-broken" }
+    ],
+    "projection": {
+      "sequencePosition": 3,
+      "sourceCheckpointId": "cp-1",
+      "eventsAppliedSinceCheckpoint": 0,
+      "projectionHash": "sha256-projection-cp1-e0",
+      "units": {
+        "unit-cav-01": { "position": { "xUd": 150.0, "yUd": 200.0 }, "facingDegrees": 90, "cohesion": "steady", "charging": false },
+        "unit-hi-01": { "position": { "xUd": 100.0, "yUd": 250.0 }, "facingDegrees": 0, "cohesion": "steady" },
+        "unit-hi-02": { "position": { "xUd": 180.0, "yUd": 300.0 }, "facingDegrees": 180, "cohesion": "steady" }
+      }
+    },
+    "timeline": {
+      "checkpointMarkers": [
+        { "checkpointId": "cp-0", "sequencePosition": 0, "turn": 0, "phase": "game.start", "clickable": true },
+        { "checkpointId": "cp-1", "sequencePosition": 3, "turn": 1, "phase": "battle.corps-activation", "clickable": true }
+      ],
+      "eventTicks": [
+        { "eventId": "evt-001", "sequencePosition": 1, "clickable": true },
+        { "eventId": "evt-002", "sequencePosition": 2, "clickable": true },
+        { "eventId": "evt-003", "sequencePosition": 3, "clickable": true },
+        { "eventId": "evt-004", "sequencePosition": 4, "clickable": true },
+        { "eventId": "evt-005", "sequencePosition": 5, "clickable": true },
+        { "eventId": "evt-006", "sequencePosition": 6, "clickable": true }
+      ],
+      "currentPosition": 3,
+      "lastSequencePosition": 6,
+      "span": "full-replay"
+    }
+  },
+  "capability": "replay-ended",
+  "preconditions": {
+    "replayLoaded": true,
+    "hashVerified": true,
+    "replayArtifactReadOnly": true,
+    "playbackState": "playing",
+    "currentSequencePosition": 3,
+    "lastSequencePosition": 6,
+    "speed": "1x",
+    "playEnabled": true,
+    "pauseEnabled": true,
+    "stepForwardEnabled": true,
+    "stepBackwardEnabled": true,
+    "jumpToTurnEnabled": true,
+    "timelineInteractive": true,
+    "speedSelectorEnabled": true
+  },
+  "intent": {
+    "type": "playback-control-sequence",
+    "playerId": "p1",
+    "commands": [
+      {
+        "sequenceId": 1,
+        "command": "play",
+        "targetSpeed": "1x",
+        "fromSequencePosition": 3,
+        "description": "Play continues from position 3, replays events 4-6, reaches end at position 6 and auto-stops"
+      }
+    ]
+  },
+  "expected": {
+    "diagnostics": [],
+    "accepted": true,
+    "intentSubmitted": true,
+    "intentSent": true,
+    "projectionUpdated": true,
+    "allTransitionsValid": true,
+    "udPreserved": true,
+    "canonicalStateMutated": false,
+    "canonicalStateDelta": {
+      "playbackState": {
+        "from": "playing",
+        "to": "stopped",
+        "transition": "playing->stopped",
+        "autoStopTriggered": true,
+        "endReached": true,
+        "noWrapOccurred": true,
+        "allTransitionsValid": true
+      },
+      "sequencePosition": {
+        "from": 3,
+        "to": 6,
+        "lastSequencePosition": 6,
+        "atEnd": true
+      },
+      "eventsReplayed": {
+        "fromPosition": 3,
+        "toPosition": 6,
+        "count": 3,
+        "events": [
+          { "eventId": "evt-004", "sequencePosition": 4, "type": "cohesion-test" },
+          { "eventId": "evt-005", "sequencePosition": 5, "type": "charge-order" },
+          { "eventId": "evt-006", "sequencePosition": 6, "type": "melee-resolution" }
+        ],
+        "noEventSkipped": true,
+        "noEventRepeated": true
+      },
+      "projection": {
+        "sequencePosition": 6,
+        "sourceCheckpointId": "cp-1",
+        "eventsAppliedSinceCheckpoint": 3,
+        "projectionHash": "sha256-projection-cp1-e3",
+        "frozen": true,
+        "units": {
+          "unit-cav-01": { "position": { "xUd": 150.0, "yUd": 200.0 }, "facingDegrees": 90, "cohesion": "steady", "charging": true },
+          "unit-hi-01": { "position": { "xUd": 100.0, "yUd": 250.0 }, "facingDegrees": 0, "cohesion": "steady" },
+          "unit-hi-02": { "position": { "xUd": 180.0, "yUd": 300.0 }, "facingDegrees": 180, "cohesion": "broken" }
+        },
+        "consistentWithDirectJump": true
+      },
+      "replayArtifact": {
+        "mutated": false,
+        "readOnly": true,
+        "hashUnchanged": true
+      }
+    },
+    "playerVisibleDelta": {
+      "playbackState": "stopped",
+      "sequencePosition": 6,
+      "lastSequencePosition": 6,
+      "endReached": true,
+      "projectionUpdated": true,
+      "projectionFrozen": true,
+      "controlBar": {
+        "playButton": { "visible": true, "enabled": false, "reason": "end-of-replay" },
+        "pauseButton": { "visible": true, "enabled": false, "reason": "playback-already-stopped" },
+        "stepForwardButton": { "visible": true, "enabled": false, "reason": "at-last-event" },
+        "stepBackwardButton": { "visible": true, "enabled": true, "reason": "can-retreat-from-end" },
+        "jumpToTurnInput": { "visible": true, "enabled": true, "reason": "navigation-always-available" },
+        "speedSelector": { "visible": true, "enabled": true, "currentSpeed": "1x", "reason": "speed-change-always-available" }
+      },
+      "timeline": {
+        "visible": true,
+        "currentPosition": 6,
+        "lastSequencePosition": 6,
+        "endReachedIndicator": true,
+        "checkpointMarkersClickable": true,
+        "eventTicksClickable": true,
+        "interactive": true
+      },
+      "endOfReplayOverlay": {
+        "visible": true,
+        "message": "End of replay",
+        "dismissible": false
+      }
+    }
+  },
+  "expectedRender": {
+    "finalFrame": {
+      "projectionAtSequencePosition": 6,
+      "turn": 1,
+      "frozen": true,
+      "projectionHash": "sha256-projection-cp1-e3"
+    },
+    "endOfReplayOverlay": {
+      "visible": true,
+      "message": "End of replay",
+      "dismissible": false
+    },
+    "timeline": {
+      "visible": true,
+      "currentPositionMarker": 6,
+      "lastSequencePosition": 6,
+      "endIndicator": "visible",
+      "checkpointMarkers": [
+        { "checkpointId": "cp-0", "sequencePosition": 0, "turn": 0, "phase": "game.start", "clickable": true, "rendered": true },
+        { "checkpointId": "cp-1", "sequencePosition": 3, "turn": 1, "phase": "battle.corps-activation", "clickable": true, "rendered": true }
+      ],
+      "eventTicks": [
+        { "eventId": "evt-001", "sequencePosition": 1, "clickable": true, "rendered": true },
+        { "eventId": "evt-002", "sequencePosition": 2, "clickable": true, "rendered": true },
+        { "eventId": "evt-003", "sequencePosition": 3, "clickable": true, "rendered": true },
+        { "eventId": "evt-004", "sequencePosition": 4, "clickable": true, "rendered": true },
+        { "eventId": "evt-005", "sequencePosition": 5, "clickable": true, "rendered": true },
+        { "eventId": "evt-006", "sequencePosition": 6, "clickable": true, "rendered": true }
+      ],
+      "interactive": true,
+      "span": "full-replay"
+    },
+    "controlBar": {
+      "playButton": { "visible": true, "enabled": false, "tooltip": "End of replay" },
+      "pauseButton": { "visible": true, "enabled": false, "tooltip": "Playback stopped" },
+      "stepForwardButton": { "visible": true, "enabled": false, "tooltip": "At last event" },
+      "stepBackwardButton": { "visible": true, "enabled": true, "tooltip": "Step backward" },
+      "jumpToTurn": { "visible": true, "enabled": true, "tooltip": "Jump to turn" },
+      "speedSelector": { "visible": true, "enabled": true, "currentSpeed": "1x", "tooltip": "Playback speed" }
+    },
+    "projectionDisplay": {
+      "frozenAtLastEvent": true,
+      "autoStopOverlay": "visible",
+      "units": {
+        "unit-cav-01": { "position": { "xUd": 150.0, "yUd": 200.0 }, "facingDegrees": 90, "cohesion": "steady", "charging": true },
+        "unit-hi-01": { "position": { "xUd": 100.0, "yUd": 250.0 }, "facingDegrees": 0, "cohesion": "steady" },
+        "unit-hi-02": { "position": { "xUd": 180.0, "yUd": 300.0 }, "facingDegrees": 180, "cohesion": "broken" }
+      }
+    },
+    "udCoordinatesOnly": true
+  },
+  "replayCheck": {
+    "description": "Replay-ended boundary: Replay artifact loaded and hash-verified per operational.playback.load. Playback is in-progress at sequence position 3 (cp-1). Play continues at 1x speed per operational.playback.controls, replaying events evt-004 (cohesion-test: unit-hi-02 disordered), evt-005 (charge-order: unit-cav-01 charges hi-02), and evt-006 (melee-resolution: unit-hi-02 broken). Playback reaches last event at position 6 and auto-stops — no wrap to beginning. At end: Play button disabled (cannot play past end per operational.playback.controls), Pause button shown inactive (playback already stopped), Step-forward disabled (no further events past position 6). Step-backward remains enabled. Jump-to-Turn and timeline checkpoints/event ticks remain clickable per operational.playback.timeline-navigation. Speed selector remains functional per operational.playback.speed-control. Projection frozen at position 6, consistent with what owning player saw at that point in original game per operational.playback.projection-consistency. Replay artifact never mutated (read-only). End-of-replay overlay visible, non-dismissible. No diagnostics emitted.",
+    "requiredForReplayIdentity": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.panic",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Panic caused by camels or elephants does not affect units in Simple Support or Melee Support. Only units in melee with an enemy are affected by Panic from contact with camels or elephants, even if that contact is only by a single corner. The Panic ability of elephants and camels still applies even when the unit is attacked on flank or rear.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§panic",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "abilities", "panic"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

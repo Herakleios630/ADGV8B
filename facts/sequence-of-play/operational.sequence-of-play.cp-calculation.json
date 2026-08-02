@@ -1,0 +1,20 @@
+{
+  "factId": "operational.sequence-of-play.cp-calculation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "The phasing player nominates the corps being activated and rolls 1D6. The commander value is added to the D6 result, the total is divided by 2, and the result is rounded up. Formula: CP = ceil((1D6 + commanderValue) / 2). This gives the Command Points (CP) available for that corps for the sequence.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "sequence-of-play",
+      "location": "§corps-activation",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["sequence-of-play"],
+  "domainTags": ["sequence-of-play", "command-points"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

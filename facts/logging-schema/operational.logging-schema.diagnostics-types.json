@@ -1,0 +1,20 @@
+{
+  "factId": "operational.logging-schema.diagnostics-types",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "DiagnosticEntry: { code: string (kebab-case, modulweit eindeutig), level: 'error'|'warn'|'info'|'debug', text: string (Deutsch, i18n-ready), rule?: string (Regel-Referenz), details?: Object (technische Details) }. DiagnosticsResult: { legal: boolean, diagnostics: DiagnosticEntry[] (leer wenn legal) }. Jede Engine-Validierungsfunktion MUSS DiagnosticsResult zurueckgeben — nie boolean oder undefined.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "diagnostics"],
+  "taskType": { "primary": "validator", "allowed": ["validator", "resolver"] }
+}

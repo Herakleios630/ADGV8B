@@ -1,0 +1,20 @@
+{
+  "factId": "operational.module-schema.data-constraint",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Data-Layer (src/data/) enthält ausschließlich reine Daten in 4 Unterverzeichnissen: src/data/unit-profiles/ (Einheiten-Profile wie light-infantry, cavalry etc.), src/data/rule-tables/ (Kampftabellen, Bewegungsreichweiten, Modifier-Listen), src/data/scenarios/ (Szenario-Definitionen, Drills, Testszenarien), src/data/fixtures/ (Standard-Testdaten). Keine Logik, keine Berechnungen, keine Imports aus engine/state/ui.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "module-schema",
+      "location": "§Data",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["module-schema"],
+  "domainTags": ["module-schema", "data"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

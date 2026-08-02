@@ -1,0 +1,20 @@
+{
+  "factId": "product.army-builder.ui-rules",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "8 UI-Regeln: (1) Keine Regel-Engine im UI-Code — Validierung ausschließlich über M6 Resolver, (2) Jede Änderung triggert Live-Validierung mit max 100ms Verzögerung, (3) Unit-IDs army-weit eindeutig per Auto-Generierung [corps]-[entry]-[n], (4) Keine Löschung ohne Bestätigung wenn Units im Corps, (5) Speichern nur bei grüner Validierung, (6) PDF-Export nur bei grüner Validierung, (7) Kein Undo/Redo in v1, (8) Barrierefreiheit: Tab-Navigation durch alle Dropdowns, Screenreader-Texte.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "army-builder",
+      "location": "§9",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["army-builder"],
+  "domainTags": ["army-builder", "ui-rules"],
+  "taskType": { "primary": "policy", "allowed": ["policy"] }
+}

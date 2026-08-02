@@ -1,0 +1,25 @@
+{
+  "tableId": "Table_Page_74",
+  "source": "p.74",
+  "type": "lookup",
+  "description": "Terrain Availability by Topographic Setting",
+  "data": [
+    { "rowKey": "River or Coastal Zone", "plain": "1", "forest": "1", "mountain": "1", "desert": null, "steppes": "1 River only" },
+    { "rowKey": "Gentle Hill (G) or Steep Hill (S)", "plain": "1 G", "forest": "2", "mountain": "4 (1 S)", "desert": "2", "steppes": "4 (1 G)" },
+    { "rowKey": "Field", "plain": "4 (1)", "forest": null, "mountain": null, "desert": null, "steppes": null },
+    { "rowKey": "Brush", "plain": null, "forest": "3", "mountain": "2", "desert": "2", "steppes": "3" },
+    { "rowKey": "Plantation", "plain": "2", "forest": null, "mountain": null, "desert": "1", "steppes": null },
+    { "rowKey": "Wood", "plain": null, "forest": "4 (1)", "mountain": "2", "desert": null, "steppes": null },
+    { "rowKey": "Marsh", "plain": "1", "forest": "2", "mountain": "1", "desert": null, "steppes": "1" },
+    { "rowKey": "Sand Dune", "plain": null, "forest": null, "mountain": null, "desert": "4 (1)", "steppes": null },
+    { "rowKey": "Gully", "plain": "1", "forest": "1", "mountain": "2", "desert": "1", "steppes": "1" },
+    { "rowKey": "Road", "plain": "1", "forest": "1", "mountain": "1", "desert": "1", "steppes": "1" },
+    { "rowKey": "Village", "plain": "1", "forest": "1", "mountain": "1", "desert": null, "steppes": null },
+    { "rowKey": "Impassable", "plain": null, "forest": "1", "mountain": "1", "desert": "1", "steppes": null }
+  ],
+  "notes": [
+    "In Steppes, only a single hill may be completely covered with brush and be Rough Terrain.",
+    "Numbers in parentheses = Maximum per player (where not otherwise stated: both players share the pool)."
+  ],
+  "status": "user-transcribed"
+}

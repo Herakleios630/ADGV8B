@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.shooting-zone",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit shoots from its front edge. The target must be both within range and within the shooting zone. Range is measured from any point on the front edge of the shooter to any point on the base of the target. The shooting zone is a rectangle extending directly in front of the shooting edge: depth = shooting range, width = shooting edge width + 1 UD to each side. Special zones: Light cavalry has a 360° arc from any side. Light chariots can shoot from their rear edge with a −1 penalty. War wagons shoot only from a flank edge (player's choice), not front or rear. Medium/heavy artillery has an extended zone: +2 UD to each side instead of +1 UD.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§shooting-zone",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "zone"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

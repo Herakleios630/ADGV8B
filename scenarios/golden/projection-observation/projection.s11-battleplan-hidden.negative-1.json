@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.s11-battleplan-hidden.negative-1",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Negative-1 Grenzfall: player-b (opponent) sieht NUR oeffentliche Daten — battlePlan bleibt selbst dann verborgen, wenn der Battle Plan nur minimale Informationen enthaelt (ein einziges Corps ohne Flank March, keine Ambushes). Dieser Grenzfall testet die untere Schwelle: Selbst ein 'leerer' oder minimaler Battle Plan ist private information und darf dem Gegner NIE ausgeliefert werden. Die Projektion muss battlePlan in hiddenFields fuehren, obwohl der Inhalt trivial erscheint.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.two-layer-model",
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.battle-plan-assignment-areas",
+      "operational.hidden-info.core-private-data",
+      "operational.hidden-info.visibility-scoped-data-classes"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner",
+        "armyListId": "army-list-a-200pts"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent",
+        "armyListId": "army-list-b-200pts"
+      }
+    },
+    "visibility": {
+      "battlePlan": {
+        "visibleTo": ["owner"],
+        "description": "Battle Plan is private to the owning player regardless of content complexity. Even a minimal battle plan with a single corps must not be exposed to the opponent."
+      }
+    },
+    "battlePlan": {
+      "player-a": {
+        "corps": [
+          {
+            "corpsId": "corps-centre-a",
+            "name": "Centre Corps",
+            "position": "centre",
+            "flankMarch": false
+          }
+        ],
+        "ambushes": []
+      }
+    },
+    "terrain": {
+      "pieces": [
+        { "terrainId": "hill-1", "type": "hill", "position": { "x": 80, "y": 50 }, "size": "large" }
+      ]
+    },
+    "camps": {
+      "player-a": {
+        "campId": "camp-a",
+        "type": "standard",
+        "position": { "x": 45, "y": 8 },
+        "fortified": false
+      },
+      "player-b": {
+        "campId": "camp-b",
+        "type": "standard",
+        "position": { "x": 45, "y": 72 },
+        "fortified": false
+      }
+    },
+    "deployment": {
+      "player-a": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-a"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      },
+      "player-b": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-b", "corps-right-b", "corps-left-b"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      }
+    }
+  },
+  "viewerId": "player-b",
+  "expected": {
+    "visibleFields": [
+      "players",
+      "phase",
+      "step",
+      "rulesetReleaseId",
+      "visibility",
+      "terrain",
+      "camps",
+      "deployment"
+    ],
+    "hiddenFields": [
+      "battlePlan"
+    ],
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Grenzfall negative-1: Minimaler Battle Plan (1 Corps, kein Flank March, keine Ambushes) bleibt fuer player-b verborgen. Die untere Schwelle der Privacy-Regel wird getestet — selbst triviale private Daten duerfen nicht leaken.",
+    "requiredForReplayIdentity": true
+  }
+}

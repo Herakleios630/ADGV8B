@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.jump-to-action",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Sprung zu Aktion N (jumpToAction) in 5 Schritten: (1) Finde Snapshot mit max(snapshotIndex) < targetActionIndex via binärer Suche (O(log n)). (2) Lade snapshot.State → setze gameState zurück. (3) Setze RNG-Seed auf snapshot.Seed. (4) Spule von snapshot.actionIndex+1 bis targetActionIndex vor. (5) Gib State zurück.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§Replay-Datenfluss / Sprung zu Aktion N",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "replay"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

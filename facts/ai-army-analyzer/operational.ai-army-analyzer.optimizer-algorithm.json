@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai-army-analyzer.optimizer-algorithm",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Genetischer Optimierer-Algorithmus pro Generation: (1) Fitness — simuliere jede Armee der Population gegen alle opponents mit gamesPerMatchup Spielen, (2) Selektion — behalte die besten 50% nach Fitness, (3) Crossover + Mutation — erzeuge neue Armeen aus den survivors bis die populationSize wieder erreicht ist. Rueckgabe nach allen Generationen: die beste gefundene Armee.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-army-analyzer",
+      "location": "§3.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-army-analyzer"],
+  "domainTags": ["ai-army-analyzer", "optimizer"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

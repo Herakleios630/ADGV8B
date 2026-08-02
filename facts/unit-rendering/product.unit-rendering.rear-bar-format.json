@@ -1,0 +1,20 @@
+{
+  "factId": "product.unit-rendering.rear-bar-format",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Der Rear-Balken-Text folgt dem Format '[Typ-Kürzel] [Qualität] [Ausrüstung] [Cohesion-Kreise]'. Typ-Kürzel: HI Spearmen='Spear', HI Swordsmen='Sword', MI='MI', LI='LI', HC='HC', LC='LC', EL='EL', CH='CH', WW='WW', ART='ART', Pikemen='Pike', Levy='Levy', Knight='Knight', Cataphract='Cat'. Qualitäts-Anzeige: Elite='Elite', Ordinary=(keine Anzeige), Mediocre='Med', Levy='Levy'. Ausrüstungs-Anzeige: Armour='Arm', Bow='Bow', Longbow='LBow', Crossbow='Xbow', Javelin='Jav', Impact='Imp', 2HW='2HW', Polearm='Pole', Pavise='Pav', Stakes='Stk', Support='Sup'. Beispiel: 'Spear Elite Arm ●●○○' = HI Spearmen Elite Armour mit 2/4 Cohesion.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-rendering",
+      "location": "§7.1-7.5",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-rendering"],
+  "domainTags": ["unit-rendering"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

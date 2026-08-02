@@ -1,0 +1,23 @@
+{
+  "factId": "operational.combat.army-rout-threshold",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Eine Armee routet, wenn die Summe ihrer Verlust-Punkte ≥ Anzahl der aktuell aktiven Einheiten ist.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§V4 (Army Cohesion)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "victory"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

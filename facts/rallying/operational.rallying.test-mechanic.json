@@ -1,0 +1,23 @@
+{
+  "factId": "operational.rallying.test-mechanic",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Rally test: roll 1D6. Target numbers by situation — [>4 UD from all enemies: 3+, 0 CP base]; [≤4 UD from enemy but not engaged in melee or melee support: 3+, 1 CP base]; [engaged in melee or melee support: 5+, 2 CP base]. Unit quality (training/morale grade) has zero effect on the die roll.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rallying",
+      "location": "§rally-test",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["rallying"],
+  "domainTags": ["rallying"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

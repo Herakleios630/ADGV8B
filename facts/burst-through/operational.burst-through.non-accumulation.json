@@ -1,0 +1,20 @@
+{
+  "factId": "operational.burst-through.non-accumulation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Wird eine Einheit in derselben Sequenz von mehreren Einheiten per Burst Through durchquert, akkumulieren die Effekte NICHT. Der Cohesion-Verlust betraegt genau 1 Punkt insgesamt — unabhaengig davon, wie viele Einheiten die Burst-Through-Einheit durchqueren. Movement Lock und Rally Lock sind binaer und werden nur einmal angewendet.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "burst-through",
+      "location": "§accumulation",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["burst-through"],
+  "domainTags": ["burst-through", "cohesion"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "reducer"] }
+}

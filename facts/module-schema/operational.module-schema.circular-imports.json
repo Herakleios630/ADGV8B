@@ -1,0 +1,20 @@
+{
+  "factId": "operational.module-schema.circular-imports",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Zirkuläre Imports sind absolut verboten. V1 hatte 3 Zyklen (z.B. p0-advance ↔ p0-state-ui-helpers). CI erzwingt dieses Verbot via dependency-cruiser mit der no-circular-Regel, die bei jedem Zyklus als Fehler fehlschlägt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "module-schema",
+      "location": "§Dependency-Constraints.Spezifische-Verbote",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["module-schema"],
+  "domainTags": ["module-schema", "architecture", "dependencies"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

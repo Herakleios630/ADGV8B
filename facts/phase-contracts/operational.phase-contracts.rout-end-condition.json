@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.rout-end-condition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Rout-Phase End Condition: Die Phase endet automatisch. Nach Abschluss geht es entweder zum naechsten Corps, zum naechsten Spieler, oder das Spiel endet (Game Over).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Rout > End Condition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "rout"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

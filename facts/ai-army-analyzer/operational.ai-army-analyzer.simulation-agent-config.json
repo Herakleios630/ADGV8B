@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai-army-analyzer.simulation-agent-config",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Matchup-Test-Konfiguration (MatchupTestConfig): agents Enum 'scripted'|'mcts' (KI-Tiefe), thinkingTimeMs (Denkzeit pro Zug bei MCTS in Millisekunden), parallelism (Anzahl Worker-Threads), seed (RNG-Seed als number), scenarios (optionale GameScenario[], spezifische Start-Szenarien).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-army-analyzer",
+      "location": "§1.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-army-analyzer"],
+  "domainTags": ["ai-army-analyzer", "simulation"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

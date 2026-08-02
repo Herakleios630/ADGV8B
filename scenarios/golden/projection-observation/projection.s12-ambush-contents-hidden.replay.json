@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.s12-ambush-contents-hidden.replay",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Replay scenario: Die Projektion fuer player-b muss Ambush-Inhalte DETERMINISTISCH bei jeder Replay-Ausfuehrung unterdruecken. Der canonicalState enthaelt player-a's private ambushContents (zwei Marker: einer real mit LI-Einheiten, einer fake). Jede Replay-Ausfuehrung mit viewerId='player-b' muss ambushContents in hiddenFields und NIEMALS in visibleFields listen. Jede Abweichung zwischen zwei Replay-Durchlaeufen wuerde die Replay-Identitaet brechen und koennte private Daten leaken. Assertion gemaess ADR-007: replay identity requires deterministic suppression of owner-only data.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.two-layer-model",
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.ambush-marker-visibility-model",
+      "operational.hidden-info.ambush-marker-state-fields",
+      "operational.hidden-info.visibility-modes",
+      "operational.setup.ambush-unit-assignment"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent"
+      }
+    },
+    "visibility": {
+      "ambushMarkers": {
+        "visibleTo": ["all-players"],
+        "description": "Ambush marker positions (shell) are visible to all players."
+      },
+      "ambushContents": {
+        "visibleTo": ["owner"],
+        "description": "Ambush contents are owner-only. Replay must deterministically suppress this field for opponent views."
+      }
+    },
+    "ambushMarkers": [
+      {
+        "markerId": "ambush-marker-a-1",
+        "ownerId": "player-a",
+        "corpsId": "corps-left-a",
+        "position": { "x": 25, "y": 35 },
+        "terrain": "wood",
+        "terrainId": "wood-1"
+      },
+      {
+        "markerId": "ambush-marker-a-2",
+        "ownerId": "player-a",
+        "corpsId": "corps-centre-a",
+        "position": { "x": 60, "y": 30 },
+        "terrain": "plantation",
+        "terrainId": "plantation-1"
+      }
+    ],
+    "ambushContents": {
+      "player-a": [
+        {
+          "ambushId": "ambush-a-1",
+          "markerId": "ambush-marker-a-1",
+          "real": true,
+          "units": [
+            {
+              "unitId": "unit-a-li-jav-01",
+              "unitType": "Light Infantry Javelinmen",
+              "unitClass": "LI",
+              "quality": "Ordinary"
+            },
+            {
+              "unitId": "unit-a-li-bow-01",
+              "unitType": "Light Infantry Bowmen",
+              "unitClass": "LI",
+              "quality": "Ordinary"
+            }
+          ]
+        },
+        {
+          "ambushId": "ambush-a-2",
+          "markerId": "ambush-marker-a-2",
+          "real": false,
+          "units": []
+        }
+      ]
+    }
+  },
+  "viewerId": "player-b",
+  "expected": {
+    "visibleFields": [
+      "ambushMarkers"
+    ],
+    "hiddenFields": [
+      "ambushContents"
+    ],
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Replay-Determinismus: Der canonicalState enthaelt ambushContents als replay-identitaetsrelevantes Datum. Die Projektion fuer player-b muss bei JEDER Replay-Ausfuehrung ambushContents deterministisch unterdruecken. Zwei aufeinanderfolgende Projektionen aus demselben canonicalState muessen identische visibleFields und hiddenFields produzieren.",
+    "requiredForReplayIdentity": true
+  }
+}

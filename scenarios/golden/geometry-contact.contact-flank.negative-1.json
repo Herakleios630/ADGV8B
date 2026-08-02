@@ -1,0 +1,65 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "geometry-contact.contact-flank.negative-1",
+  "rulesetReleaseId": "adg-v4-standard-200-foundation-r3",
+  "description": "Boundary case just under threshold: Two HI units with flank edges barely separated by 0.01 UD — NOT in flank contact. Unit A at (10,10) facing 0 (+X/right): right-flank centre at (10.0, 10.5). Unit B at (10,11.01) facing 0: left-flank centre at (10.0, 10.51). Gap = 10.51 - 10.5 = 0.01 UD. The flank edges nearly touch but do not coincide — no flank contact exists. Edge center derivation must succeed and show the 0.01 UD separation. Per ADR-006: flank contact requires coincident flank edges. All units HI 40x30mm (widthUd=1.0, depthUd=0.75 at UD=4cm).",
+  "contractKind": "geometry-observation",
+  "recordDependencies": {
+    "factIds": [
+      "operational.geometry.orientation",
+      "operational.geometry.on-the-flank",
+      "operational.units-and-bases.base-profile-schema"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["006"]
+  },
+  "initialState": {
+    "geometryPolicyId": "adr-006-geometry-coordinate-system",
+    "units": [
+      {
+        "unitId": "hi-unit-a",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 10.0 },
+        "facingDegrees": 0
+      },
+      {
+        "unitId": "hi-unit-b",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 11.01 },
+        "facingDegrees": 0
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": ["hi-unit-a", "hi-unit-b"]
+  },
+  "observationRequest": {
+    "kind": "derive-edge-centers",
+    "unitIds": ["hi-unit-a", "hi-unit-b"]
+  },
+  "expected": {
+    "observationResult": {
+      "geometryPolicyId": "adr-006-geometry-coordinate-system",
+      "edgeCenters": [
+        {
+          "unitId": "hi-unit-a",
+          "frontCenter": { "xUd": 10.375, "yUd": 10.0 },
+          "rearCenter": { "xUd": 9.625, "yUd": 10.0 },
+          "rightFlankCenter": { "xUd": 10.0, "yUd": 10.5 },
+          "leftFlankCenter": { "xUd": 10.0, "yUd": 9.5 }
+        },
+        {
+          "unitId": "hi-unit-b",
+          "frontCenter": { "xUd": 10.375, "yUd": 11.01 },
+          "rearCenter": { "xUd": 9.625, "yUd": 11.01 },
+          "rightFlankCenter": { "xUd": 10.0, "yUd": 11.51 },
+          "leftFlankCenter": { "xUd": 10.0, "yUd": 10.51 }
+        }
+      ]
+    },
+    "diagnostics": []
+  }
+}

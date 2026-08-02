@@ -1,0 +1,20 @@
+{
+  "factId": "product.ai.action-display-interaction",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "AI Action Display Interaktion: Spieler klickt [OK] pro einzelner Aktion oder [Alle ausfuehren] fuer alle Aktionen. Gleicher Flow wie Rout Guided Sequence: Engine-gesteuert, Spieler bestaetigt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§V4-ActionDisplay",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "ui", "interaction"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

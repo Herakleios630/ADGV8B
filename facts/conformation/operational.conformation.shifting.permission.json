@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.shifting.permission",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "If necessary to create space for units to conform, it is permitted to shift friendly units that are not already engaged in melee.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§shifting",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "shifting"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

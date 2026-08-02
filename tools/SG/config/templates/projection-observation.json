@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "{{SCENARIO_ID}}",
+  "rulesetReleaseId": "{{RELEASE_ID}}",
+  "contractKind": "projection-observation",
+  "description": "{{DESCRIPTION}}",
+  "recordDependencies": {
+    "factIds": {{FACT_IDS}},
+    "procedureIds": [],
+    "decisionTableIds": {{TABLE_IDS}}
+  },
+  "initialState": {{INITIAL_STATE}},
+  "playerViewPreconditions": {{PLAYER_VIEW_PRECONDITIONS}},
+  "canonicalState": {{CANONICAL_STATE}},
+  "viewerId": "{{VIEWER_ID}}",
+  "expected": {
+    "visibleFields": {{VISIBLE_FIELDS}},
+    "hiddenFields": {{HIDDEN_FIELDS}},
+    "diagnostics": {{DIAGNOSTICS}},
+    "playerVisibleDelta": {{PLAYER_VISIBLE_DELTA}}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

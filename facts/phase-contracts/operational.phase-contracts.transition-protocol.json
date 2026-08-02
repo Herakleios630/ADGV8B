@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.transition-protocol",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Der Phasenuebergang von Phase A zu Phase B folgt einem 4-Schritt-Protokoll: (1) Validate — prueft End Condition von Phase A via contract.isComplete(state), wirft PhaseTransitionError wenn nicht abgeschlossen; (2) Finalize — fuehrt letzte Berechnungen in Phase A via contract.finalize(state) aus; (3) Prepare — initialisiert Phase B via nextContract.prepare(finalizedState); (4) Transition — aktualisiert state.currentPhase auf toPhase und setzt state.phaseEnteredAt auf Date.now().",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase-Transition-Protokoll",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "transition"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

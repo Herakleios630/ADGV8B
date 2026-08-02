@@ -1,0 +1,20 @@
+{
+  "factId": "product.unit-rendering.front-bar-dimensions",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Der Front-Balken hat Höhe ~0.125 UD und Breite = volle Base-Breite. Keine Animation (harter Farbwechsel). Position: entlang der Front-Kante der Base.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-rendering",
+      "location": "§6",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-rendering"],
+  "domainTags": ["unit-rendering"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.immutable-state",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "State ist immutable. Jede Änderung erzeugt einen neuen State via Spread-Operator ({ ...state, key: value }) oder Array-Map für Teiländerungen ({ ...state, units: state.units.map(u => ...) }). Direkte Mutation (state.key = value; state.units[0].xUd = 12) ist verboten. Dies ermöglicht: Replay-System (jeder State ist Snapshot), Debugging (State-History inspizierbar), Undo (einfaches Zurücksetzen auf vorherigen State).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§Immutable State",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "state"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

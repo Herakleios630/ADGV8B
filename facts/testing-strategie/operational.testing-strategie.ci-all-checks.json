@@ -1,0 +1,20 @@
+{
+  "factId": "operational.testing-strategie.ci-all-checks",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Der Befehl npm run check fuehrt vier Pruefungen in Kombination aus: typecheck + lint + deps:check + size:check. Dieser Befehl soll als Pre-Commit-Hook und in der CI-Pipeline laufen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "testing-strategie",
+      "location": "§Alle Checks",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["testing-strategie"],
+  "domainTags": ["testing-strategie", "ci-cd"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

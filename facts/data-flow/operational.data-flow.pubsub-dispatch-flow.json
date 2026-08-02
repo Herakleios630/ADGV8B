@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.pubsub-dispatch-flow",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Pub/Sub Dispatch-Flow in exakt 4 Schritten: (1) dispatch(action) → Reducer verarbeitet Action, erzeugt neuen State. (2) Action-Log schreibt Eintrag. (3) Alle Subscriptions werden evaluiert — nur Callbacks mit geänderten Werten (flacher Vergleich) werden ausgeführt, UI aktualisiert selektiv (kein kompletter DOM-Neuaufbau). (4) Debug-Logging nur im Dev-Build.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§Pub/Sub-System / Dispatch-Flow mit Pub/Sub",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "pubsub"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

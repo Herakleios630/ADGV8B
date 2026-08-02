@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-status.routed-no-rally",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A Routed unit can no longer be rallied. Once a unit enters the Routed state, rallying is permanently unavailable — there is no path back to Disordered or Good Order.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-status",
+      "location": "§routed",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-status"],
+  "domainTags": ["unit-status", "routed"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.2hw-bonus",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit with 2HW ability adds +1 to its die roll before determining combat outcome when it wins a melee fighting to its front. In a tie against spearmen or pikemen, the 2HW unit adds +1 and thus wins the melee.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§two-handed-weapon",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "2hw", "combat"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

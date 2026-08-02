@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.ambush-reveal-procedure",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Erreicht eine Einheit eine Position, um einen Ambush zu entdecken, oder kommt sie auf 1 UD an den Marker heran, muss sie ihre Bewegung stoppen. Der Gegner gibt an, ob der Ambush Einheiten enthält: Fake Ambush = Marker wird entfernt, die Einheit kann ihre Bewegung fortsetzen. Echter Ambush = alle Einheiten werden deployt: Alle Einheiten müssen eine gültige Gruppe bilden und sich im Gelände oder außer Sicht des Feindes befinden. Eine der Einheiten muss vollständig auf dem Ambush-Marker platziert werden. Andere Einheiten dürfen nicht näher als 1 UD an feindlichen Einheiten deployt werden.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§ambushes",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "ambush"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "runner"] }
+}

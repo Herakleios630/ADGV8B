@@ -1,0 +1,20 @@
+{
+  "factId": "operational.charge.corner-contact",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A corner-to-corner contact during a charge is sufficient only if the unit can then conform at least partially. If conformation is not possible from a corner-only contact, the charge is rejected.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "charge",
+      "location": "§special-cases",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["charge"],
+  "domainTags": ["charge"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

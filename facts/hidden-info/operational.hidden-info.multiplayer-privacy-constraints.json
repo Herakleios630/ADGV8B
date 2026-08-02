@@ -1,0 +1,20 @@
+{
+  "factId": "operational.hidden-info.multiplayer-privacy-constraints",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "network-protocol",
+  "statement": "Im Multiplayer darf der Gegner folgende 5 Datenkategorien ueber KEINEN der 5 Kanaele erhalten: battle-plan assignments, flank-march contents, fake-marker truth, ambush contents, hidden off-table assignments. Die 5 gesperrten Kanaele sind: state payloads, UI text, explanations, logs, previews. Der Gegner darf public setup objects sehen, sobald sie platziert sind.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "hidden-info",
+      "location": "§p3-tournament-battle-plan-ui",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["hidden-info"],
+  "domainTags": ["hidden-info", "multiplayer", "privacy"],
+  "taskType": { "primary": "policy", "allowed": ["policy", "adapter"] }
+}

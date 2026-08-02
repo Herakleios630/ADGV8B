@@ -1,0 +1,20 @@
+{
+  "factId": "operational.charge.uncontrolled-timing",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "The check to see if a unit is subject to an uncontrolled charge is made before moving the Impetuous unit, or at the end of its own corps' movement phase if it did not move, rally, or was not held in place by its commander. After friendly units have charged and enemy units have evaded, an Impetuous unit may become subject to an uncontrolled charge even though it was not subject to one at the start of the phase. Uncontrolled charges are made after all other movements of the units in the same corps.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "charge",
+      "location": "§uncontrolled-timing",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["charge"],
+  "domainTags": ["charge", "uncontrolled"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

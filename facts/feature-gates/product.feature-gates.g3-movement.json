@@ -1,0 +1,23 @@
+{
+  "factId": "product.feature-gates.g3-movement",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "G3 Movement+ZOC enthaelt Move, Wheel, Slide, Budget, ZOC-Detection, MTE, ZOC-Exit, ZOC-Constraints, Command-Range (8 UD), CP-Formel ceil((1D6+CV)/2). Erfordert 60+ Unit/Scenario-Tests. UseCase: Corps-Activation (Move-Teil). Key-Checkpoints: Ghost-Drag Vorschau, ZOC-Blockade-Erkennung, CP-Formel korrekt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "feature-gates",
+      "location": "§2 Gates — G3 Movement+ZOC",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["feature-gates"],
+  "domainTags": ["feature-gates", "movement", "zoc"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

@@ -1,0 +1,139 @@
+﻿{
+  "$schema": "../schemas/domain-contract.schema.json",
+  "contractId": "network-protocol-v1",
+  "domain": "network",
+  "contractKind": "network-protocol",
+  "relevantFactIds": [
+    "operational.network.message-envelope-fields",
+    "operational.network.message-transport",
+    "operational.network.message-sequence",
+    "operational.network.message-types",
+    "operational.network.session-lifecycle",
+    "operational.network.server-authority",
+    "operational.network.reconnect-token",
+    "operational.network.reconnect-window",
+    "operational.network.reconnect-duplicate-intent-protection",
+    "operational.network.room-lifecycle",
+    "operational.network.room-timeout"
+  ],
+  "relevantContractIds": ["projection-privacy-v1"],
+  "relevantAdrIds": ["013", "017"],
+  "requiredFields": ["protocolVersion", "messageType", "sessionId", "requestId", "sequence", "payload"],
+  "scenarioFamilies": [
+    {
+      "familyId": "envelope-fields-valid",
+      "description": "Message envelope with all required fields â†’ accepted",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "envelope-fields-missing",
+      "description": "Message envelope missing required fields â†’ rejected",
+      "variants": ["error"],
+      "expectedDiagnostics": ["ENVELOPE_INVALID"]
+    },
+    {
+      "familyId": "transport-valid",
+      "description": "Valid JSON over WebSocket transport â†’ accepted",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "transport-malformed",
+      "description": "Malformed JSON or invalid frame â†’ rejected",
+      "variants": ["error"],
+      "expectedDiagnostics": ["ENVELOPE_INVALID"]
+    },
+    {
+      "familyId": "unknown-message-type",
+      "description": "Message with unknown messageType â†’ rejected",
+      "variants": ["error"],
+      "expectedDiagnostics": ["UNKNOWN_MESSAGE_TYPE"]
+    },
+    {
+      "familyId": "sequence-gap",
+      "description": "Message with non-monotonic sequence â†’ rejected",
+      "variants": ["error"],
+      "expectedDiagnostics": ["SEQUENCE_GAP"]
+    },
+    {
+      "familyId": "session-lifecycle",
+      "description": "Session: hello â†’ welcome â†’ disconnect. Valid lifecycle.",
+      "variants": ["legal", "error"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "session-disconnect",
+      "description": "Client disconnects (graceful leave_room or abrupt WebSocket close). Server cleans up session.",
+      "variants": ["boundary"],
+      "expectedDiagnostics": ["SESSION_DISCONNECTED"]
+    },
+    {
+      "familyId": "reconnect-within-window",
+      "description": "Reconnect with valid token within 2x30s window â†’ accepted, missed events replayed",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "reconnect-expired",
+      "description": "Reconnect after window expired â†’ rejected, session terminated",
+      "variants": ["error"],
+      "expectedDiagnostics": ["SESSION_EXPIRED"]
+    },
+    {
+      "familyId": "duplicate-intent-rejected",
+      "description": "Intent with sequence <= lastSequence after reconnect â†’ rejected",
+      "variants": ["error"],
+      "expectedDiagnostics": ["DUPLICATE_INTENT_REJECTED"]
+    },
+    {
+      "familyId": "server-authority",
+      "description": "Server validates intent legality, owns Canonical State, returns ack + projection. Client never mutates state directly.",
+      "variants": ["legal", "error"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "wrong-player-intent",
+      "description": "Client sends intent for wrong playerId â†’ rejected",
+      "variants": ["error"],
+      "expectedDiagnostics": ["PLAYER_MISMATCH"]
+    },
+    {
+      "familyId": "rate-limit",
+      "description": "Client exceeds rate limit (max 10 intents/second) â†’ rejected",
+      "variants": ["error"],
+      "expectedDiagnostics": ["RATE_LIMIT_EXCEEDED"]
+    },
+    {
+      "familyId": "tls-required",
+      "description": "Remote connection (non-localhost) must use TLS (wss://). Insecure remote â†’ rejected.",
+      "variants": ["error"],
+      "expectedDiagnostics": ["TLS_REQUIRED"]
+    },
+    {
+      "familyId": "room-lifecycle",
+      "description": "Create room â†’ join â†’ ready â†’ playing â†’ finished. 2-player room.",
+      "variants": ["legal", "error"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "room-not-found",
+      "description": "Join with invalid roomCode â†’ rejected",
+      "variants": ["error"],
+      "expectedDiagnostics": ["ROOM_NOT_FOUND"]
+    },
+    {
+      "familyId": "room-full",
+      "description": "Third player attempts to join full room â†’ rejected",
+      "variants": ["error"],
+      "expectedDiagnostics": ["ROOM_FULL"]
+    },
+    {
+      "familyId": "room-timeout",
+      "description": "Room with no activity for 30 min â†’ archived",
+      "variants": ["boundary"],
+      "expectedDiagnostics": ["ROOM_TIMEOUT"]
+    }
+  ]
+}
+

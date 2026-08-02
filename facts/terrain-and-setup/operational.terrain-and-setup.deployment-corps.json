@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.deployment-corps",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Die Corps müssen klar als Left Wing, Center und Right Wing deployt werden. Ein Corps darf nicht hinter einem anderen deployt werden. Jedes Corps muss innerhalb einer nicht-überlappenden rechteckigen Zone deployt werden, die mit dem Battle Plan übereinstimmt. Alle Einheiten desselben Corps (auch im Ambush) müssen innerhalb ihrer Zone sein. Alle Einheiten (außer im Ambush) müssen in Command Range ihres Commanders sein. Nur die relative Position der Zonen ist wichtig; die exakte Position muss nicht in Bezug auf Gelände festgelegt werden. Einheiten werden frei innerhalb ihrer Zone platziert.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§deployment",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "deployment"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

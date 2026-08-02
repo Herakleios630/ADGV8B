@@ -1,0 +1,20 @@
+{
+  "factId": "product.army-builder.shared-pool-tracking",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Shared-Pool-Tracking im RIGHT PANEL zeigt pro Entry einen visuellen Balken mit aktueller Anzahl und Maximum (z.B. 'Line infantry: 6/8 ████████░░'). Balkenfarbe Rot bei Überschreitung des Maximums, Gelb bei Unterschreitung des Minimums.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "army-builder",
+      "location": "§5.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["army-builder"],
+  "domainTags": ["army-builder", "shared-pool"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

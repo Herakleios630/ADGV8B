@@ -1,0 +1,20 @@
+{
+  "factId": "product.army-builder.date-filter",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Zwei Datum-Dropdowns (Von-Jahr und Bis-Jahr, beide innerhalb der dateRange des Army-JSON) mit 'BC'-Label. Beim Ändern des Datums wird der Corps-Bereich live aktualisiert: Einheiten erscheinen oder verschwinden basierend auf dated replacements (z.B. Bedouin-Einheiten 'after 1000 BC') und historischen Restriktionen pro Entry. Jede Datumsänderung triggert eine Neuberechnung der verfügbaren Einheiten und eine erneute Validierung.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "army-builder",
+      "location": "§3.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["army-builder"],
+  "domainTags": ["army-builder", "filtering"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

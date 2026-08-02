@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.post-charge.simple-support-fallback",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Units that cannot line up in front of an enemy after a charge conform in a simple support position, front corner against front corner.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§post-charge",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "post-charge"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

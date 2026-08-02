@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-profiles.foot-categories",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "product",
+  "statement": "Foot unit base categories with stats (Base W×D in UD, Cohesion, Protection, Movement Open/Rough/Difficult in UD, Road bonus in UD): LI: 1.0×0.5, Coh=2, Prot=1, Open=3/Rough=3/Diff=3, Road=+1. LMI: 1.0×0.75, Coh=3, Prot=0–1, Open=3/Rough=3/Diff=2, Road=Open-Allowance+optional+1. MI: 1.0×0.75, Coh=3, Prot=1, Open=3/Rough=3/Diff=2, Road=Open-Allowance+optional+1. HI: 1.0×0.75, Coh=4, Prot=1, Open=2 (3 if start in Operational Zone)/Rough=2/Diff=1, Road=+0. KNI_FT: 1.0×0.75, Coh=4, Prot=[3] (includes Armour/Heavy Armour), Open=2 (3 if start in Operational Zone)/Rough=2/Diff=1, Road=+0. LEV: 1.0×0.75, Coh=3, Prot=1, Open=2/Rough=2/Diff=1, Road=+0. WW: 1.0×1.5, Coh=4, Prot=2, Open=2/Rough=1/Diff=none, Road=+0. ART: 1.0×1.0, Coh=2, Prot=1, Heavy Art: Open=0(cp)/Rough=0/Diff=none; Light/Medium Art: Open=2/Rough=1/Diff=none; Road=none.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§2.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "categories"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence", "resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.burst-through.direction",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Ein Burst Through folgt derselben Prozedur wie eine normale Interpenetration, kann aber in JEDER Richtung durchgefuehrt werden — einschliesslich eines seitlichen Durchschiebens (Sliding) durch eine andere Einheit.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "burst-through",
+      "location": "§direction",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["burst-through"],
+  "domainTags": ["burst-through", "interpenetration"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,23 @@
+{
+  "factId": "operational.geometry.most-in-front",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Among all enemy units, the one that is 'most in front' is the enemy unit with the greatest portion of its base area situated within the directly-in-front zone (1 UD wide corridor extending forward from the player's front edge). This is a comparative ranking: the larger the overlapping area, the higher the priority.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "geometry",
+      "location": "§most-in-front",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["geometry"],
+  "domainTags": ["geometry"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

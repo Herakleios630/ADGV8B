@@ -1,0 +1,20 @@
+{
+  "factId": "operational.standard-200.initiative-inputs",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Initiative before setup is determined by three inputs: (1) commander initiative values, (2) strategist bonus, (3) scouting result. The outcome determines two results: region choice and attacker/defender role assignment.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "standard-200",
+      "location": "§scan-confirmed-baseline",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["standard-200"],
+  "domainTags": ["standard-200", "format", "initiative"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

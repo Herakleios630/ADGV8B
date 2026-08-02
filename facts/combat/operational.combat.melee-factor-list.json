@@ -1,0 +1,23 @@
+{
+  "factId": "operational.combat.melee-factor-list",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Melee-Faktoren (Phase 1): Grundfaktor (basiswert der Einheit), +Support (±1 pro unterstützender Einheit), +General (+1 wenn Commander in Command-Range ≤ 4 UD), +Flank Attack (+2 bei Flankenkontakt), -Disorder (-1 bei Disordered-Status), +Height Advantage, +Rear Support (+1). Alle Faktoren werden pro Einheit summiert zur Gesamt-Summe.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "melee"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

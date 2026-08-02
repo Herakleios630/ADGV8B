@@ -1,0 +1,107 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "army-lists.historical-restriction.error",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "rule-resolution",
+  "description": "Error scenario: Eine klassische Periode (roman-early, classical-period) Armeeliste enthaelt eine Medium Knights Einheit. Gemaess 300DPI p.16 (Zeile 1000): 'The first knights appeared during the 11th century. We arbitrarily set the date of 1050 as a milestone. Before that date, troops are classified as heavy cavalry, after that date, they become knights.' Eine Knights-Einheit in einer Classical-Period-Liste verletzt die historische Restriktion. Budget 179 ≤ 200, 3 Corps, Standard Camp, sonst valid. Erwartet: diagnostics=[RESTRICTION_VIOLATION], ruleEvents=[], keine State-Aenderungen.",
+  "recordDependencies": {
+    "factIds": [
+        "operational.standard-200.points-per-army",
+        "operational.standard-200.corps-per-army",
+        "operational.army-composition.structure"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": []
+  },
+  "initialState": {
+    "rulesetReleaseId": "standard-200-core-r1",
+    "armyList": {
+      "armyListId": "roman-early",
+      "period": "classical-period",
+      "budget": 200,
+      "totalPointsSpent": 179,
+      "camp": {
+        "type": "standard",
+        "cost": 0
+      },
+      "corps": [
+        {
+          "corpsId": "centre",
+          "name": "Centre",
+          "commanderId": "cmd-centre-cic",
+          "units": [
+            { "unitId": "centre-hi-sword-01", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-hi-sword-02", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-hi-sword-03", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-hi-sword-04", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-cv-hvy-01", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv" },
+            { "unitId": "centre-cv-hvy-02", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv" },
+            { "unitId": "centre-li-01", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI" },
+            { "unitId": "centre-li-02", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI" }
+          ]
+        },
+        {
+          "corpsId": "right-wing",
+          "name": "Right Wing",
+          "commanderId": "cmd-right-wing",
+          "units": [
+            { "unitId": "right-hi-spear-01", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-hi-spear-02", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-hi-spear-03", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-hi-spear-04", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-lh-01", "unitType": "Light Cavalry", "quality": "Ordinary", "cost": 6, "unitClass": "LH" },
+            { "unitId": "right-lh-02", "unitType": "Light Cavalry", "quality": "Ordinary", "cost": 6, "unitClass": "LH" },
+            { "unitId": "right-lmi-jav-01", "unitType": "Javelinmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" },
+            { "unitId": "right-lmi-jav-02", "unitType": "Javelinmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" },
+            { "unitId": "right-cv-med-01", "unitType": "Medium Cavalry", "quality": "Ordinary", "cost": 7, "unitClass": "Cv" }
+          ]
+        },
+        {
+          "corpsId": "left-wing",
+          "name": "Left Wing",
+          "commanderId": "cmd-left-wing",
+          "units": [
+            { "unitId": "left-mi-spear-01", "unitType": "Medium Spearmen", "quality": "Ordinary", "cost": 7, "unitClass": "MI" },
+            { "unitId": "left-mi-spear-02", "unitType": "Medium Spearmen", "quality": "Ordinary", "cost": 7, "unitClass": "MI" },
+            { "unitId": "left-mi-spear-03", "unitType": "Medium Spearmen", "quality": "Ordinary", "cost": 7, "unitClass": "MI" },
+            { "unitId": "left-lmi-bow-01", "unitType": "Bowmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" },
+            { "unitId": "left-lmi-bow-02", "unitType": "Bowmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" },
+            { "unitId": "left-cv-hvy-01", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv" },
+            { "unitId": "left-kn-med-01", "unitType": "Medium Knights", "quality": "Ordinary", "cost": 9, "unitClass": "Kn" }
+          ]
+        }
+      ],
+      "commanders": [
+        { "commanderId": "cmd-centre-cic", "type": "Competent", "corpsId": "centre", "isCic": true, "cost": 3 },
+        { "commanderId": "cmd-right-wing", "type": "Ordinary", "corpsId": "right-wing", "isCic": false, "cost": 0 },
+        { "commanderId": "cmd-left-wing", "type": "Ordinary", "corpsId": "left-wing", "isCic": false, "cost": 0 }
+      ]
+    }
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": []
+  },
+  "intent": {
+    "kind": "validate-army-list",
+    "playerId": "player-a"
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "RESTRICTION_VIOLATION",
+        "severity": "error",
+        "message": "Unit type not allowed in selected period",
+        "ruleRef": { "factId": "operational.standard-200.points-per-army" }
+      }
+    ],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

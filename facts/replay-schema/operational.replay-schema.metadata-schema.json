@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.metadata-schema",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Replay-Metadaten-Header erforderliche Felder: replayVersion (string, Pattern ^\\d+\\.\\d+$), gameVersion (string), scenarioId (string), players (array, minItems 2, maxItems 2), seed (integer), actions (array). Optionale Felder: scenarioName (string), date (string, ISO 8601 date-time), duration (integer, Spieldauer in Sekunden), actionCount (integer), result (object mit winner, reason, description).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§6.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "metadata"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

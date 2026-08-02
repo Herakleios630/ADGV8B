@@ -1,0 +1,23 @@
+{
+  "factId": "operational.combat.elite-mediocre-modifier",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Elite: +1 zum gewürfelten 2W6-Ergebnis des Angreifers addiert, kein Re-Roll. Mediocre: -1 vom gewürfelten 2W6-Ergebnis subtrahiert, kein Re-Roll. Beide Modifikatoren werden NACH dem Würfeln angewandt und im Ergebnis-Block (Phase 2) mit hochgestellter ²-Notation angezeigt (z.B. '+1²', '-1²'). Sie erscheinen bereits in Phase 1 als Vorschau-Zeile unterhalb der Faktoren-Summe, werden aber erst in Phase 2 rechnerisch wirksam.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§2, §3, §3.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "melee"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

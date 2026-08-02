@@ -1,0 +1,914 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "network-protocol.room-lifecycle.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "network-protocol",
+  "description": "Complete 2-player room lifecycle per operational.network.room-lifecycle: Player 1 (host) creates room via create_room, server returns roomCode 'ABCD', room state transitions waiting→ready→playing→finished. Player 2 joins via join_room(roomCode='ABCD'). Room supports exactly 2 players in v1. Concurrent rooms are independent. Per ADR-013 §6 Room Model and J3.4-network §create_room + §join_room.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.network.room-lifecycle",
+      "operational.network.session-lifecycle",
+      "operational.network.message-envelope-fields",
+      "operational.network.message-types",
+      "operational.network.message-sequence"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "network-protocol-v1"
+    ],
+    "adrIds": [
+      "013"
+    ]
+  },
+  "serverState": {
+    "status": "listening",
+    "host": "localhost",
+    "protocol": "wss",
+    "tls": true,
+    "activeSessions": {},
+    "activeRooms": {},
+    "canonicalState": {
+      "game": {
+        "phase": "pre-game",
+        "players": {}
+      }
+    }
+  },
+  "messageSequence": [
+    {
+      "step": 1,
+      "direction": "client->server",
+      "transportEvent": "websocket-upgrade",
+      "transport": {
+        "protocol": "wss",
+        "scheme": "wss://"
+      },
+      "description": "Player 1 (host) initiates WebSocket upgrade over TLS-encrypted connection (wss://). Session lifecycle step 1 per operational.network.session-lifecycle: client connects via WebSocket."
+    },
+    {
+      "step": 2,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "hello",
+        "sessionId": "33793503-a39c-4ae5-9a8f-1fd3a985f8cf",
+        "requestId": "1f0d57b1-a695-4702-891c-8f9fdb36ad78",
+        "sequence": 0,
+        "payload": {
+          "clientId": "player-host"
+        }
+      },
+      "description": "Session lifecycle step 2 per operational.network.session-lifecycle: Player 1 (host) sends hello with protocolVersion '1.0' (per operational.network.message-envelope-fields) and clientId 'player-host'. messageType 'hello' is C->S client announcement per operational.network.message-types. Client-originated sequence=0 initiates the monotonically increasing sequence counter per operational.network.message-sequence."
+    },
+    {
+      "step": 3,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "33793503-a39c-4ae5-9a8f-1fd3a985f8cf",
+        "requestId": "ba6463fb-bfde-4d1a-b852-f42f049ad568",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-host-baadf00d",
+          "projection": {},
+          "sequence": 0
+        }
+      },
+      "description": "Session lifecycle step 3 per operational.network.session-lifecycle: server responds welcome with sessionToken 'tok-host-baadf00d', empty projection {}, and sequence=0 (in payload). messageType 'welcome' is S->C per operational.network.message-types: sessionToken + projection + sequence. Server response correlates via requestId per operational.network.message-sequence."
+    },
+    {
+      "step": 4,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "create_room",
+        "sessionId": "33793503-a39c-4ae5-9a8f-1fd3a985f8cf",
+        "requestId": "e7c6d105-47b5-4126-8c96-582b0aecd2c4",
+        "sequence": 1,
+        "payload": {}
+      },
+      "description": "Room lifecycle per operational.network.room-lifecycle: host creates room via create_room message (C->S) per operational.network.message-types. Sequence=1, monotonically increasing from previous client message (hello had sequence=0) per operational.network.message-sequence. Player 1 is the room host. After this message, server creates room and returns roomCode."
+    },
+    {
+      "step": 5,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "33793503-a39c-4ae5-9a8f-1fd3a985f8cf",
+        "requestId": "34c28af5-140d-42a5-a2b8-bdb570e3af58",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "room-created",
+              "roomCode": "ABCD",
+              "createdBy": "player-host",
+              "roomState": "waiting"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "waiting",
+              "hostId": "player-host",
+              "players": ["player-host"],
+              "playerCount": 1
+            }
+          }
+        }
+      },
+      "description": "Per operational.network.room-lifecycle: server returns roomCode 'ABCD' via ack (S->C) per operational.network.message-types: accepted/rejected + events + projection. Room state is 'waiting' — host only, awaiting opponent. Room supports exactly 2 players in v1. Server correlates via requestId per operational.network.message-sequence."
+    },
+    {
+      "step": 6,
+      "direction": "client->server",
+      "transportEvent": "websocket-upgrade",
+      "transport": {
+        "protocol": "wss",
+        "scheme": "wss://"
+      },
+      "description": "Player 2 (joiner) initiates WebSocket upgrade over TLS-encrypted connection (wss://). Session lifecycle step 1 per operational.network.session-lifecycle: client connects via WebSocket. Concurrent sessions are independent per operational.network.room-lifecycle: 'Concurrent rooms are independent.'"
+    },
+    {
+      "step": 7,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "hello",
+        "sessionId": "fa727e13-959d-41c4-9add-b511ce4f29ad",
+        "requestId": "c6a098ac-5a00-4635-9c38-4011009a0048",
+        "sequence": 0,
+        "payload": {
+          "clientId": "player-joiner"
+        }
+      },
+      "description": "Session lifecycle step 2 per operational.network.session-lifecycle: Player 2 (joiner) sends hello with protocolVersion '1.0' and clientId 'player-joiner'. Player 2 uses a different sessionId and starts its own sequence counter at 0 — per operational.network.message-sequence, each session maintains an independent monotonically increasing sequence counter."
+    },
+    {
+      "step": 8,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "fa727e13-959d-41c4-9add-b511ce4f29ad",
+        "requestId": "cb6a5dd8-3cdf-4574-8e38-09c43abd7c3c",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-joiner-cafebabe",
+          "projection": {
+            "rooms": [
+              {
+                "roomCode": "ABCD",
+                "roomState": "waiting",
+                "playerCount": 1
+              }
+            ]
+          },
+          "sequence": 0
+        }
+      },
+      "description": "Session lifecycle step 3 per operational.network.session-lifecycle: server responds welcome to Player 2 with sessionToken 'tok-joiner-cafebabe', projection showing the available room 'ABCD' in state 'waiting', and sequence=0. Player 2 sees room 'ABCD' is waiting for an opponent."
+    },
+    {
+      "step": 9,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "join_room",
+        "sessionId": "fa727e13-959d-41c4-9add-b511ce4f29ad",
+        "requestId": "3329c93b-4c84-46c8-8fd8-c8eb102907c3",
+        "sequence": 1,
+        "payload": {
+          "roomCode": "ABCD"
+        }
+      },
+      "description": "Room lifecycle per operational.network.room-lifecycle: Player 2 joins via join_room(roomCode='ABCD'). messageType 'join_room' is C->S per operational.network.message-types: client joins with roomCode. Sequence=1 in Player 2's independent session counter. Room currently has 1 player (the host); adding Player 2 reaches the v1 maximum of exactly 2 players."
+    },
+    {
+      "step": 10,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "fa727e13-959d-41c4-9add-b511ce4f29ad",
+        "requestId": "cce0e637-6b11-4a29-8088-f4f8b030f3bf",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "player-joined",
+              "playerId": "player-joiner",
+              "roomCode": "ABCD",
+              "roomState": "ready"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "ready",
+              "hostId": "player-host",
+              "players": ["player-host", "player-joiner"],
+              "playerCount": 2
+            }
+          }
+        }
+      },
+      "description": "Server confirms Player 2 joined room 'ABCD' via ack. Per operational.network.room-lifecycle: room state transitions to 'ready' — both players joined, game can start. Room supports exactly 2 players in v1, now at capacity. Server correlates via requestId per operational.network.message-sequence."
+    },
+    {
+      "step": 11,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "33793503-a39c-4ae5-9a8f-1fd3a985f8cf",
+        "requestId": "5c3a9e8b-1456-4db0-9e7b-1034a02a713b",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "player-joined",
+              "playerId": "player-joiner",
+              "roomCode": "ABCD",
+              "roomState": "ready"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "ready",
+              "hostId": "player-host",
+              "players": ["player-host", "player-joiner"],
+              "playerCount": 2
+            }
+          }
+        }
+      },
+      "description": "Server notifies Player 1 (host) that Player 2 has joined. Room state is now 'ready' — both players joined, game can start. Per operational.network.room-lifecycle: 'ready (both players joined, game can start).' The room has reached its full capacity of exactly 2 players."
+    },
+    {
+      "step": 12,
+      "direction": "server-internal",
+      "description": "SERVER-SIDE PROCESSING: Room state transitions from 'ready' to 'playing'. Per operational.network.room-lifecycle: playing (game active). Both players are now in the game. The game proceeds via submit_intent/ack loop per operational.network.session-lifecycle step 4-5. Server manages the active room, tracks both players, and processes gameplay intents."
+    },
+    {
+      "step": 13,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "33793503-a39c-4ae5-9a8f-1fd3a985f8cf",
+        "requestId": "b27b23e1-f822-4caf-85b7-5b5ca411aa9f",
+        "sequence": 2,
+        "payload": {
+          "intent": {
+            "action": "activate_corps",
+            "playerId": "player-host",
+            "corpsId": "corps-01"
+          }
+        }
+      },
+      "description": "Gameplay: Player 1 sends submit_intent (C->S) per operational.network.message-types. Sequence=2, monotonically increasing from previous client message in Player 1's session (create_room had sequence=1). Room is in 'playing' state — game active. Per operational.network.session-lifecycle step 4-5: game proceeds via submit_intent/ack loop."
+    },
+    {
+      "step": 14,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "33793503-a39c-4ae5-9a8f-1fd3a985f8cf",
+        "requestId": "874be5f9-4d0a-455d-bf89-4feb32a7a539",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "corps-activated",
+              "corpsId": "corps-01",
+              "playerId": "player-host",
+              "roomCode": "ABCD"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "playing"
+            }
+          }
+        }
+      },
+      "description": "Server responds ack (S->C) to Player 1's submit_intent. Status 'accepted' — intent was legal. Room state remains 'playing' — game active per operational.network.room-lifecycle. Server correlates via requestId per operational.network.message-sequence."
+    },
+    {
+      "step": 15,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "fa727e13-959d-41c4-9add-b511ce4f29ad",
+        "requestId": "ae45d3a7-d39e-4dcc-9747-4c87e5b68408",
+        "sequence": 2,
+        "payload": {
+          "intent": {
+            "action": "activate_corps",
+            "playerId": "player-joiner",
+            "corpsId": "corps-02"
+          }
+        }
+      },
+      "description": "Gameplay: Player 2 sends submit_intent (C->S). Sequence=2 in Player 2's independent session counter (previous join_room had sequence=1). Room is in 'playing' state. Both players are actively engaged in the game."
+    },
+    {
+      "step": 16,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "fa727e13-959d-41c4-9add-b511ce4f29ad",
+        "requestId": "0f6333cd-57ec-42a5-890e-1e6f0632ee17",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "corps-activated",
+              "corpsId": "corps-02",
+              "playerId": "player-joiner",
+              "roomCode": "ABCD"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "playing"
+            }
+          }
+        }
+      },
+      "description": "Server responds ack (S->C) to Player 2's submit_intent. Status 'accepted'. Room state remains 'playing' per operational.network.room-lifecycle."
+    },
+    {
+      "step": 17,
+      "direction": "server-internal",
+      "description": "SERVER-SIDE PROCESSING: Victory condition is met — room state transitions from 'playing' to 'finished'. Per operational.network.room-lifecycle: finished (victory condition met). The game has concluded. The server records the final room state and prepares to notify both players."
+    },
+    {
+      "step": 18,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "33793503-a39c-4ae5-9a8f-1fd3a985f8cf",
+        "requestId": "b7338a7d-d569-45ec-a148-5b3ec1195bfb",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "room-finished",
+              "roomCode": "ABCD",
+              "roomState": "finished"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "finished",
+              "players": ["player-host", "player-joiner"],
+              "playerCount": 2,
+              "outcome": "victory-condition-met"
+            }
+          }
+        }
+      },
+      "description": "Server notifies Player 1 (host) that the room has reached 'finished' state. Per operational.network.room-lifecycle: finished (victory condition met). The full room lifecycle is complete: waiting → ready → playing → finished."
+    },
+    {
+      "step": 19,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "fa727e13-959d-41c4-9add-b511ce4f29ad",
+        "requestId": "a28173dc-161f-462f-8515-e5cdbb4b2829",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "room-finished",
+              "roomCode": "ABCD",
+              "roomState": "finished"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "finished",
+              "players": ["player-host", "player-joiner"],
+              "playerCount": 2,
+              "outcome": "victory-condition-met"
+            }
+          }
+        }
+      },
+      "description": "Server notifies Player 2 (joiner) that the room has reached 'finished' state. Both players receive the final room state. Per operational.network.room-lifecycle: the 2-player room lifecycle from creation to finish is complete."
+    }
+  ],
+  "expectedResponses": [
+    {
+      "direction": "server->client",
+      "messageType": "welcome",
+      "correlatesTo": "1f0d57b1-a695-4702-891c-8f9fdb36ad78",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to Player 1 hello (step 2): welcome with sessionToken 'tok-host-baadf00d'. Session established for host."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "e7c6d105-47b5-4126-8c96-582b0aecd2c4",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to Player 1 create_room (step 4): ack with accepted status, roomCode 'ABCD', room state 'waiting'. Room created per operational.network.room-lifecycle: created by host via create_room message (server returns roomCode)."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "welcome",
+      "correlatesTo": "c6a098ac-5a00-4635-9c38-4011009a0048",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to Player 2 hello (step 7): welcome with sessionToken 'tok-joiner-cafebabe'. Session established for joiner. Projection shows available room 'ABCD' in state 'waiting'."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "3329c93b-4c84-46c8-8fd8-c8eb102907c3",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to Player 2 join_room (step 9): ack confirming join, room state transitions to 'ready' — both players joined, game can start per operational.network.room-lifecycle. Room now has exactly 2 players."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "5c3a9e8b-1456-4db0-9e7b-1034a02a713b",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server notification to Player 1 (host) that Player 2 joined (step 11). Room state 'ready'. Per operational.network.room-lifecycle: ready (both players joined, game can start)."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "b27b23e1-f822-4caf-85b7-5b5ca411aa9f",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to Player 1 submit_intent (step 13): ack confirming intent processing during 'playing' state per operational.network.room-lifecycle: playing (game active)."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "ae45d3a7-d39e-4dcc-9747-4c87e5b68408",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to Player 2 submit_intent (step 15): ack confirming intent processing during 'playing' state."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "b7338a7d-d569-45ec-a148-5b3ec1195bfb",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server notification to Player 1 that room state is 'finished' per operational.network.room-lifecycle: finished (victory condition met)."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "a28173dc-161f-462f-8515-e5cdbb4b2829",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server notification to Player 2 that room state is 'finished' per operational.network.room-lifecycle: finished (victory condition met)."
+    }
+  ],
+  "expected": {
+    "diagnostics": [],
+    "accepted": true,
+    "roomCreated": true,
+    "roomState": "finished",
+    "playerCount": 2,
+    "sessionCreated": true,
+    "ackReturned": true,
+    "projectionUpdated": true,
+    "canonicalStateMutated": true,
+    "connectionRejected": false,
+    "protocolErrors": [],
+    "responseMessages": [
+      {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "33793503-a39c-4ae5-9a8f-1fd3a985f8cf",
+        "requestId": "ba6463fb-bfde-4d1a-b852-f42f049ad568",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-host-baadf00d",
+          "projection": {},
+          "sequence": 0
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "33793503-a39c-4ae5-9a8f-1fd3a985f8cf",
+        "requestId": "34c28af5-140d-42a5-a2b8-bdb570e3af58",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "room-created",
+              "roomCode": "ABCD",
+              "createdBy": "player-host",
+              "roomState": "waiting"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "waiting",
+              "hostId": "player-host",
+              "players": ["player-host"],
+              "playerCount": 1
+            }
+          }
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "fa727e13-959d-41c4-9add-b511ce4f29ad",
+        "requestId": "cb6a5dd8-3cdf-4574-8e38-09c43abd7c3c",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-joiner-cafebabe",
+          "projection": {
+            "rooms": [
+              {
+                "roomCode": "ABCD",
+                "roomState": "waiting",
+                "playerCount": 1
+              }
+            ]
+          },
+          "sequence": 0
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "fa727e13-959d-41c4-9add-b511ce4f29ad",
+        "requestId": "cce0e637-6b11-4a29-8088-f4f8b030f3bf",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "player-joined",
+              "playerId": "player-joiner",
+              "roomCode": "ABCD",
+              "roomState": "ready"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "ready",
+              "hostId": "player-host",
+              "players": ["player-host", "player-joiner"],
+              "playerCount": 2
+            }
+          }
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "33793503-a39c-4ae5-9a8f-1fd3a985f8cf",
+        "requestId": "5c3a9e8b-1456-4db0-9e7b-1034a02a713b",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "player-joined",
+              "playerId": "player-joiner",
+              "roomCode": "ABCD",
+              "roomState": "ready"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "ready",
+              "hostId": "player-host",
+              "players": ["player-host", "player-joiner"],
+              "playerCount": 2
+            }
+          }
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "33793503-a39c-4ae5-9a8f-1fd3a985f8cf",
+        "requestId": "874be5f9-4d0a-455d-bf89-4feb32a7a539",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "corps-activated",
+              "corpsId": "corps-01",
+              "playerId": "player-host",
+              "roomCode": "ABCD"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "playing"
+            }
+          }
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "fa727e13-959d-41c4-9add-b511ce4f29ad",
+        "requestId": "0f6333cd-57ec-42a5-890e-1e6f0632ee17",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "corps-activated",
+              "corpsId": "corps-02",
+              "playerId": "player-joiner",
+              "roomCode": "ABCD"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "playing"
+            }
+          }
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "33793503-a39c-4ae5-9a8f-1fd3a985f8cf",
+        "requestId": "b7338a7d-d569-45ec-a148-5b3ec1195bfb",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "room-finished",
+              "roomCode": "ABCD",
+              "roomState": "finished"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "finished",
+              "players": ["player-host", "player-joiner"],
+              "playerCount": 2,
+              "outcome": "victory-condition-met"
+            }
+          }
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "fa727e13-959d-41c4-9add-b511ce4f29ad",
+        "requestId": "a28173dc-161f-462f-8515-e5cdbb4b2829",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "room-finished",
+              "roomCode": "ABCD",
+              "roomState": "finished"
+            }
+          ],
+          "projection": {
+            "room": {
+              "roomCode": "ABCD",
+              "roomState": "finished",
+              "players": ["player-host", "player-joiner"],
+              "playerCount": 2,
+              "outcome": "victory-condition-met"
+            }
+          }
+        }
+      }
+    ],
+    "stateMutation": {
+      "description": "Room state transitions tracked server-side through complete lifecycle per operational.network.room-lifecycle: waiting → ready → playing → finished. Room supports exactly 2 players in v1. Concurrent rooms are independent.",
+      "roomLifecycle": {
+        "roomCode": "ABCD",
+        "transitions": [
+          {
+            "from": null,
+            "to": "waiting",
+            "trigger": "create_room by player-host",
+            "playerCount": 1
+          },
+          {
+            "from": "waiting",
+            "to": "ready",
+            "trigger": "join_room by player-joiner",
+            "playerCount": 2
+          },
+          {
+            "from": "ready",
+            "to": "playing",
+            "trigger": "game-started",
+            "playerCount": 2
+          },
+          {
+            "from": "playing",
+            "to": "finished",
+            "trigger": "victory-condition-met",
+            "playerCount": 2
+          }
+        ],
+        "finalState": "finished",
+        "finalPlayerCount": 2,
+        "maxPlayers": 2
+      }
+    },
+    "allTransitionsValid": true
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true,
+    "description": "The room lifecycle from creation to finished is deterministic given the sequence of client messages (create_room, join_room, submit_intent) and server-side victory condition detection. Replay reproduces the identical room state transitions: waiting → ready → playing → finished. Per operational.network.room-lifecycle and ADR-013 §6 Room Model."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "factId": "product.replay-schema.code-file-structure",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Empfohlene Code-Ordnerstruktur für Replay: src/replay/ enthält replay-controller.js (Step vor/zurück, Sprung, Speed), snapshot-stack.js (Snapshot-Aufnahme und -Suche), replay-validator.js (Version, Hash, Korruption), replay-header-schema.js (JSON-Schema für Metadaten). src/state/action-log.js angepasst für Metadaten-Header und Snapshot-Refs. src/ui/ enthält replay-player.js (Controls + Zeitstrahl), replay-overlay.js (Aktionsliste, Filter), battlefield.js angepasst für passiven Modus, start-screen.js angepasst für 'Replay laden' Button. src/constants/replay.js enthält SNAPSHOT_INTERVAL, MAX_SNAPSHOTS, SPEED_STEPS.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§11.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "architecture"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] },
+  "userOverride": {
+    "flagReason": "kind/product_mismatch",
+    "justification": "Ursprünglich als kind:product klassifiziert, beschreibt aber Architektur/Code-Organisation. Auf kind:operational (operationalType:architecture) korrigiert. taskType von persistence auf usecase angepasst.",
+    "date": "2026-07-27"
+  }
+}

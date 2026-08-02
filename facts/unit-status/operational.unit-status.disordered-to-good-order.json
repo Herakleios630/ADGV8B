@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-status.disordered-to-good-order",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Disordered → Good Order transition: occurs when a Disordered unit successfully rallies and regains all lost cohesion points, restoring cohesion back to its full value. The unit returns to Good Order immediately upon reaching full cohesion.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-status",
+      "location": "§disordered",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-status"],
+  "domainTags": ["unit-status", "disordered"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.fast-forward-optimization",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Fast-Forward-Optimierung für max-Geschwindigkeit (instant jump): SKIP_ANIMATION = true beim Spulen. Nur State-Updates, kein DOM-Interpolieren.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§4.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "jump"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

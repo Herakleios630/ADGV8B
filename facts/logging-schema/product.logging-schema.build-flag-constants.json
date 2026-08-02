@@ -1,0 +1,20 @@
+{
+  "factId": "product.logging-schema.build-flag-constants",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "Build-Flag Konstanten in src/constants/build-mode.js: __DEV__ = true bei localhost/127.0.0.1, sonst false. __LOG_LEVEL__ = 3 (DEBUG) im Dev, 0 (ERROR+WARN) im Prod. __TRACE_ENABLED__ = true nur im Dev. __INSPECTOR_ENABLED__ = true nur im Dev. Vite-Konfiguration injected diese Werte via define: { __DEV__: mode === 'development', __LOG_LEVEL__: mode === 'development' ? 3 : 0, __TRACE_ENABLED__: mode === 'development', __INSPECTOR_ENABLED__: mode === 'development' }.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§6",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "build", "configuration"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

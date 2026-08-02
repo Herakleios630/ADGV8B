@@ -1,0 +1,20 @@
+{
+  "factId": "operational.dismounting.cavalry-impact-bow",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Cavalry with both Impact and Bow abilities (dual-armed) dismount as follows: If Medium Cavalry → Medium Spearmen with Missile support, or Heavy Spearmen with Missile support and 3 cohesion points. If Heavy Cavalry → Heavy Spearmen with Missile support, 3 cohesion points, and Armour.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "dismounting",
+      "location": "§dismount-types",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["dismounting"],
+  "domainTags": ["dismounting", "cavalry", "impact", "bow"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

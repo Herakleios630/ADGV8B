@@ -1,0 +1,20 @@
+{
+  "factId": "operational.scenario-builder.snap-algorithm",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Snap-Algorithmus: SNAP_DISTANCE_UD = 1.0 als Suchradius. Fuer jede andere Einheit auf dem Battlefield wird die Distanz zur gezogenen Einheit berechnet. Bei Distanz <= 1.0 UD wird die geometrische Beziehung (getGeometricRelationship) ermittelt und der gewaehlte Snap-Modus (desiredSnapMode) der gezogenen Einheit angewandt. Wird kein Ziel innerhalb 1.0 UD gefunden, bleibt die Einheit an der Drop-Position.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "snap", "algorithm"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

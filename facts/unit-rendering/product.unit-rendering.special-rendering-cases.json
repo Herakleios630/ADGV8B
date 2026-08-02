@@ -1,0 +1,20 @@
+{
+  "factId": "product.unit-rendering.special-rendering-cases",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Sonderfall-Rendering: Gruppe (Line) = gestrichelter Rahmen um gesamte Front. Gruppe (Column) = schmaler, tiefer Rahmen. Commander attached = Commander-Kreis überlappt Einheit, Stern sichtbar. Disordered = Symbol leicht rotiert (5-10°) + Lila Front-Balken. Routing = Einheit ausgegraut (Alpha reduziert) + Schwarz Front-Balken. Versteckt (Ambush) = nur grauer Raute-Marker ◆ (1 UD × 1 UD), keine Einheiten-Base. Selektiert = Goldener Rahmen, 2px.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-rendering",
+      "location": "§9",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-rendering"],
+  "domainTags": ["unit-rendering"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

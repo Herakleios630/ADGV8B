@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.shooting-end-condition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Shooting-Phase End Condition: Die Phase endet in Sequenz — zuerst fuehrt der aktive Spieler alle gewuenschten Schuesse aus und waehlt END_SHOOTING, dann schiesst der passive Spieler, dann endet die Phase und es geht ueber zu Melee.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Shooting > End Condition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "shooting"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

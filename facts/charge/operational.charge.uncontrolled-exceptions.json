@@ -1,0 +1,20 @@
+{
+  "factId": "operational.charge.uncontrolled-exceptions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "An Impetuous unit is NOT required to make an uncontrolled charge in these cases: (1) already in melee or providing support; (2) restricted by enemy ZOC on its rear and no other enemy is more threatening; (3) in ambush; (4) unit or target behind a fortification, obstacle, stakes (if charging unit is mounted), river, or in a village; (5) the only target is an elephant or war wagon; (6) charge would cause mounted unit to become subject to Panic; (7) target is light troops and unit would need to interpenetrate or burst through to reach it; (8) charging unit is foot and target is front edge of enemy mounted troops; (9) charging unit is cavalry and target is front edge of enemy heavy infantry (except levy) that is not Disordered — but Heavy Chariots, Knights, and Scythed Chariots still charge these targets; (10) charge would result in enemy on charger's flank or rear; (11) charge would result in terrain penalising the charger in combat.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "charge",
+      "location": "§uncontrolled-exceptions",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["charge"],
+  "domainTags": ["charge", "uncontrolled"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

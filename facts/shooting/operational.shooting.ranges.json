@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.ranges",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Shooting ranges by missile weapon and troop type, in UD: LI Javelin=1, LH Javelin=1, Cv Javelin=1, Javelinmen=1, LI Incendiary=1, LI Sling/Bow/Crossbow/Firearms=2, LH Sling/Bow/Crossbow/Firearms=2, MI Atlatl=2, Cv Bow/Crossbow/Firearms=2, Foot Bow/Crossbow/Firearms=2, War Wagon/Light Artillery=4, Medium Artillery=6, Heavy Artillery=8. Longbow and Handgun ranges follow the troop type using them (e.g. Foot Bow=2 UD).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§ranges",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "ranges"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

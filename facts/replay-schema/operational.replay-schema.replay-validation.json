@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.replay-validation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "validateReplay(replayData) prüft in 5 Schritten: 1) Gültiges JSON (typeof === 'object'); 2) Erforderliche Felder replayVersion, actions, seed vorhanden; 3) Versionskompatibilität via isVersionCompatible(replayData.replayVersion); 4) Alle Aktionen wohlgeformt: actionType muss vorhanden sein, stateHashBefore muss Pattern ^[a-f0-9]{8}$ entsprechen falls vorhanden; 5) Metadaten vollständig: wenn players vorhanden, muss Länge exakt 2 sein. Rückgabe: { valid: true, replay } oder { valid: false, error: '...' }.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§9.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "validation"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

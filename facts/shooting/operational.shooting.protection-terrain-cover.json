@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.protection-terrain-cover",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Terrain cover or fortification protection is effective only if the shooter's line of sight passes through the terrain or fortification. If shooter and target are separated by more than 1 UD of cover-giving terrain (e.g. inside a wood), shooting is not possible. Stakes and obstacles give no protection bonus.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§protection",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "protection", "terrain"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

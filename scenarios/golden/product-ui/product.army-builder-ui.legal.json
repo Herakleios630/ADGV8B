@@ -1,0 +1,267 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product.army-builder-ui.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "Legal scenario: Army Builder standalone screen, navigated from START menu. User selects an army list (Late Roman Empire, listNumber 125, dateRange 307-425 AD), builds a valid 192-point army with 3 corps (centre, right-wing, left-wing), standard camp (free per p.81), and 3 commanders (1 Competent CiC, 2 Ordinary sub-commanders). Interactive point calculator shows 192/200 — within budget. Validation runs on change and passes: no diagnostics. All troop entries rendered with profile costs from p.81 cost table. Save, Load, Export buttons visible and enabled. No error highlights.",
+  "recordDependencies": {
+    "factIds": ["product.screens.army-builder"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "screen": {
+      "currentScreen": "ARMY_BUILDER",
+      "previousScreen": "START",
+      "mode": "editing",
+      "dirty": false,
+      "selectedList": {
+        "listNumber": 125,
+        "listName": "Late Roman Empire",
+        "dateRange": "307-425 AD",
+        "commandPoints": 4,
+        "sharedPools": [
+          {
+            "poolId": "pool-li-auxilia",
+            "poolType": "light-infantry-auxilia",
+            "maxUnits": 4,
+            "description": "Light infantry auxilia contingent, corps-overarching"
+          }
+        ],
+        "allowedCorpsTypes": ["centre", "right-wing", "left-wing", "allied"],
+        "alliedCorpsAllowed": true,
+        "alliedArmyLists": ["Germanic Tribes", "Sassanid Persian"]
+      },
+      "availableArmyLists": [
+        { "listNumber": 125, "listName": "Late Roman Empire", "dateRange": "307-425 AD" },
+        { "listNumber": 126, "listName": "Early Byzantine", "dateRange": "493-578 AD" },
+        { "listNumber": 79, "listName": "Republican Roman", "dateRange": "280-105 BC" }
+      ],
+      "pointCalculator": {
+        "budget": 200,
+        "totalPointsSpent": 192,
+        "remainingPoints": 8,
+        "breakdown": {
+          "units": 189,
+          "commanders": 3,
+          "camp": 0,
+          "fortifications": 0,
+          "obstacles": 0
+        },
+        "camp": {
+          "type": "standard",
+          "cost": 0
+        }
+      },
+      "corps": [
+        {
+          "corpsId": "centre",
+          "name": "Centre",
+          "commanderId": "cmd-centre-cic",
+          "units": [
+            { "unitId": "centre-hi-sword-01", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI", "options": [] },
+            { "unitId": "centre-hi-sword-02", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI", "options": [] },
+            { "unitId": "centre-hi-sword-03", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI", "options": [] },
+            { "unitId": "centre-hi-sword-04", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI", "options": [] },
+            { "unitId": "centre-cv-hvy-01", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv", "options": [] },
+            { "unitId": "centre-cv-hvy-02", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv", "options": [] },
+            { "unitId": "centre-li-01", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI", "options": [], "poolReference": "pool-li-auxilia" },
+            { "unitId": "centre-li-02", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI", "options": [], "poolReference": "pool-li-auxilia" }
+          ]
+        },
+        {
+          "corpsId": "right-wing",
+          "name": "Right Wing",
+          "commanderId": "cmd-right-wing",
+          "units": [
+            { "unitId": "right-hi-spear-01", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI", "options": [] },
+            { "unitId": "right-hi-spear-02", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI", "options": [] },
+            { "unitId": "right-hi-spear-03", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI", "options": [] },
+            { "unitId": "right-hi-spear-04", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI", "options": [] },
+            { "unitId": "right-lh-01", "unitType": "Light Cavalry", "quality": "Ordinary", "cost": 6, "unitClass": "LH", "options": [] },
+            { "unitId": "right-lh-02", "unitType": "Light Cavalry", "quality": "Ordinary", "cost": 6, "unitClass": "LH", "options": [] },
+            { "unitId": "right-lmi-jav-01", "unitType": "Javelinmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI", "options": [] },
+            { "unitId": "right-lmi-jav-02", "unitType": "Javelinmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI", "options": [] },
+            { "unitId": "right-cv-med-01", "unitType": "Medium Cavalry", "quality": "Ordinary", "cost": 7, "unitClass": "Cv", "options": [] }
+          ]
+        },
+        {
+          "corpsId": "left-wing",
+          "name": "Left Wing",
+          "commanderId": "cmd-left-wing",
+          "units": [
+            { "unitId": "left-mi-spear-01", "unitType": "Medium Spearmen", "quality": "Ordinary", "cost": 7, "unitClass": "MI", "options": [] },
+            { "unitId": "left-mi-spear-02", "unitType": "Medium Spearmen", "quality": "Ordinary", "cost": 7, "unitClass": "MI", "options": [] },
+            { "unitId": "left-mi-spear-03", "unitType": "Medium Spearmen", "quality": "Ordinary", "cost": 7, "unitClass": "MI", "options": [] },
+            { "unitId": "left-lmi-bow-01", "unitType": "Bowmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI", "options": [] },
+            { "unitId": "left-lmi-bow-02", "unitType": "Bowmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI", "options": [] },
+            { "unitId": "left-cv-hvy-01", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv", "options": [] },
+            { "unitId": "left-cv-hvy-02", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv", "options": [] },
+            { "unitId": "left-el-01", "unitType": "Elephants", "quality": "Ordinary", "cost": 13, "unitClass": "El", "options": [] }
+          ]
+        }
+      ],
+      "commanders": [
+        { "commanderId": "cmd-centre-cic", "type": "Competent", "corpsId": "centre", "isCic": true, "cost": 3, "includedInUnit": false },
+        { "commanderId": "cmd-right-wing", "type": "Ordinary", "corpsId": "right-wing", "isCic": false, "cost": 0, "includedInUnit": false },
+        { "commanderId": "cmd-left-wing", "type": "Ordinary", "corpsId": "left-wing", "isCic": false, "cost": 0, "includedInUnit": false }
+      ],
+      "validationState": "idle",
+      "diagnostics": [],
+      "actions": {
+        "save": { "visible": true, "enabled": true },
+        "load": { "visible": true, "enabled": true },
+        "export": { "visible": true, "enabled": true },
+        "backToStart": { "visible": true, "enabled": true }
+      }
+    }
+  },
+  "intent": {
+    "intentKind": "VALIDATE_ARMY",
+    "source": "ARMY_BUILDER",
+    "playerId": "player-a",
+    "trigger": "auto-validate-on-change",
+    "payload": {
+      "armyId": "late-roman-army-01",
+      "validateChecks": ["budget", "corps-count", "unit-min-max", "pool-capacity", "historical-restrictions"]
+    }
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "validate-army-late-roman-192pts",
+        "type": "ARMY_VALIDATED",
+        "playerId": "player-a",
+        "result": "passed",
+        "totalPointsSpent": 192,
+        "budget": 200,
+        "remainingPoints": 8,
+        "corpsCount": 3,
+        "checksPassed": ["budget", "corps-count", "unit-min-max", "pool-capacity", "historical-restrictions"],
+        "checksFailed": [],
+        "poolUtilization": {
+          "pool-li-auxilia": { "used": 2, "max": 4 }
+        }
+      },
+      {
+        "eventId": "point-calculator-update-192",
+        "type": "POINT_TOTAL_UPDATED",
+        "playerId": "player-a",
+        "totalPointsSpent": 192,
+        "budget": 200,
+        "remainingPoints": 8,
+        "breakdown": {
+          "units": 189,
+          "commanders": 3,
+          "camp": 0
+        }
+      }
+    ],
+    "diagnostics": [],
+    "canonicalStateDelta": {
+      "screen": {
+        "validationState": "valid",
+        "pointCalculator": {
+          "totalPointsSpent": 192,
+          "remainingPoints": 8
+        }
+      }
+    },
+    "accepted": true,
+    "intentGenerated": true,
+    "intentSent": true,
+    "intentSubmitted": true,
+    "localOnly": true,
+    "canonicalStateMutated": false,
+    "allTransitionsValid": true
+  },
+  "expectedRender": {
+    "screen": "ARMY_BUILDER",
+    "layout": {
+      "regions": ["list-selector", "troop-entries", "corps-view", "point-calculator", "action-bar"]
+    },
+    "listSelector": {
+      "visible": true,
+      "selectedList": { "listNumber": 125, "listName": "Late Roman Empire", "dateRange": "307-425 AD" },
+      "availableLists": [
+        { "listNumber": 125, "listName": "Late Roman Empire", "dateRange": "307-425 AD" },
+        { "listNumber": 126, "listName": "Early Byzantine", "dateRange": "493-578 AD" },
+        { "listNumber": 79, "listName": "Republican Roman", "dateRange": "280-105 BC" }
+      ]
+    },
+    "troopEntries": {
+      "visible": true,
+      "columns": ["unitType", "unitClass", "quality", "cost", "options", "corps", "pool"],
+      "totalUnits": 25,
+      "costsFromSource": "Rules_Color_300DPI.md p.81 cost table lines 4786-4811"
+    },
+    "corpsView": {
+      "visible": true,
+      "corpsCount": 3,
+      "corps": [
+        {
+          "corpsId": "centre",
+          "name": "Centre",
+          "commanderName": "cmd-centre-cic (Competent, CiC)",
+          "unitCount": 8,
+          "highlight": "none"
+        },
+        {
+          "corpsId": "right-wing",
+          "name": "Right Wing",
+          "commanderName": "cmd-right-wing (Ordinary)",
+          "unitCount": 9,
+          "highlight": "none"
+        },
+        {
+          "corpsId": "left-wing",
+          "name": "Left Wing",
+          "commanderName": "cmd-left-wing (Ordinary)",
+          "unitCount": 8,
+          "highlight": "none"
+        }
+      ]
+    },
+    "pointCalculator": {
+      "visible": true,
+      "budget": 200,
+      "totalPointsSpent": 192,
+      "remainingPoints": 8,
+      "budgetBarFill": "96%",
+      "budgetBarColor": "#2ecc71",
+      "statusText": "Within budget",
+      "statusColor": "#2ecc71",
+      "breakdown": {
+        "units": 189,
+        "commanders": 3,
+        "camp": 0
+      }
+    },
+    "actionBar": {
+      "visible": true,
+      "buttons": [
+        { "id": "btn-save", "label": "Save", "enabled": true, "highlight": "none" },
+        { "id": "btn-load", "label": "Load", "enabled": true, "highlight": "none" },
+        { "id": "btn-export", "label": "Export", "enabled": true, "highlight": "none" },
+        { "id": "btn-back", "label": "Back to START", "enabled": true, "highlight": "none" }
+      ]
+    },
+    "diagnosticOverlay": {
+      "visible": false,
+      "entries": []
+    },
+    "validationIndicator": {
+      "visible": true,
+      "status": "valid",
+      "icon": "checkmark-green",
+      "text": "Army valid — 192/200 points • 3 corps • all checks passed"
+    }
+  },
+  "replayCheck": {
+    "description": "Army Builder validation is identity-critical for replay. Every change triggers auto-validation; the resulting diagnostics and point total must be deterministic and reproducible from intent log. INTENT-BASED model per product.screens.army-builder: every action (list selection, unit add/remove, quality change) → Intent → Resolver → Reducer → Projection. No direct state mutation by UI. Save/Load/Export produce deterministic army JSON.",
+    "requiredForReplayIdentity": true
+  }
+}

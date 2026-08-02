@@ -1,0 +1,441 @@
+{
+    "$schema":  "../../../data/schemas/scenario-contract.schema.json",
+    "schemaVersion":  "1.1",
+    "scenarioId":  "product.premade-army-selection.legal",
+    "rulesetReleaseId":  "adg-v3-product",
+    "contractKind":  "product-ui",
+    "description":  "Army Selection screen after Mode-Select. Shows 2 premade armies (Republican Rome, Carthage) with name, date range, unit count, point total. \u0027Custom (Army Builder)\u0027 option opens Army Builder. User selects Republican Rome (HI-heavy, 3 corps, Competent CiC, Standard Camp, ~200 points) and clicks [Confirm]. Selected army passes army-lists contract validation (all required fields present, budget within 200pt limit, 3 corps, valid commander). Screen transitions to SETUP sub-state S1.",
+    "recordDependencies":  {
+                               "factIds":  [
+                                               "product.data.premade-armies",
+                                               "product.screens.army-builder",
+                                               "product.visual.board-style",
+                                               "product.screens.navigation"
+                                           ],
+                               "procedureIds":  [
+
+                                                ],
+                               "decisionTableIds":  [
+
+                                                    ],
+                               "contractIds":  [
+                                                   "product-ui-v1",
+                                                   "army-lists-v1"
+                                               ],
+                               "adrIds":  [
+                                              "003",
+                                              "005",
+                                              "006"
+                                          ]
+                           },
+    "initialState":  {
+                         "appPhase":  "ARMY_SELECTION",
+                         "screen":  {
+                                        "currentScreen":  "ARMY_SELECTION",
+                                        "previousScreen":  "MODE-SELECT",
+                                        "selectedMode":  "local-hotseat",
+                                        "modeLabel":  "Player vs Player",
+                                        "players":  {
+                                                        "p1":  {
+                                                                   "playerId":  "player-a",
+                                                                   "name":  "Player 1",
+                                                                   "selectedArmy":  null,
+                                                                   "selectionConfirmed":  false
+                                                               },
+                                                        "p2":  {
+                                                                   "playerId":  "player-b",
+                                                                   "name":  "Player 2",
+                                                                   "selectedArmy":  null,
+                                                                   "selectionConfirmed":  false
+                                                               }
+                                                    },
+                                        "activePlayerId":  "player-a",
+                                        "premadeArmies":  [
+                                                              {
+                                                                  "armyId":  "premade-republican-rome",
+                                                                  "armyName":  "Republican Rome",
+                                                                  "dateRange":  "280-105 BC",
+                                                                  "listNumber":  79,
+                                                                  "unitCount":  24,
+                                                                  "pointTotal":  199,
+                                                                  "armyProfile":  "HI-heavy",
+                                                                  "corpsCount":  3,
+                                                                  "commanderType":  "Competent CiC",
+                                                                  "campType":  "Standard Camp",
+                                                                  "factRef":  "product.data.premade-armies",
+                                                                  "factStatement":  "Premade 1: Republican Rome (HI-heavy, 3 corps, Competent CiC, Standard Camp, ~200 points).",
+                                                                  "dataClassification":  "example"
+                                                              },
+                                                              {
+                                                                  "armyId":  "premade-carthage",
+                                                                  "armyName":  "Carthage",
+                                                                  "dateRange":  "275-146 BC",
+                                                                  "listNumber":  83,
+                                                                  "unitCount":  22,
+                                                                  "pointTotal":  198,
+                                                                  "armyProfile":  "mixed",
+                                                                  "armyComposition":  "Elephants, Cavalry, Light Infantry",
+                                                                  "corpsCount":  3,
+                                                                  "commanderType":  "Competent CiC",
+                                                                  "campType":  "Standard Camp",
+                                                                  "factRef":  "product.data.premade-armies",
+                                                                  "factStatement":  "Premade 2: Carthage (mixed: Elephants, Cavalry, Light Infantry, 3 corps, Competent CiC, Standard Camp, ~200 points).",
+                                                                  "dataClassification":  "example"
+                                                              }
+                                                          ],
+                                        "customOption":  {
+                                                             "id":  "custom-army-builder",
+                                                             "label":  "Custom (Army Builder)",
+                                                             "enabled":  true,
+                                                             "action":  "NAVIGATE",
+                                                             "targetScreen":  "ARMY_BUILDER",
+                                                             "navigationType":  "standalone-roundtrip",
+                                                             "returnsTo":  "ARMY_SELECTION",
+                                                             "description":  "Opens Army Builder to create a custom army list. Returns to Army Selection after Save.",
+                                                             "factRef":  "product.data.premade-armies",
+                                                             "factStatement":  "At New Game: selectable alongside \u0027Custom (Army Builder)\u0027."
+                                                         },
+                                        "availableActions":  [
+                                                                 {
+                                                                     "id":  "btn-confirm",
+                                                                     "label":  "Confirm",
+                                                                     "enabled":  false,
+                                                                     "action":  "CONFIRM_ARMY_SELECTION",
+                                                                     "requiresSelection":  true
+                                                                 },
+                                                                 {
+                                                                     "id":  "btn-back",
+                                                                     "label":  "Back to Mode Select",
+                                                                     "enabled":  true,
+                                                                     "action":  "NAVIGATE",
+                                                                     "targetScreen":  "MODE-SELECT"
+                                                                 }
+                                                             ],
+                                        "validationRules":  {
+                                                                "contractRef":  "army-lists-v1",
+                                                                "requiredFields":  [
+                                                                                       "corps",
+                                                                                       "commanders",
+                                                                                       "units"
+                                                                                   ],
+                                                                "checks":  [
+                                                                               "budget",
+                                                                               "corps-count",
+                                                                               "unit-min-max",
+                                                                               "commander-validity",
+                                                                               "historical-restrictions"
+                                                                           ],
+                                                                "budgetLimit":  200,
+                                                                "minCorps":  3,
+                                                                "campCostBaseline":  0
+                                                            },
+                                        "selectionState":  {
+                                                               "highlightedArmyId":  null,
+                                                               "selectedArmyId":  null
+                                                           }
+                                    },
+                         "visualStyle":  {
+                                             "panel":  {
+                                                           "backgroundColor":  "#1a1a2e",
+                                                           "textColor":  "#e0d5c0",
+                                                           "font":  "local sans-serif"
+                                                       },
+                                             "source":  {
+                                                            "factId":  "product.visual.board-style",
+                                                            "statement":  "Panels: #1a1a2e (dark), text #e0d5c0 (light parchment). Font: local sans-serif for panels, no external font dependency for glyphs."
+                                                        }
+                                         },
+                         "navigationRules":  {
+                                                 "currentScreen":  "ARMY_SELECTION",
+                                                 "forwardPath":  [
+                                                                     "START",
+                                                                     "MODE-SELECT",
+                                                                     "ARMY_SELECTION",
+                                                                     "SETUP",
+                                                                     "BATTLE",
+                                                                     "VICTORY"
+                                                                 ],
+                                                 "flowDirection":  "one-directional",
+                                                 "backNavigation":  "explicit-menu-only",
+                                                 "factRef":  "product.screens.navigation",
+                                                 "factStatement":  "MODE-SELECT offers: Player vs Player (local)... SETUP has 15 sub-states S1-S15."
+                                             }
+                     },
+    "intent":  {
+                   "intentKind":  "CONFIRM_ARMY_SELECTION",
+                   "playerId":  "player-a",
+                   "source":  "ARMY_SELECTION",
+                   "trigger":  "btn-confirm",
+                   "payload":  {
+                                   "selectedArmyId":  "premade-republican-rome",
+                                   "armyName":  "Republican Rome",
+                                   "dateRange":  "280-105 BC",
+                                   "unitCount":  24,
+                                   "pointTotal":  199,
+                                   "corpsCount":  3,
+                                   "commanderType":  "Competent CiC",
+                                   "campType":  "Standard Camp",
+                                   "validateAgainstContract":  "army-lists-v1",
+                                   "nextScreen":  "SETUP",
+                                   "targetSubState":  "S1",
+                                   "dataClassification":  "example",
+                                   "dataNote":  "Unit count, exact point total, list number, and date range are examples pending Army List data files. Core facts (3 corps, Competent CiC, Standard Camp, ~200 points) source-locked from product.data.premade-armies."
+                               },
+                   "description":  "Player 1 selects the Republican Rome premade army from the Army Selection screen and clicks [Confirm]. Army passes validation against army-lists-v1 contract (budget \u003c= 200, 3 corps, valid commander, all required fields present). Screen transitions to SETUP sub-state S1."
+               },
+    "expected":  {
+                     "ruleEvents":  [
+                                        {
+                                            "eventId":  "validate-premade-republican-rome",
+                                            "type":  "ARMY_VALIDATED",
+                                            "playerId":  "player-a",
+                                            "armyId":  "premade-republican-rome",
+                                            "armyName":  "Republican Rome",
+                                            "contractValidated":  "army-lists-v1",
+                                            "result":  "passed",
+                                            "totalPointsSpent":  199,
+                                            "budget":  200,
+                                            "remainingPoints":  1,
+                                            "corpsCount":  3,
+                                            "checksPassed":  [
+                                                                 "budget",
+                                                                 "corps-count",
+                                                                 "unit-min-max",
+                                                                 "commander-validity",
+                                                                 "historical-restrictions"
+                                                             ],
+                                            "checksFailed":  [
+
+                                                             ],
+                                            "requiredFieldsPresent":  [
+                                                                          "corps",
+                                                                          "commanders",
+                                                                          "units"
+                                                                      ],
+                                            "source":  "premade-armies",
+                                            "factRef":  "product.data.premade-armies",
+                                            "factStatement":  "Validation: both armies pass army-lists contract validation."
+                                        },
+                                        {
+                                            "eventId":  "confirm-army-selection-republican-rome",
+                                            "type":  "ARMY_SELECTION_CONFIRMED",
+                                            "playerId":  "player-a",
+                                            "selectedArmyId":  "premade-republican-rome",
+                                            "armyName":  "Republican Rome",
+                                            "pointTotal":  199,
+                                            "corpsCount":  3
+                                        },
+                                        {
+                                            "eventId":  "nav-army-selection-to-setup-s1",
+                                            "type":  "SCREEN_TRANSITION",
+                                            "from":  "ARMY_SELECTION",
+                                            "to":  "SETUP",
+                                            "subState":  "S1",
+                                            "trigger":  "btn-confirm",
+                                            "direction":  "forward",
+                                            "validatedArmyId":  "premade-republican-rome"
+                                        }
+                                    ],
+                     "diagnostics":  [
+
+                                     ],
+                     "accepted":  true,
+                     "intentGenerated":  true,
+                     "intentSent":  true,
+                     "intentSubmitted":  true,
+                     "intentRejected":  false,
+                     "localOnly":  true,
+                     "canonicalStateMutated":  false,
+                     "allTransitionsValid":  true,
+                     "canonicalStateDelta":  {
+                                                 "screen":  {
+                                                                "previousScreen":  "ARMY_SELECTION",
+                                                                "currentScreen":  "SETUP",
+                                                                "subState":  "S1"
+                                                            },
+                                                 "appPhase":  "SETUP",
+                                                 "players":  {
+                                                                 "p1":  {
+                                                                            "selectedArmy":  {
+                                                                                                 "armyId":  "premade-republican-rome",
+                                                                                                 "armyName":  "Republican Rome",
+                                                                                                 "dateRange":  "280-105 BC",
+                                                                                                 "unitCount":  24,
+                                                                                                 "pointTotal":  199,
+                                                                                                 "corpsCount":  3,
+                                                                                                 "commanderType":  "Competent CiC",
+                                                                                                 "campType":  "Standard Camp",
+                                                                                                 "armyProfile":  "HI-heavy",
+                                                                                                 "validationStatus":  "passed",
+                                                                                                 "validationContract":  "army-lists-v1",
+                                                                                                 "dataClassification":  "example"
+                                                                                             },
+                                                                            "selectionConfirmed":  true
+                                                                        }
+                                                             },
+                                                 "armySelectionComplete":  {
+                                                                               "player-b":  false,
+                                                                               "nextUnconfirmedPlayerId":  "player-b",
+                                                                               "p1":  true
+                                                                           },
+                                                 "setup":  {
+                                                               "subState":  "S1",
+                                                               "totalSubStates":  15,
+                                                               "nextSubState":  "S2",
+                                                               "progressionUnlockedTo":  "S1"
+                                                           }
+                                             }
+                 },
+    "expectedRender":  {
+                           "ARMY_SELECTION":  {
+                                                  "rendered":  true,
+                                                  "panel":  {
+                                                                "rendered":  true,
+                                                                "backgroundColor":  "#1a1a2e",
+                                                                "textColor":  "#e0d5c0",
+                                                                "font":  "local sans-serif"
+                                                            },
+                                                  "header":  {
+                                                                 "rendered":  true,
+                                                                 "title":  "Army Selection",
+                                                                 "subtitle":  "Player 1 — Choose your army",
+                                                                 "activePlayerIndicator":  {
+                                                                                               "visible":  true,
+                                                                                               "playerName":  "Player 1",
+                                                                                               "playerId":  "player-a"
+                                                                                           }
+                                                             },
+                                                  "premadeArmyCards":  [
+                                                                           {
+                                                                               "armyId":  "premade-republican-rome",
+                                                                               "rendered":  true,
+                                                                               "armyName":  "Republican Rome",
+                                                                               "dateRange":  "280-105 BC",
+                                                                               "unitCount":  24,
+                                                                               "pointTotal":  199,
+                                                                               "armyProfile":  "HI-heavy",
+                                                                               "corpsCount":  3,
+                                                                               "commanderType":  "Competent CiC",
+                                                                               "campType":  "Standard Camp",
+                                                                               "selectable":  true,
+                                                                               "highlight":  "selected",
+                                                                               "validationIndicator":  {
+                                                                                                           "visible":  true,
+                                                                                                           "status":  "valid",
+                                                                                                           "icon":  "checkmark-green",
+                                                                                                           "text":  "Passes army-lists validation"
+                                                                                                       }
+                                                                           },
+                                                                           {
+                                                                               "armyId":  "premade-carthage",
+                                                                               "rendered":  true,
+                                                                               "armyName":  "Carthage",
+                                                                               "dateRange":  "275-146 BC",
+                                                                               "unitCount":  22,
+                                                                               "pointTotal":  198,
+                                                                               "armyProfile":  "mixed",
+                                                                               "armyComposition":  "Elephants, Cavalry, Light Infantry",
+                                                                               "corpsCount":  3,
+                                                                               "commanderType":  "Competent CiC",
+                                                                               "campType":  "Standard Camp",
+                                                                               "selectable":  true,
+                                                                               "highlight":  "none",
+                                                                               "validationIndicator":  {
+                                                                                                           "visible":  true,
+                                                                                                           "status":  "valid",
+                                                                                                           "icon":  "checkmark-green",
+                                                                                                           "text":  "Passes army-lists validation"
+                                                                                                       }
+                                                                           }
+                                                                       ],
+                                                  "customOption":  {
+                                                                       "id":  "custom-army-builder",
+                                                                       "label":  "Custom (Army Builder)",
+                                                                       "rendered":  true,
+                                                                       "enabled":  true,
+                                                                       "action":  "opens Army Builder",
+                                                                       "returnsTo":  "ARMY_SELECTION",
+                                                                       "separator":  "visible"
+                                                                   },
+                                                  "actionBar":  {
+                                                                    "rendered":  true,
+                                                                    "buttons":  [
+                                                                                    {
+                                                                                        "id":  "btn-confirm",
+                                                                                        "label":  "Confirm",
+                                                                                        "rendered":  true,
+                                                                                        "enabled":  true,
+                                                                                        "highlight":  "primary",
+                                                                                        "requiresSelection":  true,
+                                                                                        "selectedArmyName":  "Republican Rome"
+                                                                                    },
+                                                                                    {
+                                                                                        "id":  "btn-back",
+                                                                                        "label":  "Back to Mode Select",
+                                                                                        "rendered":  true,
+                                                                                        "enabled":  true,
+                                                                                        "targetScreen":  "MODE-SELECT"
+                                                                                    }
+                                                                                ]
+                                                                },
+                                                  "armyDetails":  {
+                                                                      "rendered":  true,
+                                                                      "visible":  true,
+                                                                      "selectedArmy":  {
+                                                                                           "armyName":  "Republican Rome",
+                                                                                           "columns":  [
+                                                                                                           "Name",
+                                                                                                           "Date Range",
+                                                                                                           "Units",
+                                                                                                           "Points",
+                                                                                                           "Corps",
+                                                                                                           "Commander",
+                                                                                                           "Camp"
+                                                                                                       ],
+                                                                                           "values":  [
+                                                                                                          "Republican Rome",
+                                                                                                          "280-105 BC",
+                                                                                                          "24",
+                                                                                                          "199",
+                                                                                                          "3",
+                                                                                                          "Competent CiC",
+                                                                                                          "Standard Camp"
+                                                                                                      ]
+                                                                                       }
+                                                                  },
+                                                  "selectionIndicator":  {
+                                                                             "visible":  true,
+                                                                             "selectedArmy":  "Republican Rome",
+                                                                             "readyToConfirm":  true
+                                                                         },
+                                                  "validationOverlay":  {
+                                                                            "visible":  false,
+                                                                            "diagnostics":  [
+
+                                                                                            ]
+                                                                        }
+                                              },
+                           "setupTransition":  {
+                                                   "screenAfterConfirm":  "SETUP",
+                                                   "subState":  "S1",
+                                                   "renderedAfterNavigation":  true,
+                                                   "armyLoaded":  {
+                                                                      "armyId":  "premade-republican-rome",
+                                                                      "armyName":  "Republican Rome",
+                                                                      "loaded":  true
+                                                                  }
+                                               },
+                           "flowIntegrity":  {
+                                                 "oneDirectional":  true,
+                                                 "armySelectionToSetupTransition":  "ARMY_SELECTION -\u003e SETUP (S1)",
+                                                 "armyBuilderStandaloneRoundtrip":  true,
+                                                 "backNavigationExplicitMenuOnly":  true,
+                                                 "customOptionNavigatesToArmyBuilder":  true,
+                                                 "customOptionReturnsToArmySelection":  true
+                                             }
+                       },
+    "replayCheck":  {
+                        "description":  "Army Selection screen with 2 premade armies (Republican Rome, Carthage) and Custom option is identity-critical for replay. Army selection and validation against army-lists-v1 contract is deterministic: given the same premade army JSON and [Confirm] intent, the validation result (pass) and screen transition (ARMY_SELECTION -\u003e SETUP S1) must be identical. Both premade armies must pass validation deterministically since they are static JSON files in src/data/premade-armies/. The Custom (Army Builder) option navigates to Army Builder and returns to Army Selection on Save — this roundtrip path is also replayable.",
+                        "requiredForReplayIdentity":  true
+                    }
+}

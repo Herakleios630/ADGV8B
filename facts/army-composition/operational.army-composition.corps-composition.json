@@ -1,0 +1,23 @@
+{
+  "factId": "operational.army-composition.corps-composition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Every corps must contain exactly one commander and at least one unit. A corps with zero units or zero commanders is invalid. The minimum unit count per corps is 1; there is no defined upper limit in this spec other than what the army list and budget constrain.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "army-composition",
+      "location": "§corps-composition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["army-composition"],
+  "domainTags": ["army-composition", "corps"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

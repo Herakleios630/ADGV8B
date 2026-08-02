@@ -1,0 +1,18 @@
+{
+  "tableId": "Table_Page_62",
+  "source": "p.62",
+  "type": "lookup",
+  "description": "Melee Resolution: Outcome by Difference",
+  "data": [
+    { "rowKey": "Tie", "result": "No cohesion loss" },
+    { "rowKey": "1 or 2 pts", "result": "−1 Cohesion Point" },
+    { "rowKey": "3 or 4 pts", "result": "−2 Cohesion Points" },
+    { "rowKey": "5 or 6 pts", "result": "−3 Cohesion Points" },
+    { "rowKey": "7 pts and more", "result": "Automatic Rout" }
+  ],
+  "notes": [
+    "The difference is calculated from the total results (factors + dice + modifiers) of both sides.",
+    "Elite/Mediocre modify the roll by ±1. This table shows the final result after all modifiers."
+  ],
+  "status": "user-transcribed"
+}

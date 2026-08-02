@@ -1,0 +1,20 @@
+{
+  "factId": "operational.naming-conventions.interface-vs-type",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "TypeScript-Konvention: Interfaces werden fuer Objekte mit fester Struktur verwendet (Pose, UnitInstance). Type Aliases werden fuer Union-Typen und Primitives verwendet (PhaseId, PlayerId). Discriminated Unions werden fuer State-Machines verwendet (ChargeState mit status-Diskriminator: 'idle' | 'declaring' | 'reacting' | 'applied').",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "naming-conventions",
+      "location": "§TypeScript-Konventionen > Interfaces vs Types",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["naming-conventions"],
+  "domainTags": ["naming-conventions", "typescript"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

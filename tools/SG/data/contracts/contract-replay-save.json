@@ -1,0 +1,99 @@
+{
+  "$schema": "../schemas/domain-contract.schema.json",
+  "contractId": "replay-save-v1",
+  "domain": "replay",
+  "contractKind": "persistence-roundtrip",
+  "relevantFactIds": [],
+  "relevantContractIds": [],
+  "relevantAdrIds": ["010", "014"],
+  "scenarioFamilies": [
+    {
+      "familyId": "save-load-roundtrip",
+      "description": "Save → Load → identischer Canonical State",
+      "variants": ["legal", "replay"],
+      "expectedDiagnostics": [],
+      "testFixtures": [
+        {
+          "fixtureId": "replay-save-roundtrip-01",
+          "variant": "legal",
+          "inputRef": "docs/V3/tests/fixtures/replay/save-load-roundtrip/replay-save-roundtrip-01.json"
+        }
+      ]
+    },
+    {
+      "familyId": "replay-reproduce",
+      "description": "Gleiche Intents + RNG → gleiche Events + Player-Views",
+      "variants": ["legal", "replay"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "tampered-file",
+      "description": "Manipulierte Datei → abgelehnt mit Diagnostic",
+      "variants": ["error"],
+      "expectedDiagnostics": ["REPLAY_INTEGRITY_VIOLATION"],
+      "testFixtures": [
+        {
+          "fixtureId": "replay-tampered-01",
+          "variant": "error",
+          "inputRef": "docs/V3/tests/fixtures/replay/tampered-file/replay-tampered-01.json"
+        }
+      ]
+    },
+    {
+      "familyId": "incompatible-release",
+      "description": "Unbekannte rulesetReleaseId → fail-closed",
+      "variants": ["error"],
+      "expectedDiagnostics": ["RELEASE_INCOMPATIBLE"]
+    },
+    {
+      "familyId": "missing-rng-draw",
+      "description": "Fehlender RNG-Draw → abgelehnt",
+      "variants": ["error"],
+      "expectedDiagnostics": ["RNG_DRAW_MISSING"]
+    },
+    {
+      "familyId": "client-export-privacy",
+      "description": "Client-Export enthält keine privaten Daten",
+      "variants": ["boundary"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "checkpoint-restore",
+      "description": "Checkpoint-basiertes Restore nach Phase",
+      "variants": ["legal", "replay"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "incompatible-schema",
+      "description": "Inkompatible schemaVersion → abgelehnt",
+      "variants": ["error"],
+      "expectedDiagnostics": ["SCHEMA_INCOMPATIBLE"]
+    },
+    {
+      "familyId": "patch-chain-valid",
+      "description": "Patch-Kette mit gültigem Base-Hash → korrekt",
+      "variants": ["legal", "replay"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "patch-chain-wrong-hash",
+      "description": "Patch-Kette mit falschem Base-Hash → abgelehnt",
+      "variants": ["error"],
+      "expectedDiagnostics": ["REPLAY_INTEGRITY_VIOLATION"]
+    },
+    {
+      "familyId": "patch-chain-missing-base",
+      "description": "Basissnapshot fehlt → abgelehnt",
+      "variants": ["error"],
+      "expectedDiagnostics": ["RNG_DRAW_MISSING"]
+    },
+    {
+      "familyId": "snapshot-compaction",
+      "description": "Kompaktierung von Full-Snapshot + Patches → korrekt",
+      "variants": ["legal", "replay"],
+      "expectedDiagnostics": []
+    }
+  ],
+  "requiredFields": ["gameMeta", "turn", "phase", "players", "units"],
+  "releaseId": "standard-200-core-r1"
+}

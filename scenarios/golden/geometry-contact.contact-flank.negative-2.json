@@ -1,0 +1,54 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "geometry-contact.contact-flank.negative-2",
+  "rulesetReleaseId": "adg-v4-standard-200-foundation-r3",
+  "description": "Boundary case just over threshold: Two HI units with flank edges overlapping by 0.01 UD — invalid state. Unit A at (10,10) facing 0 (+X/right): right-flank centre at (10.0, 10.5). Unit B at (10,10.99) facing 0: left-flank centre at (10.0, 10.49). Overlap = 10.5 - 10.49 = 0.01 UD. Unit B's left flank (y=10.49) is above Unit A's right flank (y=10.5), meaning the base rectangles overlap by 0.01 UD. This is beyond contact into illegal overlap. The system must emit a diagnostic error. Per ADR-006: valid flank contact requires coincident flank edges; base rectangle overlap is not permitted. All units HI 40x30mm (widthUd=1.0, depthUd=0.75 at UD=4cm).",
+  "contractKind": "geometry-observation",
+  "recordDependencies": {
+    "factIds": [
+      "operational.geometry.orientation",
+      "operational.units-and-bases.core-separation",
+      "operational.units-and-bases.base-profile-schema"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["006"]
+  },
+  "initialState": {
+    "geometryPolicyId": "adr-006-geometry-coordinate-system",
+    "units": [
+      {
+        "unitId": "hi-unit-a",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 10.0 },
+        "facingDegrees": 0
+      },
+      {
+        "unitId": "hi-unit-b",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 10.99 },
+        "facingDegrees": 0
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": ["hi-unit-a", "hi-unit-b"]
+  },
+  "observationRequest": {
+    "kind": "derive-edge-centers",
+    "unitIds": ["hi-unit-a", "hi-unit-b"]
+  },
+  "expected": {
+    "observationResult": {},
+    "diagnostics": [
+      {
+        "code": "geometry.unit-overlap",
+        "severity": "error",
+        "sourceUnitIds": ["hi-unit-a", "hi-unit-b"],
+        "message": "Units hi-unit-a and hi-unit-b overlap by 0.01 UD. Unit A right-flank edge at y=10.5, Unit B left-flank edge at y=10.49. Valid flank contact requires coincident flank edges without base rectangle overlap."
+      }
+    ]
+  }
+}

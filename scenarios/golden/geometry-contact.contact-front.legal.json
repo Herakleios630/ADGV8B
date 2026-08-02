@@ -1,0 +1,69 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "geometry-contact.contact-front.legal",
+  "rulesetReleaseId": "adg-v4-standard-200-foundation-r3",
+  "description": "Contact classification: front-edge contact. Two Heavy Infantry units (40×30mm base, widthUd=1.0, depthUd=0.75 at 15mm scale where UD=4cm) are placed in perfect front-to-front contact. Per ADR-006: +X=right, +Y=down, 0°=right, positive rotation clockwise. Forward vector f=(cos(θ), sin(θ)), right-lateral r=(-sin(θ), cos(θ)). Front centre = pos + f*(d/2).\n\nUnit A (hi-unit-a): position=(10,10), facingDegrees=0 (front facing +X). f=(1,0), r=(0,1). frontCentre=(10+0.375*1, 10+0.375*0)=(10.375, 10.0). Front edge spans from (10.375, 9.5) to (10.375, 10.5) — a vertical line at x=10.375.\nUnit B (hi-unit-b): position=(10.75,10), facingDegrees=180 (front facing -X). f=(-1,0), r=(0,-1). frontCentre=(10.75+0.375*(-1), 10+0.375*0)=(10.375, 10.0). Front edge spans from (10.375, 9.5) to (10.375, 10.5) — identical vertical line at x=10.375.\n\nBoth front edges coincide exactly at x=10.375 — shared contact edge. Contact length = min(widthUd_A, widthUd_B) = min(1.0, 1.0) = 1.0 UD (full base-width front contact). Per 300DPI p.41: 'Front contact: A unit can contact the front edge of an enemy if it begins its movement with its front edge either entirely or partially in front of the straight line extending the enemy's front edge.'",
+  "contractKind": "geometry-observation",
+  "recordDependencies": {
+        "factIds": [
+      "operational.geometry.orientation",
+      "operational.geometry.directly-in-front",
+      "operational.units-and-bases.base-profile-schema"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["006"]
+  },
+  "initialState": {
+    "geometryPolicyId": "adr-006-geometry-coordinate-system",
+    "units": [
+      {
+        "unitId": "hi-unit-a",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 10.0 },
+        "facingDegrees": 0
+      },
+      {
+        "unitId": "hi-unit-b",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.75, "yUd": 10.0 },
+        "facingDegrees": 180
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": ["hi-unit-a", "hi-unit-b"]
+  },
+  "observationRequest": {
+    "kind": "derive-edge-centers",
+    "unitIds": ["hi-unit-a", "hi-unit-b"]
+  },
+  "expected": {
+    "observationResult": {
+      "geometryPolicyId": "adr-006-geometry-coordinate-system",
+      "edgeCenters": [
+        {
+          "unitId": "hi-unit-a",
+          "frontCenter": { "xUd": 10.375, "yUd": 10.0 },
+          "rearCenter": { "xUd": 9.625, "yUd": 10.0 },
+          "rightFlankCenter": { "xUd": 10.0, "yUd": 10.5 },
+          "leftFlankCenter": { "xUd": 10.0, "yUd": 9.5 }
+        },
+        {
+          "unitId": "hi-unit-b",
+          "frontCenter": { "xUd": 10.375, "yUd": 10.0 },
+          "rearCenter": { "xUd": 11.125, "yUd": 10.0 },
+          "rightFlankCenter": { "xUd": 10.75, "yUd": 9.5 },
+          "leftFlankCenter": { "xUd": 10.75, "yUd": 10.5 }
+        }
+      ]
+    },
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Front-edge contact classification must be deterministic from unit poses and base profile dimensions per ADR-006. Both front centres at (10.375, 10.0) — shared front edge confirms full-width front contact. Contact length = 1.0 UD.",
+    "requiredForReplayIdentity": true
+  }
+}

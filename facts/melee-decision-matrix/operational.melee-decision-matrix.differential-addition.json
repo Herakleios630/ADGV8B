@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee-decision-matrix.differential-addition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Differential-Addition in Stage 5: attackerDie = D6 + qualityModifier(attackerD6), defenderDie = D6 + qualityModifier(defenderD6). differential = attackerTotalCombatValue − defenderTotalCombatValue. Wenn differential > 0: attackerDie += differential. Wenn differential < 0: defenderDie += abs(differential). Bei differential = 0 keine Addition.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee-decision-matrix",
+      "location": "§differential-addition",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["melee-decision-matrix"],
+  "domainTags": ["melee-decision-matrix", "melee", "die-stage"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

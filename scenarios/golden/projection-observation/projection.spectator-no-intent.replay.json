@@ -1,0 +1,129 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.spectator-no-intent.replay",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Replay scenario: Die Projektion fuer einen Spectator muss DETERMINISTISCH bei jeder Replay-Ausfuehrung dieselben oeffentlichen Felder sichtbar machen und intent sowie private Daten unterdruecken. Der canonicalState enthaelt player-a's intent und battlePlan. Jede Replay-Ausfuehrung mit viewerId='spectator' muss intent und battlePlan in hiddenFields fuehren. Abweichungen zwischen Replay-Durchlaeufen wuerden die Replay-Identitaet brechen und koennten Spectator-Rechte verletzen. Assertion gemaess ADR-007: spectator projection is deterministic across replays.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.two-layer-model",
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.visibility-modes",
+      "operational.hidden-info.core-private-data",
+      "operational.hidden-info.visibility-scoped-data-classes"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner",
+        "armyListId": "army-list-a-200pts"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent",
+        "armyListId": "army-list-b-200pts"
+      }
+    },
+    "visibility": {
+      "spectator": {
+        "visibleTo": ["spectator"],
+        "description": "Spectator view is deterministic: public fields only across all replays."
+      }
+    },
+    "intent": {
+      "player-a": {
+        "action": "DECLARE_BATTLE_PLAN",
+        "corpsAssignments": [
+          { "corpsId": "corps-centre-a", "position": "centre" },
+          { "corpsId": "corps-left-a", "position": "left" }
+        ]
+      }
+    },
+    "battlePlan": {
+      "player-a": {
+        "corps": [
+          {
+            "corpsId": "corps-centre-a",
+            "name": "Centre Corps",
+            "position": "centre",
+            "flankMarch": false
+          },
+          {
+            "corpsId": "corps-left-a",
+            "name": "Left Wing Corps",
+            "position": "left",
+            "flankMarch": false
+          }
+        ],
+        "ambushes": []
+      }
+    },
+    "terrain": {
+      "pieces": [
+        { "terrainId": "hill-1", "type": "hill", "position": { "x": 80, "y": 50 }, "size": "large" }
+      ]
+    },
+    "camps": {
+      "player-a": {
+        "campId": "camp-a",
+        "type": "standard",
+        "position": { "x": 45, "y": 8 },
+        "fortified": false
+      },
+      "player-b": {
+        "campId": "camp-b",
+        "type": "standard",
+        "position": { "x": 45, "y": 72 },
+        "fortified": false
+      }
+    },
+    "deployment": {
+      "player-a": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-a", "corps-left-a"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      },
+      "player-b": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-b", "corps-right-b", "corps-left-b"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      }
+    }
+  },
+  "viewerId": "spectator",
+  "expected": {
+    "visibleFields": [
+      "players",
+      "phase",
+      "step",
+      "rulesetReleaseId",
+      "visibility",
+      "terrain",
+      "camps",
+      "deployment"
+    ],
+    "hiddenFields": [
+      "battlePlan",
+      "intent"
+    ],
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Replay-Determinismus: Der canonicalState enthaelt intent und battlePlan als replay-identitaetsrelevante Daten. Die Spectator-Projektion muss bei JEDER Replay-Ausfuehrung intent und battlePlan deterministisch unterdruecken. Zwei aufeinanderfolgende Projektionen aus demselben canonicalState muessen identische visibleFields und hiddenFields produzieren.",
+    "requiredForReplayIdentity": true
+  }
+}

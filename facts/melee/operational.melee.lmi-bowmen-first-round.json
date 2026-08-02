@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.lmi-bowmen-first-round",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Bowmen, Crossbowmen, and Handgunners (LMI) receive +1 in the first melee round against Mounted when they receive the charge on the front edge. This does not apply to Medium Swordsmen with Bow, Mixed Units, or Javelinmen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§lmi-bowmen",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "abilities", "lmi"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

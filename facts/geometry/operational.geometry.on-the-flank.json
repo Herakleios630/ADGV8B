@@ -1,0 +1,23 @@
+{
+  "factId": "operational.geometry.on-the-flank",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit is classified as 'on the flank' of an enemy when BOTH conditions are met: (1) at least part of the unit's base lies within the enemy's flank area or rear area, AND (2) no part of the unit's base lies within the area directly in front of the enemy. Being in the enemy's rear area qualifies as being on the flank under this rule.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "geometry",
+      "location": "§on-the-flank",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["geometry"],
+  "domainTags": ["geometry"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver", "validator"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai-training-data.action-object",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "The action sub-object contains type (string, e.g. 'ADVANCE'), unitId (string), fromPose (object with x, y, r as number), toPose (object with x, y, r as number), distance (number, distance traveled in UD), and cpSpent (integer, CP spent for this action).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-training-data",
+      "location": "§1 Action-Subobjekt",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-training-data"],
+  "domainTags": ["ai-training-data", "format"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

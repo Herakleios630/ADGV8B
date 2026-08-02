@@ -1,0 +1,20 @@
+{
+  "factId": "product.replay-schema.passive-overlays",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Overlays im passiven Modus: Action-Typ wird kurz eingeblendet (z.B. 'Advance: Einheit 5', oben links, Dauer 2s). Würfelergebnisse werden als großer Dice-Overlay eingeblendet (Dauer 3s). Kampfergebnisse (Melee) als Combat-Overlay (Dauer 5s, bis zur nächsten Aktion). Phase-Wechsel wird in der Top-Bar angezeigt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§8.4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "ui"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

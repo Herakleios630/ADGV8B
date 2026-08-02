@@ -1,0 +1,799 @@
+﻿{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product.setup-deployment-ui.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "Validates the complete Setup-Deployment UI sub-state progression S1-S15. Each sub-state requires user confirmation via [Done] before the next sub-state unlocks. The progression bar displays completed/current/pending indicators. Invalid sub-states are highlighted in red with diagnostic text (not triggered on happy path). At S15 the [Start Battle] button becomes enabled after all previous sub-states are validated. All engine logic is delegated to M6 resolvers; the UI only sends intents and renders projections. Initiative values are displayed in a side panel. Terrain placement (S8-S10) and unit deployment (S13-S14) include palette panels, placement modes, and zone overlays. Battle Plan (S11) and Ambush markers (S12) are privacy-protected for hotseat play.",
+  "recordDependencies": {
+    "factIds": [
+      "product.screens.setup-deployment",
+      "product.screens.setup-substates"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1", "projection-privacy-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "appPhase": "SETUP",
+    "screen": {
+      "currentScreen": "SETUP",
+      "previousScreen": "ARMY_SELECTION",
+      "flowPath": ["START", "MODE-SELECT", "ARMY_SELECTION", "SETUP"]
+    },
+    "gameConfig": {
+      "mode": "local-hotseat",
+      "format": {
+        "pointsLimit": 200,
+        "label": "Standard (200 pts)",
+        "factRef": "product.screens.setup-substates",
+        "factStatement": "Setup sub-state UI progression. S1 (Format): select points limit (200 standard, later 300/400 big battles)."
+      },
+      "players": {
+        "player1": {
+          "armyName": "Republican Rome",
+          "armyId": "premade-republican-rome",
+          "points": 200,
+          "corps": 3,
+          "commanderQuality": "Competent",
+          "campType": "Standard",
+          "validated": true
+        },
+        "player2": {
+          "armyName": "Carthage",
+          "armyId": "premade-carthage",
+          "points": 200,
+          "corps": 3,
+          "commanderQuality": "Competent",
+          "campType": "Standard",
+          "validated": true
+        }
+      }
+    },
+    "setupState": {
+      "phase": "SETUP_DEPLOYMENT",
+      "factRef": "product.screens.setup-deployment",
+      "factStatement": "Setup deployment UI: S1-S15 sub-state progression with visual indicators. S8-S10 (terrain placement): terrain palette panel, placement mode (click=toggle, drag=move), zone overlay showing legal placement areas. S12-S13 (unit deployment): unit palette, placement mode, zone overlay. Each sub-state has a [Done] button to advance. Initiative values displayed in side panel. [Start Battle] button at S15. Sub-state progress bar showing completed/current/pending.",
+      "subStateProgress": {
+        "total": 15,
+        "completed": [],
+        "current": "S1",
+        "pending": ["S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15"]
+      },
+      "subStates": {
+        "S1": { "label": "Format", "status": "current", "validated": false, "doneAvailable": true, "description": "Select points limit: 200 (standard), 300 or 400 (big battles). Points limit already selected: 200 standard." },
+        "S2": { "label": "Army", "status": "pending", "validated": false, "doneAvailable": false, "description": "Pick from available army lists with preview. Armies already selected: Republican Rome (P1), Carthage (P2)." },
+        "S3": { "label": "Initiative", "status": "pending", "validated": false, "doneAvailable": false, "description": "Lock commander values, show calculated initiative. Initiative values displayed in side panel." },
+        "S4": { "label": "Terrain Type (P1)", "status": "pending", "validated": false, "doneAvailable": false, "description": "Player 1 selects terrain pieces from available list. Defender selects compulsory + 2-4 optional pieces." },
+        "S5": { "label": "Terrain Type (P2)", "status": "pending", "validated": false, "doneAvailable": false, "description": "Player 2 selects terrain pieces from available list. Attacker selects 2-4 optional pieces." },
+        "S6": { "label": "Camp (P1)", "status": "pending", "validated": false, "doneAvailable": false, "description": "Player 1 places camp on board in deployment zone. Camp is free if standard." },
+        "S7": { "label": "Camp (P2)", "status": "pending", "validated": false, "doneAvailable": false, "description": "Player 2 places camp on board in deployment zone. Camp is free if standard." },
+        "S8": { "label": "Terrain Placement (P1)", "status": "pending", "validated": false, "doneAvailable": false, "description": "Player 1 places terrain pieces on board: terrain palette panel, placement mode (click=toggle, drag=move), zone overlay showing legal placement areas per 300DPI Rules_Color p.73." },
+        "S9": { "label": "Terrain Placement (P2)", "status": "pending", "validated": false, "doneAvailable": false, "description": "Player 2 places terrain pieces on board: terrain palette panel, placement mode, zone overlay." },
+        "S10": { "label": "Terrain Review", "status": "pending", "validated": false, "doneAvailable": false, "description": "Both players review placed terrain. Confirm terrain placement complete." },
+        "S11": { "label": "Battle Plan", "status": "pending", "validated": false, "doneAvailable": false, "privacyProtected": true, "hotseatPrivacySwitch": true, "description": "Plan deployment zones and flank marches. Privacy-protected: each player plans in private (hotseat switch). Corps positions, flank march assignment (max one per player), ambush composition. Per 300DPI Rules_Color p.76: Battle Plan records corps positions and flank march edge." },
+        "S12": { "label": "Ambush", "status": "pending", "validated": false, "doneAvailable": false, "privacyProtected": true, "hotseatPrivacySwitch": true, "description": "Place ambush markers. Privacy-protected. Defender places all ambush markers first, then attacker. Max 2 markers per player (3 with Strategist). Placed up to 5 UD from own table edge, or 7 UD if ambush contains only light troops. Per 300DPI Rules_Color p.77." },
+        "S13": { "label": "Deployment (Corps)", "status": "pending", "validated": false, "doneAvailable": false, "description": "Deploy units in deployment zones. Unit palette, placement mode, zone overlay. Starting with defender, each player deploys one corps in turn. Light troops up to 7 UD from long edge, others max 5 UD. Per 300DPI Rules_Color p.78." },
+        "S14": { "label": "Deployment (Review)", "status": "pending", "validated": false, "doneAvailable": false, "description": "Review all deployed units. Confirm deployment complete. All visible corps on table. Units in ambush or flank march not visible." },
+        "S15": { "label": "Start", "status": "pending", "validated": false, "startBattleEnabled": false, "description": "Validate all previous sub-states S1-S14. If all valid, enable [Start Battle] button. Transitions to BATTLE screen." }
+      },
+      "sidePanel": {
+        "initiativeDisplay": {
+          "rendered": true,
+          "showCalculatedInitiative": true,
+          "player1Initiative": null,
+          "player2Initiative": null,
+          "factRef": "product.screens.setup-deployment",
+          "factStatement": "Initiative values displayed in side panel."
+        }
+      },
+      "progressionBar": {
+        "rendered": true,
+        "totalSubStates": 15,
+        "completed": [],
+        "current": "S1",
+        "pending": ["S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15"],
+        "visualIndicators": {
+          "completedStyle": "filled-green",
+          "currentStyle": "highlighted-active",
+          "pendingStyle": "outlined-neutral",
+          "invalidStyle": "red-with-diagnostic-text",
+          "factStatement": "Invalid sub-states highlighted in red with diagnostic text."
+        }
+      },
+      "engineDelegation": {
+        "factRef": "product.screens.setup-substates",
+        "factStatement": "All engine logic delegated to M6 resolvers; UI only sends intents and renders projections."
+      }
+    },
+    "terrainBoard": {
+      "boardDimensions": { "widthUD": 30, "depthUD": 20 },
+      "gridVisible": true,
+      "gridColor": "#c4b599",
+      "terrainPlaced": [],
+      "zoneOverlay": {
+        "active": false,
+        "legalZones": [],
+        "description": "Zone overlay showing legal placement areas, activated during S8-S10."
+      }
+    },
+    "unitDeploymentBoard": {
+      "deploymentZones": {
+        "player1": {
+          "depthFromBaseEdge": 5,
+          "maxDepthLightTroops": 7,
+          "unitsDeployed": []
+        },
+        "player2": {
+          "depthFromBaseEdge": 5,
+          "maxDepthLightTroops": 7,
+          "unitsDeployed": []
+        }
+      },
+      "unitPalette": {
+        "active": false,
+        "availableUnits": [],
+        "description": "Unit palette visible during S13-S14 deployment."
+      }
+    }
+  },
+  "intent": {
+    "intentKind": "SETUP_SUBSTATE_TRAVERSAL",
+    "description": "Complete S1-S15 happy-path traversal. At each sub-state the user validates the current state, then clicks [Done] to advance to the next sub-state. S11 (Battle Plan) and S12 (Ambush) use hotseat privacy switch. At S15 all sub-states are validated and [Start Battle] is triggered.",
+    "factRef": "product.screens.setup-substates",
+    "factStatement": "Each sub-state has [Done] button to advance. Progression bar shows completed/current/pending. Invalid sub-states highlighted in red with diagnostic text. All engine logic delegated to M6 resolvers; UI only sends intents and renders projections.",
+    "sequence": [
+      {
+        "step": 1,
+        "subState": "S1",
+        "label": "Format",
+        "action": "DONE",
+        "payload": { "pointsLimit": 200, "formatLabel": "Standard (200 pts)" },
+        "prerequisiteCheck": "Points limit value is valid (200, 300, or 400). Selected: 200 (standard).",
+        "validationDelegatedTo": "M6 resolver",
+        "expectedResult": "valid",
+        "description": "S1 Format sub-state: user confirms points limit selection of 200 standard points. [Done] clicked. Progression advances to S2."
+      },
+      {
+        "step": 2,
+        "subState": "S2",
+        "label": "Army",
+        "action": "DONE",
+        "payload": {
+          "player1": { "armyId": "premade-republican-rome", "armyName": "Republican Rome" },
+          "player2": { "armyId": "premade-carthage", "armyName": "Carthage" }
+        },
+        "prerequisiteCheck": "Both armies selected, validated against army-lists contract, point totals within budget (200 pts each).",
+        "validationDelegatedTo": "M6 resolver",
+        "expectedResult": "valid",
+        "description": "S2 Army sub-state: user reviews army list selections with preview. Both armies confirmed. [Done] clicked. Progression advances to S3."
+      },
+      {
+        "step": 3,
+        "subState": "S3",
+        "label": "Initiative",
+        "action": "DONE",
+        "payload": {
+          "commanderValues": "locked",
+          "calculatedInitiative": "displayed in side panel",
+          "player1Initiative": 1,
+          "player2Initiative": 2
+        },
+        "prerequisiteCheck": "Commander values locked, initiative calculated and displayed correctly.",
+        "validationDelegatedTo": "M6 resolver",
+        "expectedResult": "valid",
+        "description": "S3 Initiative sub-state: user locks commander values, calculated initiative displayed in side panel. [Done] clicked. Progression advances to S4."
+      },
+      {
+        "step": 4,
+        "subState": "S4",
+        "label": "Terrain Type (P1 - Defender)",
+        "action": "DONE",
+        "payload": {
+          "player": "player1",
+          "role": "defender",
+          "terrainPiecesSelected": ["compulsory-hill", "brush", "rough", "village"],
+          "selectionCount": 4,
+          "compulsoryIncluded": true,
+          "optionalCount": 3,
+          "ruleRef": "300DPI p.73: Defender compulsory + 2-4 terrain pieces"
+        },
+        "prerequisiteCheck": "Terrain selections: minimum compulsory + 2 optional, maximum compulsory + 4 optional. Selections are valid terrain types from available list.",
+        "validationDelegatedTo": "M6 resolver",
+        "expectedResult": "valid",
+        "description": "S4 Terrain Type (P1): Defender selects compulsory terrain + 3 optional pieces (total 4). [Done] clicked. Progression advances to S5."
+      },
+      {
+        "step": 5,
+        "subState": "S5",
+        "label": "Terrain Type (P2 - Attacker)",
+        "action": "DONE",
+        "payload": {
+          "player": "player2",
+          "role": "attacker",
+          "terrainPiecesSelected": ["brush", "rough", "steep"],
+          "selectionCount": 3,
+          "optionalCount": 3,
+          "ruleRef": "300DPI p.73: Attacker 2-4 terrain pieces"
+        },
+        "prerequisiteCheck": "Terrain selections: minimum 2, maximum 4 optional pieces. Selections are valid terrain types from available list.",
+        "validationDelegatedTo": "M6 resolver",
+        "expectedResult": "valid",
+        "description": "S5 Terrain Type (P2): Attacker selects 3 terrain pieces. [Done] clicked. Progression advances to S6."
+      },
+      {
+        "step": 6,
+        "subState": "S6",
+        "label": "Camp (P1)",
+        "action": "DONE",
+        "payload": {
+          "player": "player1",
+          "campType": "standard",
+          "campPlacementPosition": { "xUD": 10, "yUD": 5 },
+          "inDeploymentZone": true,
+          "ruleRef": "300DPI p.73-74: Camps placed after terrain, in deployment zone"
+        },
+        "prerequisiteCheck": "Camp placement is within deployment zone. Standard camp is free (0 pts).",
+        "validationDelegatedTo": "M6 resolver",
+        "expectedResult": "valid",
+        "description": "S6 Camp (P1): Player 1 places standard camp in deployment zone. [Done] clicked. Progression advances to S7."
+      },
+      {
+        "step": 7,
+        "subState": "S7",
+        "label": "Camp (P2)",
+        "action": "DONE",
+        "payload": {
+          "player": "player2",
+          "campType": "standard",
+          "campPlacementPosition": { "xUD": 90, "yUD": 5 },
+          "inDeploymentZone": true,
+          "ruleRef": "300DPI p.73-74: Camps placed after terrain, in deployment zone"
+        },
+        "prerequisiteCheck": "Camp placement is within deployment zone. Standard camp is free (0 pts).",
+        "validationDelegatedTo": "M6 resolver",
+        "expectedResult": "valid",
+        "description": "S7 Camp (P2): Player 2 places standard camp in deployment zone. [Done] clicked. Progression advances to S8."
+      },
+      {
+        "step": 8,
+        "subState": "S8",
+        "label": "Terrain Placement (P1)",
+        "action": "DONE",
+        "payload": {
+          "player": "player1",
+          "role": "defender",
+          "terrainPalettePanel": "active",
+          "placementMode": "click=toggle, drag=move",
+          "zoneOverlay": "active showing legal placement areas",
+          "piecesPlaced": [
+            { "type": "Hill", "position": { "xUD": 25, "yUD": 35 }, "size": "medium" },
+            { "type": "Brush", "position": { "xUD": 15, "yUD": 50 }, "size": "small" },
+            { "type": "Rough", "position": { "xUD": 30, "yUD": 20 }, "size": "small" },
+            { "type": "Village", "position": { "xUD": 40, "yUD": 45 }, "size": "small" }
+          ],
+          "ruleRef": "300DPI p.73: defender places first; each piece within sector indicated by placement die"
+        },
+        "prerequisiteCheck": "All terrain pieces placed within valid sectors. No placement conflicts. Placement mode functional (click=toggle, drag=move). Zone overlay renders correct legal areas.",
+        "validationDelegatedTo": "M6 resolver",
+        "expectedResult": "valid",
+        "description": "S8 Terrain Placement (P1): Defender places terrain pieces on board. Terrain palette panel active, placement mode available (click=toggle, drag=move), zone overlay shows legal placement areas. [Done] clicked. Progression advances to S9."
+      },
+      {
+        "step": 9,
+        "subState": "S9",
+        "label": "Terrain Placement (P2)",
+        "action": "DONE",
+        "payload": {
+          "player": "player2",
+          "role": "attacker",
+          "terrainPalettePanel": "active",
+          "placementMode": "click=toggle, drag=move",
+          "zoneOverlay": "active showing legal placement areas",
+          "piecesPlaced": [
+            { "type": "Brush", "position": { "xUD": 70, "yUD": 55 }, "size": "small" },
+            { "type": "Rough", "position": { "xUD": 85, "yUD": 40 }, "size": "small" },
+            { "type": "Steep Hill", "position": { "xUD": 60, "yUD": 30 }, "size": "medium" }
+          ],
+          "ruleRef": "300DPI p.73: attacker places second; each piece within sector indicated by placement die"
+        },
+        "prerequisiteCheck": "All terrain pieces placed within valid sectors. No placement conflicts. Zone overlay correct.",
+        "validationDelegatedTo": "M6 resolver",
+        "expectedResult": "valid",
+        "description": "S9 Terrain Placement (P2): Attacker places terrain pieces on board. [Done] clicked. Progression advances to S10."
+      },
+      {
+        "step": 10,
+        "subState": "S10",
+        "label": "Terrain Review",
+        "action": "DONE",
+        "payload": {
+          "allTerrainPlaced": [
+            { "type": "Hill", "owner": "P1", "position": { "xUD": 25, "yUD": 35 } },
+            { "type": "Brush", "owner": "P1", "position": { "xUD": 15, "yUD": 50 } },
+            { "type": "Rough", "owner": "P1", "position": { "xUD": 30, "yUD": 20 } },
+            { "type": "Village", "owner": "P1", "position": { "xUD": 40, "yUD": 45 } },
+            { "type": "Brush", "owner": "P2", "position": { "xUD": 70, "yUD": 55 } },
+            { "type": "Rough", "owner": "P2", "position": { "xUD": 85, "yUD": 40 } },
+            { "type": "Steep Hill", "owner": "P2", "position": { "xUD": 60, "yUD": 30 } }
+          ],
+          "totalTerrainPieces": 7,
+          "placementComplete": true
+        },
+        "prerequisiteCheck": "All selected terrain pieces placed. Both players confirm placement. Terrain board ready.",
+        "validationDelegatedTo": "M6 resolver",
+        "expectedResult": "valid",
+        "description": "S10 Terrain Review: Both players review final terrain layout. Confirm all terrain placed correctly. [Done] clicked. Progression advances to S11."
+      },
+      {
+        "step": 11,
+        "subState": "S11",
+        "label": "Battle Plan",
+        "action": "DONE",
+        "payload": {
+          "privacyProtected": true,
+          "hotseatPrivacySwitch": "used for each player",
+          "player1BattlePlan": {
+            "corpsPositions": "corps-1 left flank, corps-2 center, corps-3 right flank",
+            "flankMarch": { "corpsId": "corps-3", "flank": "right", "ruleRef": "300DPI p.79: one flank march per player" },
+            "ambushComposition": { "corpsId": null, "unitsInAmbush": "none from P1" }
+          },
+          "player2BattlePlan": {
+            "corpsPositions": "corps-A left flank, corps-B center, corps-C right flank",
+            "flankMarch": { "corpsId": "corps-C", "flank": "right" },
+            "ambushComposition": { "corpsId": null, "unitsInAmbush": "none from P2" }
+          },
+          "ruleRef": "300DPI p.76: Battle Plan records position of each corps and flank march assignment"
+        },
+        "prerequisiteCheck": "Each player's battle plan recorded in privacy. Corps positions assigned. Flank march assignment valid (max 1 per player, not blocked by coast/impassable river). No corps >50% in ambush. Privacy screen functioned correctly: each player only saw own plan.",
+        "validationDelegatedTo": "M6 resolver",
+        "expectedResult": "valid",
+        "description": "S11 Battle Plan: Both players plan deployment zones and flank marches via hotseat privacy switch. Each player records corps positions, flank march edge, and ambush composition in private. [Done] clicked. Progression advances to S12."
+      },
+      {
+        "step": 12,
+        "subState": "S12",
+        "label": "Ambush",
+        "action": "DONE",
+        "payload": {
+          "privacyProtected": true,
+          "hotseatPrivacySwitch": "used for each player",
+          "player1AmbushMarkers": [
+            {
+              "markerId": "ambush-p1-1",
+              "position": { "xUD": 18, "yUD": 12 },
+              "distanceFromBaseEdge": 5,
+              "maxAllowedDistance": 5,
+              "containsLightTroopsOnly": false,
+              "ruleRef": "300DPI p.77: ambush markers up to 5 UD from own table edge"
+            },
+            {
+              "markerId": "ambush-p1-2",
+              "position": { "xUD": 12, "yUD": 7 },
+              "distanceFromBaseEdge": 7,
+              "maxAllowedDistance": 7,
+              "containsLightTroopsOnly": true,
+              "ruleRef": "300DPI p.77: up to 7 UD if ambush contains only light troops"
+            }
+          ],
+          "player2AmbushMarkers": [
+            {
+              "markerId": "ambush-p2-1",
+              "position": { "xUD": 82, "yUD": 12 },
+              "distanceFromBaseEdge": 5,
+              "maxAllowedDistance": 5,
+              "containsLightTroopsOnly": false
+            },
+            {
+              "markerId": "ambush-p2-2",
+              "position": { "xUD": 88, "yUD": 7 },
+              "distanceFromBaseEdge": 7,
+              "maxAllowedDistance": 7,
+              "containsLightTroopsOnly": true
+            }
+          ],
+          "totalMarkersPerPlayer": 2,
+          "strategistBonus": "not active (no Strategist commander)",
+          "placementOrder": "defender first, then attacker",
+          "ruleRef": "300DPI p.77: 2 ambush markers per player (3 with Strategist), placed before deployment. Defender places first."
+        },
+        "prerequisiteCheck": "Each player placed exactly 2 ambush markers (3 with Strategist, not applicable). All markers within valid distance from own table edge (5 UD, or 7 UD for light-troop-only ambushes). Privacy screen functioned correctly.",
+        "validationDelegatedTo": "M6 resolver",
+        "expectedResult": "valid",
+        "description": "S12 Ambush: Both players place ambush markers via hotseat privacy switch. Defender places first (P1), then attacker (P2). Each places 2 markers. [Done] clicked. Progression advances to S13."
+      },
+      {
+        "step": 13,
+        "subState": "S13",
+        "label": "Deployment (Corps)",
+        "action": "DONE",
+        "payload": {
+          "unitPalette": "active",
+          "placementMode": "click=toggle, drag=move",
+          "zoneOverlay": "active showing legal deployment zones",
+          "deploymentOrder": "defender first, alternating corps",
+          "ruleRef": "300DPI p.78: starting with defender, each player deploys one corps in turn",
+          "deployedCorps": {
+            "player1": {
+              "corpsDeployed": ["corps-1 left flank", "corps-2 center", "corps-3 right flank (flank march - not on table)"],
+              "deploymentDepths": {
+                "standardTroops": 5,
+                "lightTroops": 7,
+                "ruleRef": "300DPI p.78: light troops up to 7 UD from long edge, others max 5 UD"
+              }
+            },
+            "player2": {
+              "corpsDeployed": ["corps-A left flank", "corps-B center", "corps-C right flank (flank march - not on table)"],
+              "deploymentDepths": {
+                "standardTroops": 5,
+                "lightTroops": 7
+              }
+            }
+          }
+        },
+        "prerequisiteCheck": "All visible corps deployed in turn. Unit palette functional. Placement mode operational (click=toggle, drag=move). Zone overlay showing correct deployment zone boundaries. Units placed within valid zones. Light troops within 7 UD, others within 5 UD.",
+        "validationDelegatedTo": "M6 resolver",
+        "expectedResult": "valid",
+        "description": "S13 Deployment: Both players deploy corps in alternating turns (defender first). Unit palette active, placement mode available, zone overlay shows legal deployment areas. Corps on flank march not placed on table. [Done] clicked. Progression advances to S14."
+      },
+      {
+        "step": 14,
+        "subState": "S14",
+        "label": "Deployment (Review)",
+        "action": "DONE",
+        "payload": {
+          "deploymentComplete": true,
+          "allVisibleCorpsOnTable": true,
+          "notOnTable": {
+            "player1": ["corps-3 (flank march - right edge)"],
+            "player2": ["corps-C (flank march - right edge)"]
+          },
+          "ambushMarkersOnTable": true
+        },
+        "prerequisiteCheck": "All visible corps deployed. Units not on table: flank march corps (declared in S11), ambush units (marked in S12). Deployment positions valid per 300DPI.",
+        "validationDelegatedTo": "M6 resolver",
+        "expectedResult": "valid",
+        "description": "S14 Deployment Review: Both players review deployment. All visible corps on table. Flank march corps and ambush units not visible (as expected). [Done] clicked. Progression advances to S15."
+      },
+      {
+        "step": 15,
+        "subState": "S15",
+        "label": "Start",
+        "action": "START_BATTLE",
+        "payload": {
+          "validationScope": "all previous sub-states S1-S14",
+          "startBattleButton": "enabled and clicked",
+          "transitionTo": "BATTLE"
+        },
+        "prerequisiteCheck": "All sub-states S1-S14 validated successfully. No invalid states present. All required fields filled. Armies valid. Terrain placed. Battle Plan recorded. Ambush markers placed. Units deployed. [Start Battle] is enabled.",
+        "validationDelegatedTo": "M6 resolver",
+        "expectedResult": "valid",
+        "description": "S15 Start: System validates all previous sub-states S1-S14. All valid on happy path. [Start Battle] button is enabled. User clicks [Start Battle]. Game transitions to BATTLE screen."
+      }
+    ]
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "substate-s1-format-done",
+        "type": "SUBSTATE_DONE",
+        "subState": "S1",
+        "label": "Format",
+        "validationResult": "valid",
+        "progressionBarUpdate": { "completed": ["S1"], "current": "S2", "pending": ["S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15"] }
+      },
+      {
+        "eventId": "substate-s2-army-done",
+        "type": "SUBSTATE_DONE",
+        "subState": "S2",
+        "label": "Army",
+        "validationResult": "valid",
+        "progressionBarUpdate": { "completed": ["S1", "S2"], "current": "S3", "pending": ["S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15"] }
+      },
+      {
+        "eventId": "substate-s3-initiative-done",
+        "type": "SUBSTATE_DONE",
+        "subState": "S3",
+        "label": "Initiative",
+        "validationResult": "valid",
+        "sidePanelUpdate": { "initiativeDisplayed": true, "player1Initiative": 1, "player2Initiative": 2 },
+        "progressionBarUpdate": { "completed": ["S1", "S2", "S3"], "current": "S4", "pending": ["S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15"] }
+      },
+      {
+        "eventId": "substate-s4-terrain-type-p1-done",
+        "type": "SUBSTATE_DONE",
+        "subState": "S4",
+        "label": "Terrain Type (P1)",
+        "validationResult": "valid",
+        "progressionBarUpdate": { "completed": ["S1", "S2", "S3", "S4"], "current": "S5", "pending": ["S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15"] }
+      },
+      {
+        "eventId": "substate-s5-terrain-type-p2-done",
+        "type": "SUBSTATE_DONE",
+        "subState": "S5",
+        "label": "Terrain Type (P2)",
+        "validationResult": "valid",
+        "progressionBarUpdate": { "completed": ["S1", "S2", "S3", "S4", "S5"], "current": "S6", "pending": ["S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15"] }
+      },
+      {
+        "eventId": "substate-s6-camp-p1-done",
+        "type": "SUBSTATE_DONE",
+        "subState": "S6",
+        "label": "Camp (P1)",
+        "validationResult": "valid",
+        "progressionBarUpdate": { "completed": ["S1", "S2", "S3", "S4", "S5", "S6"], "current": "S7", "pending": ["S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15"] }
+      },
+      {
+        "eventId": "substate-s7-camp-p2-done",
+        "type": "SUBSTATE_DONE",
+        "subState": "S7",
+        "label": "Camp (P2)",
+        "validationResult": "valid",
+        "progressionBarUpdate": { "completed": ["S1", "S2", "S3", "S4", "S5", "S6", "S7"], "current": "S8", "pending": ["S9", "S10", "S11", "S12", "S13", "S14", "S15"] }
+      },
+      {
+        "eventId": "substate-s8-terrain-place-p1-done",
+        "type": "SUBSTATE_DONE",
+        "subState": "S8",
+        "label": "Terrain Placement (P1)",
+        "terrainPalette": "active",
+        "placementMode": "click=toggle, drag=move",
+        "zoneOverlay": "active",
+        "validationResult": "valid",
+        "progressionBarUpdate": { "completed": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"], "current": "S9", "pending": ["S10", "S11", "S12", "S13", "S14", "S15"] }
+      },
+      {
+        "eventId": "substate-s9-terrain-place-p2-done",
+        "type": "SUBSTATE_DONE",
+        "subState": "S9",
+        "label": "Terrain Placement (P2)",
+        "terrainPalette": "active",
+        "placementMode": "click=toggle, drag=move",
+        "zoneOverlay": "active",
+        "validationResult": "valid",
+        "progressionBarUpdate": { "completed": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9"], "current": "S10", "pending": ["S11", "S12", "S13", "S14", "S15"] }
+      },
+      {
+        "eventId": "substate-s10-terrain-review-done",
+        "type": "SUBSTATE_DONE",
+        "subState": "S10",
+        "label": "Terrain Review",
+        "validationResult": "valid",
+        "progressionBarUpdate": { "completed": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10"], "current": "S11", "pending": ["S12", "S13", "S14", "S15"] }
+      },
+      {
+        "eventId": "substate-s11-battle-plan-done",
+        "type": "SUBSTATE_DONE",
+        "subState": "S11",
+        "label": "Battle Plan",
+        "privacyProtected": true,
+        "hotseatPrivacySwitchUsed": true,
+        "validationResult": "valid",
+        "progressionBarUpdate": { "completed": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11"], "current": "S12", "pending": ["S13", "S14", "S15"] }
+      },
+      {
+        "eventId": "substate-s12-ambush-done",
+        "type": "SUBSTATE_DONE",
+        "subState": "S12",
+        "label": "Ambush",
+        "privacyProtected": true,
+        "hotseatPrivacySwitchUsed": true,
+        "ambushMarkersPlaced": { "player1": 2, "player2": 2 },
+        "validationResult": "valid",
+        "progressionBarUpdate": { "completed": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12"], "current": "S13", "pending": ["S14", "S15"] }
+      },
+      {
+        "eventId": "substate-s13-deployment-corps-done",
+        "type": "SUBSTATE_DONE",
+        "subState": "S13",
+        "label": "Deployment (Corps)",
+        "unitPalette": "active",
+        "placementMode": "click=toggle, drag=move",
+        "zoneOverlay": "active",
+        "validationResult": "valid",
+        "progressionBarUpdate": { "completed": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13"], "current": "S14", "pending": ["S15"] }
+      },
+      {
+        "eventId": "substate-s14-deployment-review-done",
+        "type": "SUBSTATE_DONE",
+        "subState": "S14",
+        "label": "Deployment (Review)",
+        "validationResult": "valid",
+        "progressionBarUpdate": { "completed": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14"], "current": "S15", "pending": [] }
+      },
+      {
+        "eventId": "substate-s15-start-battle",
+        "type": "START_BATTLE",
+        "subState": "S15",
+        "label": "Start",
+        "allSubStatesValidated": true,
+        "validationScope": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14"],
+        "validationResult": "all-valid",
+        "startBattleEnabled": true,
+        "screenTransition": { "from": "SETUP", "to": "BATTLE" },
+        "progressionBarFinalState": { "completed": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15"], "current": null, "pending": [] }
+      }
+    ],
+    "diagnostics": [],
+    "accepted": true,
+    "intentGenerated": true,
+    "intentSubmitted": true,
+    "allTransitionsValid": true,
+    "udPreserved": true,
+    "pxOnlyInRenderer": true,
+    "canonicalStateDelta": {
+      "screen": {
+        "previousScreen": "SETUP",
+        "currentScreen": "BATTLE",
+        "setupSubStatesCompleted": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15"],
+        "flowPath": ["START", "MODE-SELECT", "ARMY_SELECTION", "SETUP", "BATTLE"],
+        "screenTransition": "SETUP -> BATTLE"
+      },
+      "setup": {
+        "subStateProgress": {
+          "total": 15,
+          "completed": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15"],
+          "current": null,
+          "pending": [],
+          "allCompleted": true
+        },
+        "validationResults": {
+          "S1": { "valid": true, "format": "Standard (200 pts)" },
+          "S2": { "valid": true, "armies": ["Republican Rome", "Carthage"] },
+          "S3": { "valid": true, "initiative": "calculated and displayed" },
+          "S4": { "valid": true, "terrainP1": "4 pieces selected (compulsory + 3 optional)" },
+          "S5": { "valid": true, "terrainP2": "3 pieces selected" },
+          "S6": { "valid": true, "campP1": "standard camp placed in deployment zone" },
+          "S7": { "valid": true, "campP2": "standard camp placed in deployment zone" },
+          "S8": { "valid": true, "terrainPlacementP1": "4 pieces placed with zone overlay" },
+          "S9": { "valid": true, "terrainPlacementP2": "3 pieces placed with zone overlay" },
+          "S10": { "valid": true, "terrainReview": "all terrain confirmed" },
+          "S11": { "valid": true, "battlePlan": "both players recorded (privacy-protected)" },
+          "S12": { "valid": true, "ambush": "4 markers placed (2 per player, privacy-protected)" },
+          "S13": { "valid": true, "deploymentCorps": "all visible corps deployed with palette and zone overlay" },
+          "S14": { "valid": true, "deploymentReview": "deployment confirmed" },
+          "S15": { "valid": true, "startBattle": "all sub-states validated, transition to BATTLE" }
+        },
+        "engineDelegation": true,
+        "engineDelegationFactStatement": "All engine logic delegated to M6 resolvers; UI only sends intents and renders projections.",
+        "sidePanelInitiative": {
+          "displayed": true,
+          "valuePreserved": true
+        },
+        "startBattleTriggered": true
+      },
+      "uiFeatures": {
+        "progressBarCorrect": true,
+        "progressBarStates": { "completed": 15, "current": 0, "pending": 0 },
+        "doneButtonPerSubState": true,
+        "invalidStatesHighlighted": false,
+        "invalidStateCount": 0,
+        "zoneOverlayRendered": true,
+        "terrainPaletteRendered": true,
+        "unitPaletteRendered": true,
+        "placementModeFunctional": true,
+        "hotseatPrivacySwitchFunctional": true,
+        "startBattleEnabledAfterS14Validation": true
+      }
+    }
+  },
+  "expectedRender": {
+    "SETUP_SCREEN": {
+      "rendered": true,
+      "activeDuringFlow": true,
+      "elements": {
+        "subStateProgressBar": {
+          "rendered": true,
+          "totalSubStates": 15,
+          "layout": "horizontal-bar",
+          "indicators": {
+            "S1": { "status": "completed", "style": "filled-green", "label": "Format" },
+            "S2": { "status": "completed", "style": "filled-green", "label": "Army" },
+            "S3": { "status": "completed", "style": "filled-green", "label": "Initiative" },
+            "S4": { "status": "completed", "style": "filled-green", "label": "Terrain Type (P1)" },
+            "S5": { "status": "completed", "style": "filled-green", "label": "Terrain Type (P2)" },
+            "S6": { "status": "completed", "style": "filled-green", "label": "Camp (P1)" },
+            "S7": { "status": "completed", "style": "filled-green", "label": "Camp (P2)" },
+            "S8": { "status": "completed", "style": "filled-green", "label": "Terrain Place (P1)" },
+            "S9": { "status": "completed", "style": "filled-green", "label": "Terrain Place (P2)" },
+            "S10": { "status": "completed", "style": "filled-green", "label": "Terrain Review" },
+            "S11": { "status": "completed", "style": "filled-green", "label": "Battle Plan" },
+            "S12": { "status": "completed", "style": "filled-green", "label": "Ambush" },
+            "S13": { "status": "completed", "style": "filled-green", "label": "Deployment" },
+            "S14": { "status": "completed", "style": "filled-green", "label": "Deploy Review" },
+            "S15": { "status": "completed", "style": "filled-green", "label": "Start" }
+          }
+        },
+        "doneButton": {
+          "rendered": true,
+          "enabledDuringS1ToS14": true,
+          "hiddenAtS15": true,
+          "label": "Done",
+          "function": "advances to next sub-state after validation",
+          "positions": "visible at S1-S14, disabled when sub-state not current"
+        },
+        "startBattleButton": {
+          "rendered": true,
+          "visibleOnlyAtS15": true,
+          "enabledAfterAllValidation": true,
+          "label": "Start Battle",
+          "function": "validates all S1-S14, transitions to BATTLE"
+        },
+        "sidePanel": {
+          "rendered": true,
+          "initiativeDisplay": {
+            "visible": true,
+            "showsCalculatedInitiative": true,
+            "updatedAtS3": true
+          }
+        },
+        "subStateContent": {
+          "S1": { "rendered": true, "elements": "Format dropdown (200/300/400), confirm selection" },
+          "S2": { "rendered": true, "elements": "Army list picker with preview cards" },
+          "S3": { "rendered": true, "elements": "Commander values locked display, initiative calculation result" },
+          "S4": { "rendered": true, "elements": "Terrain type selection for P1 (Defender), available list with counts" },
+          "S5": { "rendered": true, "elements": "Terrain type selection for P2 (Attacker), available list with counts" },
+          "S6": { "rendered": true, "elements": "Camp placement dialog for P1, position picker on board" },
+          "S7": { "rendered": true, "elements": "Camp placement dialog for P2, position picker on board" },
+          "S8": { "rendered": true, "elements": "Terrain palette panel, board with zone overlay, placement mode (click=toggle, drag=move)" },
+          "S9": { "rendered": true, "elements": "Terrain palette panel, board with zone overlay, placement mode (click=toggle, drag=move)" },
+          "S10": { "rendered": true, "elements": "Board overview with all terrain placed, confirm dialog" },
+          "S11": { "rendered": true, "privacyScreen": "rendered between players", "elements": "Corps position planner, flank march assignment, ambush composition (private per player)" },
+          "S12": { "rendered": true, "privacyScreen": "rendered between players", "elements": "Board with ambush marker placement mode, distance validation (5/7 UD), 2 markers per player" },
+          "S13": { "rendered": true, "elements": "Unit palette, board with deployment zone overlay, placement mode" },
+          "S14": { "rendered": true, "elements": "Board overview with all units deployed, confirm dialog" },
+          "S15": { "rendered": true, "elements": "[Start Battle] button, validation summary of S1-S14" }
+        }
+      },
+      "factRef": "product.screens.setup-substates",
+      "factStatement": "Each sub-state has [Done] button to advance. Progression bar shows completed/current/pending. Invalid sub-states highlighted in red with diagnostic text. All engine logic delegated to M6 resolvers; UI only sends intents and renders projections."
+    },
+    "privacyFeatures": {
+      "S11_hotseatSwitch": { "rendered": true, "functional": true, "neutralScreenBetweenPlayers": true, "eachPlayerSeesOnlyOwnData": true },
+      "S12_hotseatSwitch": { "rendered": true, "functional": true, "neutralScreenBetweenPlayers": true, "eachPlayerSeesOnlyOwnData": true }
+    },
+    "invalidStateHandling": {
+      "triggeredOnHappyPath": false,
+      "noInvalidStatesPresent": true,
+      "noDiagnosticTextShown": true,
+      "redHighlightNotRendered": true
+    },
+    "boardLayerRender": {
+      "terrainLayer": {
+        "rendered": true,
+        "activeDuringS8-S10": true,
+        "terrainPiecesVisible": true
+      },
+      "deploymentLayer": {
+        "rendered": true,
+        "activeDuringS13-S14": true,
+        "unitsVisible": true,
+        "deploymentZoneOverlays": true
+      }
+    }
+  },
+  "capability": "setup-deployment-ui",
+  "preconditions": {
+    "gameMode": "local-hotseat",
+    "formatSelected": "200 points standard",
+    "armiesSelected": ["Republican Rome (P1)", "Carthage (P2)"],
+    "armiesValidated": true,
+    "setupScreenEntered": true,
+    "initialSubState": "S1",
+    "prerequisiteFactRef": "product.screens.setup-substates",
+    "prerequisiteFactStatement": "S1 (Format): select points limit (200 standard, later 300/400 big battles). S2 (Army): pick from available army lists with preview."
+  },
+  "accessibility": {
+    "keyboardNavigation": "all [Done] buttons and sub-state controls keyboard-navigable",
+    "screenreader": "sub-state labels and progression bar status announced via alt-text",
+    "contrastRatio": ">= 4.5:1 on all sub-state UI elements",
+    "focusIndicators": "visible on [Done] button and [Start Battle] button",
+    "errorStates": "red highlight + diagnostic text + icon (not triggered on happy path)",
+    "colorBlindModes": "sub-state indicators use pattern + color (green filled / neutral outlined)"
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true,
+    "description": "The S1-S15 sub-state traversal is deterministic given the same user intents: each [Done] click advances through the same sequence with identical validation results from the same initial state. The progression bar state (completed/current/pending) is derived from the deterministic sub-state sequence. M6 resolver delegation ensures engine logic is reproducible. Hotseat privacy switches at S11 and S12 are state-preserving: only the view changes, not the canonical state. [Start Battle] at S15 transitions to BATTLE deterministically when all S1-S14 are valid."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.charge.contact-detection",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Contact must be detected along the charge path, not only at the end pose. The recommended sampling interval is 0.5 UD along the path. The FIRST contact on the path determines the target and contact type. Minimum overlap for valid contact is 0.01 UD. If the distance between charger and target is less than 0.05 UD, snap into exact contact.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "charge",
+      "location": "§solver-requirements",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["charge"],
+  "domainTags": ["charge", "contact-detection", "implementation"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

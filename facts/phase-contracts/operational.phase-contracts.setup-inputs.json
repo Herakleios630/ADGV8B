@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.setup-inputs",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Setup-Phase Inputs: formatId (String, z.B. 'standard-200'), players[] (Array mit je id, armyListId, corpsCount), battlefieldProfileId (String, z.B. 'standard-120x80'), und udInCm (Number, Massstab in cm pro UD, z.B. 4).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Setup > Inputs",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "setup"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

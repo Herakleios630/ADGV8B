@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.pavise",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Pavise ability provides +1 bonus to protection against missiles, except when shot at by artillery or incendiary weapons. This protection cannot be added to that provided by terrain cover or fortifications (non-stacking).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§pavise",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "pavise", "shooting"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,23 @@
+{
+  "factId": "operational.geometry.orientation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Every unit has an orientation that defines exactly four directional edges: a front (front edge), a rear, and two flanks (left flank, right flank). The orientation determines which side of the unit faces forward and is referenced by all position-classification rules.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "geometry",
+      "location": "§orientation",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["geometry"],
+  "domainTags": ["geometry"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

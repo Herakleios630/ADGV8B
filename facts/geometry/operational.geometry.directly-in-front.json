@@ -1,0 +1,23 @@
+{
+  "factId": "operational.geometry.directly-in-front",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "An enemy unit is classified as 'directly in front' of a player's unit when any part of the enemy's base is situated within a zone that is 1 UD wide and extends directly forward from the front edge of the player's unit.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "geometry",
+      "location": "§directly-in-front",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["geometry"],
+  "domainTags": ["geometry"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver", "validator"]
+  }
+}

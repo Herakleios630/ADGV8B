@@ -1,0 +1,20 @@
+{
+  "factId": "operational.logging-schema.error-state",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "ErrorState: { hasError: boolean, category: 'state'|'engine'|'ui', code: string, message: string, stack?: string, stateBefore?: Object }. createErrorState(category, code, message, stack?) erzeugt ein ErrorState mit hasError:true. clearErrorState() erzeugt { hasError: false, category: null, code: null, message: null }.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "error-handling", "state"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

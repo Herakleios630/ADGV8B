@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.integrity-check",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Integritätsprüfung nach jedem Fast-Forward: hashState(state) wird mit dem gespeicherten stateHashAfter der letzten gespulten Action verglichen. Bei Abweichung: Fehlermeldung und Replay wird gestoppt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§3.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "integrity"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.distance-free",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "The distance moved during a conformation is not deducted from the unit's movement allowance.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§definition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "movement"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,632 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.snapshot-compaction.legal",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Legal scenario: Kompaktierung von Full-Snapshot + Patches → korrekt. Ein vollstaendiger Base-Snapshot (fullSnapshot) plus eine Patch-Kette (patchChain) mit 5 Patches wird kompaktiert (operation=save, compaction). Erwartet: artifactType=compacted-snapshot (neuer Full-Snapshot, der alle Patches integriert), hashMatches=true ueber SHA-256, canonicalStateDelta={}, diagnostics=[]. Der kompaktierte Snapshot enthaelt alle 5 Patch-Aenderungen als neuen Baseline-State – keine separate Patch-Historie mehr noetig.",
+  "recordDependencies": {
+    "factIds": ["operational.replay-schema.snapshot-format", "operational.replay-schema.snapshot-serialization"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "compaction-test-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-compaction-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A",
+        "role": "attacker",
+        "armyId": "army-a",
+        "armyRouted": false
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B",
+        "role": "defender",
+        "armyId": "army-b",
+        "armyRouted": false
+      }
+    },
+    "units": {
+      "unit-a1": {
+        "unitId": "unit-a1",
+        "ownerId": "player-a",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-a",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 16, "facing": "N" },
+        "routed": false
+      },
+      "unit-a2": {
+        "unitId": "unit-a2",
+        "ownerId": "player-a",
+        "unitType": "Light Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "LH",
+        "corpsId": "corps-a",
+        "cohesion": 2,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 16, "facing": "N" },
+        "routed": false
+      },
+      "unit-b1": {
+        "unitId": "unit-b1",
+        "ownerId": "player-b",
+        "unitType": "Heavy Spearmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-b",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 64, "facing": "S" },
+        "routed": false
+      },
+      "unit-b2": {
+        "unitId": "unit-b2",
+        "ownerId": "player-b",
+        "unitType": "Medium Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "Cv",
+        "corpsId": "corps-b",
+        "cohesion": 2,
+        "protection": 0,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 64, "facing": "S" },
+        "routed": false
+      }
+    },
+    "corps": {
+      "corps-a": {
+        "corpsId": "corps-a",
+        "ownerId": "player-a",
+        "name": "Centre A",
+        "commanderId": "cmd-a",
+        "activatedThisTurn": false
+      },
+      "corps-b": {
+        "corpsId": "corps-b",
+        "ownerId": "player-b",
+        "name": "Centre B",
+        "commanderId": "cmd-b",
+        "activatedThisTurn": false
+      }
+    },
+    "commanders": {
+      "cmd-a": {
+        "commanderId": "cmd-a",
+        "ownerId": "player-a",
+        "corpsId": "corps-a",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 18, "facing": "N" }
+      },
+      "cmd-b": {
+        "commanderId": "cmd-b",
+        "ownerId": "player-b",
+        "corpsId": "corps-b",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 62, "facing": "S" }
+      }
+    },
+    "rngState": {
+      "rngSessionId": "rng-session-compaction-01",
+      "seed": "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9",
+      "drawSequenceNumber": 0
+    },
+    "drawLog": []
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a"
+  },
+  "operation": "save",
+  "inputState": {
+    "fullSnapshot": {
+      "gameMeta": {
+        "gameId": "compaction-test-01",
+        "rulesetReleaseId": "standard-200-core-r1",
+        "schemaVersion": "1.1",
+        "geometryPolicyId": "standard-table-120x80",
+        "replayId": "replay-compaction-01"
+      },
+      "turn": 1,
+      "phase": "movement",
+      "activePlayerId": "player-a",
+      "players": {
+        "player-a": {
+          "playerId": "player-a",
+          "name": "Player A",
+          "role": "attacker",
+          "armyId": "army-a",
+          "armyRouted": false
+        },
+        "player-b": {
+          "playerId": "player-b",
+          "name": "Player B",
+          "role": "defender",
+          "armyId": "army-b",
+          "armyRouted": false
+        }
+      },
+      "units": {
+        "unit-a1": {
+          "unitId": "unit-a1",
+          "ownerId": "player-a",
+          "unitType": "Heavy Swordsmen",
+          "quality": "Ordinary",
+          "unitClass": "HI",
+          "corpsId": "corps-a",
+          "cohesion": 3,
+          "protection": 1,
+          "abilities": [],
+          "formation": "line",
+          "position": { "x": 12, "y": 16, "facing": "N" },
+          "routed": false
+        },
+        "unit-a2": {
+          "unitId": "unit-a2",
+          "ownerId": "player-a",
+          "unitType": "Light Cavalry",
+          "quality": "Ordinary",
+          "unitClass": "LH",
+          "corpsId": "corps-a",
+          "cohesion": 2,
+          "protection": 1,
+          "abilities": [],
+          "formation": "line",
+          "position": { "x": 18, "y": 16, "facing": "N" },
+          "routed": false
+        },
+        "unit-b1": {
+          "unitId": "unit-b1",
+          "ownerId": "player-b",
+          "unitType": "Heavy Spearmen",
+          "quality": "Ordinary",
+          "unitClass": "HI",
+          "corpsId": "corps-b",
+          "cohesion": 3,
+          "protection": 1,
+          "abilities": [],
+          "formation": "line",
+          "position": { "x": 12, "y": 64, "facing": "S" },
+          "routed": false
+        },
+        "unit-b2": {
+          "unitId": "unit-b2",
+          "ownerId": "player-b",
+          "unitType": "Medium Cavalry",
+          "quality": "Ordinary",
+          "unitClass": "Cv",
+          "corpsId": "corps-b",
+          "cohesion": 2,
+          "protection": 0,
+          "abilities": [],
+          "formation": "line",
+          "position": { "x": 18, "y": 64, "facing": "S" },
+          "routed": false
+        }
+      },
+      "corps": {
+        "corps-a": {
+          "corpsId": "corps-a",
+          "ownerId": "player-a",
+          "name": "Centre A",
+          "commanderId": "cmd-a",
+          "activatedThisTurn": false
+        },
+        "corps-b": {
+          "corpsId": "corps-b",
+          "ownerId": "player-b",
+          "name": "Centre B",
+          "commanderId": "cmd-b",
+          "activatedThisTurn": false
+        }
+      },
+      "commanders": {
+        "cmd-a": {
+          "commanderId": "cmd-a",
+          "ownerId": "player-a",
+          "corpsId": "corps-a",
+          "type": "Competent",
+          "commandValue": 1,
+          "isCic": true,
+          "isEngaged": false,
+          "position": { "x": 15, "y": 18, "facing": "N" }
+        },
+        "cmd-b": {
+          "commanderId": "cmd-b",
+          "ownerId": "player-b",
+          "corpsId": "corps-b",
+          "type": "Competent",
+          "commandValue": 1,
+          "isCic": true,
+          "isEngaged": false,
+          "position": { "x": 15, "y": 62, "facing": "S" }
+        }
+      },
+      "rngState": {
+        "rngSessionId": "rng-session-compaction-01",
+        "seed": "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9",
+        "drawSequenceNumber": 0
+      },
+      "drawLog": []
+    },
+    "patchChain": [
+      {
+        "patchIndex": 0,
+        "patchId": "patch-c01-p00",
+        "phase": "movement",
+        "intent": {
+          "intentId": "intent-move-a1-01",
+          "intentType": "moveUnit",
+          "playerId": "player-a",
+          "unitId": "unit-a1",
+          "distance": 2,
+          "direction": "N",
+          "formation": "line"
+        },
+        "ruleEvents": [
+          {
+            "eventId": "event-move-a1-01",
+            "eventType": "unitMoved",
+            "unitId": "unit-a1",
+            "ownerId": "player-a",
+            "fromPosition": { "x": 12, "y": 16, "facing": "N" },
+            "toPosition": { "x": 12, "y": 14, "facing": "N" },
+            "distance": 2,
+            "formation": "line"
+          }
+        ],
+        "canonicalStateDelta": {
+          "units": {
+            "unit-a1": {
+              "position": { "x": 12, "y": 14, "facing": "N" }
+            }
+          }
+        },
+        "timestamp": "2026-07-17T10:00:00.000Z"
+      },
+      {
+        "patchIndex": 1,
+        "patchId": "patch-c01-p01",
+        "phase": "movement",
+        "intent": {
+          "intentId": "intent-move-a2-01",
+          "intentType": "moveUnit",
+          "playerId": "player-a",
+          "unitId": "unit-a2",
+          "distance": 4,
+          "direction": "N",
+          "formation": "line"
+        },
+        "ruleEvents": [
+          {
+            "eventId": "event-move-a2-01",
+            "eventType": "unitMoved",
+            "unitId": "unit-a2",
+            "ownerId": "player-a",
+            "fromPosition": { "x": 18, "y": 16, "facing": "N" },
+            "toPosition": { "x": 18, "y": 12, "facing": "N" },
+            "distance": 4,
+            "formation": "line"
+          }
+        ],
+        "canonicalStateDelta": {
+          "units": {
+            "unit-a2": {
+              "position": { "x": 18, "y": 12, "facing": "N" }
+            }
+          }
+        },
+        "timestamp": "2026-07-17T10:01:00.000Z"
+      },
+      {
+        "patchIndex": 2,
+        "patchId": "patch-c01-p02",
+        "phase": "movement",
+        "intent": {
+          "intentId": "intent-move-b1-01",
+          "intentType": "moveUnit",
+          "playerId": "player-b",
+          "unitId": "unit-b1",
+          "distance": 2,
+          "direction": "S",
+          "formation": "line"
+        },
+        "ruleEvents": [
+          {
+            "eventId": "event-move-b1-01",
+            "eventType": "unitMoved",
+            "unitId": "unit-b1",
+            "ownerId": "player-b",
+            "fromPosition": { "x": 12, "y": 64, "facing": "S" },
+            "toPosition": { "x": 12, "y": 66, "facing": "S" },
+            "distance": 2,
+            "formation": "line"
+          }
+        ],
+        "canonicalStateDelta": {
+          "units": {
+            "unit-b1": {
+              "position": { "x": 12, "y": 66, "facing": "S" }
+            }
+          }
+        },
+        "timestamp": "2026-07-17T10:02:00.000Z"
+      },
+      {
+        "patchIndex": 3,
+        "patchId": "patch-c01-p03",
+        "phase": "movement",
+        "intent": {
+          "intentId": "intent-move-b2-01",
+          "intentType": "moveUnit",
+          "playerId": "player-b",
+          "unitId": "unit-b2",
+          "distance": 4,
+          "direction": "S",
+          "formation": "line"
+        },
+        "ruleEvents": [
+          {
+            "eventId": "event-move-b2-01",
+            "eventType": "unitMoved",
+            "unitId": "unit-b2",
+            "ownerId": "player-b",
+            "fromPosition": { "x": 18, "y": 64, "facing": "S" },
+            "toPosition": { "x": 18, "y": 68, "facing": "S" },
+            "distance": 4,
+            "formation": "line"
+          }
+        ],
+        "canonicalStateDelta": {
+          "units": {
+            "unit-b2": {
+              "position": { "x": 18, "y": 68, "facing": "S" }
+            }
+          }
+        },
+        "timestamp": "2026-07-17T10:03:00.000Z"
+      },
+      {
+        "patchIndex": 4,
+        "patchId": "patch-c01-p04",
+        "phase": "movement",
+        "intent": {
+          "intentId": "intent-difficult-terrain-a1",
+          "intentType": "enterDifficultTerrain",
+          "playerId": "player-a",
+          "unitId": "unit-a1",
+          "terrainType": "Brush"
+        },
+        "ruleEvents": [
+          {
+            "eventId": "event-disorder-a1-01",
+            "eventType": "cohesionLoss",
+            "unitId": "unit-a1",
+            "ownerId": "player-a",
+            "oldCohesion": 3,
+            "newCohesion": 2,
+            "cause": "difficultTerrain",
+            "terrainType": "Brush"
+          }
+        ],
+        "canonicalStateDelta": {
+          "units": {
+            "unit-a1": {
+              "cohesion": 2
+            }
+          }
+        },
+        "timestamp": "2026-07-17T10:04:00.000Z"
+      }
+    ]
+  },
+  "expectedOutput": {
+    "artifactType": "compacted-snapshot",
+    "fileExists": true,
+    "hashMatches": true,
+    "canonicalStateDelta": {},
+    "patchCountIntegrated": 5
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot+patches",
+    "tamperedInput": false,
+    "expectedDiagnosticCode": ""
+  },
+  "expected": {
+    "diagnostics": [],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "canonicalState": {
+    "gameMeta": {
+      "gameId": "compaction-test-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-compaction-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A",
+        "role": "attacker",
+        "armyId": "army-a",
+        "armyRouted": false
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B",
+        "role": "defender",
+        "armyId": "army-b",
+        "armyRouted": false
+      }
+    },
+    "units": {
+      "unit-a1": {
+        "unitId": "unit-a1",
+        "ownerId": "player-a",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-a",
+        "cohesion": 2,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 14, "facing": "N" },
+        "routed": false
+      },
+      "unit-a2": {
+        "unitId": "unit-a2",
+        "ownerId": "player-a",
+        "unitType": "Light Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "LH",
+        "corpsId": "corps-a",
+        "cohesion": 2,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 12, "facing": "N" },
+        "routed": false
+      },
+      "unit-b1": {
+        "unitId": "unit-b1",
+        "ownerId": "player-b",
+        "unitType": "Heavy Spearmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-b",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 66, "facing": "S" },
+        "routed": false
+      },
+      "unit-b2": {
+        "unitId": "unit-b2",
+        "ownerId": "player-b",
+        "unitType": "Medium Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "Cv",
+        "corpsId": "corps-b",
+        "cohesion": 2,
+        "protection": 0,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 68, "facing": "S" },
+        "routed": false
+      }
+    },
+    "corps": {
+      "corps-a": {
+        "corpsId": "corps-a",
+        "ownerId": "player-a",
+        "name": "Centre A",
+        "commanderId": "cmd-a",
+        "activatedThisTurn": false
+      },
+      "corps-b": {
+        "corpsId": "corps-b",
+        "ownerId": "player-b",
+        "name": "Centre B",
+        "commanderId": "cmd-b",
+        "activatedThisTurn": false
+      }
+    },
+    "commanders": {
+      "cmd-a": {
+        "commanderId": "cmd-a",
+        "ownerId": "player-a",
+        "corpsId": "corps-a",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 18, "facing": "N" }
+      },
+      "cmd-b": {
+        "commanderId": "cmd-b",
+        "ownerId": "player-b",
+        "corpsId": "corps-b",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 62, "facing": "S" }
+      }
+    },
+    "rngState": {
+      "rngSessionId": "rng-session-compaction-01",
+      "seed": "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9",
+      "drawSequenceNumber": 5
+    },
+    "drawLog": [
+      {
+        "drawId": "draw-compaction-01-00",
+        "intentId": "intent-move-a1-01",
+        "ordinal": 0,
+        "value": 3
+      },
+      {
+        "drawId": "draw-compaction-01-01",
+        "intentId": "intent-move-a2-01",
+        "ordinal": 1,
+        "value": 5
+      },
+      {
+        "drawId": "draw-compaction-01-02",
+        "intentId": "intent-move-b1-01",
+        "ordinal": 2,
+        "value": 2
+      },
+      {
+        "drawId": "draw-compaction-01-03",
+        "intentId": "intent-move-b2-01",
+        "ordinal": 3,
+        "value": 6
+      },
+      {
+        "drawId": "draw-compaction-01-04",
+        "intentId": "intent-difficult-terrain-a1",
+        "ordinal": 4,
+        "value": 1
+      }
+    ]
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

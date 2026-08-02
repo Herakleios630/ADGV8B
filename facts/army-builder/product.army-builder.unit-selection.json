@@ -1,0 +1,20 @@
+{
+  "factId": "product.army-builder.unit-selection",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Pro Corps-Zeile vier interaktive Elemente: (1) Entry-Dropdown mit allen Entry-Namen der gewählten Armee-Liste, gefiltert nach Datum, bereits gewählte Entries werden ausgegraut aber nicht blockiert; (2) Profile-Dropdown mit den Profilen des gewählten Entry, Punkte-Anzeige direkt im Dropdown (z.B. 'Medium swordsmen ordinary 6pts'); (3) Anzahl-Spinner als Integer von 1 bis sharedPool.max mit Live-Update des sharedPool-Verbrauchs im RIGHT PANEL; (4) Bonuses-Checkboxen für abilities (z.B. 'add support +1', 'upgrade to elite +2') mit Live-Update der Punkte-Kosten. Ein [x Entfernen]-Button löscht die Unit-Zeile.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "army-builder",
+      "location": "§4.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["army-builder"],
+  "domainTags": ["army-builder", "units"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

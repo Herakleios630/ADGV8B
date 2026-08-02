@@ -1,0 +1,373 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product-ui.ghost-state-machine.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "Ghost state machine legal flow: IDLE -> DRAGGING (mouse-down on selected unit) -> PREVIEW (drag to target, blue semi-transparent ghost on layer-overlay z:3) -> COMMITTED (Enter key, submit_intent sent). Reset via Escape discards preview and snaps unit back to origin. Per ADR-003: Ghost is non-canonical proposal; intermediate positions neither mutate canonical state nor reject the proposal. Confirm evaluates final Ghost position against canonical start. Per fact product.interaction.board-controls: Ghost: Drag shows blue semi-transparent unit at target. Commit sends intent. Reset discards preview, unit snaps back. Per fact product.visual.canvas-architecture: ghost preview rendered on layer-overlay (z:3), coordinate system +X=right +Y=down per ADR-006. All transitions valid, no diagnostics.",
+  "recordDependencies": {
+    "factIds": [
+      "product.interaction.board-controls",
+      "product.visual.canvas-architecture",
+      "product.visual.unit-glyphs"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "product-ui-v1"
+    ],
+    "adrIds": [
+      "003",
+      "005",
+      "006"
+    ]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "ghost-state-machine-test-01",
+      "rulesetReleaseId": "adg-v3-product",
+      "schemaVersion": "1.1"
+    },
+    "turn": 1,
+    "phase": "battle",
+    "step": "movement-phase",
+    "activePlayerId": "p1",
+    "players": {
+      "p1": {
+        "playerId": "p1",
+        "name": "Player 1",
+        "role": "attacker",
+        "armyId": "army-p1"
+      },
+      "p2": {
+        "playerId": "p2",
+        "name": "Player 2",
+        "role": "defender",
+        "armyId": "army-p2"
+      }
+    },
+    "board": {
+      "widthUd": 40,
+      "heightUd": 30,
+      "coordinateSystem": {
+        "xAxisDirection": "right",
+        "yAxisDirection": "down",
+        "perAdr": "006"
+      }
+    },
+    "corps": {
+      "corps-p1": {
+        "corpsId": "corps-p1",
+        "ownerId": "p1",
+        "commander": {
+          "commanderId": "cmd-p1",
+          "commandRangeUd": 4
+        }
+      }
+    },
+    "units": {
+      "unit-hi-01": {
+        "unitId": "unit-hi-01",
+        "ownerId": "p1",
+        "unitType": "Heavy Swordsmen",
+        "unitClass": "HI",
+        "quality": "Ordinary",
+        "equipment": "sword+shield",
+        "cohesion": 3,
+        "maxCohesion": 3,
+        "corpsId": "corps-p1",
+        "formation": "line",
+        "status": "good-order",
+        "position": {
+          "xUd": 12,
+          "yUd": 18
+        },
+        "facingDegrees": 0,
+        "moveState": "not-moved",
+        "movementAllowance": {
+          "advanceUd": 3,
+          "openTerrain": 3,
+          "rough": 2,
+          "difficult": 1
+        }
+      }
+    },
+    "ghostStateMachine": {
+      "currentState": "PREVIEW",
+      "allowedTransitions": {
+        "from": "PREVIEW",
+        "to": ["COMMITTED", "RESET"]
+      },
+      "transitionHistory": [
+        {
+          "sequence": 1,
+          "from": "IDLE",
+          "to": "DRAGGING",
+          "trigger": "mouse-down",
+          "unitId": "unit-hi-01"
+        },
+        {
+          "sequence": 2,
+          "from": "DRAGGING",
+          "to": "PREVIEW",
+          "trigger": "drag",
+          "unitId": "unit-hi-01"
+        }
+      ],
+      "stateTransitions": {
+        "IDLE": {
+          "description": "No unit being dragged. Ghost preview inactive.",
+          "onEnter": "clearGhostPreview",
+          "validTransitions": ["DRAGGING"]
+        },
+        "DRAGGING": {
+          "description": "Mouse-down held on selected unit. Ghost being positioned.",
+          "onEnter": "beginGhostDrag",
+          "validTransitions": ["PREVIEW", "RESET"]
+        },
+        "PREVIEW": {
+          "description": "Ghost displayed at target position. Awaiting commit or reset.",
+          "onEnter": "showGhostPreview",
+          "validTransitions": ["COMMITTED", "RESET"]
+        },
+        "COMMITTED": {
+          "description": "Enter pressed. Move intent submitted via submit_intent. Ghost cleared.",
+          "onExit": "submitMoveIntent",
+          "validTransitions": ["IDLE"]
+        },
+        "RESET": {
+          "description": "Escape pressed. Ghost discarded, unit snaps back to origin.",
+          "onExit": "discardGhostAndSnapBack",
+          "validTransitions": ["IDLE"]
+        }
+      }
+    },
+    "ui": {
+      "selectedUnitId": "unit-hi-01",
+      "moveMode": "advance",
+      "ghostPreview": {
+        "active": true,
+        "unitId": "unit-hi-01",
+        "originPosition": {
+          "xUd": 12,
+          "yUd": 18
+        },
+        "targetPosition": {
+          "xUd": 15,
+          "yUd": 18
+        },
+        "facingDegrees": 0,
+        "path": "straight-advance",
+        "distanceUd": 3,
+        "movementAllowanceUd": 3,
+        "legality": "legal",
+        "color": "blue",
+        "opacity": "semi-transparent",
+        "diagnosticText": null,
+        "committed": false
+      },
+      "canvasLayers": {
+        "layer-bg": {
+          "zIndex": 0,
+          "visible": true,
+          "description": "Parchment background #d4c5a9 with grid #c4b599"
+        },
+        "layer-terrain": {
+          "zIndex": 1,
+          "visible": true,
+          "description": "Topographic features"
+        },
+        "layer-units": {
+          "zIndex": 2,
+          "visible": true,
+          "dirty": false,
+          "description": "NATO glyphs + status markers"
+        },
+        "layer-overlay": {
+          "zIndex": 3,
+          "visible": true,
+          "dirty": true,
+          "description": "Selections, ghost preview (blue semi-transparent), legal moves, range circles"
+        }
+      }
+    }
+  },
+  "intent": {
+    "intentKind": "COMMIT_MOVE",
+    "playerId": "p1",
+    "unitId": "unit-hi-01",
+    "trigger": "Enter",
+    "source": "keyboard",
+    "payload": {
+      "moveType": "advance",
+      "origin": {
+        "xUd": 12,
+        "yUd": 18
+      },
+      "target": {
+        "xUd": 15,
+        "yUd": 18
+      },
+      "distanceUd": 3,
+      "facingDegrees": 0,
+      "ghostStateMachineState": "PREVIEW"
+    }
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "ghost-commit-hi-01",
+        "type": "MOVE_INTENT_SUBMITTED",
+        "unitId": "unit-hi-01",
+        "playerId": "p1",
+        "moveType": "advance",
+        "origin": {
+          "xUd": 12,
+          "yUd": 18
+        },
+        "target": {
+          "xUd": 15,
+          "yUd": 18
+        },
+        "distanceUd": 3,
+        "facingDegrees": 0
+      },
+      {
+        "eventId": "ghost-state-committed",
+        "type": "GHOST_STATE_TRANSITION",
+        "from": "PREVIEW",
+        "to": "COMMITTED",
+        "trigger": "Enter",
+        "unitId": "unit-hi-01"
+      }
+    ],
+    "diagnostics": [],
+    "canonicalStateDelta": {
+      "units": {
+        "unit-hi-01": {
+          "position": {
+            "xUd": 15,
+            "yUd": 18
+          },
+          "moveState": "moved"
+        }
+      },
+      "ghostStateMachine": {
+        "currentState": "IDLE",
+        "transitionHistory": [
+          {
+            "sequence": 1,
+            "from": "IDLE",
+            "to": "DRAGGING",
+            "trigger": "mouse-down",
+            "unitId": "unit-hi-01"
+          },
+          {
+            "sequence": 2,
+            "from": "DRAGGING",
+            "to": "PREVIEW",
+            "trigger": "drag",
+            "unitId": "unit-hi-01"
+          },
+          {
+            "sequence": 3,
+            "from": "PREVIEW",
+            "to": "COMMITTED",
+            "trigger": "Enter",
+            "unitId": "unit-hi-01"
+          },
+          {
+            "sequence": 4,
+            "from": "COMMITTED",
+            "to": "IDLE",
+            "trigger": "auto-after-submit",
+            "unitId": "unit-hi-01"
+          }
+        ]
+      },
+      "ui": {
+        "selectedUnitId": null,
+        "ghostPreview": {
+          "active": false,
+          "committed": true
+        }
+      }
+    },
+    "accepted": true,
+    "intentSubmitted": true,
+    "intentSent": true,
+    "intentGenerated": true,
+    "allTransitionsValid": true,
+    "ghostPreview": {
+      "unitId": "unit-hi-01",
+      "targetPosition": {
+        "xUd": 15,
+        "yUd": 18
+      },
+      "originPosition": {
+        "xUd": 12,
+        "yUd": 18
+      },
+      "color": "blue",
+      "opacity": "semi-transparent",
+      "legality": "legal",
+      "diagnosticText": null,
+      "committed": true,
+      "layer": "layer-overlay",
+      "layerZIndex": 3,
+      "snapBackOnReset": {
+        "xUd": 12,
+        "yUd": 18
+      }
+    },
+    "canonicalStateMutated": true,
+    "udPreserved": true,
+    "pxOnlyInRenderer": true,
+    "layersRendered": [
+      "layer-bg",
+      "layer-terrain",
+      "layer-units",
+      "layer-overlay"
+    ]
+  },
+  "expectedRender": {
+    "ghostPreview": {
+      "unitId": "unit-hi-01",
+      "glyphShape": "X",
+      "strokeWidthPx": 3,
+      "unitClass": "HI",
+      "targetPositionUd": {
+        "xUd": 15,
+        "yUd": 18
+      },
+      "originPositionUd": {
+        "xUd": 12,
+        "yUd": 18
+      },
+      "color": "blue",
+      "fill": "semi-transparent-blue",
+      "opacity": "semi-transparent",
+      "layer": "layer-overlay",
+      "layerZIndex": 3,
+      "diagnosticText": null,
+      "legality": "legal",
+      "committed": true
+    },
+    "boardInteraction": {
+      "selectedUnitId": "unit-hi-01",
+      "ghostActive": true,
+      "ghostStateMachineState": "PREVIEW",
+      "commitKey": "Enter",
+      "resetKey": "Escape"
+    },
+    "coordinateSystem": {
+      "xAxisDirection": "right",
+      "yAxisDirection": "down",
+      "perAdr": "006"
+    }
+  },
+  "replayCheck": {
+    "description": "Ghost state machine transitions are identity-critical for replay: IDLE -> DRAGGING -> PREVIEW -> COMMITTED must be deterministic and reproducible from intent log. Per ADR-003: Ghost is non-canonical proposal; intermediate positions never mutate canonical state. Only COMMITTED with valid final position produces deterministic RuleEvent sequence. Enter key triggers submit_intent; Escape from any state discards ghost and snaps unit back to origin. All state transitions per product.interaction.board-controls fact: 'Ghost (ADR-003): Drag shows blue semi-transparent unit at target. Commit sends intent. Reset discards preview, unit snaps back.' Replay must reproduce exact state machine transitions.",
+    "requiredForReplayIdentity": true
+  }
+}

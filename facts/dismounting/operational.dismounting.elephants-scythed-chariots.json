@@ -1,0 +1,20 @@
+{
+  "factId": "operational.dismounting.elephants-scythed-chariots",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Elephants (El) and Scythed Chariots (SCh) can never dismount.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "dismounting",
+      "location": "§dismount-types",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["dismounting"],
+  "domainTags": ["dismounting", "elephants", "scythed-chariots"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

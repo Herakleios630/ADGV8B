@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.report-data-model",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "db.reports Schema (Server-seitig): id (string), gameId (string — Referenz auf db.games), playerA (userId), playerB (userId), result (Objekt mit {winner, cohesionLost, turns}), replayUrl (string — Pfad zur Replay-Datei), createdAt (timestamp).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§5.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "persistence"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

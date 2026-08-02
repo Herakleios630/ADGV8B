@@ -1,0 +1,20 @@
+{
+  "factId": "product.victory-screen.loss-table",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Die Verlust-Tabelle zeigt zwei Armee-Spalten mit folgenden Zeilen: Routed (Anzahl gerouteter Einheiten), Disordered (Anzahl disordered Einheiten), Commander (Anzahl verlorener Commander), Camp (verlorene Camps: 0/1), Geflohen (Anzahl vom Tisch geflohener Einheiten), GESAMT (Summe aller Verlust-Punkte), Schwelle (Rout-Schwelle der Armee). Die Armee, deren Schwelle ueberschritten wurde, erhaelt ein rotes ❌ hinter ihrem Schwellenwert; deren Routed-Zeile ein rotes 🔴.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "victory-screen",
+      "location": "§2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["victory-screen"],
+  "domainTags": ["victory-screen", "ui", "table"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

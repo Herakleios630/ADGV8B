@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.phasing-player-only",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Only units belonging to the phasing player can conform.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§definition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "core"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

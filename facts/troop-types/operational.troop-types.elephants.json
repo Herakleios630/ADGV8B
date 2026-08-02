@@ -1,0 +1,20 @@
+{
+  "factId": "operational.troop-types.elephants",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Elephants (El): Protection=0, Cohesion=3. Combat factor +2 against mounted units; +1 against foot units. Impact against all except LI, LH and Javelinmen. Have Panic ability. Cannot be rallied. African elephants (Carthaginians) are Mediocre; elephants with light infantry escort are Elite. Some elephants have Armour ability. Some (Khmer Empire, Cham) have a light ballista and shoot as light artillery. Not penalized in fields and brush terrain.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "troop-types",
+      "location": "§elephants",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["troop-types"],
+  "domainTags": ["troop-types", "elephants"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

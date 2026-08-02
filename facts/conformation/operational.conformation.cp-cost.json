@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.cp-cost",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Conformation does not expend any Command Points (0 CP).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§definition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "command"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

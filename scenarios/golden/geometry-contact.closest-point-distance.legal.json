@@ -1,0 +1,69 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "geometry-contact.closest-point-distance.legal",
+  "rulesetReleaseId": "adg-v4-standard-200-foundation-r3",
+  "contractKind": "geometry-observation",
+  "description": "Closest-point distance between two HI unit rectangles. Both Heavy Infantry units (40x30mm base; widthUd=1.0, depthUd=0.75 at 15mm scale where UD=4cm per p.6 Measurements). Unit A at (10.0, 10.0), Unit B at (12.0, 10.0), both facing 0 degrees (+X/right). Per ADR-006: +X=right, +Y=down, 0=right, 90=down, positive rotation clockwise. Forward f=(cos(theta),sin(theta)), right-lateral r=(-sin(theta),cos(theta)). The observationRequest uses 'derive-edge-centers' because the observationResult schema has no dedicated closestPointDistance branch; edge center coordinates are the closest valid oneOf match and suffice to reconstruct rectangle geometry and compute the closest-point distance. Unit A rightmost extent is front edge at x=10.375 (pos.x + d/2), spanning y from 9.5 to 10.5. Unit B leftmost extent is rear edge at x=11.625 (pos.x - d/2), spanning y from 9.5 to 10.5. Since y-ranges overlap perfectly, the closest-point distance between the two rectangles = 11.625 - 10.375 = 1.25 UD.",
+  "recordDependencies": {
+        "factIds": [
+      "operational.geometry.orientation",
+      "operational.geometry.nearest-unit",
+      "operational.units-and-bases.base-profile-schema"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["006"]
+  },
+  "initialState": {
+    "geometryPolicyId": "adr-006-geometry-coordinate-system",
+    "units": [
+      {
+        "unitId": "hi-unit-a",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 10.0 },
+        "facingDegrees": 0
+      },
+      {
+        "unitId": "hi-unit-b",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 12.0, "yUd": 10.0 },
+        "facingDegrees": 0
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": ["hi-unit-a", "hi-unit-b"]
+  },
+  "observationRequest": {
+    "kind": "derive-edge-centers",
+    "unitIds": ["hi-unit-a", "hi-unit-b"]
+  },
+  "expected": {
+    "observationResult": {
+      "geometryPolicyId": "adr-006-geometry-coordinate-system",
+      "edgeCenters": [
+        {
+          "unitId": "hi-unit-a",
+          "frontCenter": { "xUd": 10.375, "yUd": 10.0 },
+          "rearCenter": { "xUd": 9.625, "yUd": 10.0 },
+          "rightFlankCenter": { "xUd": 10.0, "yUd": 10.5 },
+          "leftFlankCenter": { "xUd": 10.0, "yUd": 9.5 }
+        },
+        {
+          "unitId": "hi-unit-b",
+          "frontCenter": { "xUd": 12.375, "yUd": 10.0 },
+          "rearCenter": { "xUd": 11.625, "yUd": 10.0 },
+          "rightFlankCenter": { "xUd": 12.0, "yUd": 10.5 },
+          "leftFlankCenter": { "xUd": 12.0, "yUd": 9.5 }
+        }
+      ]
+    },
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Edge center derivation must be deterministic from unit pose and base profile dimensions per ADR-006. For HI 40x30mm at UD=4cm: widthUd=1.0, depthUd=0.75. Unit A front edge x=10.375, Unit B rear edge x=11.625, overlapping y-ranges [9.5,10.5] yield closest-point distance = 1.25 UD.",
+    "requiredForReplayIdentity": true
+  }
+}

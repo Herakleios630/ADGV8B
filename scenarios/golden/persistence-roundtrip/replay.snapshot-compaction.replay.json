@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.snapshot-compaction.replay",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Replay scenario: Deterministische Snapshot-Kompaktierung. Derselbe fullSnapshot + patchChain wird zweimal kompaktiert. Beide resultierenden compacted-snapshots muessen byte-identisch sein (hashMatches=true). Prueft Determinismus des Kompaktierungsprozesses — gleicher Input → gleicher kompaktierter Snapshot.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.snapshot-format",
+      "operational.replay-schema.snapshot-serialization"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "compaction-replay-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-compaction-replay-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false }
+    },
+    "corps": { "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false } },
+    "commanders": { "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } } },
+    "rngState": { "rngSessionId": "rng-session-compaction-replay-01", "seed": "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9", "drawSequenceNumber": 0 },
+    "drawLog": []
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "save",
+  "inputState": {
+    "fullSnapshot": {
+      "gameMeta": { "gameId": "compaction-replay-01", "rulesetReleaseId": "standard-200-core-r1", "schemaVersion": "1.1", "geometryPolicyId": "standard-table-120x80", "replayId": "replay-compaction-replay-01" },
+      "turn": 1, "phase": "movement", "activePlayerId": "player-a",
+      "units": { "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false } },
+      "rngState": { "rngSessionId": "rng-session-compaction-replay-01", "seed": "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9", "drawSequenceNumber": 0 },
+      "drawLog": []
+    },
+    "patchChain": [
+      {
+        "patchIndex": 0, "patchId": "patch-c01-p00", "phase": "movement",
+        "intent": { "intentId": "intent-move-a1-01", "intentType": "moveUnit", "playerId": "player-a", "unitId": "unit-a1" },
+        "canonicalStateDelta": { "units": { "unit-a1": { "position": { "x": 12, "y": 14, "facing": "N" } } } }
+      }
+    ]
+  },
+  "expectedOutput": { "artifactType": "compacted-snapshot", "fileExists": true, "hashMatches": true, "canonicalStateDelta": {}, "patchCountIntegrated": 1 },
+  "integrityCheck": { "hashAlgorithm": "SHA-256", "hashInput": "snapshot+patches", "tamperedInput": false, "expectedDiagnosticCode": "" },
+  "expected": { "diagnostics": [], "canonicalStateDelta": {}, "playerVisibleDelta": {} },
+  "replayCheck": { "description": "Determinismus: Zwei Compactions desselben Inputs muessen identische compacted Snapshots liefern.", "requiredForReplayIdentity": true }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.dismounting.conditions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Mounted units may only dismount under two conditions. Condition 1 (Enemy threat): The enemy army has deployed elephants, war wagons, or units with Stakes (even if the Stakes are not yet deployed); units in ambush or on flank march are NOT taken into account for this check. Condition 2 (Army list permission): Medium and heavy knight units, plus some cavalry, can dismount if their army list allows deploying these units on foot; the mounted and foot versions must be listed on the same row of the army list.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "dismounting",
+      "location": "§conditions",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["dismounting"],
+  "domainTags": ["dismounting", "conditions"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

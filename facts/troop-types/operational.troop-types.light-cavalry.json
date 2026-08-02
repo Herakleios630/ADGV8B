@@ -1,0 +1,20 @@
+{
+  "factId": "operational.troop-types.light-cavalry",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Light Cavalry (LH): Protection=1, Cohesion=2. Combat factor 0 against all OR +1 against LI in open terrain. Some LH with lances have the Impact ability. Includes light units mounted on camels.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "troop-types",
+      "location": "§light-cavalry",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["troop-types"],
+  "domainTags": ["troop-types", "cavalry", "light"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

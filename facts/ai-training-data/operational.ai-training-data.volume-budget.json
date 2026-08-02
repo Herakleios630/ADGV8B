@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai-training-data.volume-budget",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Training data volume budget: Each action consumes approximately 500 bytes of raw storage. Estimated total for Tier 3 training: ~11 million actions, producing ~5.5 GB raw data, compressing to ~500 MB. Breakdown: ~5,000 human replays × ~200 actions/game = ~1 million actions; ~50,000 self-play games (1 week, 8 threads) × ~200 actions/game = ~10 million actions.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-training-data",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-training-data"],
+  "domainTags": ["ai-training-data", "infrastructure"],
+  "taskType": { "primary": "policy", "allowed": ["policy"] }
+}

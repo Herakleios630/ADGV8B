@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai.headless-game-config",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "HeadlessGameConfig: agentA und agentB (GameAgent), scenario (GameScenario), seed (number), optional maxTurns (number), optional logActions (boolean → erzeugt Trainingsdaten).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "headless"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

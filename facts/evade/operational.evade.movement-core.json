@@ -1,0 +1,20 @@
+{
+  "factId": "operational.evade.movement-core",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Step 5: The evading unit moves in a straight line up to its maximum adjusted evade distance. All enemy ZOCs are ignored during the evade move. No additional quarter-turns or half-turns beyond the initial reorientation are permitted. The enemy camp cannot be contacted and must be avoided. Friendly interpenetrable units are passed through without cohesion loss. Light troops get one free additional half-turn at the end of their evade move. The table edge is not considered an obstacle — the unit must exit the table.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "evade",
+      "location": "§movement",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["evade"],
+  "domainTags": ["evade", "movement"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

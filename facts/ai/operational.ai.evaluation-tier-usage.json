@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai.evaluation-tier-usage",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "evaluateState-Nutzung pro Tier: Tier 1 (Scripted CPU) verwendet die Heuristik direkt zur Aktionsauswahl. Tier 2 (MCTS) verwendet die Heuristik am Ende von Simulationen zur Blattbewertung. Tier 3 (Learned AI) ersetzt die Heuristik vollstaendig durch Neural-Network-Output.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§5",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "evaluation"],
+  "taskType": { "primary": "policy", "allowed": ["policy"] }
+}

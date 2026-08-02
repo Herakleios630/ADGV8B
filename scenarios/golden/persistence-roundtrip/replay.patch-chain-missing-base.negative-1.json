@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.patch-chain-missing-base.negative-1",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Negative-1 scenario: Grenzfall knapp UNTER Schwelle — baseSnapshot existiert, ist aber leer (keine units, kein rngState). Der baseSnapshot ist technisch vorhanden (Feld existiert), aber sein state-Objekt ist minimal ({}). Frage: Akzeptiert das System einen leeren Base-Snapshot? Erwartet: hashMatches=true, diagnostics=[] (falls leere Base akzeptiert wird). Testet Minimalgrenze des Base-Snapshots.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.snapshot-format",
+      "operational.replay-schema.integrity-check"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {},
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "load",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "patch-chain-base-neg1-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-patch-chain-base-neg1-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "baseSnapshot": {
+      "checkpointId": "cp-empty",
+      "sequence": 0,
+      "phase": "setup",
+      "state": {},
+      "hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "patchChain": [
+      {
+        "patchId": "patch-001",
+        "baseHashRef": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sequenceNumber": 1,
+        "operation": "intent",
+        "intent": { "intentId": "intent-001", "playerId": "player-a", "type": "move" },
+        "rngDraws": [],
+        "canonicalStateDelta": {}
+      }
+    ],
+    "rngState": { "rngSessionId": "rng-session-base-neg1-01", "seed": "f1e2d3c4b5a69788796a5b4c3d2e1f00", "drawSequenceNumber": 0 },
+    "drawLog": []
+  },
+  "expectedOutput": { "artifactType": "server-canonical-checkpoint", "fileExists": true, "hashMatches": true, "canonicalStateDelta": {} },
+  "integrityCheck": { "hashAlgorithm": "SHA-256", "hashInput": "snapshot+log", "tamperedInput": false, "expectedDiagnosticCode": "" },
+  "expected": { "diagnostics": [], "canonicalStateDelta": {}, "ruleEvents": [], "playerVisibleDelta": {} },
+  "replayCheck": { "requiredForReplayIdentity": true }
+}

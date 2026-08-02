@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.heavy-artillery",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Heavy artillery is immobile and can only conform by a quarter-turn or half-turn. It does not conform in other cases.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§heavy-artillery",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "special-units"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

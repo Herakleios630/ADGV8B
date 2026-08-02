@@ -1,0 +1,42 @@
+{
+  "projectId": "adg-v3",
+  "factDir": "./data/facts/",
+  "contractDir": "./data/contracts/",
+  "schemaDir": "./data/schemas/",
+  "outputDir": "./output/scenarios/",
+  "templates": {
+    "rule-resolution": "./config/templates/rule-resolution.json",
+    "geometry-observation": "./config/templates/geometry-observation.json",
+    "projection-observation": "./config/templates/projection-observation.json",
+    "persistence-roundtrip": "./config/templates/persistence-roundtrip.json",
+    "network-protocol": "./config/templates/network-protocol.json",
+    "policy-legality": "./config/templates/policy-legality.json",
+    "ui-capability": "./config/templates/ui-capability.json"
+  },
+  "generationRules": {
+    "variantsPerFact": 3,
+    "negativesPerFact": 2,
+    "requireReplayCheck": true,
+    "requireDeterminism": true,
+    "requireTraceability": true
+  },
+  "contractKinds": [
+    "rule-resolution",
+    "geometry-observation",
+    "projection-observation",
+    "persistence-roundtrip",
+    "network-protocol",
+    "policy-legality",
+    "ui-capability",
+    "playback-ui", "product-ui"
+  ],
+  "testSuite": {
+    "goldenFixtures": [
+      "./tests/golden/rule-resolution-01.json",
+      "./tests/golden/projection-observation-01.json",
+      "./tests/golden/persistence-roundtrip-01.json",
+      "./tests/golden/network-protocol-01.json",
+      "./tests/golden/policy-legality-01.json"
+    ]
+  }
+}

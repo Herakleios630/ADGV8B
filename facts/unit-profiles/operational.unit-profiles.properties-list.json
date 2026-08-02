@@ -1,0 +1,23 @@
+{
+  "factId": "operational.unit-profiles.properties-list",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Verfügbare Properties (Ausrüstung & Fähigkeiten) mit Kosten-Delta und Effekten: armour (+2, Armour Save, erhöht Protection), heavy_armour (–, in Protection-Wert enthalten bei Ct/Kn), impact (+1, Impact-Fähigkeit für Charge-Bonus), 2hw (+1, Zweihandwaffe, Melee-Bonus), polearm (+1, Stangenwaffe, Reach+Melee-Bonus), impetuous (0, muss chargen wenn Feind in Range), support (+1, integrierte Nahkampfunterstützung), pavise (+1, Pavisen/Schildwall, +1 Protection vs Shooting), stakes (+1, Pfähle, Bonus gegen Kavallerie-Charge), missile_support (+1, integrierte Fernkampfunterstützung), bow (+2, Schusswaffe: Bow), longbow (+2, Schusswaffe: Longbow), crossbow (+2, Schusswaffe: Crossbow), firearm (+2, Schusswaffe: Firearm), javelin (+1, Schusswaffe: Javelin), sling (+1, Schusswaffe: Sling), incendiary (+1, Brandsätze/Special), atlatl (0, Speerschleuder, Range-Bonus), blades (0, Klingen, War Wagon Melee +2 vs Elephants), integrated (+1, leichte Artillerie in Einheit integriert), expendable (-1, entbehrlich, kein Armee-Cohesion-Verlust), battle_ready (0, War Wagon +1 vs all ausser Mediocre), furious_charge (–, Einheit behält Impact trotz Impact-Cancel).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§4.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "properties", "equipment"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

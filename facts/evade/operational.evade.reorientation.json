@@ -1,0 +1,20 @@
+{
+  "factId": "operational.evade.reorientation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "The evading unit is reoriented opposite to the charge direction (Step 1): charge on Front edge → Half-turn (180°); charge on Flank → Quarter-turn (90°); charge on Rear → No change (keeps initial facing). This initial reorientation is free and does not decrease the evade distance.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "evade",
+      "location": "§reorientation",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["evade"],
+  "domainTags": ["evade"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

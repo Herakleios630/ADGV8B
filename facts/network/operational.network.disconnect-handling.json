@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.disconnect-handling",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Disconnect-Handling: Bei Verbindungsabbruch wird ein Overlay 'Reconnecting... (30s)' eingeblendet. Erfolgreiche Wiederverbindung innerhalb 30 Sekunden → Spiel wird ohne Unterbrechung fortgesetzt. Nach 30 Sekunden ohne Wiederverbindung → Dialog 'Opponent left. Save & Exit?' mit zwei Buttons: [Save & Exit] speichert Spielstand lokal und kehrt zum START-Bildschirm zurück; [Wait] setzt den 30-Sekunden-Timer zurück und wartet weitere 30 Sekunden.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "V4 Disconnect Handling",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "connection"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase", "adapter"] }
+}

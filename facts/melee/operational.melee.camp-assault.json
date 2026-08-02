@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.camp-assault",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Camp Assault: The camp is treated as an enemy unit without ZOC. A unit cannot contact the camp during its second or third movement. The camp triggers uncontrolled charge of Impetuous units (except Impetuous mounted vs fortified camp). No unit can pass through a camp. Unfortified camp: automatically lost and looted if attacked in melee. Fortified camp: cannot be attacked by Light Troops; other troops roll 1D6 — lost on 5+ for foot/elephants, 6 only for other mounted; no factors/modifiers/quality applied; camp defenders never inflict losses; attacking unit is considered in melee (cannot be shot at, cannot evade if charged). Looting: unit remains in place and cannot act; commander must roll 4+ on 1D6 to give orders (failure = continue looting); looting unit is considered in melee and does not make uncontrolled charges; camp is never removed from table.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§camp-assault",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "special-rules"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "validator"] }
+}

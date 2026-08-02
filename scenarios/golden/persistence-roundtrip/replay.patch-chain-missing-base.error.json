@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.patch-chain-missing-base.error",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Error scenario: Basissnapshot fehlt → abgelehnt. Beim Laden (operation: load) eines Save-Artefakts, das eine patchChain enthaelt aber kein baseSnapshot-Feld aufweist, wird die Wiederherstellung mit RNG_DRAW_MISSING abgelehnt. Die Patch-Kette referenziert ueber baseHashRef einen Basissnapshot, der nicht im inputState vorhanden ist. Ohne Basissnapshot kann die RNG-Draw-Historie nicht verifiziert und der Canonical State nicht rekonstruiert werden. Gemaess ADR-014 benoetigt ein Server Canonical Checkpoint einen vollstaendigen Snapshot als Startpunkt fuer die Patch-Kette.",
+  "recordDependencies": {
+    "factIds": ["operational.replay-schema.integrity-check"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {},
+  "playerViewPreconditions": {
+    "viewerId": "player-a"
+  },
+  "operation": "load",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "patch-chain-test-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-patch-chain-01"
+    },
+    "turn": 3,
+    "phase": "combat",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A",
+        "role": "attacker",
+        "armyId": "army-a",
+        "armyRouted": false
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B",
+        "role": "defender",
+        "armyId": "army-b",
+        "armyRouted": false
+      }
+    },
+    "units": {
+      "unit-a1": {
+        "unitId": "unit-a1",
+        "ownerId": "player-a",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-a",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 16, "facing": "N" },
+        "routed": false
+      },
+      "unit-a2": {
+        "unitId": "unit-a2",
+        "ownerId": "player-a",
+        "unitType": "Light Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "LH",
+        "corpsId": "corps-a",
+        "cohesion": 2,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 16, "facing": "N" },
+        "routed": false
+      },
+      "unit-b1": {
+        "unitId": "unit-b1",
+        "ownerId": "player-b",
+        "unitType": "Heavy Spearmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-b",
+        "cohesion": 3,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 12, "y": 64, "facing": "S" },
+        "routed": false
+      },
+      "unit-b2": {
+        "unitId": "unit-b2",
+        "ownerId": "player-b",
+        "unitType": "Medium Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "Cv",
+        "corpsId": "corps-b",
+        "cohesion": 2,
+        "protection": 0,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 18, "y": 64, "facing": "S" },
+        "routed": false
+      }
+    },
+    "corps": {
+      "corps-a": {
+        "corpsId": "corps-a",
+        "ownerId": "player-a",
+        "name": "Centre A",
+        "commanderId": "cmd-a",
+        "activatedThisTurn": true
+      },
+      "corps-b": {
+        "corpsId": "corps-b",
+        "ownerId": "player-b",
+        "name": "Centre B",
+        "commanderId": "cmd-b",
+        "activatedThisTurn": true
+      }
+    },
+    "commanders": {
+      "cmd-a": {
+        "commanderId": "cmd-a",
+        "ownerId": "player-a",
+        "corpsId": "corps-a",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 18, "facing": "N" }
+      },
+      "cmd-b": {
+        "commanderId": "cmd-b",
+        "ownerId": "player-b",
+        "corpsId": "corps-b",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 15, "y": 62, "facing": "S" }
+      }
+    },
+    "patchChain": [
+      {
+        "patchId": "patch-001",
+        "baseHashRef": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sequenceNumber": 1,
+        "operation": "intent",
+        "intent": {
+          "intentId": "intent-001",
+          "playerId": "player-a",
+          "corpsId": "corps-a",
+          "type": "move",
+          "unitId": "unit-a1",
+          "target": { "x": 12, "y": 20 }
+        },
+        "rngDraws": [
+          {
+            "drawId": "draw-001",
+            "ordinal": 1,
+            "intentId": "intent-001",
+            "value": 3,
+            "resolvedBy": "rng-card-deck"
+          }
+        ],
+        "resultEvents": [],
+        "canonicalStateDelta": {
+          "units": {
+            "unit-a1": {
+              "position": { "x": 12, "y": 20, "facing": "N" }
+            }
+          }
+        }
+      },
+      {
+        "patchId": "patch-002",
+        "baseHashRef": "sha256:d7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592",
+        "sequenceNumber": 2,
+        "operation": "intent",
+        "intent": {
+          "intentId": "intent-002",
+          "playerId": "player-b",
+          "corpsId": "corps-b",
+          "type": "move",
+          "unitId": "unit-b1",
+          "target": { "x": 12, "y": 60 }
+        },
+        "rngDraws": [
+          {
+            "drawId": "draw-002",
+            "ordinal": 2,
+            "intentId": "intent-002",
+            "value": 5,
+            "resolvedBy": "rng-card-deck"
+          }
+        ],
+        "resultEvents": [],
+        "canonicalStateDelta": {
+          "units": {
+            "unit-b1": {
+              "position": { "x": 12, "y": 60, "facing": "S" }
+            }
+          }
+        }
+      }
+    ],
+    "rngState": {
+      "rngSessionId": "rng-session-patch-chain-01",
+      "seed": "f1e2d3c4b5a69788796a5b4c3d2e1f00",
+      "drawSequenceNumber": 5
+    },
+    "drawLog": [
+      {
+        "drawId": "draw-001",
+        "ordinal": 1,
+        "intentId": "intent-001",
+        "value": 3,
+        "resolvedBy": "rng-card-deck"
+      },
+      {
+        "drawId": "draw-002",
+        "ordinal": 2,
+        "intentId": "intent-001",
+        "value": 4,
+        "resolvedBy": "rng-card-deck"
+      },
+      {
+        "drawId": "draw-003",
+        "ordinal": 3,
+        "intentId": "intent-002",
+        "value": 5,
+        "resolvedBy": "rng-card-deck"
+      },
+      {
+        "drawId": "draw-004",
+        "ordinal": 4,
+        "intentId": "intent-002",
+        "value": 1,
+        "resolvedBy": "rng-card-deck"
+      },
+      {
+        "drawId": "draw-005",
+        "ordinal": 5,
+        "intentId": "intent-003",
+        "value": 6,
+        "resolvedBy": "rng-card-deck"
+      }
+    ]
+  },
+  "expectedOutput": {
+    "artifactType": "server-canonical-checkpoint",
+    "fileExists": false,
+    "hashMatches": false,
+    "canonicalStateDelta": {}
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot+log",
+    "tamperedInput": true,
+    "expectedDiagnosticCode": "RNG_DRAW_MISSING",
+    "failureReason": "patchChain present but baseSnapshot missing — cannot reconstruct full state or verify RNG draw sequence against base"
+  },
+  "expected": {
+    "diagnostics": [
+      {
+        "code": "RNG_DRAW_MISSING",
+        "severity": "error",
+        "message": "Base snapshot missing for patch chain",
+        "ruleRef": {
+          "factId": "operational.replay-schema.integrity-check"
+        }
+      }
+    ],
+    "canonicalStateDelta": {},
+    "ruleEvents": [],
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "description": "Error scenario: load rejected due to missing base snapshot. State cannot be reconstructed, so replay identity cannot be established. Marked requiredForReplayIdentity to confirm the check is exercised.",
+    "requiredForReplayIdentity": true
+  }
+}
+
+

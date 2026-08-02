@@ -1,0 +1,354 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "network-protocol.session-lifecycle.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "network-protocol",
+  "description": "Complete valid session lifecycle per operational.network.session-lifecycle: (1) client connects via WebSocket, (2) sends hello with protocolVersion + clientId, (3) server responds welcome with sessionToken + current projection + sequence=0, (4) game proceeds via submit_intent, server responds ack, (5) client leaves gracefully via leave_room, server acknowledges and cleans up session. Client-originated message sequence is monotonically increasing (0, 1, 2). Per ADR-013 §2 Session Management and §4 Message Sequencing.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.network.session-lifecycle",
+      "operational.network.message-envelope-fields",
+      "operational.network.message-types",
+      "operational.network.message-sequence"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "network-protocol-v1"
+    ],
+    "adrIds": [
+      "013"
+    ]
+  },
+  "serverState": {
+    "status": "listening",
+    "host": "localhost",
+    "protocol": "wss",
+    "tls": true,
+    "activeSessions": {},
+    "activeRooms": {},
+    "sessionConfig": {
+      "timeoutEnabled": true,
+      "timeoutSeconds": "configurable"
+    }
+  },
+  "messageSequence": [
+    {
+      "step": 1,
+      "direction": "client->server",
+      "transportEvent": "websocket-upgrade",
+      "transport": {
+        "protocol": "wss",
+        "scheme": "wss://"
+      },
+      "description": "Client initiates WebSocket upgrade over TLS-encrypted connection (wss://). Session lifecycle step 1 per operational.network.session-lifecycle: client connects via WebSocket."
+    },
+    {
+      "step": 2,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "hello",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+        "sequence": 0,
+        "payload": {
+          "clientId": "player-session-test"
+        }
+      },
+      "description": "Session lifecycle step 2 per operational.network.session-lifecycle: client sends hello with protocolVersion '1.0' (per operational.network.message-envelope-fields) and clientId 'player-session-test'. messageType 'hello' is C->S client announcement per operational.network.message-types. Client-originated sequence=0 kicks off the monotonically increasing sequence counter per operational.network.message-sequence."
+    },
+    {
+      "step": 3,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "b044f3f5-5ed4-4fe4-b959-e4f257367095",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-session-lifecycle-c0ffee",
+          "projection": {},
+          "sequence": 0
+        }
+      },
+      "description": "Session lifecycle step 3 per operational.network.session-lifecycle: server responds welcome with sessionToken 'tok-session-lifecycle-c0ffee', empty projection {}, and sequence=0 (in payload). messageType 'welcome' is S->C response per operational.network.message-types: sessionToken + projection + sequence. Server response correlates via requestId per operational.network.message-sequence."
+    },
+    {
+      "step": 4,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "f1b741f5-ac67-4f16-adf6-2043689fe397",
+        "sequence": 1,
+        "payload": {
+          "intent": {
+            "action": "test-action",
+            "parameters": {
+              "unitId": "unit-01",
+              "targetPosition": {
+                "x": 10,
+                "y": 20
+              }
+            }
+          }
+        }
+      },
+      "description": "Session lifecycle step 4-5 per operational.network.session-lifecycle: game proceeds via submit_intent/ack loop. Client sends submit_intent (C->S) as part of gameplay. Sequence=1, monotonically increasing from previous client message (hello had sequence=0) per operational.network.message-sequence: 'Client-originated messages increment the counter.'"
+    },
+    {
+      "step": 5,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "a25b5391-5ebf-4a3c-9bb1-72e884c09203",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "unit-moved",
+              "unitId": "unit-01",
+              "from": null,
+              "to": {
+                "x": 10,
+                "y": 20
+              }
+            }
+          ],
+          "projection": {
+            "units": {
+              "unit-01": {
+                "position": {
+                  "x": 10,
+                  "y": 20
+                },
+                "status": "active"
+              }
+            }
+          }
+        }
+      },
+      "description": "Session lifecycle step 5 per operational.network.session-lifecycle: server responds ack to submit_intent. messageType 'ack' is S->C per operational.network.message-types: accepted/rejected + events + projection. Server returns accepted status, resulting events, and updated projection. Server correlates via requestId 'f1b741f5-ac67-4f16-adf6-2043689fe397' per operational.network.message-sequence."
+    },
+    {
+      "step": 6,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "leave_room",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "fa67811c-dcc7-4c99-abf1-a152508db0a5",
+        "sequence": 2,
+        "payload": {}
+      },
+      "description": "Session lifecycle step 6 per operational.network.session-lifecycle: client leaves gracefully via leave_room (C->S) per operational.network.message-types. Sequence=2, monotonically increasing from previous client message (submit_intent had sequence=1). No sequence gap — continuous 0, 1, 2."
+    },
+    {
+      "step": 7,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "4d4280a8-c80d-4a8a-b0f8-9dd44c0abd5c",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "player-left",
+              "reason": "graceful-leave"
+            }
+          ],
+          "projection": {}
+        }
+      },
+      "description": "Server acknowledges leave_room with ack per operational.network.message-types. Server confirms the leave was processed. Server will now clean up session per operational.network.session-lifecycle: 'Disconnected sessions are cleaned up after timeout.'"
+    },
+    {
+      "step": 8,
+      "direction": "client->server",
+      "transportEvent": "websocket-close",
+      "transport": {
+        "protocol": "WebSocket",
+        "closeCode": 1000,
+        "closeReason": "normal-closure"
+      },
+      "description": "WebSocket connection closed with normal closure code 1000. Session lifecycle complete. Server cleans up session after configurable timeout per operational.network.session-lifecycle."
+    }
+  ],
+  "expectedResponses": [
+    {
+      "direction": "server->client",
+      "messageType": "welcome",
+      "correlatesTo": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to hello (step 2): welcome message with sessionToken, empty projection, and payload sequence=0. Establishes the session."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "f1b741f5-ac67-4f16-adf6-2043689fe397",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to submit_intent (step 4): ack with accepted status, resulting events, and updated projection."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "fa67811c-dcc7-4c99-abf1-a152508db0a5",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to leave_room (step 6): ack confirming graceful leave. Session will be cleaned up after timeout."
+    }
+  ],
+  "expected": {
+    "diagnostics": [],
+    "accepted": true,
+    "sessionCreated": true,
+    "responseMessages": [
+      {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "b044f3f5-5ed4-4fe4-b959-e4f257367095",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-session-lifecycle-c0ffee",
+          "projection": {},
+          "sequence": 0
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "a25b5391-5ebf-4a3c-9bb1-72e884c09203",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "unit-moved",
+              "unitId": "unit-01",
+              "from": null,
+              "to": {
+                "x": 10,
+                "y": 20
+              }
+            }
+          ],
+          "projection": {
+            "units": {
+              "unit-01": {
+                "position": {
+                  "x": 10,
+                  "y": 20
+                },
+                "status": "active"
+              }
+            }
+          }
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "4d4280a8-c80d-4a8a-b0f8-9dd44c0abd5c",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "player-left",
+              "reason": "graceful-leave"
+            }
+          ],
+          "projection": {}
+        }
+      }
+    ],
+    "protocolErrors": [],
+    "connectionRejected": false,
+    "ackReturned": true,
+    "projectionUpdated": true,
+    "sessionTerminated": true,
+    "stateMutation": {
+      "previousActiveSessions": 0,
+      "newActiveSessions": 1,
+      "createdSessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+      "finalActiveSessions": 0,
+      "sessionTerminatedId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+      "sessionCleanedUp": true
+    }
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

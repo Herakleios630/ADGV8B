@@ -1,0 +1,225 @@
+{
+    "$schema":  "../../../data/schemas/scenario-contract.schema.json",
+    "schemaVersion":  "1.1",
+    "scenarioId":  "product.ghost-preview-move.legal",
+    "rulesetReleaseId":  "adg-v3-product",
+    "contractKind":  "product-ui",
+    "description":  "Left-drag selected unit shows blue semi-transparent ghost at target. Legal move = blue, illegal = red + diagnostic text. Commit (Enter) sends move intent. Reset (Escape) discards, unit snaps back. This scenario: legal move, blue ghost, Commit accepted.",
+    "recordDependencies":  {
+                               "factIds":  [
+                                               "product.interaction.board-controls",
+                                               "product.visual.unit-glyphs",
+                                               "product.visual.canvas-architecture"
+                                           ],
+                               "procedureIds":  [
+
+                                                ],
+                               "decisionTableIds":  [
+
+                                                    ],
+                               "contractIds":  [
+                                                   "product-ui-v1"
+                                               ],
+                               "adrIds":  [
+                                              "003",
+                                              "005",
+                                              "006"
+                                          ]
+                           },
+    "initialState":  {
+                         "gameMeta":  {
+                                          "gameId":  "ghost-preview-test-01",
+                                          "rulesetReleaseId":  "adg-v3-product",
+                                          "schemaVersion":  "1.1"
+                                      },
+                         "turn":  1,
+                         "phase":  "battle",
+                         "step":  "movement-phase",
+                         "activePlayerId":  "p1",
+                         "players":  {
+                                         "p1":  {
+                                                    "playerId":  "p1",
+                                                    "name":  "Player 1",
+                                                    "role":  "attacker",
+                                                    "armyId":  "army-p1"
+                                                },
+                                         "p2":  {
+                                                    "playerId":  "p2",
+                                                    "name":  "Player 2",
+                                                    "role":  "defender",
+                                                    "armyId":  "army-p2"
+                                                }
+                                     },
+                         "board":  {
+                                       "widthUd":  40,
+                                       "heightUd":  30
+                                   },
+                         "corps":  {
+                                       "corps-p1":  {
+                                                        "corpsId":  "corps-p1",
+                                                        "ownerId":  "p1",
+                                                        "commander":  {
+                                                                          "commanderId":  "cmd-p1",
+                                                                          "commandRangeUd":  4
+                                                                      }
+                                                    }
+                                   },
+                         "units":  {
+                                       "unit-hi-01":  {
+                                                          "unitId":  "unit-hi-01",
+                                                          "ownerId":  "p1",
+                                                          "unitType":  "Heavy Swordsmen",
+                                                          "unitClass":  "HI",
+                                                          "quality":  "Ordinary",
+                                                          "equipment":  "sword+shield",
+                                                          "cohesion":  3,
+                                                          "maxCohesion":  3,
+                                                          "corpsId":  "corps-p1",
+                                                          "formation":  "line",
+                                                          "status":  "good-order",
+                                                          "position":  {
+                                                                           "xUd":  10,
+                                                                           "yUd":  15
+                                                                       },
+                                                          "facingDegrees":  0,
+                                                          "moveState":  "not-moved",
+                                                          "movementAllowance":  {
+                                                                                    "open":  3,
+                                                                                    "rough":  2,
+                                                                                    "difficult":  1
+                                                                                }
+                                                      }
+                                   },
+                         "ui":  {
+                                    "selectedUnitId":  "unit-hi-01",
+                                    "moveMode":  "advance",
+                                    "ghostPreview":  {
+                                                         "active":  true,
+                                                         "unitId":  "unit-hi-01",
+                                                         "targetPosition":  {
+                                                                                "xUd":  13,
+                                                                                "yUd":  15
+                                                                            },
+                                                         "facingDegrees":  0,
+                                                         "path":  "straight-advance",
+                                                         "distanceUd":  3,
+                                                         "movementAllowanceUd":  3,
+                                                         "legality":  "legal",
+                                                         "color":  "blue",
+                                                         "opacity":  "semi-transparent",
+                                                         "diagnosticText":  null
+                                                     },
+                                    "canvasLayers":  {
+                                                         "layer-units":  {
+                                                                             "zIndex":  2,
+                                                                             "dirty":  true
+                                                                         },
+                                                         "layer-overlay":  {
+                                                                               "visible":  true,
+                                                                               "zIndex":  3
+                                                                           }
+                                                     }
+                                }
+                     },
+    "intent":  {
+                   "intentKind":  "COMMIT_MOVE",
+                   "playerId":  "p1",
+                   "unitId":  "unit-hi-01",
+                   "trigger":  "Enter",
+                   "payload":  {
+                                   "moveType":  "advance",
+                                   "origin":  {
+                                                  "xUd":  10,
+                                                  "yUd":  15
+                                              },
+                                   "target":  {
+                                                  "xUd":  13,
+                                                  "yUd":  15
+                                              },
+                                   "distanceUd":  3,
+                                   "facingDegrees":  0
+                               }
+               },
+    "expected":  {
+                     "ruleEvents":  [
+                                        {
+                                            "eventId":  "ghost-commit-move-hi-01",
+                                            "type":  "MOVE_INTENT_SUBMITTED",
+                                            "unitId":  "unit-hi-01",
+                                            "playerId":  "p1",
+                                            "moveType":  "advance",
+                                            "origin":  {
+                                                           "xUd":  10,
+                                                           "yUd":  15
+                                                       },
+                                            "target":  {
+                                                           "xUd":  13,
+                                                           "yUd":  15
+                                                       },
+                                            "distanceUd":  3
+                                        }
+                                    ],
+                     "diagnostics":  [
+
+                                     ],
+                     "canonicalStateDelta":  {
+                                                 "units":  {
+                                                               "unit-hi-01":  {
+                                                                                  "position":  {
+                                                                                                   "xUd":  13,
+                                                                                                   "yUd":  15
+                                                                                               },
+                                                                                  "moveState":  "moved"
+                                                                              }
+                                                           },
+                                                 "ui":  {
+                                                            "selectedUnitId":  null,
+                                                            "ghostPreview":  {
+                                                                                 "active":  false
+                                                                             }
+                                                        }
+                                             },
+                     "accepted":  true,
+                     "intentSubmitted":  true,
+                     "intentSent":  true,
+                     "intentGenerated":  true,
+                     "ghostPreview":  {
+                                          "unitId":  "unit-hi-01",
+                                          "targetPosition":  {
+                                                                 "xUd":  13,
+                                                                 "yUd":  15
+                                                             },
+                                          "color":  "blue",
+                                          "opacity":  "semi-transparent",
+                                          "legality":  "legal",
+                                          "diagnosticText":  null,
+                                          "committed":  true
+                                      }
+                 },
+    "expectedRender":  {
+                           "ghostPreview":  {
+                                                "unitId":  "unit-hi-01",
+                                                "glyphShape":  "X",
+                                                "strokeWidthPx":  3,
+                                                "targetPositionUd":  {
+                                                                         "xUd":  13,
+                                                                         "yUd":  15
+                                                                     },
+                                                "color":  "blue",
+                                                "fill":  "semi-transparent-blue",
+                                                "layer":  "layer-overlay",
+                                                "diagnosticText":  null,
+                                                "opacity":  "semi-transparent"
+                                            },
+                           "boardInteraction":  {
+                                                    "selectedUnitId":  "unit-hi-01",
+                                                    "ghostActive":  true,
+                                                    "commitKey":  "Enter",
+                                                    "resetKey":  "Escape"
+                                                }
+                       },
+    "replayCheck":  {
+                        "description":  "Ghost preview commit is identity-critical for replay. Move intent submission via Enter must be deterministic and reproducible.",
+                        "requiredForReplayIdentity":  true
+                    }
+}

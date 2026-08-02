@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.pursuit.remaining-opponents",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "If the pursuer still has other enemies in melee support on its flank or rear, it does not pursue but must conform to one of its remaining opponents at the phasing player's choice.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§pursuit",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "pursuit"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product.start-screen-render.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "START screen renders with all menu buttons: New Game, Army Builder, Load Game, Replay, AI Match, Options. Each button generates correct navigation intent.",
+  "recordDependencies": {
+    "factIds": ["product.screens.navigation"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "screen": {
+      "currentScreen": "START",
+      "availableButtons": [
+        {"id": "btn-new-game", "label": "New Game", "enabled": true, "targetScreen": "SETUP"},
+        {"id": "btn-army-builder", "label": "Army Builder", "enabled": true, "targetScreen": "ARMY_BUILDER"},
+        {"id": "btn-load-game", "label": "Load Game", "enabled": true, "targetScreen": "BATTLE"},
+        {"id": "btn-replay", "label": "Replay", "enabled": true, "targetScreen": "REPLAY_VIEWER"},
+        {"id": "btn-ai-match", "label": "AI Match", "enabled": true, "targetScreen": "BATTLE"},
+        {"id": "btn-options", "label": "Options", "enabled": true, "targetScreen": "OPTIONS_OVERLAY"},
+        {"id": "btn-quit", "label": "Quit", "enabled": true, "targetAction": "CLOSE_APP"}
+      ]
+    }
+  },
+  "intent": {
+    "intentKind": "NAVIGATE",
+    "source": "START",
+    "trigger": "btn-new-game",
+    "payload": {"targetScreen": "SETUP"}
+  },
+  "expected": {
+    "ruleEvents": [
+      {"eventId": "nav-start-to-setup", "type": "SCREEN_TRANSITION", "from": "START", "to": "SETUP", "subState": "S1"}
+    ],
+    "diagnostics": [],
+    "intentGenerated": true,
+    "intentSent": true,
+    "accepted": true,
+    "allTransitionsValid": true,
+    "canonicalStateDelta": {
+      "screen": {"previousScreen": "START", "currentScreen": "SETUP", "setupSubState": "S1"}
+    }
+  },
+  "replayCheck": {"requiredForReplayIdentity": true}
+}

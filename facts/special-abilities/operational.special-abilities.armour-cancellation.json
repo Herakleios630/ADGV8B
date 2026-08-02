@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.armour-cancellation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Armour and Heavy armour abilities are cancelled in combat in three cases: (1) During the first round of melee if the enemy has Furious charge (even if losing the melee, and even if the Impact ability is cancelled). (2) If the enemy is an elephant. (3) If both opponents have the same armour ability after accounting for cases 1 and 2. Armour is NOT cancelled by flank or rear attacks.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§armour-cancellation",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "armour", "combat"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

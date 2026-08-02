@@ -1,0 +1,23 @@
+{
+  "factId": "operational.groups.corps-restriction",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Only units belonging to the same corps can form a group together. Units from different corps cannot be placed in the same group under any circumstances.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "groups",
+      "location": "§mixing-rules",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["groups"],
+  "domainTags": ["groups", "validation", "army-composition"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

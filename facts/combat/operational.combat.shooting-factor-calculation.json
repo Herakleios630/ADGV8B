@@ -1,0 +1,23 @@
+{
+  "factId": "operational.combat.shooting-factor-calculation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Shooting-Faktoren: Angreifer (Shooter) = Shooting Factor - Range Penalty - Target in Cover + Large Target. Verteidiger (Target) = +Cover Bonus + Armour Save. Benötigter Wurf für einen Hit: 2W6 ≤ Summe des Angreifers. Dasselbe Popup-Layout wie Melee, nur mit Shooting-spezifischen Faktor-Kategorien.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "shooting"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

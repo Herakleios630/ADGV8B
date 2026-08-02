@@ -1,0 +1,23 @@
+{
+  "factId": "operational.rallying.base-cp-costs",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Base CP cost for rallying is determined solely by enemy proximity: unit >4 UD from all enemies = 0 CP; unit ≤4 UD from enemy but not in melee or melee support = 1 CP; unit engaged in melee or melee support = 2 CP.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rallying",
+      "location": "§cp-costs",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["rallying"],
+  "domainTags": ["rallying", "command-and-cp"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

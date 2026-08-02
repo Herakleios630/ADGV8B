@@ -1,0 +1,26 @@
+{
+  "factId": "product.ui.i18n",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "i18n-System: Locales 'de' und 'en'. Uebersetzungen als Record<TranslationKey, string> in zentraler Datei gespeichert. Funktion t(key, locale='de') liefert translations[locale][key] ?? key. KEINE hartkodierten deutschen Strings in UI-Funktionen. Engine-Funktionen geben DiagnosticEntry.code aus, UI mapped via t(code). Sprachwechsel ohne Reload moeglich. Alle UI-Texte muessen in der zentralen i18n-Datei (src/ui/i18n/) liegen, nicht hartkodiert.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ui-layout",
+      "location": "§i18n-Infrastruktur",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    },
+    {
+      "sourceId": "ui-layout",
+      "location": "§UI-Regeln (unumstoesslich) - Regel 4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ui-layout"],
+  "domainTags": ["ui", "i18n"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

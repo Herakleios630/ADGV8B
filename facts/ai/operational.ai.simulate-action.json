@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai.simulate-action",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "simulateAction(state: GameState, action: Action) liefert { newState: GameState, outcome: 'ongoing' | 'army_rout' | 'draw', cohesionDelta: { playerA: number, playerB: number } }. Die Funktion fuehrt eine pure State-Transition durch ohne History, Logging oder Events und rendert nur den neuen State ohne Zwischenschritte.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§6",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "simulation"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

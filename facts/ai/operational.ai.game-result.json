@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai.game-result",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "GameResult enthaelt: winner (PlayerId | 'draw'), turns (number), actions (ActionLogEntry[]), finalState (GameState), cohesionDelta ({ p1: number, p2: number } als Cohesion-Verlust pro Spieler).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "simulation"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "product.options.sound-settings",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "SOUND-Sektion (V1-Zustand): Die gesamte Sektion ist ausgegraut und nicht interaktiv, mit Tooltip 'Coming in v2'. Enthält 3 sichtbare aber deaktivierte Slider mit Range 0–100%: Master Volume (Default 70%), Music (Default 30%), SFX (Default 80%). Die Slider-Werte werden ignoriert, Sound ist in V1 nicht implementiert.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "options-screen",
+      "location": "§3.5",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["options-screen"],
+  "domainTags": ["options", "sound"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

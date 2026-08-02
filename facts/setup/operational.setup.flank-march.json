@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.flank-march",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Ganze Corps können als Flank March deklariert werden. Entry-Edge: Links ODER Rechts (vom Besitzer gewählt). Ankunft ab Turn 1: Das Corps erscheint, wenn 1D6 ≥ aktuelle Turn-Nummer. Ein Strategist-Commander gibt +1 auf den Ankunfts-Wurf. Die Deklaration ist PRIVAT — der Gegner weiß weder welches Corps noch welche Entry-Edge. Action: DECLARE_FLANK_MARCH.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§flank-march",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "flank-march"],
+  "taskType": {
+    "primary": "reducer",
+    "allowed": ["reducer"]
+  }
+}

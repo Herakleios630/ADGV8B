@@ -1,0 +1,20 @@
+{
+  "factId": "product.ghost-animation.path-line",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "runtime",
+  "statement": "Ghost-Pfad wird als gestrichelte Linie gerendert, die von der Startposition der Einheit zur Ghost-Zielposition verlaeuft. Gilt fuer Movement Ghost, Charge Ghost und Evade Ghost gleichermassen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ghost-animation",
+      "location": "§3 (G7)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ghost-animation"],
+  "domainTags": ["ghost-animation", "ui"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

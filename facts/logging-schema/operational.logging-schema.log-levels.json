@@ -1,0 +1,20 @@
+{
+  "factId": "operational.logging-schema.log-levels",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "LOG_LEVEL Enum: ERROR=0 (unerwartete Fehler, State-Inkonsistenzen), WARN=1 (Regelverstoesse, Config-Probleme), INFO=2 (Phase-Transitions, Action-Dispatch, Benutzeraktionen), DEBUG=3 (Engine-Details, Validierungsergebnisse, Berechnungen), TRACE=4 (Performance-Timing, Schritt-fuer-Schritt). Im Dev-Build: ERROR+WARN+INFO+DEBUG immer aktiv, TRACE nur explizit aktiviert. Im Prod-Build: ERROR+WARN immer aktiv, INFO+DEBUG+TRACE deaktiviert.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "logging"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

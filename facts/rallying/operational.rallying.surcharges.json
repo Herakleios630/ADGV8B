@@ -1,0 +1,23 @@
+{
+  "factId": "operational.rallying.surcharges",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "CP surcharges are cumulative with the base cost. Out-of-command-range surcharge (+1 CP) applies only when the rallying unit is ≤4 UD from an enemy. Engaged-commander surcharge (+1 CP) applies unless the rallying unit is the one the commander is attached to or included in. A commander fighting with the main unit of a melee counts as engaged; a commander with a unit in melee support does NOT count as engaged (Errata V4).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rallying",
+      "location": "§cp-costs",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["rallying"],
+  "domainTags": ["rallying", "command-and-cp"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

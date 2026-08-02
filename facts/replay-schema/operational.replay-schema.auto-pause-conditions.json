@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.auto-pause-conditions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Auto-Play pausiert standardmäßig bei: Charge-Kontakt (damit Spieler die Situation analysieren kann), Reaction-Phase (Charge Reaction des Verteidigers), Evade-Ergebnis (Evade-Distanz-Würfel), Shooting-Ergebnis (Treffer-Würfel), Melee-Ergebnis (Kampf-Auflösung), Rout-Check (Rout-Ergebnis), Spielende (nach letzter Aktion). Der Spieler kann 'Pause bei Würfelergebnissen' an- und ausschalten.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§5.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "speed"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

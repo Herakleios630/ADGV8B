@@ -1,0 +1,20 @@
+{
+  "factId": "operational.dismounting.timing",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "The dismount choice is made at the beginning of the game, after all units of both armies have been deployed. Dismounting during the game is forbidden; the dismount decision is permanent for the entire battle. Order of decision: The defender decides first for all their permitted troops, then the attacker decides for theirs.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "dismounting",
+      "location": "§timing",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["dismounting"],
+  "domainTags": ["dismounting", "timing"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

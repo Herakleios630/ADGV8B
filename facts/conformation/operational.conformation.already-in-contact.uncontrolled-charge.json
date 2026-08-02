@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.already-in-contact.uncontrolled-charge",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Units subject to uncontrolled charge must either conform or charge another enemy when already in contact. Any other move costs 3 CP.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§already-in-contact",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "already-in-contact", "command"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

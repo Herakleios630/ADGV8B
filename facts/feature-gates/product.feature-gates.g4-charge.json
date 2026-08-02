@@ -1,0 +1,23 @@
+{
+  "factId": "product.feature-gates.g4-charge",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "G4 Charge+Evade enthaelt Charge-Range, Declaration, Charge-Move, Conformation, Evade (eligibility, reorientation, adjusted distance, catch), Support-Conformation. Erfordert 50+ Unit/Scenario-Tests. UseCase: Corps-Activation (Charge-Teil). Key-Checkpoints: Evade-Reorientierung (Front=180°, Flank=90°, Rear=0°), Catch-Check, Ghost-Evade-Pfad.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "feature-gates",
+      "location": "§2 Gates — G4 Charge+Evade",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["feature-gates"],
+  "domainTags": ["feature-gates", "charge", "evade"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

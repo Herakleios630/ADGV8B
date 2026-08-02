@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.terrain-modifier",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Terrain melee penalties by troop category: Heavy Foot (HI) and WWg: −1 in Rough (or −2 if Heavy Spearmen or Pikemen), −2 in Difficult. Medium Infantry (MI and LMI): no penalty in Rough, −1 in Difficult. Mounted Units: −2 in Rough, −3 in Difficult. A unit receives the penalty if any part of its base is in the terrain. Attacking an enemy at a terrain edge applies the most penalizing terrain modifier to the attacker. Mounted in penalizing terrain lose Impact and Furious Charge abilities and do not automatically destroy LI. Camels count brush as open (no penalty); camels in sand dunes are not melee-penalised but count dunes as rough for movement. Light camelry vs LI in sand dunes/brush: CF=0 but have Furious Charge. Elephants count fields and brush as open (no penalty).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§terrain-modifier",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "resolution", "terrain"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

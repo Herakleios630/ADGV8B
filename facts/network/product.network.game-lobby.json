@@ -1,0 +1,20 @@
+{
+  "factId": "product.network.game-lobby",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Game-Lobby-UI: Beide Spieler sehen dieselbe Lobby mit Room-Code (z.B. 'LOBBY: ADG-7XK2'), Spieler-A-Name mit gewaehlter Armee und Ready-Status (Checkbox/Bereit-Haken), Spieler-B-Name mit gewaehlter Armee und Ready-Status. Armee-Auswahl verwendet denselben Screen wie Hotseat — JEDER Spieler waehlt seine eigene Armee. Ein [Start Game]-Button ist nur fuer den Host sichtbar und nur klickbar, wenn beide Spieler Ready sind. [Start Game] startet Setup S1. [Raum verlassen]-Button jederzeit verfuegbar.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§V4 Game Lobby",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "lobby", "ui"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

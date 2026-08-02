@@ -1,0 +1,20 @@
+{
+  "factId": "operational.charge.stop-events",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A charge stops immediately when the charging unit meets any of: contact with an enemy unit; an enemy ZOC which blocks its movement; terrain that is penalising in combat; a friendly unit that cannot be interpenetrated; a table edge; a friendly unit already in combat (stops continuing charge only, not the initial charge movement).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "charge",
+      "location": "§charge-stop-events",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["charge"],
+  "domainTags": ["charge"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

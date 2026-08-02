@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.panic",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Elephants panic both horses and camels. Camels (LH, Cv, and Ct camelry) panic horses. Any friendly or enemy unit in contact (even a single corner) with a Panic-causing unit suffers -1 in combat. The Panic penalty is not cumulative (multiple panic sources still only cause -1). Panicked units retain their special abilities and can still provide support. Scythed chariots are not affected by Panic.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§panic",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "panic", "combat"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,23 @@
+{
+  "factId": "product.options.display-toggles",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "DISPLAY-Sektion enthält 3 Checkboxen: 'Grid anzeigen' (Default: On), 'Einheiten-Labels' (Default: On), 'Vignette-Effekt' (Default: Off). Alle drei Werte werden in localStorage unter den Feldern showGrid, showUnitLabels und showVignette persistiert.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "options-screen",
+      "location": "§3.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["options-screen"],
+  "domainTags": ["options", "display"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter", "persistence"]
+  }
+}

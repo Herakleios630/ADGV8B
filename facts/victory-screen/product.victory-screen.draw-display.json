@@ -1,0 +1,20 @@
+{
+  "factId": "product.victory-screen.draw-display",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Bei einem Draw zeigt der Victory Screen die Ueberschrift '⚔️ DRAW ⚔️' und deklariert KEINEN Sieger. Beide Verlust-Tabellen werden nebeneinander angezeigt, ohne ❌- oder 🔴-Markierung einer Armee als Verlierer.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "victory-screen",
+      "location": "§5",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["victory-screen"],
+  "domainTags": ["victory-screen", "ui", "draw"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

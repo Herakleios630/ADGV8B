@@ -1,0 +1,26 @@
+{
+  "factId": "operational.stakes.involuntary-loss",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Stakes are involuntarily lost if the owning unit moves, is Routed, or is forced to conform as a result of a flank or rear attack without having previously removed the Stakes. After Stakes are lost: remove the Stakes object from play; the unit remains at its current position.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "stakes",
+      "location": "§placement-and-removal",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    },
+    {
+      "sourceId": "stakes",
+      "location": "§implementation",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["stakes"],
+  "domainTags": ["stakes", "combat"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer", "resolver"] }
+}

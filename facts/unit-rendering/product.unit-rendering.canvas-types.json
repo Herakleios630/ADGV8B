@@ -1,0 +1,20 @@
+{
+  "factId": "product.unit-rendering.canvas-types",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "Das Rendering-System verwendet fünf Canvas-Typen: Hintergrund (1×, Grid+Basisfarbe, nur bei Zoom/Pan neu gezeichnet), Terrain (N×, 0–10, pro Geländestück ein Canvas, nach Setup-Phase mit Hintergrund verschmelzbar), Einheit (1× pro Unit, Canvas-Größe = Base-Größe in Pixel), Commander (1× pro Cmd, runde Base, überlappt Einheit), Overlay (1×, top-most für Selektion, ZOC, Messlinien, Gruppen-Rahmen, Debug).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-rendering",
+      "location": "§1.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-rendering"],
+  "domainTags": ["unit-rendering"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

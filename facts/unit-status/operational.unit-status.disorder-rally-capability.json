@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-status.disorder-rally-capability",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A Disordered unit can regain lost cohesion points by rallying. Rallying is the only way for a Disordered unit to recover cohesion and potentially return to Good Order.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-status",
+      "location": "§disordered",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-status"],
+  "domainTags": ["unit-status", "disordered"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

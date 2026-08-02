@@ -1,0 +1,20 @@
+{
+  "factId": "operational.dismounting.medium-knights",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Medium Knights (Kn) dismount as either Heavy Swordsmen 2HW and Armour with 3 cohesion points, or Heavy Spearmen Armour with 3 cohesion points (player's choice between the two options).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "dismounting",
+      "location": "§dismount-types",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["dismounting"],
+  "domainTags": ["dismounting", "knights"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

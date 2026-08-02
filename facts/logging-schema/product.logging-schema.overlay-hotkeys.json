@@ -1,0 +1,20 @@
+{
+  "factId": "product.logging-schema.overlay-hotkeys",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "Debug-Overlay Hotkeys (Dev-Build): Z = ZOC an/aus, R = Range an/aus, G = Grid an/aus, I = Unit IDs an/aus, L = Log-Konsole an/aus, F12 = Debug-Inspector oeffnen, ` (Gravis) = Performance-Overlay an/aus. Z, R, G, I sind auch fuer Spieler sinnvoll und funktionieren immer (Grid zur Orientierung etc.). F12, `, L sind reine Dev-Tools und funktionieren nur wenn __DEV__=true.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§5",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "debug", "ui", "overlay"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

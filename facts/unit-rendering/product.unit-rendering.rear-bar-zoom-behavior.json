@@ -1,0 +1,20 @@
+{
+  "factId": "product.unit-rendering.rear-bar-zoom-behavior",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "runtime",
+  "statement": "Rear-Balken-Zoomverhalten: Zoom ≥ 1.0× = voller Text mit allen Feldern (Typ, Qualität, Ausrüstung, Cohesion-Kreise). Zoom < 0.75× = kein Text, nur Cohesion-Kreise (wenn vorhanden). Zoom < 0.5× = nur Farb-Fleck, kein Text, keine Kreise.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-rendering",
+      "location": "§7.6",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-rendering"],
+  "domainTags": ["unit-rendering"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

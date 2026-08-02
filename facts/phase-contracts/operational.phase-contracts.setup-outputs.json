@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.setup-outputs",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Setup-Phase Outputs: initiativeResult (roller, winner, attackerId), regionId (String), terrain[] (Array mit id, type, pose, size), battlePlans (pro Spieler: Mapping von corpsId auf left/center/right/flank-march), ambushMarkers[] (Array mit id, isFake, units[], pose), deployment (Einheiten-Posen, Commanders, Corps-Zuordnungen), und hiddenInfo (nur im canonical state, nicht in Player-View).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Setup > Outputs",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "setup"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

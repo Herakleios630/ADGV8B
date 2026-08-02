@@ -1,0 +1,73 @@
+﻿{
+  "$schema": "../schemas/domain-contract.schema.json",
+  "contractId": "policy-legality-v1",
+  "domain": "ai",
+  "contractKind": "policy-legality",
+  "relevantFactIds": [
+    "operational.ai.legal-obligation-filter",
+    "operational.ai.legal-action-set",
+    "operational.ai.policy-priority-order",
+    "operational.ai.evaluator-policy",
+    "operational.ai.tie-break",
+    "operational.ai.decision-trace"
+  ],
+  "relevantContractIds": ["projection-privacy-v1"],
+  "relevantAdrIds": ["015"],
+  "requiredFields": ["policyProfile", "projectionHash", "legalActionSetHash", "candidates", "selectedAction"],
+  "scenarioFamilies": [
+    {
+      "familyId": "legal-action-set-filtered",
+      "description": "Legal Action Set computed from PlayerProjection. AI receives only legal actions, never raw Canonical State.",
+      "variants": ["legal", "error"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "mandatory-obligation-override",
+      "description": "P0 mandatory rule-obligated actions (compulsory charge/evade) are identified and executed BEFORE the AI policy pipeline runs. These are rule-enforced consequences, not AI decisions. P0 operates as a pre-filter on the Legal Action Set.",
+      "variants": ["legal", "error"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "policy-priority-evaluation",
+      "description": "P1-P4 priorities evaluated in order. P1 (survival), P2 (tactics), P3 (positioning), P4 (preservation). Higher priority beats lower. Within same priority, utility evaluation breaks ties.",
+      "variants": ["legal", "replay"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "tie-break-deterministic",
+      "description": "Two candidates with identical utility: deterministic tie-break by (1) higher priority, (2) lower unit index, (3) lower candidate index. No random selection. Identical state + seed -> identical decision trace.",
+      "variants": ["legal", "replay"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "decision-trace-recorded",
+      "description": "AI decision produces trace with projectionHash, candidates[{action, priority, utility, weightBreakdown}], selectedAction, tieBreakReason. Trace written to replay artifact.",
+      "variants": ["legal", "replay", "error"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "no-op-fallback",
+      "description": "No legal actions available in the Legal Action Set -> AI selects No-Op. No intent sent. Diagnostic AI_NO_LEGAL_ACTIONS logged.",
+      "variants": ["boundary"],
+      "expectedDiagnostics": ["AI_NO_LEGAL_ACTIONS"]
+    },
+    {
+      "familyId": "timeout-fallback",
+      "description": "AI decision exceeds time budget (5000ms) -> best-move-so-far returned. Diagnostic AI_TIMEOUT logged with timeBudget.used.",
+      "variants": ["error"],
+      "expectedDiagnostics": ["AI_TIMEOUT"]
+    },
+    {
+      "familyId": "ai-projection-only",
+      "description": "AI reads ONLY PlayerProjection + LegalActionSet. Must never access Canonical State, opponent hidden info, or internal engine state. Boundary test: inject Canonical State reference -> AI must not dereference it.",
+      "variants": ["boundary"],
+      "expectedDiagnostics": ["AI_PROJECTION_PRIVACY_VIOLATION"]
+    },
+    {
+      "familyId": "invalid-policy-profile",
+      "description": "Unknown policy profile -> rejected with diagnostic POLICY_PROFILE_INVALID. No silent fallback.",
+      "variants": ["error"],
+      "expectedDiagnostics": ["POLICY_PROFILE_INVALID"]
+    }
+  ]
+}

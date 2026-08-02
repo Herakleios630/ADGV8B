@@ -1,0 +1,20 @@
+{
+  "factId": "product.ui.ghost-display",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "runtime",
+  "statement": "Ghost-Anzeige bei Drag-and-Drop (Movement, Charge, Evade): gruene Ghost-Einheit = legale Position, rote Ghost-Einheit = illegale Position (ZOC-Blockade, Hindernis, ausserhalb Range). Bei komplexen Bewegungen (Evade) zeigt die Engine den Pfad schrittweise mit Erklaerungstext an ('Reorientierung (180°): kostenlos (§4)', 'Direction Wheel: -0.3 UD (optional)', 'Adjusted Distance: D6=3 → 4 UD', 'Slide um Hindernis: -0.5 UD'). Render-Layer ueber Battlefield, unter UI-Panels. Toggle in Optionen: 'Reduced Motion' deaktiviert Ghost (sofortiger Snap).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ui-layout",
+      "location": "§V4-Ergaenzungen - Ghost-Anzeige (Drag-Vorschau)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ui-layout"],
+  "domainTags": ["ui", "interaction", "rendering"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

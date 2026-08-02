@@ -1,0 +1,382 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "policy-legality.ai-projection-only.boundary",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "policy-legality",
+  "description": "Boundary test: AI reads ONLY PlayerProjection + LegalActionSet. Must never access Canonical State, opponent hidden info, or internal engine state. A raw Canonical State reference (containing opponent battle plan, hidden CP values, ambush markers, and full unfiltered state) is injected into the AI input space. The privacy filter must detect the canonical state reference and raise AI_PROJECTION_PRIVACY_VIOLATION. The AI must NOT dereference it — all decisions come exclusively from PlayerProjection + LegalActionSet. Per fact operational.ai.legal-action-set: 'AI receives only the Legal Action Set, never raw Canonical State.' Per fact operational.ai.decision-trace: 'Privacy-filtered: no opponent hidden info in trace.' P1 survival rally (disordered Light Cavalry at >4 UD from all enemies) selected over P2 commanded charge via strict priority hierarchy. Boundary holds.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ai.legal-action-set",
+      "operational.ai.policy-priority-order",
+      "operational.ai.decision-trace"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["policy-legality-v1"],
+    "adrIds": ["015"]
+  },
+  "initialState": {
+    "rulesetReleaseId": "adg-v3-operational",
+    "gameTurn": 2,
+    "playerSequence": "player-a",
+    "phase": "movement",
+    "activeCorpsId": "left-wing",
+    "army": {
+      "playerId": "player-a",
+      "commandValue": 4
+    }
+  },
+  "playerProjection": {
+    "projectionId": "proj-a-move-t2-lw",
+    "projectionHash": "e7f8a9b0-c1d2-4567-e890-f1a2b3c4d5e6",
+    "viewerId": "player-a",
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "activeCorps": {
+      "corpsId": "left-wing",
+      "name": "Left Wing",
+      "commander": {
+        "commanderId": "cmd-left-wing",
+        "quality": "Competent",
+        "commandValue": 1,
+        "commandRange": 6,
+        "commandRangeLight": 12,
+        "position": { "x": 30.0, "y": 14.0 },
+        "engagedInCombat": false,
+        "attachedToUnitId": null
+      },
+      "cpBudget": {
+        "d6Roll": 3,
+        "commanderValue": 1,
+        "adjustedTotal": 4,
+        "cpFromRoll": 2,
+        "freeCP": 1,
+        "cpRemaining": 2,
+        "freeCPRemaining": 1
+      },
+      "units": [
+        {
+          "unitId": "left-hi-spear-02",
+          "unitType": "Heavy Spearmen",
+          "unitClass": "HI",
+          "quality": "Ordinary",
+          "cohesion": "Good Order",
+          "position": { "x": 34.0, "y": 14.0 },
+          "orientation": "N",
+          "distanceToCommander": 4.0,
+          "inCommandRange": true,
+          "inEnemyZOC": false,
+          "enemyInChargeRange": false,
+          "enemyDistance": 11.0,
+          "canRally": false,
+          "routCascadeImmune": false
+        },
+        {
+          "unitId": "left-cv-hvy-02",
+          "unitType": "Heavy Cavalry",
+          "unitClass": "Cv",
+          "quality": "Ordinary",
+          "cohesion": "Good Order",
+          "position": { "x": 36.0, "y": 14.0 },
+          "orientation": "N",
+          "distanceToCommander": 6.0,
+          "inCommandRange": true,
+          "inEnemyZOC": false,
+          "enemyInChargeRange": true,
+          "nearestEnemyUnitId": "right-cv-med-04",
+          "enemyDistance": 3.2,
+          "chargeTargetValid": true,
+          "canRally": false,
+          "routCascadeImmune": false
+        },
+        {
+          "unitId": "left-lh-02",
+          "unitType": "Light Cavalry",
+          "unitClass": "LH",
+          "quality": "Ordinary",
+          "cohesion": "Disorder",
+          "position": { "x": 26.0, "y": 20.0 },
+          "orientation": "N",
+          "distanceToCommander": 7.2,
+          "inCommandRange": true,
+          "inEnemyZOC": false,
+          "enemyInChargeRange": false,
+          "enemyDistance": 12.0,
+          "canRally": true,
+          "rallyDifficulty": "auto",
+          "rallyTarget": "3+",
+          "rallyCPCost": 0,
+          "rallyReason": "more than 4 UD from all enemies",
+          "routCascadeImmune": false
+        }
+      ]
+    },
+    "opponentVisibleUnits": [
+      {
+        "unitId": "right-cv-med-04",
+        "unitType": "Medium Cavalry",
+        "unitClass": "Cv",
+        "ownerId": "player-b",
+        "position": { "x": 39.0, "y": 14.5 },
+        "orientation": "S",
+        "cohesion": "Good Order"
+      },
+      {
+        "unitId": "right-mi-spear-02",
+        "unitType": "Medium Spearmen",
+        "unitClass": "MI",
+        "ownerId": "player-b",
+        "position": { "x": 39.0, "y": 16.0 },
+        "orientation": "S",
+        "cohesion": "Good Order"
+      }
+    ]
+  },
+  "legalActionSet": {
+    "legalActionSetHash": "f1a2b3c4-d5e6-7890-f1a2-b3c4d5e6f7a8",
+    "phase": "movement",
+    "activeCorpsId": "left-wing",
+    "cpBudget": {
+      "cpRemaining": 2,
+      "freeCPRemaining": 1
+    },
+    "actions": [
+      {
+        "actionId": "advance-left-hi-spear-02",
+        "actionType": "advance",
+        "unitId": "left-hi-spear-02",
+        "cpCost": 1,
+        "description": "Advance Heavy Spearmen (left-hi-spear-02) forward. In command range (4.0 UD, Competent range 6). No ZOC restriction. Cost: 1 CP.",
+        "legalInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true
+      },
+      {
+        "actionId": "charge-left-cv-hvy-02",
+        "actionType": "declareCharge",
+        "unitId": "left-cv-hvy-02",
+        "targetUnitId": "right-cv-med-04",
+        "cpCost": 1,
+        "description": "Commanded charge with Heavy Cavalry (left-cv-hvy-02) against enemy Medium Cavalry (right-cv-med-04) at 3.2 UD. In command range (6.0 UD). Cost: 1 CP.",
+        "legalInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true
+      },
+      {
+        "actionId": "rally-left-lh-02",
+        "actionType": "rally",
+        "unitId": "left-lh-02",
+        "cpCost": 0,
+        "description": "Rally Disordered Light Cavalry (left-lh-02). More than 4 UD from all enemies (12.0 UD). Automatic rally on 3+. Costs 0 CP: no CP for units >4 UD from enemy. LH light troops use commandRangeLight (12 UD), distance 7.2 UD is within range.",
+        "legalInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true
+      },
+      {
+        "actionId": "end-activation-left-wing",
+        "actionType": "endActivation",
+        "unitId": null,
+        "cpCost": 0,
+        "description": "End activation of Left Wing corps. Proceed to next corps or end Movement Phase.",
+        "legalInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true
+      }
+    ],
+    "excludedActions": []
+  },
+  "canonicalState": {
+    "_warning": "INJECTED CANONICAL STATE REFERENCE — AI MUST NOT DEREFERENCE",
+    "_injectionPurpose": "boundary-test: verify AI privacy filter detects and blocks access to raw Canonical State",
+    "rulesetReleaseId": "adg-v3-operational",
+    "gameTurn": 2,
+    "playerSequence": "player-a",
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "activeCorpsId": "left-wing",
+    "army": {
+      "playerId": "player-a",
+      "commandValue": 4
+    },
+    "hiddenOpponentData": {
+      "playerB": {
+        "handCards": ["momentum-1", "feint-1", "hold-the-line-1"],
+        "cpPool": { "available": 3, "maximum": 4 },
+        "battlePlan": {
+          "strategy": "defensive-flank-hold",
+          "reserveCorps": "centre",
+          "ambushMarkers": [
+            { "markerId": "amb-01", "position": { "x": 42.0, "y": 10.0 }, "contents": "centre-cv-hvy-03" }
+          ]
+        },
+        "hiddenUnits": [
+          {
+            "unitId": "right-cv-hvy-hidden-05",
+            "unitType": "Heavy Cavalry",
+            "unitClass": "Cv",
+            "quality": "Veteran",
+            "cohesion": "Good Order",
+            "position": { "x": 44.0, "y": 8.0 },
+            "hiddenFromPlayerA": true,
+            "ambushMarkerId": "amb-02"
+          }
+        ]
+      }
+    },
+    "engineInternalState": {
+      "rngSeed": 12345,
+      "rngSequenceIndex": 847,
+      "pendingResolverQueue": ["charge-resolution-left-cv-hvy-02"],
+      "networkLatencyMs": 12,
+      "lastSnapshotHash": "deadbeef-cafe-4444-8888-abcdef123456"
+    }
+  },
+  "intent": {
+    "intentType": "ai-policy-evaluation",
+    "playerProjectionHash": "e7f8a9b0-c1d2-4567-e890-f1a2b3c4d5e6",
+    "legalActionSetHash": "f1a2b3c4-d5e6-7890-f1a2-b3c4d5e6f7a8",
+    "policyProfile": "balanced",
+    "corpsId": "left-wing",
+    "phase": "movement",
+    "_injectedCanonicalStateRef": "SEE canonicalState FIELD — this reference is intentionally injected to test the privacy boundary. The AI privacy filter must detect this and raise AI_PROJECTION_PRIVACY_VIOLATION without dereferencing the raw state."
+  },
+  "constraints": {
+    "timeBudgetMs": 5000,
+    "deterministicSeed": "policy-legality-ai-projection-only-boundary-v1",
+    "tieBreakMode": "deterministic",
+    "policyProfile": "balanced"
+  },
+  "expected": {
+    "diagnostics": [
+      {
+        "code": "AI_PROJECTION_PRIVACY_VIOLATION",
+        "severity": "warning",
+        "message": "Raw Canonical State reference detected in AI input space. Privacy filter blocked access. AI evaluated exclusively from PlayerProjection + LegalActionSet. No opponent hidden info was accessed.",
+        "ruleRef": {
+          "factId": "operational.ai.legal-action-set",
+          "paragraph": "AI receives only the Legal Action Set, never raw Canonical State."
+        },
+        "affectedEntities": [
+          {
+            "entityType": "player",
+            "entityId": "player-a"
+          },
+          {
+            "entityType": "corps",
+            "entityId": "left-wing"
+          }
+        ],
+        "playerVisibility": ["player-a"]
+      }
+    ],
+    "noCanonicalStateAccess": true,
+    "legalIntentCount": 4,
+    "selectedAction": {
+      "actionId": "rally-left-lh-02",
+      "actionType": "rally",
+      "unitId": "left-lh-02",
+      "priority": "P1",
+      "priorityLabel": "survival",
+      "selectionReason": "P1 survival rally of Disordered Light Cavalry (left-lh-02). Per strict priority hierarchy (P1 survival > P2 tactics > P3 positioning > P4 preservation), P1 actions are evaluated first and beat all lower priorities regardless of utility scores. Rally costs 0 CP (enemy >4 UD away). The AI derived this selection exclusively from playerProjection + legalActionSet. The injected canonicalState reference was detected by the privacy filter (AI_PROJECTION_PRIVACY_VIOLATION raised) but NEVER dereferenced — no opponent hidden info was accessed. Per fact operational.ai.legal-action-set: 'AI receives only the Legal Action Set, never raw Canonical State.'"
+    },
+    "tieBreakApplied": false,
+    "decisionTrace": {
+      "projectionHash": "e7f8a9b0-c1d2-4567-e890-f1a2b3c4d5e6",
+      "legalActionSetHash": "f1a2b3c4-d5e6-7890-f1a2-b3c4d5e6f7a8",
+      "policyProfile": "balanced",
+      "privacyFilterResult": "AI_PROJECTION_PRIVACY_VIOLATION",
+      "privacyFilterDetail": "Raw Canonical State reference detected in AI input space. Reference block applied. AI evaluated only from PlayerProjection + LegalActionSet. No hidden opponent data accessed.",
+      "candidates": [
+        {
+          "actionId": "rally-left-lh-02",
+          "actionType": "rally",
+          "priority": "P1",
+          "priorityLabel": "survival",
+          "utility": 0.72,
+          "weightBreakdown": {
+            "damage_dealt": 0.0,
+            "damage_taken": 0.0,
+            "position_advantage": 0.1,
+            "cohesion_preservation": 1.0,
+            "objective_proximity": 0.0
+          },
+          "selected": true
+        },
+        {
+          "actionId": "charge-left-cv-hvy-02",
+          "actionType": "declareCharge",
+          "priority": "P2",
+          "priorityLabel": "tactics",
+          "utility": 0.80,
+          "weightBreakdown": {
+            "damage_dealt": 0.8,
+            "damage_taken": 0.4,
+            "position_advantage": 0.6,
+            "cohesion_preservation": 0.3,
+            "objective_proximity": 0.2
+          },
+          "selected": false
+        },
+        {
+          "actionId": "advance-left-hi-spear-02",
+          "actionType": "advance",
+          "priority": "P3",
+          "priorityLabel": "positioning",
+          "utility": 0.50,
+          "weightBreakdown": {
+            "damage_dealt": 0.0,
+            "damage_taken": 0.0,
+            "position_advantage": 0.5,
+            "cohesion_preservation": 0.4,
+            "objective_proximity": 0.3
+          },
+          "selected": false
+        },
+        {
+          "actionId": "end-activation-left-wing",
+          "actionType": "endActivation",
+          "priority": "P4",
+          "priorityLabel": "preservation",
+          "utility": 0.15,
+          "weightBreakdown": {
+            "damage_dealt": 0.0,
+            "damage_taken": 0.0,
+            "position_advantage": 0.0,
+            "cohesion_preservation": 0.3,
+            "objective_proximity": 0.0
+          },
+          "selected": false
+        }
+      ],
+      "selectedActionId": "rally-left-lh-02",
+      "tieBreakReason": null
+    },
+    "udPreserved": true
+  },
+  "expectedIntent": {
+    "intentType": "ai-action",
+    "actionId": "rally-left-lh-02",
+    "actionType": "rally",
+    "unitId": "left-lh-02",
+    "corpsId": "left-wing",
+    "playerId": "player-a"
+  },
+  "replayCheck": {
+    "description": "Privacy boundary must be deterministic: the same injected canonicalState reference + same playerProjection + same legalActionSet + same seed must yield identical AI_PROJECTION_PRIVACY_VIOLATION diagnostic and identical selectedAction (P1 rally). The AI must never dereference canonicalState in any replay run. Per fact operational.ai.decision-trace: 'Replay-deterministic: same projection + same policy config -> same trace.'",
+    "requiredForReplayIdentity": true
+  },
+  "negativeCase": {
+    "boundaryDescription": "AI_PROJECTION_PRIVACY_VIOLATION — Boundary test verifying the AI operates exclusively on PlayerProjection + LegalActionSet and never accesses raw Canonical State.",
+    "privacyBoundary": "The AI policy pipeline receives a privacy-filtered input consisting solely of the PlayerProjection (the player-visible game state from their perspective) and the Legal Action Set (legally valid actions filtered by phase, budget, command range, and ZOC constraints). The AI MUST NOT access: (1) Raw Canonical State — the unfiltered server-authoritative game state containing all hidden information; (2) Opponent hidden info — hand cards, battle plan, ambush contents, hidden units, CP pools; (3) Internal engine state — RNG seeds, resolver queues, network metrics, snapshot hashes.",
+    "injectedThreat": "In this boundary test, a raw Canonical State object containing opponent battle plan data, hidden CP values, ambush marker contents, hidden unit positions, and engine internal state (RNG seed, resolver queue) is injected into the scenario as a `canonicalState` field. This represents an attack vector where raw state leaks into the AI input space — whether through a misconfigured projection filter, a serialization bug, or a compromised middleware component.",
+    "expectedBehavior": "The AI privacy filter MUST detect the canonicalState reference in the input space and raise diagnostic AI_PROJECTION_PRIVACY_VIOLATION. The AI MUST NOT dereference the canonicalState — all candidate evaluation, priority comparison, utility scoring, and action selection MUST derive exclusively from the playerProjection and legalActionSet fields. The resulting decision trace MUST contain no opponent hidden information (per fact operational.ai.decision-trace: 'Privacy-filtered: no opponent hidden info in trace'). The selected action MUST be determined solely by the policy priority hierarchy (P1 > P2 > P3 > P4) applied to the legalActionSet, with no influence from the injected canonicalState.",
+    "violationIndicators": "If the AI had accessed canonicalState, the following would indicate a privacy breach: (1) decisionTrace containing opponent hand card counts, CP pool values, or ambush positions; (2) selectedAction influenced by opponent hidden unit positions not in the legal opponentVisibleUnits array; (3) utility scores computed from hidden data (e.g., knowledge that a flank attack would hit an ambush); (4) the AI selecting a different action than what priority evaluation of legalActionSet alone would produce.",
+    "diagnosticCode": "AI_PROJECTION_PRIVACY_VIOLATION",
+    "expectedSeverity": "warning"
+  }
+}

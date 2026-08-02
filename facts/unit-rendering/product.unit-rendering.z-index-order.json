@@ -1,0 +1,20 @@
+{
+  "factId": "product.unit-rendering.z-index-order",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "Die Z-Index-Reihenfolge der Canvases ist strikt: Z 0 = Hintergrund-Canvas (Grid + Basisfarbe), Z 1 = Terrain-Canvases (Hills, Woods, River, Coast etc.), Z 2 = Einheiten-Canvases (Base + Symbol + Balken + Kreise), Z 3 = Commander-Canvases (runde Base, überlappt Einheit), Z 4 = Overlay-Canvas (Selektion, ZOC, Messlinien, Gruppen-Rahmen, Debug).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-rendering",
+      "location": "§1.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-rendering"],
+  "domainTags": ["unit-rendering"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

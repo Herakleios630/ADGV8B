@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.role-classification",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Every unit in enemy contact has exactly one role: (1) Main Unit — fights directly on enemy front edge (not just corner-to-corner), gets full Combat Factor + all abilities + all modifiers. (2) Simple Support — front-corner to front-corner with friendly Main Unit, OR flank-edge against enemy-flank (same or opposite orientation), gives +1 per supporter. (3) Melee Support — front edge fully conformed against enemy flank/rear (opposite friendly Main Unit), gives Combat Factor + 1, but abilities/disorder/commander are ignored. If conformation is incomplete, it falls back to Simple Support.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§role-classification",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "combatants"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "validator"] }
+}

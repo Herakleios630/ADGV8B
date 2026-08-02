@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.hill-combat-shooting",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Ein Hügel gibt +1 im Nahkampf für Einheiten, die höher als ihr Gegner positioniert sind. Eine Einheit hinter der Horizontlinie oder Kammlinie ist nur sichtbar, wenn der Gegner beide Linien überschreitet oder sich auf 1 UD nähert. Einheiten auf einem Hügel können unter bestimmten Bedingungen über darunter stehende Einheiten hinwegschießen. Eine Einheit (außer LI), die von einem Steep Hill schießt, erleidet einen Malus von −1.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§hills",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "terrain", "hills", "combat", "shooting"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.resolution",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Shooting resolution: main shooter and target each roll 1D6. The target adds its protection value (0 to +3) to its result. Troop quality modifies the die roll BEFORE any other modifier: Elite troops get +1 if their die result is ≤ 3. Mediocre troops get −1 if their die result is ≥ 4. Ordinary troops have no quality modifier. Quality applies to both the shooter's die roll and the target's protection die roll.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§resolution",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "resolution"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

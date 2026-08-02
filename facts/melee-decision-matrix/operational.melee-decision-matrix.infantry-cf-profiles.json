@@ -1,0 +1,13 @@
+{
+  "factId": "operational.melee-decision-matrix.infantry-cf-profiles",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Infantry CF-Profile (Coh/Prot): I1 Light Infantry (1/2) CF=0 vs all, Destroyed in Open vs LMI/MI/HI/Cv/Ct/HCh/Kn. I2 Javelinmen (1/3) CF=+1 vs LI/LH/El/SCh/Javelin, Footnote: Impact. I3a Bowmen (0/3) CF=+1 vs LI/LH, +1 Bonus 1st Round vs Mounted Front Charge, Footnote: @. I3b Crossbowmen (0/3) wie I3a. I3c Handgunner (0/3) wie I3a. I4 Medium Swordsmen (1/3) CF=+1 vs all except Ct/HCh/Kn, Footnote: **. I5 Medium Spearmen (1/3) CF=+1 vs all except Ct/HCh/Kn, Footnotes: * @. I6 Heavy Swordsmen (1/4) CF=+2 vs LMI(Open)/LH, sonst +1 vs all, Footnote: **. I7 Foot Knights ([3]/4) CF=+2 vs LMI(Open)/LH, sonst +1 vs all, Heavy Armour, 2HW, Footnote: **. I8 Heavy Spearmen (1/4) CF=+2 vs LMI(Open)/LH, sonst +1 vs all, Footnotes: * @. I9 Pikemen (1/4) CF=+2 vs all, Footnotes: * @. I10 Levies (1/3) CF=+1 vs LI/LMI/LH. I11 War Wagons (2/4) CF=+2 vs Mounted(außer El), +1 vs LI, Bonus +1 vs all if Battle-Ready(außer Mediocre), Footnote: #. I12 Artillery (1/2) CF=+1 vs El/WWg(Shooting), +1 für Gegner außer LI/LH, Shooting-Only.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [{ "sourceId": "melee-decision-matrix", "location": "§infantry-profiles", "sourceType": "operation-spec", "version": "2.0" }],
+  "authorityOrder": ["melee-decision-matrix"],
+  "domainTags": ["melee-decision-matrix", "combat-factor", "infantry"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

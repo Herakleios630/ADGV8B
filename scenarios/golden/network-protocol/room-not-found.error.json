@@ -1,0 +1,285 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "network-protocol.room-not-found.error",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "network-protocol",
+  "description": "Error scenario: Client establishes a session via hello/welcome handshake per operational.network.session-lifecycle. The server has no active rooms. The client then sends a join_room message with roomCode 'ZZZZ' — a roomCode that does not correspond to any existing room on the server. Per operational.network.room-lifecycle: 'Players join via join_room(roomCode).' Per operational.network.server-authority: 'server validates intent legality.' The server validates that the requested roomCode exists; 'ZZZZ' is not found among active rooms. The server rejects with diagnostic ROOM_NOT_FOUND. The client receives an ack with status rejected, empty events, and the current projection. No state mutation occurs.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.network.room-lifecycle",
+      "operational.network.session-lifecycle",
+      "operational.network.message-envelope-fields",
+      "operational.network.message-types"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "network-protocol-v1"
+    ],
+    "adrIds": [
+      "013"
+    ]
+  },
+  "serverState": {
+    "status": "listening",
+    "host": "localhost",
+    "protocol": "wss",
+    "tls": true,
+    "activeSessions": {
+      "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d": {
+        "clientId": "player-1",
+        "sessionToken": "tok-srv-abc123def456",
+        "connectedAt": "2026-07-18T14:00:00.000Z",
+        "sequence": 0
+      }
+    },
+    "activeRooms": {},
+    "canonicalState": {
+      "game": {
+        "phase": "pre-game",
+        "players": {}
+      }
+    }
+  },
+  "messageSequence": [
+    {
+      "step": 1,
+      "direction": "client->server",
+      "transportEvent": "websocket-upgrade",
+      "transport": {
+        "protocol": "wss",
+        "scheme": "wss://"
+      },
+      "description": "Client initiates WebSocket upgrade over TLS-encrypted connection (wss://). Session lifecycle step 1 per operational.network.session-lifecycle: '(1) client connects via WebSocket.'"
+    },
+    {
+      "step": 2,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "hello",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "11111111-aaaa-4111-8111-111111111111",
+        "sequence": 0,
+        "payload": {
+          "clientId": "player-1"
+        }
+      },
+      "description": "Client sends hello per operational.network.session-lifecycle step 2: '(2) sends hello with protocolVersion + clientId'. protocolVersion '1.0' per operational.network.message-envelope-fields. messageType 'hello' is C->S client announcement per operational.network.message-types. clientId is 'player-1'. Sequence=0 initiates the monotonically increasing counter per operational.network.message-sequence."
+    },
+    {
+      "step": 3,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "22222222-bbbb-4222-8222-222222222222",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-srv-abc123def456",
+          "projection": {
+            "phase": "pre-game",
+            "activeRooms": []
+          },
+          "sequence": 0
+        }
+      },
+      "description": "Server responds welcome per operational.network.session-lifecycle step 3: '(3) server responds welcome with sessionToken + current projection + sequence=0'. messageType 'welcome' is S->C per operational.network.message-types: sessionToken + projection + sequence. The projection shows activeRooms as empty — no rooms currently exist on the server. The session is established with player-1."
+    },
+    {
+      "step": 4,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "join_room",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "33333333-cccc-4333-8333-333333333333",
+        "sequence": 1,
+        "payload": {
+          "roomCode": "ZZZZ"
+        }
+      },
+      "description": "ERROR: Client sends join_room (C->S) per operational.network.message-types: 'join_room (C->S, client joins with roomCode)'. Sequence=1, monotonically increasing from hello (sequence=0) per operational.network.message-sequence. The payload contains roomCode 'ZZZZ'. Per operational.network.room-lifecycle: 'Players join via join_room(roomCode).' However, the server has no active rooms (activeRooms is empty per step 3 projection). roomCode 'ZZZZ' does not correspond to any existing room."
+    },
+    {
+      "step": 5,
+      "direction": "server-internal",
+      "description": "SERVER-SIDE VALIDATION (not network-visible): Per operational.network.server-authority: 'server validates intent legality.' The server looks up the requested roomCode 'ZZZZ' among active rooms. The activeRooms collection is empty — no room with code 'ZZZZ' exists. The server determines the room is not found. The join_room message is rejected. No resolvers run. No state mutation occurs. No events are generated."
+    },
+    {
+      "step": 6,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "44444444-dddd-4444-8444-444444444444",
+        "sequence": 0,
+        "payload": {
+          "status": "rejected",
+          "correlatesTo": "33333333-cccc-4333-8333-333333333333",
+          "diagnostic": "ROOM_NOT_FOUND",
+          "rejectionReason": "Room with roomCode 'ZZZZ' does not exist. No active room matches the requested code. The server has zero active rooms.",
+          "events": [],
+          "projection": {
+            "phase": "pre-game",
+            "activeRooms": []
+          }
+        }
+      },
+      "description": "Server returns ack (S->C) per operational.network.message-types: 'ack (S->C, accepted/rejected + events + projection)'. Status is 'rejected' because roomCode 'ZZZZ' is not found among active rooms. Diagnostic code: ROOM_NOT_FOUND. The events array is empty — no game events were generated since the join was never executed. The projection is unchanged — activeRooms remains empty. Per operational.network.server-authority: server is single source of truth; client receives projection, not direct state access. Server correlates via requestId per operational.network.message-sequence. Note: server-originated responses do NOT increment the client sequence counter."
+    }
+  ],
+  "expectedResponses": [
+    {
+      "direction": "server->client",
+      "messageType": "welcome",
+      "correlatesTo": "11111111-aaaa-4111-8111-111111111111",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to hello (step 2): welcome with sessionToken 'tok-srv-abc123def456', projection showing empty activeRooms, and sequence=0. Session established with player-1 per operational.network.session-lifecycle."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "33333333-cccc-4333-8333-333333333333",
+      "result": "rejected",
+      "diagnostic": "ROOM_NOT_FOUND",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to join_room (step 4): server validates that the requested roomCode 'ZZZZ' exists among active rooms per operational.network.server-authority. The room is not found — activeRooms is empty. Server rejects with ack status 'rejected' and diagnostic ROOM_NOT_FOUND. No events, no state mutation. The projection is unchanged."
+    }
+  ],
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "ROOM_NOT_FOUND",
+        "severity": "error",
+        "ruleRef": {
+          "factId": "operational.network.room-lifecycle"
+        }
+      }
+    ],
+    "accepted": false,
+    "intentRejected": true,
+    "ackReturned": true,
+    "sessionCreated": true,
+    "projectionUpdated": false,
+    "canonicalStateMutated": false,
+    "connectionRejected": false,
+    "responseMessages": [
+      {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "22222222-bbbb-4222-8222-222222222222",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-srv-abc123def456",
+          "projection": {
+            "phase": "pre-game",
+            "activeRooms": []
+          },
+          "sequence": 0
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "44444444-dddd-4444-8444-444444444444",
+        "sequence": 0,
+        "payload": {
+          "status": "rejected",
+          "correlatesTo": "33333333-cccc-4333-8333-333333333333",
+          "diagnostic": "ROOM_NOT_FOUND",
+          "rejectionReason": "Room with roomCode 'ZZZZ' does not exist. No active room matches the requested code. The server has zero active rooms.",
+          "events": [],
+          "projection": {
+            "phase": "pre-game",
+            "activeRooms": []
+          }
+        }
+      }
+    ],
+    "protocolErrors": [
+      {
+        "code": "ROOM_NOT_FOUND",
+        "requestedRoomCode": "ZZZZ",
+        "activeRoomCount": 0,
+        "message": "Room with roomCode 'ZZZZ' does not exist. The server has no active rooms. Per operational.network.room-lifecycle: 'Players join via join_room(roomCode)'. The requested roomCode must correspond to an existing room created via create_room.",
+        "sourceFactId": "operational.network.room-lifecycle"
+      }
+    ],
+    "stateMutation": {
+      "description": "No state mutation occurred. The join_room was rejected because the requested roomCode 'ZZZZ' was not found among active rooms. No resolvers ran, no events were generated, and the canonical state is unchanged.",
+      "serverSideMutation": false,
+      "clientSideMutation": false,
+      "beforeIntent": {
+        "activeRooms": {},
+        "activeRoomCount": 0
+      },
+      "afterIntent": {
+        "activeRooms": {},
+        "activeRoomCount": 0
+      }
+    }
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true,
+    "description": "The rejected join_room is not recorded in the replay log because the join was never executed. Per operational.network.server-authority: server records replay only for executed intents. Replay integrity is unaffected — the server state is unchanged with zero active rooms and zero events."
+  },
+  "negativeCase": {
+    "description": "The client establishes a WebSocket session with hello containing clientId 'player-1' per operational.network.session-lifecycle: '(2) sends hello with protocolVersion + clientId'. The server responds with welcome, showing empty activeRooms — no rooms exist. The client then sends join_room with roomCode 'ZZZZ' in the payload. Per operational.network.room-lifecycle: 'Players join via join_room(roomCode).' Per operational.network.message-types: 'join_room (C->S, client joins with roomCode).' The server validates the request per operational.network.server-authority: 'server validates intent legality.' The server looks up roomCode 'ZZZZ' among active rooms and finds no match — the active rooms collection is empty. The server rejects with diagnostic ROOM_NOT_FOUND. The client receives an ack with status rejected, empty events, and unchanged projection showing empty activeRooms.",
+    "expectedDiagnosticCode": "ROOM_NOT_FOUND",
+    "expectedSeverity": "error",
+    "violation": "room-not-found",
+    "clientId": "player-1",
+    "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+    "requestedRoomCode": "ZZZZ",
+    "activeRooms": {},
+    "activeRoomCount": 0,
+    "rootCause": "The client attempted to join a room with roomCode 'ZZZZ', but no room with that code exists on the server. Per operational.network.room-lifecycle, rooms are created by host via create_room message; the server returns a roomCode that other players use to join. RoomCode 'ZZZZ' has never been created — no create_room message with a matching roomCode was ever processed. The server rejects the join_room per operational.network.server-authority validation."
+  }
+}

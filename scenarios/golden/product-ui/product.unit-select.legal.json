@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product.unit-select.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "Left-click on own unit selects it (highlighted). Right-click opens context menu with Move/Charge/Rally/Cancel. Selecting own unit only.",
+  "recordDependencies": {
+    "factIds": ["product.interaction.board-controls"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "unit-select-test-01",
+      "rulesetReleaseId": "adg-v3-product",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-40x30"
+    },
+    "turn": 1,
+    "phase": "battle",
+    "step": "movement-phase",
+    "activePlayerId": "p1",
+    "players": {
+      "p1": {"playerId": "p1", "name": "Player 1", "role": "attacker", "armyId": "army-p1"},
+      "p2": {"playerId": "p2", "name": "Player 2", "role": "defender", "armyId": "army-p2"}
+    },
+    "uiState": "idle",
+    "selectedUnitId": null,
+    "canvasConfig": {
+      "canvasId": "main-canvas",
+      "layers": [
+        {"layerId": "layer-bg", "zIndex": 0, "visible": true},
+        {"layerId": "layer-terrain", "zIndex": 1, "visible": true},
+        {"layerId": "layer-units", "zIndex": 2, "visible": true},
+        {"layerId": "layer-overlay", "zIndex": 3, "visible": true}
+      ]
+    },
+    "units": {
+      "unit-hi-legion-01": {
+        "unitId": "unit-hi-legion-01",
+        "owningPlayerId": "p1",
+        "unitCategory": "HI",
+        "glyphId": "heavy-infantry-legionary",
+        "position": {"xUd": 20, "yUd": 15},
+        "facingDegrees": 0,
+        "cohesion": "steady"
+      },
+      "unit-li-skirm-01": {
+        "unitId": "unit-li-skirm-01",
+        "owningPlayerId": "p2",
+        "unitCategory": "LI",
+        "glyphId": "light-infantry-skirmisher",
+        "position": {"xUd": 25, "yUd": 15},
+        "facingDegrees": 180,
+        "cohesion": "steady"
+      }
+    },
+    "corps": {}
+  },
+  "intent": {
+    "playerId": "p1",
+    "type": "select-unit",
+    "payload": {
+      "action": "left-click",
+      "unitId": "unit-hi-legion-01",
+      "screenPosition": {"xPx": 300, "yPx": 225}
+    }
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "select-unit-hi-legion-01",
+        "type": "UNIT_SELECTED",
+        "unitId": "unit-hi-legion-01",
+        "playerId": "p1",
+        "selectionMethod": "left-click"
+      }
+    ],
+    "diagnostics": [],
+    "canonicalStateDelta": {},
+    "accepted": true,
+    "intentGenerated": true,
+    "intentSent": true,
+    "glyphFound": true,
+    "localOnly": true,
+    "udPreserved": true,
+    "pxOnlyInRenderer": true,
+    "canonicalStateMutated": false,
+    "layersRendered": ["layer-bg", "layer-terrain", "layer-units", "layer-overlay"]
+  },
+  "expectedRender": {
+    "canvasId": "main-canvas",
+    "layerOrder": ["layer-bg", "layer-terrain", "layer-units", "layer-overlay"],
+    "selectedUnit": {
+      "unitId": "unit-hi-legion-01",
+      "owningPlayerId": "p1",
+      "highlight": "selection-border",
+      "highlightColor": "#ffd700",
+      "canvasLayer": "layer-overlay"
+    },
+    "contextMenu": {
+      "visible": false,
+      "availableActions": ["Move", "Charge", "Rally", "Cancel"]
+    },
+    "uiState": "unit-selected",
+    "unselectedUnits": [
+      {
+        "unitId": "unit-li-skirm-01",
+        "owningPlayerId": "p2",
+        "highlight": "none",
+        "reason": "enemy-unit-not-selectable-by-p1"
+      }
+    ]
+  },
+  "replayCheck": {
+    "description": "Unit selection via left-click is identity-critical for replay. Selection state must be deterministic and reproducible from intent log. INTENT-BASED model per product.interaction.board-controls: every action = Intent -> Resolver -> Reducer -> Projection. No direct state mutation by UI.",
+    "requiredForReplayIdentity": true
+  }
+}

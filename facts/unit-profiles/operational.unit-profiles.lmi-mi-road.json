@@ -1,0 +1,23 @@
+{
+  "factId": "operational.unit-profiles.lmi-mi-road",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Light-Medium Infantry (LMI) und Medium Infantry (MI) erhalten auf Road ihre volle Open-Allowance plus optional +1 UD. Dies unterscheidet sie von anderen Foot-Einheiten, die einen festen Road-Bonus haben (z.B. LI: +1) oder keinen Road-Bonus erhalten (z.B. HI: +0).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§2.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "categories", "movement"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

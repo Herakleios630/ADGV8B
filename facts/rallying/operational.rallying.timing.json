@@ -1,0 +1,23 @@
+{
+  "factId": "operational.rallying.timing",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Rallying is performed during the movement phase (Phase 1) of a player's game-turn sequence. A rallying unit cannot voluntarily move or conform during that movement phase, but it can still shoot or fight in melee.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rallying",
+      "location": "§overview",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["rallying"],
+  "domainTags": ["rallying", "sequence-of-play"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "product.logging-schema.overlay-types-and-defaults",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "OVERLAY_TYPE Enum (7 Typen): ZOC='zoc', RANGE='range', GHOST='ghost', GRID='grid', UNIT_IDS='unit-ids', PHASE_FLOW='phase-flow', LOG_CONSOLE='log-console'. Default-Zustand: nur GHOST=true, alle anderen false. Opacity-Defaults: ZOC und RANGE 0.4, GHOST 0.8. Overlay-Toggle-Zustand lebt in src/state/ui-state.js (Teil des globalen State, bleibt im Replay erhalten).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§5",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "debug", "ui", "overlay"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.resolution-order",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "The phasing player determines the order in which to resolve all melees during the melee phase. Results of melees are considered simultaneous — results are applied only after all melees have been resolved.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§general",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "timing"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

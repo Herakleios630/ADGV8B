@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adg-online.local/schemas/conflict-record.schema.json",
+  "title": "ADG V3 Conflict Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "status", "subject", "records", "resolution"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" },
+    "status": { "type": "string", "enum": ["conflict", "resolved", "superseded"] },
+    "subject": { "type": "string", "minLength": 1 },
+    "records": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/$defs/record" }
+    },
+    "resolution": { "$ref": "#/$defs/resolution" }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "location", "claim"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "location": { "type": "string", "minLength": 1 },
+        "claim": { "type": "string", "minLength": 1 }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currentPolicy"],
+      "properties": {
+        "currentPolicy": { "type": "string", "minLength": 1 },
+        "resolvedOn": { "type": "string", "format": "date" },
+        "resolvedBy": { "type": "string" }
+      }
+    }
+  }
+}

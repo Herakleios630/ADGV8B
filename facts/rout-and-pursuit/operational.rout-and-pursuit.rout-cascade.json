@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.rout-cascade",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "All friendly units directly behind a routing unit after its reorientation and less than 1 UD from it lose 1 cohesion point. These units can in turn be Routed if reduced to zero cohesion points, resulting in a cascade of routs where each newly Routed unit triggers further collateral damage.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§routed-units.cascade",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "routed-units"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

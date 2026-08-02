@@ -1,0 +1,20 @@
+{
+  "factId": "operational.troop-types.cavalry",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Cavalry (Cv): Protection=0 (Medium/Light Chariot/Medium Camelry) or [1] (Heavy, includes Armour), Cohesion=3. Combat factor +1 against mounted, LI, LMI, MI and Levy; +1 against HI only if attacking flank or rear. Sub-types: Medium cavalry (unarmoured/lightly armoured); Heavy cavalry (automatically has Armour ability, some double-armed with Impact and Bow); Light chariots (shooting platform, some have Armour); Medium camelry (causes Panic to horses, treats brush as open terrain, sand dunes as rough terrain, not penalized in combat in these terrain types).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "troop-types",
+      "location": "§cavalry",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["troop-types"],
+  "domainTags": ["troop-types", "cavalry"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

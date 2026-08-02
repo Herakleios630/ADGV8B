@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.deployment-order",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Deployment-Reihenfolge: (1) Defender deployt sein erstes Corps vollständig, (2) Attacker deployt sein erstes Corps vollständig, (3) Danach abwechselnd weiter, bis alle Corps deployt sind.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§deployment-order",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "deployment"],
+  "taskType": {
+    "primary": "runner",
+    "allowed": ["runner"]
+  }
+}

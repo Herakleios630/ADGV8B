@@ -1,0 +1,20 @@
+{
+  "factId": "operational.testing-strategie.ci-lint-rules",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "ESLint-Regeln (eslint.config.js): max-params auf error bei 4 Parametern (keine 70-Parameter-Funktionen), max-lines auf warn bei 300 Zeilen pro Datei, max-lines-per-function auf warn bei 80 Zeilen pro Funktion, no-restricted-imports auf error mit Pattern '**/ui/**' (Engine und State duerfen UI nicht importieren). Zusaetzlich wird dependency-cruiser fuer zirkulaere Importe eingesetzt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "testing-strategie",
+      "location": "§Linting",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["testing-strategie"],
+  "domainTags": ["testing-strategie", "ci-cd"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.error-rule-violation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Bei erwarteten Regelverstößen (z. B. Advance in feindliche ZOC): Engine liefert DiagnosticsResult { legal: false, diagnostics: [{ code, text }] }. Reducer blockt die Aktion und speichert diagnostics im State. UI zeigt roten Ghost + Fehlermeldung aus diagnostics. CONFIRM_MOVEMENT wird im Reducer geblockt, weil state.preview.legal === false.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§Erweiterte Error-Matrix / §Fehler-Fälle Fall 1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "error"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase", "validator"] }
+}

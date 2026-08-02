@@ -1,0 +1,20 @@
+{
+  "factId": "operational.troop-types.protection-table",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Protection ranges from 0 to +3. Base values: LI=1; LMI Javelinmen=1; LMI Bowmen/Crossbowmen/Handgunner=0; MI all=1; HI Swordsmen/Spearmen/Pikemen=1; HI Foot Knights=[3] includes Heavy armour; HI Levies=1; WWg=2; Art=1; LH=1; Cv Medium/Light Chariot/Medium Camelry=0; Cv Heavy=[1] includes Armour; HCh=[1] includes Armour; Ct=[2] includes Heavy armour; Kn Medium=[1] includes Armour; Kn Heavy=[2] includes Heavy armour; El=0; SCh=0. Values in [brackets] already include Armour or Heavy armour ability effect.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "troop-types",
+      "location": "§protection",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["troop-types"],
+  "domainTags": ["troop-types", "protection"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.load-mechanism",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Spiel laden: Beide Spieler laden das gespeicherte Spiel. Server spult das Action-Log serverseitig schnell durch (ohne WebSocket-Kommunikation mit Clients während des Abspulens). Nach Abschluss erhalten beide Clients den vollständig rekonstruierten aktuellen State via STATE_UPDATE. Das Spiel wird im exakt gleichen Zustand fortgesetzt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§6.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "persistence"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence", "runner"] }
+}

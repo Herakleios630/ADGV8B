@@ -1,0 +1,20 @@
+{
+  "factId": "product.scenario-builder.palette-units",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Die Palette zeigt Einheiten-Typen aus src/data/unit-profiles/, sortiert nach Kategorien: Infantry, Cavalry, Special. Jeder Eintrag zeigt Icon + Kurznamen. Drag & Drop von der Palette aufs Battlefield erzeugt eine neue Einheit und wendet die Snap-Regeln beim Droppen an.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "palette", "units"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

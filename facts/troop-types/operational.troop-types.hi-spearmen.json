@@ -1,0 +1,20 @@
+{
+  "factId": "operational.troop-types.hi-spearmen",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "HI Heavy Spearmen: Protection=1, Cohesion=4. Combat factor +1 against all OR +2 against LMI in open terrain or against LH. Bonus of +1 in the first round of a melee against mounted troops, except elephants, if they receive the charge on the front edge. They cancel the Impact ability (but not the Furious charge) of mounted troops, except elephants, if they receive the charge on the front edge.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "troop-types",
+      "location": "§heavy-infantry",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["troop-types"],
+  "domainTags": ["troop-types", "infantry", "heavy"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

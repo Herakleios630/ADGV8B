@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.terrain-adjustments",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Nach der Terrain-Platzierung kann jeder Spieler für Terrain Adjustments würfeln (Regeln gemäß p.76). Ein Strategist-Commander gibt +1 auf den Adjustment-Wurf. Bei Erfolg darf das Terrain-Stück verschoben ODER entfernt ODER vergrößert/verkleinert werden. Actions: ADJUST_TERRAIN, REMOVE_TERRAIN.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§terrain-adjustments",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "terrain"],
+  "taskType": {
+    "primary": "usecase",
+    "allowed": ["usecase"]
+  }
+}

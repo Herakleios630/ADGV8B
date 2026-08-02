@@ -1,0 +1,104 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.tampered-file.negative-2",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Negative-2 scenario: Grenzfall knapp UEBER Schwelle — Hash komplett falsch (Datei voellig korrupt). Der inputState ist massiv manipuliert: gameMeta.replayId, alle unit.cohesion-Werte, und positions sind geaendert. Der berechnete Hash weicht stark vom gespeicherten ab. Erwartet: REPLAY_INTEGRITY_VIOLATION, hashMatches=false. Testet die Robustheit der Hash-Pruefung bei grober Korruption — dieselbe Diagnostic wie bei minimalem Tamper (negative-1), kein abgestuftes Verhalten.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.integrity-check"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "tampered-neg2-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-tampered-neg2-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 64, "facing": "S" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false },
+      "corps-b": { "corpsId": "corps-b", "ownerId": "player-b", "name": "Centre B", "commanderId": "cmd-b", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } },
+      "cmd-b": { "commanderId": "cmd-b", "ownerId": "player-b", "corpsId": "corps-b", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 62, "facing": "S" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-tampered-neg2-01", "seed": "f1e2d3c4b5a69788091a2b3c4d5e6f7a8", "drawSequenceNumber": 0 },
+    "drawLog": []
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "load",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "tampered-neg2-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-tampered-neg2-CORRUPT"
+    },
+    "turn": 99,
+    "phase": "setup",
+    "activePlayerId": "player-b",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "defender", "armyId": "army-a", "armyRouted": true },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "attacker", "armyId": "army-b", "armyRouted": true }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 0, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 200, "y": 200, "facing": "E" }, "routed": true },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 0, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 200, "y": 200, "facing": "W" }, "routed": true }
+    },
+    "corps": {
+      "corps-x": { "corpsId": "corps-x", "ownerId": "player-x", "name": "Unknown Corps", "commanderId": "cmd-x", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-x": { "commanderId": "cmd-x", "ownerId": "player-x", "corpsId": "corps-x", "type": "Incompetent", "commandValue": 0, "isCic": false, "isEngaged": false, "position": { "x": 0, "y": 0, "facing": "N" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-tampered-neg2-CORRUPT", "seed": "00000000000000000000000000000000", "drawSequenceNumber": -1 },
+    "drawLog": []
+  },
+  "expectedOutput": {
+    "artifactType": "server-canonical-checkpoint",
+    "fileExists": true,
+    "hashMatches": false,
+    "canonicalStateDelta": {}
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot+log",
+    "tamperedInput": true,
+    "expectedDiagnosticCode": "REPLAY_INTEGRITY_VIOLATION"
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "REPLAY_INTEGRITY_VIOLATION",
+        "severity": "error",
+        "message": "File integrity check failed: computed SHA-256 hash over snapshot+log does not match stored hash. Massive corruption detected — multiple fields differ from saved state.",
+        "ruleRef": { "factId": "operational.replay-schema.integrity-check" }
+      }
+    ],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

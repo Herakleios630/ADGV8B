@@ -1,0 +1,203 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "playback-ui.load-error.error",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "playback-ui",
+  "description": "Load error: User attempts to open a replay artifact file that exists and has valid header fields (artifactType, schemaVersion, rulesetReleaseId), but the SHA-256 hash computed over snapshot+log does not match the stored hash. System emits diagnostic REPLAY_LOAD_ERROR with severity error. UI shows error message; no partial state or projection is loaded. Per operational.playback.load: 'Invalid file (unreadable, wrong format, hash mismatch) -> diagnostic REPLAY_LOAD_ERROR with severity error. Loaded artifact is read-only; playback never mutates it.'",
+  "recordDependencies": {
+    "factIds": [
+      "operational.playback.load",
+      "operational.playback.controls",
+      "operational.playback.speed-control",
+      "operational.playback.timeline-navigation",
+      "operational.playback.projection-consistency"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["playback-ui-v1", "replay-save-v1", "projection-privacy-v1"],
+    "adrIds": ["005", "010"]
+  },
+  "initialState": {
+    "replayLoader": {
+      "state": "idle",
+      "selectedFile": "replay-game-003.adgr",
+      "fileExists": true,
+      "fileReadable": true
+    },
+    "playback": {
+      "replayLoaded": false,
+      "replayValidated": false,
+      "projectionAvailable": false,
+      "projection": null,
+      "playbackPosition": null,
+      "playbackState": "no-replay",
+      "speed": null,
+      "totalEvents": 0,
+      "checkpoints": []
+    },
+    "ui": {
+      "view": "replay-viewer",
+      "controlBar": {
+        "visible": true,
+        "playButton": { "enabled": false },
+        "pauseButton": { "enabled": false },
+        "stepForwardButton": { "enabled": false },
+        "stepBackwardButton": { "enabled": false },
+        "jumpToTurnInput": { "enabled": false },
+        "speedSelector": { "enabled": false }
+      },
+      "timeline": {
+        "visible": false
+      },
+      "errorOverlay": {
+        "visible": false
+      }
+    }
+  },
+  "capability": "load-error",
+  "preconditions": {
+    "replayFileExists": true,
+    "replayFileReadable": true,
+    "replayFileSelected": true,
+    "replayNotLoaded": true,
+    "playbackStateNone": true,
+    "headerFieldsValid": {
+      "artifactType": "replay",
+      "schemaVersion": "1.1",
+      "rulesetReleaseId": "adg-v3-operational"
+    },
+    "hashIntegrity": "mismatch",
+    "storedHash": "sha256-a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2",
+    "computedHash": "sha256-ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot-plus-log",
+    "expectedDiagnosticCode": "REPLAY_LOAD_ERROR",
+    "expectedSeverity": "error",
+    "expectedLoadRejected": true,
+    "expectedNoPartialState": true
+  },
+  "intent": {
+    "type": "load-replay",
+    "playerId": "viewer-1",
+    "action": "open-replay-file",
+    "fileReference": {
+      "fileName": "replay-game-003.adgr",
+      "filePath": "/replays/replay-game-003.adgr",
+      "expectedArtifactType": "replay"
+    }
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "REPLAY_LOAD_ERROR",
+        "severity": "error",
+        "message": "Replay load failed: hash mismatch detected. Computed SHA-256 hash over snapshot+log does not match stored hash. The file may be corrupt or tampered with. Load rejected — no partial state loaded.",
+        "ruleRef": {
+          "factId": "operational.playback.load"
+        }
+      }
+    ],
+    "accepted": false,
+    "intentSubmitted": true,
+    "intentSent": false,
+    "projectionUpdated": false,
+    "canonicalStateMutated": false,
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {
+      "loadAttempt": {
+        "file": "replay-game-003.adgr",
+        "headerValidation": {
+          "artifactType": { "valid": true, "value": "replay" },
+          "schemaVersion": { "valid": true, "value": "1.1" },
+          "rulesetReleaseId": { "valid": true, "value": "adg-v3-operational" }
+        },
+        "hashValidation": {
+          "passed": false,
+          "storedHash": "sha256-a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2",
+          "computedHash": "sha256-ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "algorithm": "SHA-256",
+          "reason": "hash-mismatch"
+        },
+        "loadRejected": true,
+        "noPartialStateLoaded": true
+      },
+      "playback": {
+        "replayLoaded": false,
+        "replayValidated": false,
+        "projectionAvailable": false,
+        "state": "no-replay"
+      },
+      "ui": {
+        "errorShown": true,
+        "errorMessage": "Failed to load replay: file integrity check failed.",
+        "controlsDisabled": true,
+        "timelineHidden": true,
+        "projectionHidden": true
+      }
+    }
+  },
+  "expectedRender": {
+    "canvasLayerOrder": ["background", "overlay", "ui"],
+    "projectionCanvas": {
+      "visible": false,
+      "content": "empty",
+      "message": "No replay loaded"
+    },
+    "errorOverlay": {
+      "visible": true,
+      "severity": "error",
+      "dialogType": "error-dialog",
+      "title": "Load Error",
+      "bodyMessage": "The replay file 'replay-game-003.adgr' could not be loaded. The file's integrity check failed — the hash does not match. The file may be corrupt or tampered with.",
+      "diagnosticCode": "REPLAY_LOAD_ERROR",
+      "dismissible": true,
+      "actionButtons": [
+        {
+          "label": "Close",
+          "action": "dismiss-error",
+          "primary": true
+        },
+        {
+          "label": "Select Different File",
+          "action": "open-file-picker",
+          "primary": false
+        }
+      ]
+    },
+    "controlBar": {
+      "visible": true,
+      "playButton": { "visible": true, "enabled": false, "tooltip": "No replay loaded" },
+      "pauseButton": { "visible": true, "enabled": false, "tooltip": "No replay loaded" },
+      "stepForwardButton": { "visible": true, "enabled": false, "tooltip": "No replay loaded" },
+      "stepBackwardButton": { "visible": true, "enabled": false, "tooltip": "No replay loaded" },
+      "jumpToTurn": { "visible": true, "enabled": false },
+      "speedSelector": { "visible": true, "enabled": false, "currentSpeed": null }
+    },
+    "timeline": {
+      "visible": false,
+      "checkpoints": [],
+      "events": 0,
+      "currentPositionMarker": null,
+      "span": "empty",
+      "message": "Timeline unavailable — no replay loaded"
+    },
+    "filePicker": {
+      "visible": false,
+      "triggerable": true
+    }
+  },
+  "accessibility": {
+    "errorAnnouncement": "Error: replay load failed. File integrity check failed — the hash does not match. Diagnostic code REPLAY_LOAD_ERROR.",
+    "dialogKeyboardNavigable": true,
+    "dismissOnEscape": true,
+    "focusTrappedInDialog": true,
+    "ariaLabelErrorDialog": "Load Error: The replay file replay-game-003.adgr could not be loaded. The file's integrity check failed.",
+    "ariaLiveRegion": "polite"
+  },
+  "replayCheck": {
+    "description": "Load error scenario: User attempts to load a replay artifact that has valid header fields (artifactType=replay, schemaVersion=1.1, rulesetReleaseId=adg-v3-operational) but fails hash integrity verification. Per operational.playback.load: 'Invalid file (unreadable, wrong format, hash mismatch) -> diagnostic REPLAY_LOAD_ERROR with severity error. Loaded artifact is read-only; playback never mutates it.' The system must emit diagnostic REPLAY_LOAD_ERROR and must not load any partial state — no projection, no checkpoints, no events. UI must show error, controls must remain disabled, timeline must be hidden. Replay artifact is never mutated because load never succeeds.",
+    "requiredForReplayIdentity": true
+  }
+}

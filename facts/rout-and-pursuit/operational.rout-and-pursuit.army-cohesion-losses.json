@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.army-cohesion-losses",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Army cohesion losses are counted as: Disordered unit = 1 pt, Fled the table = 1 pt, Routed unit = 2 pts, Lost commander = 1 pt + Command Value (0, +1, +2, or +3), Lost camp = 4 pts, Lost fortified or sacred camp = 6 pts. A routed unit removed from the table counts only as Routed (2 pts), not additionally as fled (1 pt). Expendable units are not counted in losses.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§army-cohesion-losses.table",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "army-cohesion"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

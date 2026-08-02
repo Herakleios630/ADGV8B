@@ -1,0 +1,20 @@
+{
+  "factId": "operational.contacting-enemy.type-of-contact-flank",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit can contact the flank edge of an enemy with its front edge if it begins its movement with its front edge either entirely or partially directly behind the straight line extending the front of the enemy unit, and provided no part of the attacking unit's front edge is directly in front of the enemy's front or rear edge. This geometric restriction applies only to charges and melee support moves, not to simple support moves.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "contacting-enemy",
+      "location": "§type-of-contact-flank",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["contacting-enemy"],
+  "domainTags": ["contacting-enemy", "contact-type"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

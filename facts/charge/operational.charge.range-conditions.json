@@ -1,0 +1,20 @@
+{
+  "factId": "operational.charge.range-conditions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit is within charge range if both conditions are met: (1) the distance between the two closest points of the units is less than or equal to the movement allowance of the charging unit, AND (2) the charging unit can make a charge movement that will contact the target unit. Movement adjustments for charge range: wheel, quarter-turn, or half-turn reduce the movement allowance accordingly; a slide does NOT reduce the movement allowance.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "charge",
+      "location": "§charge-range",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["charge"],
+  "domainTags": ["charge"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

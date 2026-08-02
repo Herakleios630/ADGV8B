@@ -1,0 +1,20 @@
+{
+  "factId": "product.network.report-view",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Report-Ansicht im Spielclient: Liste aller eigenen Reports, filterbar. Aus der Report-Detailansicht kann direkt ins Replay des Spiels gesprungen werden (replayUrl-Link).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§7.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "reports", "ui"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

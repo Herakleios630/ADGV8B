@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.initiative-calculation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Initiative-Wert = floor(Summe aller Commander-Values / 2) + Strategist-Bonus + Scouting-Bonus. Commander Values: Ordinary=0, Competent=+1, Brilliant=+2, Strategist=+2. Strategist-Bonus: +1 wenn CiC ein Strategist ist (Effektiv +3). Scouting-Bonus: 2 LH = +1, 6 LH = +2, 3 LI zaehlen als 1 LH.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§initiative-calculation",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "initiative"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

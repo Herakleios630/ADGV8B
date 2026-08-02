@@ -1,0 +1,20 @@
+{
+  "factId": "operational.stakes.removal",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Removing Stakes costs 1 CP. The unit cannot make any other move during the same turn, but it may shoot. Removing Stakes is considered a move; therefore it cannot be performed if an enemy unit is within 4 UD.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "stakes",
+      "location": "§placement-and-removal",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["stakes"],
+  "domainTags": ["stakes", "movement"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer", "validator"] }
+}

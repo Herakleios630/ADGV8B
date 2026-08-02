@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.brush",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Brush (flaches Land mit Felsen, Büschen oder kleinen Bäumen) gilt als Rough Terrain. Ambush: Nur LI darf in Brush in den Hinterhalt gelegt werden. Elephants und Camels behandeln Brush als Open Terrain.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§brush",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "terrain", "brush"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

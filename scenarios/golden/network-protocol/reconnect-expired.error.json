@@ -1,0 +1,261 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "network-protocol.reconnect-expired.error",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "network-protocol",
+  "description": "Error scenario: Client establishes a session (hello → welcome), then disconnects. The server's reconnect window (2 reconnect attempts of 30 seconds each, total 60s) expires without a valid reconnect. The server terminates the session and discards all state. After the window has expired, the client attempts to reconnect using the old sessionToken. The server rejects the reconnect because the session is expired, emits diagnostic SESSION_EXPIRED, and the client must restart with a new hello. Per operational.network.reconnect-window: 'Reconnect window: 2 reconnect attempts of 30 seconds each (total 60s). Server retains session state during the window. After window expires -> session terminated, all state discarded. Client must send reconnect within the active window. Expired session -> diagnostic SESSION_EXPIRED, must restart with hello.' Per operational.network.reconnect-token: 'Reconnect identity: client sends reconnect message with sessionToken (uuid-v4, from welcome message) and lastSequence (last known sequence number). Server validates sessionToken exists and is not expired. Unknown or expired token -> rejected, client must restart with hello.'",
+  "recordDependencies": {
+    "factIds": [
+      "operational.network.reconnect-window",
+      "operational.network.reconnect-token",
+      "operational.network.session-lifecycle",
+      "operational.network.message-envelope-fields"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "network-protocol-v1"
+    ],
+    "adrIds": [
+      "013",
+      "017"
+    ]
+  },
+  "serverState": {
+    "status": "listening",
+    "host": "localhost",
+    "protocol": "wss",
+    "tls": true,
+    "activeSessions": {},
+    "activeRooms": {},
+    "reconnectWindow": {
+      "maxAttempts": 2,
+      "attemptDurationSeconds": 30,
+      "totalWindowSeconds": 60,
+      "description": "Per operational.network.reconnect-window: 2 reconnect attempts of 30 seconds each (total 60s). Server retains session state during the window. After window expires -> session terminated, all state discarded."
+    },
+    "description": "Pre-condition: Server is listening with no active sessions. The session will be established during messageSequence (hello -> welcome), then the client disconnects. After the 60s reconnect window expires, the server has terminated the session and discarded all state. The client's subsequent reconnect attempt with the old sessionToken is rejected."
+  },
+  "messageSequence": [
+    {
+      "step": 1,
+      "direction": "client->server",
+      "transportEvent": "websocket-upgrade",
+      "transport": {
+        "protocol": "wss",
+        "scheme": "wss://"
+      },
+      "description": "Client initiates WebSocket upgrade over TLS-encrypted connection (wss://). Session lifecycle step 1 per operational.network.session-lifecycle: 'client connects via WebSocket'."
+    },
+    {
+      "step": 2,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "hello",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+        "sequence": 0,
+        "payload": {
+          "clientId": "player-reconnect-test"
+        }
+      },
+      "description": "Session lifecycle step 2 per operational.network.session-lifecycle: 'sends hello with protocolVersion + clientId'. messageType 'hello' is C->S client announcement per operational.network.message-types. protocolVersion '1.0' per operational.network.message-envelope-fields: 'protocolVersion (string, \"1.0\")'."
+    },
+    {
+      "step": 3,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+          "projection": {},
+          "sequence": 0
+        }
+      },
+      "description": "Session lifecycle step 3 per operational.network.session-lifecycle: 'server responds welcome with sessionToken + current projection + sequence=0'. messageType 'welcome' is S->C per operational.network.message-types: 'sessionToken + projection + sequence'. Server issues sessionToken 'tok-a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d' for future reconnect per operational.network.reconnect-token."
+    },
+    {
+      "step": 4,
+      "direction": "client->server",
+      "transportEvent": "websocket-close",
+      "transport": {
+        "protocol": "WebSocket",
+        "closeCode": 1006,
+        "closeReason": "abnormal-closure",
+        "note": "Client disconnects abruptly (e.g. network loss, browser crash). This is NOT a graceful leave_room."
+      },
+      "description": "Client disconnects abruptly via WebSocket close (code 1006, abnormal closure). Per operational.network.session-lifecycle: 'client may leave_room (graceful) or disconnect (timeout).' This is the disconnect path. Server detects the disconnection and starts the reconnect window. Per operational.network.reconnect-window: 'Server retains session state during the window.' The 60-second window (2 reconnect attempts of 30 seconds each) begins."
+    },
+    {
+      "step": 5,
+      "direction": "server-internal",
+      "description": "The reconnect window of 60 seconds (2 reconnect attempts of 30 seconds each) expires. No reconnect attempt was received from the client. Per operational.network.reconnect-window: 'After window expires -> session terminated, all state discarded.' Server terminates session 'a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d', discards all session state including the sessionToken 'tok-a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d'. The session is now expired. Server activeSessions is empty. Any subsequent reconnect with this sessionToken must be rejected per operational.network.reconnect-token: 'Unknown or expired token -> rejected, client must restart with hello.'"
+    },
+    {
+      "step": 6,
+      "direction": "client->server",
+      "transportEvent": "websocket-upgrade",
+      "transport": {
+        "protocol": "wss",
+        "scheme": "wss://"
+      },
+      "description": "Client establishes a NEW WebSocket connection over TLS (wss://). The client is attempting to reconnect to the previously established session using the old sessionToken. The reconnect window has already expired and the server has discarded the session state."
+    },
+    {
+      "step": 7,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "reconnect",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+          "lastSequence": 0
+        }
+      },
+      "description": "Client sends reconnect message with the NOW-EXPIRED sessionToken 'tok-a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d' and lastSequence=0 (the last sequence known to the client before disconnection). Per operational.network.reconnect-token: 'client sends reconnect message with sessionToken (uuid-v4, from welcome message) and lastSequence (last known sequence number).' The messageType 'reconnect' is C->S per operational.network.message-types: 'reconnect (C->S, sessionToken + lastSequence -> snapshot + missed events)'. All envelope fields are valid per operational.network.message-envelope-fields. However, the sessionToken is expired — the reconnect window has elapsed and the session was terminated."
+    },
+    {
+      "step": 8,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b",
+        "sequence": 0,
+        "payload": {
+          "status": "rejected",
+          "events": [],
+          "projection": {},
+          "diagnostic": "SESSION_EXPIRED"
+        }
+      },
+      "description": "Server rejects the reconnect attempt. Server validates the sessionToken 'tok-a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d' and finds it is expired — the 60-second reconnect window (2 reconnect attempts of 30 seconds each) has elapsed and the session was terminated with all state discarded. Per operational.network.reconnect-window: 'Expired session -> diagnostic SESSION_EXPIRED, must restart with hello.' Per operational.network.reconnect-token: 'Unknown or expired token -> rejected, client must restart with hello.' Server emits diagnostic SESSION_EXPIRED. The client must discard this session and start a new session with a hello message."
+    },
+    {
+      "step": 9,
+      "direction": "server->client",
+      "transportEvent": "websocket-close",
+      "transport": {
+        "protocol": "WebSocket",
+        "closeCode": 1008,
+        "closeReason": "policy-violation",
+        "note": "Server closes the WebSocket connection after rejecting the reconnect. The session is expired and cannot be recovered."
+      },
+      "description": "Server closes the WebSocket connection with close code 1008 (policy violation). The reconnect was rejected because the session is expired. Per operational.network.reconnect-window: 'Expired session -> diagnostic SESSION_EXPIRED, must restart with hello.' The client must establish a brand new session starting with hello."
+    }
+  ],
+  "expectedResponses": [
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+      "result": "rejected",
+      "diagnostic": "SESSION_EXPIRED",
+      "description": "Server responds to the reconnect request (requestId d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a) with an ack containing status 'rejected' and diagnostic SESSION_EXPIRED. The sessionToken 'tok-a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d' was validated and found expired — the 60-second reconnect window (2 reconnect attempts of 30 seconds each) had elapsed and the server had already terminated the session and discarded all state. Per operational.network.reconnect-window: 'Expired session -> diagnostic SESSION_EXPIRED, must restart with hello.' Per operational.network.reconnect-token: 'Unknown or expired token -> rejected, client must restart with hello.'"
+    }
+  ],
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      "SESSION_EXPIRED"
+    ],
+    "connectionRejected": true,
+    "sessionTerminated": true,
+    "responseMessages": [
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b",
+        "sequence": 0,
+        "payload": {
+          "status": "rejected",
+          "events": [],
+          "projection": {},
+          "diagnostic": "SESSION_EXPIRED"
+        }
+      }
+    ],
+    "protocolErrors": [
+      {
+        "code": "SESSION_EXPIRED",
+        "message": "Session expired. The reconnect window (2 reconnect attempts of 30 seconds each, total 60s) has elapsed. Session terminated and all state discarded. Client must restart with hello."
+      }
+    ],
+    "stateMutation": {
+      "sessionCreatedDuringTest": true,
+      "createdSessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+      "sessionTokenIssued": "tok-a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+      "sessionTerminatedAfterWindowExpiry": true,
+      "stateDiscardedAfterWindowExpiry": true,
+      "activeSessionsAtStart": 0,
+      "activeSessionsAfterHello": 1,
+      "activeSessionsAfterWindowExpiry": 0,
+      "activeSessionsAfterReconnectRejection": 0,
+      "description": "Session a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d was established (hello -> welcome) and sessionToken 'tok-a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d' was issued. After client disconnected, the 60-second reconnect window (2 reconnect attempts of 30 seconds each) expired. Server terminated the session and discarded all state. The subsequent reconnect with the expired sessionToken was rejected. Server activeSessions remains at 0."
+    },
+    "canonicalStateMutated": false,
+    "projectionUpdated": false,
+    "ackReturned": true
+  },
+  "replayCheck": {
+    "description": "Reconnect-after-expiry is an identity-critical replay event. The exact sequence of hello → welcome → disconnect → window expiry → reconnect attempt → SESSION_EXPIRED rejection must be replayable to verify correct session lifecycle and reconnect window handling. The 60-second window (2 reconnect attempts of 30 seconds each) boundary must be observed.",
+    "requiredForReplayIdentity": true
+  },
+  "negativeCase": {
+    "description": "Error case: Client attempts to reconnect to a session after the reconnect window (2 reconnect attempts of 30 seconds each, total 60s) has expired. The session was established via hello → welcome (sessionToken issued), then the client disconnected abruptly. The server retained session state during the 60-second window, but no reconnect attempt arrived. After the window expired, the server terminated the session and discarded all state per operational.network.reconnect-window: 'After window expires -> session terminated, all state discarded.' The client then opens a new WebSocket connection and sends a reconnect message with the old, now-expired sessionToken and lastSequence=0. Per operational.network.reconnect-token: 'Server validates sessionToken exists and is not expired. Unknown or expired token -> rejected, client must restart with hello.' The server validates the sessionToken, finds it expired, and rejects with diagnostic SESSION_EXPIRED per operational.network.reconnect-window: 'Expired session -> diagnostic SESSION_EXPIRED, must restart with hello.' The connection is rejected. The client must discard this session and start a brand new session with a hello message. The reconnect was sent AFTER the window expiry — not during the window. All envelope fields in the reconnect message are valid per operational.network.message-envelope-fields; the failure is exclusively due to the expired sessionToken.",
+    "errorType": "SESSION_EXPIRED",
+    "reconnectWindow": {
+      "maxAttempts": 2,
+      "attemptDurationSeconds": 30,
+      "totalWindowSeconds": 60
+    },
+    "timing": "reconnect-after-window-expiry",
+    "expectedDiagnosticCodes": [
+      "SESSION_EXPIRED"
+    ],
+    "mustRestartWith": "hello"
+  }
+}

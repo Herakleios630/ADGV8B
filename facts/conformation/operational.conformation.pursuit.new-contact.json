@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.pursuit.new-contact",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "After a victorious combat the phasing player's unit may pursue by advancing up to 1 UD. Any units contacting a new enemy with their front edge (even by corner-to-corner) during this pursuit must immediately conform if possible.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§pursuit",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "pursuit"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

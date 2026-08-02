@@ -1,0 +1,44 @@
+{
+  "comment": "Used by setup-lifecycle-r1 to enforce hidden information for S11 (Battle Plan) and S12 (Ambush Markers)",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ADG V3 Player Projection",
+  "description": "Defines what a single player is allowed to see. Resolver produces one per player; never merged into a shared view. Fields not explicitly listed fall back to derivationRule default.",
+  "type": "object",
+  "required": ["playerId", "visibleFields", "hiddenFields"],
+  "additionalProperties": false,
+  "properties": {
+    "playerId": {
+      "type": "string",
+      "description": "Which player this projection is computed for."
+    },
+    "visibleFields": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Dotted-path fields explicitly visible to this player."
+    },
+    "hiddenFields": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Dotted-path fields explicitly hidden from this player. Must NEVER appear in UI."
+    },
+    "derivationRule": {
+      "type": "string",
+      "enum": ["owner-only", "all-players", "phase-dependent", "never-visible"],
+      "description": "Default rule for fields not listed in visibleFields or hiddenFields."
+    }
+  },
+  "examples": [
+    {
+      "playerId": "p2",
+      "visibleFields": ["corps.p1.count", "commanders.p1.names"],
+      "hiddenFields": ["battlePlan.p1", "ambushUnits.p1"],
+      "derivationRule": "owner-only"
+    },
+    {
+      "playerId": "p1",
+      "visibleFields": ["ambushMarker.position", "ambushMarker.terrain"],
+      "hiddenFields": ["ambushMarker.contents"],
+      "derivationRule": "owner-only"
+    }
+  ]
+}

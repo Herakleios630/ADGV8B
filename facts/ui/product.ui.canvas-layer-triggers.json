@@ -1,0 +1,23 @@
+{
+  "factId": "product.ui.canvas-layer-triggers",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "runtime",
+  "statement": "Render-Trigger pro Canvas-Layer: Layer 1 Background — Initial-Render, Zoom-Change, Pan (Update-Frequenz: selten). Layer 2 Terrain — Setup-Phase, Szenario-Load (Update-Frequenz: selten). Layer 3 Units — Pub/Sub bei State-Change, Animation-Frame bei Bewegung (Update-Frequenz: bis 60fps, selektiv nur bewegte Einheiten). Layer 4 Overlays — Mouse-Move fuer Preview, Toggle fuer ZOC/Range-Anzeige (Update-Frequenz: bei jeder Interaktion).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ui-layout",
+      "location": "§Layer-Details",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ui-layout"],
+  "domainTags": ["ui", "canvas"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter"]
+  }
+}

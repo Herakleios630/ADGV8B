@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.replay-reproduce.negative-1",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Negative-1 scenario: Grenzfall knapp UNTER Schwelle — Replay mit minimaler Intent-Sequenz (0 Intents, nur Initial-Snapshot). Der inputState enthaelt keine intents (leeres Array []), nur initialen Snapshot mit RNG-State. Der Resolver fuehrt 0 Intents aus, erzeugt 0 ruleEvents. Erwartet: hashMatches=true, diagnostics=[], canonicalStateDelta={}. Dieser Grenzfall testet, ob der Replay-Mechanismus auch die Null-Intent-Sequenz korrekt behandelt (edge: empty action list).",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.replay-validation",
+      "operational.replay-schema.data-flow"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "replay-reproduce-neg1-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-reproduce-neg1-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-reproduce-neg1-01", "seed": "f1e2d3c4b5a69788091a2b3c4d5e6f7a8", "drawSequenceNumber": 0 },
+    "drawLog": []
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "replay",
+  "inputState": {
+    "replayMeta": {
+      "replayId": "replay-reproduce-neg1-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "baseSnapshotId": "replay-reproduce-neg1-01",
+      "replaySource": "server-canonical-checkpoint"
+    },
+    "rngState": { "rngSessionId": "rng-session-reproduce-neg1-01", "seed": "f1e2d3c4b5a69788091a2b3c4d5e6f7a8", "drawSequenceNumber": 0 },
+    "drawLog": [],
+    "intents": []
+  },
+  "expectedOutput": {
+    "artifactType": "replay-log",
+    "fileExists": true,
+    "hashMatches": true,
+    "canonicalStateDelta": {}
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot+intents+drawLog",
+    "tamperedInput": false,
+    "expectedDiagnosticCode": ""
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [],
+    "canonicalStateDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

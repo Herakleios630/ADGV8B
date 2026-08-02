@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.timing",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Units can shoot during both the player's own sequence and the opponent's sequence. Shooting is optional. The phasing player chooses the order of shooting, but all shots are considered simultaneous. Enemy units that were Disordered or Routed by shooting earlier in the same phase can still shoot back — those effects are not applied until after all shooting is resolved.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§timing",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "timing"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

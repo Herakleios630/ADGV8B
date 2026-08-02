@@ -1,0 +1,20 @@
+{
+  "factId": "operational.hidden-info.datum-owner-scope-reveal",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Jedes Hidden Datum muss 3 definierte Attribute haben: (1) Owner — welcher Spieler besitzt das Datum, (2) Visibility Scope — wer kann es aktuell sehen (canonical-only, owner-only, both-players), (3) Reveal Path — durch welches Event/Regel wird es oeffentlich. Kein Datum darf ohne diese 3 Attribute im Canonical State existieren.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "hidden-info",
+      "location": "§engine-invariants",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["hidden-info"],
+  "domainTags": ["hidden-info", "data-model", "visibility"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

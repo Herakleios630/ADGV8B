@@ -1,0 +1,340 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "policy-legality.legal-action-set-filtered.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "policy-legality",
+  "description": "Legal scenario: AI receives Legal Action Set during Movement Phase. Actions filtered by phase validity, budget, command range, and ZOC constraints. Shooting actions absent (phase mismatch). ZOC-blocked advance excluded (unit at 0.7 UD from enemy front edge). Per P1 > P2 > P3 > P4 strict hierarchy, AI selects P1 survival rally over P2 commanded charge regardless of utility scores. No diagnostics expected.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ai.legal-action-set",
+      "operational.ai.legal-obligation-filter",
+      "operational.ai.policy-priority-order"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["policy-legality-v1"],
+    "adrIds": ["015"]
+  },
+  "initialState": {
+    "rulesetReleaseId": "adg-v3-operational",
+    "gameTurn": 3,
+    "playerSequence": "player-a",
+    "phase": "movement",
+    "activeCorpsId": "right-wing",
+    "army": {
+      "playerId": "player-a",
+      "commandValue": 4
+    }
+  },
+  "playerProjection": {
+    "projectionId": "proj-a-move-t3-rw",
+    "projectionHash": "a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a6b7",
+    "viewerId": "player-a",
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "activeCorps": {
+      "corpsId": "right-wing",
+      "name": "Right Wing",
+      "commander": {
+        "commanderId": "cmd-right-wing",
+        "quality": "Competent",
+        "commandValue": 1,
+        "commandRange": 6,
+        "commandRangeLight": 12,
+        "position": { "x": 10.0, "y": 10.0 },
+        "engagedInCombat": false,
+        "attachedToUnitId": null
+      },
+      "cpBudget": {
+        "d6Roll": 4,
+        "commanderValue": 1,
+        "adjustedTotal": 5,
+        "cpFromRoll": 3,
+        "freeCP": 1,
+        "cpRemaining": 3,
+        "freeCPRemaining": 1
+      },
+      "units": [
+        {
+          "unitId": "right-hi-spear-01",
+          "unitType": "Heavy Spearmen",
+          "unitClass": "HI",
+          "quality": "Ordinary",
+          "cohesion": "Good Order",
+          "position": { "x": 14.0, "y": 10.0 },
+          "orientation": "N",
+          "distanceToCommander": 4.0,
+          "inCommandRange": true,
+          "inEnemyZOC": false,
+          "enemyInChargeRange": false,
+          "enemyDistance": 12.0,
+          "canRally": false,
+          "routCascadeImmune": false
+        },
+        {
+          "unitId": "right-cv-hvy-01",
+          "unitType": "Heavy Cavalry",
+          "unitClass": "Cv",
+          "quality": "Ordinary",
+          "cohesion": "Good Order",
+          "position": { "x": 16.0, "y": 10.0 },
+          "orientation": "N",
+          "distanceToCommander": 6.0,
+          "inCommandRange": true,
+          "inEnemyZOC": false,
+          "enemyInChargeRange": true,
+          "nearestEnemyUnitId": "left-cv-med-03",
+          "enemyDistance": 3.5,
+          "chargeTargetValid": true,
+          "canRally": false,
+          "routCascadeImmune": false
+        },
+        {
+          "unitId": "right-lh-01",
+          "unitType": "Light Cavalry",
+          "unitClass": "LH",
+          "quality": "Ordinary",
+          "cohesion": "Disorder",
+          "position": { "x": 8.0, "y": 16.0 },
+          "orientation": "N",
+          "distanceToCommander": 6.3,
+          "inCommandRange": true,
+          "inEnemyZOC": false,
+          "enemyInChargeRange": false,
+          "enemyDistance": 10.0,
+          "canRally": true,
+          "rallyDifficulty": "auto",
+          "rallyTarget": "3+",
+          "rallyCPCost": 0,
+          "rallyReason": "more than 4 UD from all enemies",
+          "routCascadeImmune": false
+        },
+        {
+          "unitId": "right-lmi-jav-01",
+          "unitType": "Javelinmen",
+          "unitClass": "LMI",
+          "quality": "Ordinary",
+          "cohesion": "Good Order",
+          "position": { "x": 18.0, "y": 10.7 },
+          "orientation": "N",
+          "distanceToCommander": 8.03,
+          "inCommandRange": false,
+          "inEnemyZOC": true,
+          "zocSource": "left-mi-spear-01",
+          "enemyInChargeRange": false,
+          "enemyDistance": 0.7,
+          "canRally": false,
+          "routCascadeImmune": false,
+          "zocRestrictedActions": ["advance", "wheel", "march"]
+        },
+        {
+          "unitId": "right-lmi-bow-01",
+          "unitType": "Bowmen",
+          "unitClass": "LMI",
+          "quality": "Ordinary",
+          "cohesion": "Good Order",
+          "position": { "x": 12.0, "y": 14.0 },
+          "orientation": "N",
+          "distanceToCommander": 4.5,
+          "inCommandRange": true,
+          "inEnemyZOC": false,
+          "enemyInChargeRange": false,
+          "enemyDistance": 8.0,
+          "canShoot": true,
+          "shootRange": 4,
+          "enemyInShootRange": false,
+          "canRally": false,
+          "routCascadeImmune": false
+        }
+      ]
+    },
+    "opponentVisibleUnits": [
+      {
+        "unitId": "left-cv-med-03",
+        "unitType": "Medium Cavalry",
+        "unitClass": "Cv",
+        "ownerId": "player-b",
+        "position": { "x": 19.5, "y": 10.0 },
+        "orientation": "S",
+        "cohesion": "Good Order"
+      },
+      {
+        "unitId": "left-mi-spear-01",
+        "unitType": "Medium Spearmen",
+        "unitClass": "MI",
+        "ownerId": "player-b",
+        "position": { "x": 18.0, "y": 10.0 },
+        "orientation": "S",
+        "cohesion": "Good Order"
+      }
+    ]
+  },
+  "legalActionSet": {
+    "legalActionSetHash": "b2c3d4e5-f6a7-4890-b1c2-d3e4f5a6b7c8",
+    "phase": "movement",
+    "activeCorpsId": "right-wing",
+    "cpBudget": {
+      "cpRemaining": 3,
+      "freeCPRemaining": 1
+    },
+    "actions": [
+      {
+        "actionId": "advance-right-hi-spear-01",
+        "actionType": "advance",
+        "unitId": "right-hi-spear-01",
+        "cpCost": 1,
+        "description": "Advance Heavy Spearmen (right-hi-spear-01) forward. In command range (4.0 UD, Competent range 6). No ZOC restriction. Cost: 1 CP.",
+        "legalInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true
+      },
+      {
+        "actionId": "charge-right-cv-hvy-01",
+        "actionType": "declareCharge",
+        "unitId": "right-cv-hvy-01",
+        "targetUnitId": "left-cv-med-03",
+        "cpCost": 1,
+        "description": "Commanded charge with Heavy Cavalry (right-cv-hvy-01) against enemy Medium Cavalry (left-cv-med-03) at 3.5 UD. Not in ZOC (< 1 UD required per p.35 for spontaneous charge), therefore commanded charge costing 1 CP per p.25. In command range (6.0 UD).",
+        "legalInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true
+      },
+      {
+        "actionId": "rally-right-lh-01",
+        "actionType": "rally",
+        "unitId": "right-lh-01",
+        "cpCost": 0,
+        "description": "Rally Disordered Light Cavalry (right-lh-01). More than 4 UD from all enemies (10.0 UD). Automatic rally on 3+. Costs 0 CP per p.55: no CP for units >4 UD from enemy, even if out of command range. LH light troops use commandRangeLight (12 UD), distance 6.3 UD is within range.",
+        "legalInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true
+      },
+      {
+        "actionId": "advance-right-lmi-bow-01",
+        "actionType": "advance",
+        "unitId": "right-lmi-bow-01",
+        "cpCost": 1,
+        "description": "Advance Bowmen (right-lmi-bow-01). In command range (4.5 UD). No ZOC restriction. Cost: 1 CP.",
+        "legalInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true
+      },
+      {
+        "actionId": "end-activation-right-wing",
+        "actionType": "endActivation",
+        "unitId": null,
+        "cpCost": 0,
+        "description": "End activation of Right Wing corps. Proceed to next corps or end Movement Phase.",
+        "legalInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true
+      }
+    ],
+    "excludedActions": [
+      {
+        "actionType": "shoot",
+        "unitId": "right-lmi-bow-01",
+        "exclusionReason": "phase-mismatch",
+        "description": "Shooting is only valid during the Shooting Phase. Current phase is Movement."
+      },
+      {
+        "actionType": "advance",
+        "unitId": "right-lmi-jav-01",
+        "exclusionReason": "zoc-blocked",
+        "description": "Unit right-lmi-jav-01 at (18.0, 10.7) is in enemy ZOC from left-mi-spear-01 at (18.0, 10.0) facing S, distance 0.7 UD (< 1 UD from enemy front edge per p.35). Advance/march not permitted in ZOC per p.37. ZOC-restricted actions: advance, wheel, march."
+      },
+      {
+        "actionType": "advance",
+        "unitId": "right-lmi-jav-01",
+        "exclusionReason": "out-of-command-range",
+        "description": "Javelinmen (LMI, not light troops) at 8.03 UD from commander. Command range for Competent is 6 UD. Would cost 1 CP (base advance) + 1 CP (out of command range penalty per p.25) = 2 CP. CP remaining is 3, so CPs are sufficient, but unit is out of command range and also ZOC-blocked (primary exclusion)."
+      }
+    ]
+  },
+  "constraints": {
+    "timeBudgetMs": 5000,
+    "deterministicSeed": "policy-legality-legal-action-set-filtered-v1",
+    "tieBreakMode": "deterministic",
+    "policyProfile": "aggressive-priority"
+  },
+  "expected": {
+    "diagnostics": [],
+    "legalIntentCount": 5,
+    "selectedAction": {
+      "actionId": "rally-right-lh-01",
+      "actionType": "rally",
+      "unitId": "right-lh-01",
+      "priority": "P1",
+      "priorityLabel": "survival",
+      "selectionReason": "P1 survival rally of Disordered Light Cavalry (right-lh-01). Per strict priority hierarchy (P1 survival > P2 tactics > P3 positioning > P4 preservation), P1 actions are evaluated first and beat all lower priorities regardless of utility scores. Rally costs 0 CP (enemy >4 UD away, p.55). Utility within same priority is not compared across tiers."
+    },
+    "tieBreakApplied": false,
+    "decisionTrace": {
+      "projectionHash": "a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a6b7",
+      "legalActionSetHash": "b2c3d4e5-f6a7-4890-b1c2-d3e4f5a6b7c8",
+      "policyProfile": "aggressive-priority",
+      "candidates": [
+        {
+          "actionId": "rally-right-lh-01",
+          "actionType": "rally",
+          "priority": "P1",
+          "priorityLabel": "survival",
+          "utility": 0.65,
+          "selected": true
+        },
+        {
+          "actionId": "charge-right-cv-hvy-01",
+          "actionType": "declareCharge",
+          "priority": "P2",
+          "priorityLabel": "tactics",
+          "utility": 0.85,
+          "selected": false
+        },
+        {
+          "actionId": "advance-right-hi-spear-01",
+          "actionType": "advance",
+          "priority": "P3",
+          "priorityLabel": "positioning",
+          "utility": 0.55,
+          "selected": false
+        },
+        {
+          "actionId": "advance-right-lmi-bow-01",
+          "actionType": "advance",
+          "priority": "P3",
+          "priorityLabel": "positioning",
+          "utility": 0.40,
+          "selected": false
+        },
+        {
+          "actionId": "end-activation-right-wing",
+          "actionType": "endActivation",
+          "priority": "P4",
+          "priorityLabel": "preservation",
+          "utility": 0.10,
+          "selected": false
+        }
+      ],
+      "selectedActionId": "rally-right-lh-01",
+      "tieBreakReason": null
+    }
+  },
+  "expectedIntent": {
+    "intentType": "ai-action",
+    "actionId": "rally-right-lh-01",
+    "actionType": "rally",
+    "unitId": "right-lh-01",
+    "corpsId": "right-wing",
+    "playerId": "player-a"
+  },
+  "replayCheck": {
+    "description": "Legal Action Set filtering must be deterministic: same projection + same seed yields identical legalActionSet and same selected action (P1 rally via strict priority hierarchy).",
+    "requiredForReplayIdentity": true
+  }
+}

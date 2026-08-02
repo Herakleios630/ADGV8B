@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.action-log",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Jede State-Änderung erzeugt einen Action-Log-Eintrag mit: actionType (Action-Typ), payload (Action-Payload), stateHashBefore (hashState(stateBefore)), stateHashAfter (hashState(stateAfter)). Der Log wird während dispatch() geschrieben — nach Reducer-Verarbeitung, vor Rückgabe des neuen State. Dient als Grundlage für das Replay-System.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§Action-Log (für Replay)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "replay"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

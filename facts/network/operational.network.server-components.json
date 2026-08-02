@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.server-components",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Server-Architektur (Node.js) besteht aus vier Kernkomponenten: Validator (prüft jede eingehende Client-Action gegen die Spielregeln), State-Manager (hält den autoritativen Spielzustand im Speicher), Persistenz-Schicht (liest und schreibt Spiele, Reports und User-Daten via SQLite), WebSocket-Layer (verwaltet bidirektionale Verbindungen zu allen Clients via ws/socket.io). Client-seitige Komponenten: Renderer, UI, Action-Log.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "architecture"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

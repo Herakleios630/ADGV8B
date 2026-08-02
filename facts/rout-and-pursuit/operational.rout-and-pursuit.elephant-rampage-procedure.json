@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.elephant-rampage-procedure",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A routing elephant rampages in a random direction instead of affecting friends behind it. Procedure: (1) Reorient the elephant if applicable per §routed-units.reorientation; (2) Roll 1D6 for direction: 1 = Forward, 2 = 90° left, 3 = 90° right, 4-6 = To the rear.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§elephant-rampage.procedure",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "elephant-rampage"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

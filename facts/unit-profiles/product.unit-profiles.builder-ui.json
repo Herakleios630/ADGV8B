@@ -1,0 +1,23 @@
+{
+  "factId": "product.unit-profiles.builder-ui",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Der Profil-Builder UI besteht aus: einem Kategorie-Dropdown (filtert verfügbare Typen), einem Typ-Dropdown (filtert verfügbare Properties), Quality-Radio-Buttons (Elite/Ordinary/Mediocre), Property-Checkboxen mit Kosten-Delta-Anzeige (nicht kombinierbare laut CSV deaktiviert), Live-Punktkosten-Berechnung, Live-Vorschau mit NATO-Symbol + Infotext + Stats (Cohesion, Movement, Protection). Unter der Vorschau ein Button zum Ziehen der Einheit aufs Battlefield.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§8",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "ui", "builder"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter"]
+  }
+}

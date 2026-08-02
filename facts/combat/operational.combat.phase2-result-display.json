@@ -1,0 +1,23 @@
+{
+  "factId": "operational.combat.phase2-result-display",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Phase 2 zeigt: die einzelnen 2W6-Wuerfe fuer Angreifer und Verteidiger, die Gesamtsumme (Faktoren + Wurf + Elite/Mediocre), die Differenz mit Resultat (Win/Verlust), angewendete Elite/Mediocre-Modifikatoren, Armour Save, und das Endergebnis (Cohesion-Verlust, Disorder-Status, Push-Back-Distanz in UD).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "melee"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter"]
+  }
+}

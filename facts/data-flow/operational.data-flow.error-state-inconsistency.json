@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.error-state-inconsistency",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Bei State-Inkonsistenz (z. B. ungültiger Phasen-Übergang): Engine liefert DiagnosticsResult { legal: false, diagnostics: [...] } via validatePhaseTransition(). Reducer blockt die Transition, loggt auf WARN-Level (level=1) mit Modul 'state' und Code 'invalid-phase-transition'. State bleibt unverändert. UI zeigt Diagnose in der Top-Bar an.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§Erweiterte Error-Matrix / §Fehler-Fälle Fall 3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "error"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase", "validator"] }
+}

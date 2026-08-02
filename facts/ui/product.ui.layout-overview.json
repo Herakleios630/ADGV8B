@@ -1,0 +1,23 @@
+{
+  "factId": "product.ui.layout-overview",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Die Battlefield-Ansicht besteht aus 5 Zonen: Top Bar (48px Hoehe, immer sichtbar, fixiert am oberen Rand), Left Panel (350px breit, einklappbar auf 0px), Battlefield (zentral, Canvas-basiert), Right Panel (300px breit, einklappbar auf 0px), Bottom Bar (32px Hoehe, immer sichtbar, fixiert am unteren Rand). Left und Right Panel sind unabhaengig voneinander ein- und ausklappbar. Bei eingeklappten Panels nutzt das Battlefield die volle verfuegbare Breite.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ui-layout",
+      "location": "§Bildschirm-Aufteilung",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ui-layout"],
+  "domainTags": ["ui", "layout"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.hidden-info.reveal-trigger-fields",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Jeder Reveal-Trigger identifiziert 6 Felder: (1) den ausloesenden State oder Phase, (2) den Owner der Hidden Information, (3) was public wird, (4) was private bleibt, (5) ob der Reveal optional oder mandatory ist, (6) welche Action oder welches System-Event den Reveal logged.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "hidden-info",
+      "location": "§reveal-events",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["hidden-info"],
+  "domainTags": ["hidden-info", "reveal", "data-model"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

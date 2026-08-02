@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.message-flow",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "network-protocol",
+  "statement": "Nachrichten-Fluss pro Action: (1) Client A sendet ACTION (z.B. ADVANCE) an Server, (2) Server führt VALIDATE gegen Spielregeln aus, (3) bei OK sendet Server STATE_UPDATE an Client A und Client B. Passiver Client B empfängt STATE_UPDATE ohne eigene Action gesendet zu haben. Kein Client darf State eigenständig ändern.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§4.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "protocol"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter", "resolver"] }
+}

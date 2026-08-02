@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.end-condition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Setup ist abgeschlossen wenn ALLE 7 Bedingungen erfüllt sind: (1) Initiative bestimmt, (2) Region gewählt, (3) Alle Terrain-Stücke platziert, (4) Alle Battle Plans deklariert, (5) Alle Ambush Markers + Zuordnungen fertig, (6) Alle Einheiten deployt, (7) Dismounting geklärt. Zusätzlich müssen beide Spieler CONFIRM_SETUP ausgelöst haben. Übergang zu Turn 1, Command-Phase, Spieler 1, Corps 1.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§end-condition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "end-condition"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

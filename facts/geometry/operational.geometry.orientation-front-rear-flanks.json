@@ -1,0 +1,23 @@
+{
+  "factId": "operational.geometry.orientation-front-rear-flanks",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Every unit has four directional edges defined by its facing: Front (the forward 1 UD zone extending from the front edge), Rear (the opposite direction behind the unit), and two Flanks (left and right sides). A unit may only charge, shoot, and declare melee against enemies in its front zone.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "geometry",
+      "location": "§orientation",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["geometry"],
+  "domainTags": ["geometry", "orientation", "front-rear-flanks"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

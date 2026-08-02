@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-profiles.properties",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "product",
+  "statement": "Unit properties with cost delta and effect: armour (+2, Armour Save / raises Protection), heavy_armour (no delta, Protection already includes it, for Ct/Kn), impact (+1, Impact ability with Charge bonus), 2hw (+1, Two-handed weapon with Melee bonus), polearm (+1, Polearm with Reach and Melee bonus), impetuous (0, must charge when enemy is in range), support (+1, integrated close-combat support), pavise (+1, Pavise shield-wall: +1 Protection vs Shooting), stakes (+1, Stakes: bonus against cavalry charge), missile_support (+1, integrated ranged support), bow (+2, Shooting weapon: Bow), longbow (+2, Shooting weapon: Longbow), crossbow (+2, Shooting weapon: Crossbow), firearm (+2, Shooting weapon: Firearm), javelin (+1, Shooting weapon: Javelin), sling (+1, Shooting weapon: Sling), incendiary (+1, Incendiary special), atlatl (0, Atlatl: Range bonus), blades (0, War Wagon Melee +2 vs Elephants), integrated (+1, Light Artillery integrated in unit), expendable (-1, no army cohesion loss when destroyed), battle_ready (0, War Wagon +1 vs all unless Mediocre quality), furious_charge (no delta, unit retains Impact bonus even if Impact is cancelled). Total of 22 properties.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§4.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "properties"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence", "resolver"] }
+}

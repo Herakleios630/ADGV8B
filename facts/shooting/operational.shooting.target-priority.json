@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.target-priority",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Target priority order: (1) Nearest target directly in front of the shooter. If several are equally close, the most in front target. (2) If no target is directly in front, the nearest target in the shooter's shooting zone. (3) If several targets have equal priority, the player chooses but must keep the same target in subsequent turns unless relative positions change. Special cases: Light cavalry with 360° arc always shoots at the nearest target regardless of direction. Medium or heavy artillery follows standard priority for targets at 4 UD or less; for targets over 4 UD, they may freely choose any target in their extended shooting zone.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§target-priority",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "targeting"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

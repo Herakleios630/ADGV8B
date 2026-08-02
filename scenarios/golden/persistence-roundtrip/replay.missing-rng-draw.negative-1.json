@@ -1,0 +1,94 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.missing-rng-draw.negative-1",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Negative-1 scenario: Grenzfall knapp UNTER Schwelle — drawLog hat exakt 1 Draw, Intent benoetigt genau 1 Draw. Der inputState enthaelt einen drawLog mit genau 1 Eintrag fuer einen Move-Intent, der genau 1 Draw (command-test) benoetigt. Die Anzahl der Draws im Log entspricht exakt der benoetigten Anzahl. Erwartet: hashMatches=true, diagnostics=[], ruleEvents mit unit-moved. Dieser Grenzfall testet die 1:1-Entsprechung — der minimal-legale Fall.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.replay-validation",
+      "operational.replay-schema.data-flow"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "missing-rng-neg1-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-missing-rng-neg1-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-missing-rng-neg1-01", "seed": "f1e2d3c4b5a69788091a2b3c4d5e6f7a8", "drawSequenceNumber": 1 },
+    "drawLog": [
+      { "drawId": "draw-move-01", "intentId": "intent-move-01", "ordinal": 0, "value": 4, "rawDie": "d6", "purpose": "command-test" }
+    ]
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "replay",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "missing-rng-neg1-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-missing-rng-neg1-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "rngState": { "rngSessionId": "rng-session-missing-rng-neg1-01", "seed": "f1e2d3c4b5a69788091a2b3c4d5e6f7a8", "drawSequenceNumber": 1 },
+    "drawLog": [
+      { "drawId": "draw-move-01", "intentId": "intent-move-01", "ordinal": 0, "value": 4, "rawDie": "d6", "purpose": "command-test" }
+    ],
+    "intent": {
+      "intentId": "intent-move-01",
+      "type": "move-unit",
+      "playerId": "player-a",
+      "payload": { "unitId": "unit-a1", "corpsId": "corps-a", "destination": { "x": 12, "y": 14, "facing": "N" }, "requiresRngDraw": true, "drawCount": 1 },
+      "sequence": 1
+    }
+  },
+  "expectedOutput": {
+    "artifactType": "server-canonical-checkpoint",
+    "fileExists": true,
+    "hashMatches": true,
+    "canonicalStateDelta": {}
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot+log",
+    "tamperedInput": false,
+    "expectedDiagnosticCode": ""
+  },
+  "expected": {
+    "ruleEvents": [
+      { "eventId": "evt-move-01", "eventType": "unit-moved", "unitId": "unit-a1", "ownerId": "player-a", "from": { "x": 12, "y": 16, "facing": "N" }, "to": { "x": 12, "y": 14, "facing": "N" }, "phase": "movement", "turn": 1 }
+    ],
+    "diagnostics": [],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

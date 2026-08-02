@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.error-handling",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Schlaegt ein Phasenuebergang fehl, wird kein Crash ausgeloest, sondern eine PhaseTransitionError-Diagnostic erzeugt. Die UI zeigt den Grund als String an (z.B. 'Movement-Phase nicht abgeschlossen: Corps B hat noch unbewegte Einheiten'). Die Transition wird blockiert und der State verbleibt in der aktuellen Phase.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Fehlerbehandlung",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "error-handling"],
+  "taskType": { "primary": "validator", "allowed": ["validator", "adapter"] }
+}

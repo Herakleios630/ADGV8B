@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.resolution-pipeline",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Melee resolution follows this exact 7-stage sequence: Stage 1 — Combat Factor (base CF from troop type vs opponent, reduced to 0 for flank/rear). Stage 2 — Support (Simple Support +1 per supporter, Melee Support CF+1 with no abilities/modifiers). Stage 3 — Situation (Flank/Rear Situation Modifier +1, First-Round-Abilities, Disorder -1). Stage 4 — Terrain (Terrain Penalties, Height Advantage +1). Stage 5 — Die (Quality Modifier applied to D6, then Differential Addition). Stage 6 — Final-Result (Special-Abilities-Result-Modifier). Stage 7 — Result Mapping (Differential → Cohesion Loss / Rout).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§resolution-pipeline",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "resolution"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.charge-subphase-steps",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Die Charge-Subphase hat eine 9-Schritt-Handover-Kette: (1) BEGIN_CHARGE — Spieler startet Charge-Mode, (2) SELECT_CHARGE_TARGET — Ziel-Einheit waehlen (Engine validiert Reichweite, ZOC, Legalitaet), (3) SELECT_CHARGE_START_MANOEUVRE — Wheel/Slide zur Ausrichtung vor Charge-Bewegung, (4) CONFIRM_CHARGE_DIRECTION — Richtung bestaetigen, loest Reaction Gate aus, (5a) NO_REACTION/NO_EVADE — Verteidiger reagiert nicht, (5b) BEGIN_EVADE — Verteidiger weicht aus, startet Evade-Subphase (separater Contract), (6) RESOLVE_CHARGE_CONTACT — Engine berechnet Kontakt (Front/Flank/Rear, Contact-Events), (7) RESOLVE_CHARGE_FOLLOW_THROUGH — ggf. Continuing Charge, Burst-Through, (8) BEGIN_CONFORMATION — Konformation einleiten (separater Contract), (9) RETURN_TO_MOVEMENT — zurueck zur Movement-Phase fuer naechste Einheit.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Movement > Subphase: Charge",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "movement", "charge"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

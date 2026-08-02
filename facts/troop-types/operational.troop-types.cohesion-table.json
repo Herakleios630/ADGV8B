@@ -1,0 +1,20 @@
+{
+  "factId": "operational.troop-types.cohesion-table",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Each unit has between 1 and 4 cohesion points. When a unit loses all its cohesion points it is Routed. Cohesion values: LI=2; LMI all=3; MI all=3; HI Swordsmen/Spearmen/Pikemen/Foot Knights=4; HI Levies=3; WWg=4; Art=2; LH=2; Cv all=3; HCh=3; Ct=3; Kn all=3; El=3; SCh=1.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "troop-types",
+      "location": "§cohesion",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["troop-types"],
+  "domainTags": ["troop-types", "cohesion"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

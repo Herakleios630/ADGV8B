@@ -1,0 +1,327 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "network-protocol.duplicate-intent-rejected.error",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "network-protocol",
+  "description": "Error scenario: Client establishes a session (hello -> welcome, sequence=0), sends a submit_intent (sequence=1) which is acknowledged by the server, then disconnects. Client reconnects within the reconnect window with lastSequence=1, and the server replays state. Client then resends the SAME submit_intent with sequence=1 (<= lastSequence=1). Per operational.network.reconnect-duplicate-intent-protection: 'Already-acknowledged intents (sequence <= lastSequence) are NOT re-executed. Duplicate execution -> diagnostic DUPLICATE_INTENT_REJECTED.' The server must detect the duplicate intent and reject it with DUPLICATE_INTENT_REJECTED.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.network.reconnect-duplicate-intent-protection",
+      "operational.network.reconnect-token",
+      "operational.network.reconnect-window",
+      "operational.network.message-sequence",
+      "operational.network.message-envelope-fields",
+      "operational.network.session-lifecycle"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "network-protocol-v1"
+    ],
+    "adrIds": [
+      "013"
+    ]
+  },
+  "serverState": {
+    "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f80",
+    "sessionActive": true,
+    "sessionToken": "tok-d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f80",
+    "lastSequence": 1,
+    "reconnectWindowActive": true,
+    "description": "Session established via hello/welcome handshake. Client sent submit_intent at sequence=1, which was acknowledged by the server. Client then disconnected. Client reconnected within the 2x30s reconnect window, sending reconnect with sessionToken and lastSequence=1. Server has replayed state and expects all subsequent client intents to have sequence > lastSequence=1. Server tracks lastSequence=1 as the highest acknowledged client sequence."
+  },
+  "messageSequence": [
+    {
+      "step": 1,
+      "direction": "client->server",
+      "transportEvent": "websocket-upgrade",
+      "transport": {
+        "protocol": "wss",
+        "scheme": "wss://"
+      },
+      "description": "Client initiates WebSocket upgrade over TLS-encrypted connection. Session lifecycle step 1 per operational.network.session-lifecycle: client connects via WebSocket."
+    },
+    {
+      "step": 2,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "hello",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f80",
+        "requestId": "e5f6a7b8-c9d4-4e0f-1a2b-3c4d5e6f7081",
+        "sequence": 0,
+        "payload": {
+          "clientId": "player-dup-test"
+        }
+      },
+      "description": "Step 1: Client sends hello per operational.network.session-lifecycle: 'sends hello with protocolVersion + clientId'. messageType 'hello' per operational.network.message-types: C->S client announcement. Client-originated sequence=0 starts the monotonically increasing sequence counter per operational.network.message-sequence."
+    },
+    {
+      "step": 3,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f80",
+        "requestId": "f6a7b8c9-d4e5-4f01-a2b3-c4d5e6f78092",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f80",
+          "projection": {},
+          "sequence": 0
+        }
+      },
+      "description": "Step 2: Server responds welcome per operational.network.session-lifecycle: 'server responds welcome with sessionToken + current projection + sequence=0'. messageType 'welcome' per operational.network.message-types: S->C, sessionToken + projection + sequence."
+    },
+    {
+      "step": 4,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f80",
+        "requestId": "a7b8c9d4-e5f6-4a01-b2c3-d4e5f6f780a3",
+        "sequence": 1,
+        "payload": {
+          "playerId": "player-dup-test",
+          "intentType": "activate_corps",
+          "corpsCommandId": "corps-iii"
+        }
+      },
+      "description": "Step 3: Client sends submit_intent per operational.network.session-lifecycle: 'game proceeds via submit_intent/ack loop'. Sequence=1, monotonically increasing from previous client message (hello had sequence=0) per operational.network.message-sequence. messageType 'submit_intent' per operational.network.message-types: C->S player sends intent."
+    },
+    {
+      "step": 5,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f80",
+        "requestId": "b8c9d4e5-f6a7-4b01-c2d3-e4f5f6a780b4",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "correlatesTo": "a7b8c9d4-e5f6-4a01-b2c3-d4e5f6f780a3",
+          "events": [
+            {
+              "type": "corps-activated",
+              "corpsCommandId": "corps-iii",
+              "playerId": "player-dup-test"
+            }
+          ],
+          "projection": {
+            "corps": {
+              "corps-iii": {
+                "status": "activated",
+                "playerId": "player-dup-test"
+              }
+            }
+          }
+        }
+      },
+      "description": "Step 4: Server acknowledges submit_intent with ack per operational.network.message-types: 'ack (S->C, accepted/rejected + events + projection)'. Server returns accepted status, resulting events, and updated projection. This intent is now acknowledged. The server records lastSequence=1 as the highest acknowledged client sequence."
+    },
+    {
+      "step": 6,
+      "direction": "client->server",
+      "transportEvent": "websocket-close",
+      "transport": {
+        "protocol": "WebSocket",
+        "closeCode": 1001,
+        "closeReason": "going-away"
+      },
+      "description": "Client disconnects abruptly (WebSocket close with code 1001 'going-away'). Per operational.network.session-lifecycle: 'client may disconnect (timeout)'. The session is now in disconnected state. The server retains session state during the reconnect window per operational.network.reconnect-window: 'Server retains session state during the window.' Server remembers lastSequence=1."
+    },
+    {
+      "step": 7,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "reconnect",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f80",
+        "requestId": "c9d4e5f6-a7b8-4c01-d2e3-f4f5a6b780c5",
+        "sequence": 2,
+        "payload": {
+          "sessionToken": "tok-d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f80",
+          "lastSequence": 1
+        }
+      },
+      "description": "Step 5: Client reconnects within the 2x30s window. Per operational.network.reconnect-token: 'client sends reconnect message with sessionToken (uuid-v4, from welcome message) and lastSequence (last known sequence number).' messageType 'reconnect' per operational.network.message-types: C->S, sessionToken + lastSequence -> snapshot + missed events. Client declares lastSequence=1, meaning all intents up to and including sequence 1 were acknowledged."
+    },
+    {
+      "step": 8,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f80",
+        "requestId": "d4e5f6a7-b8c9-4d01-e2f3-a4b5c6d780d6",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f80",
+          "projection": {
+            "corps": {
+              "corps-iii": {
+                "status": "activated",
+                "playerId": "player-dup-test"
+              }
+            }
+          },
+          "sequence": 1,
+          "reconnected": true,
+          "missedEvents": []
+        }
+      },
+      "description": "Step 6: Server accepts reconnect. Per operational.network.reconnect-duplicate-intent-protection: 'server replays all events and projections from lastSequence+1 forward. Server sends full snapshot at lastSequence + missed events.' Since lastSequence=1 and there are no missed events (nothing happened during disconnect), server returns the current projection snapshot at sequence 1 with no missed events. Server now expects next client intent sequence to be > 1."
+    },
+    {
+      "step": 9,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f80",
+        "requestId": "e5f6a7b8-c9d4-4e01-f2a3-b4c5d6e780e7",
+        "sequence": 1,
+        "payload": {
+          "playerId": "player-dup-test",
+          "intentType": "activate_corps",
+          "corpsCommandId": "corps-iii"
+        }
+      },
+      "description": "Step 7 (ERROR): After reconnect, client resends the SAME submit_intent with sequence=1 and identical payload as step 3. The server knows that sequence=1 was already acknowledged (lastSequence=1). Per operational.network.reconnect-duplicate-intent-protection: 'Already-acknowledged intents (sequence <= lastSequence) are NOT re-executed. Duplicate execution -> diagnostic DUPLICATE_INTENT_REJECTED.' Per operational.network.message-sequence: 'Sequence gaps or duplicates cause connection rejection.' The sequence value 1 is <= lastSequence=1, marking this as a duplicate. The server must reject this intent."
+    }
+  ],
+  "expectedResponses": [
+    {
+      "direction": "server->client",
+      "messageType": "welcome",
+      "correlatesTo": "e5f6a7b8-c9d4-4e0f-1a2b-3c4d5e6f7081",
+      "transport": {
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "description": "Server response to hello (step 2): welcome message with sessionToken, empty projection, and payload sequence=0. Establishes initial session."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "a7b8c9d4-e5f6-4a01-b2c3-d4e5f6f780a3",
+      "transport": {
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "description": "Server response to initial submit_intent (step 4): ack with accepted status, corps-activated event, and updated projection. Confirms sequence 1 was processed."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "welcome",
+      "correlatesTo": "c9d4e5f6-a7b8-4c01-d2e3-f4f5a6b780c5",
+      "transport": {
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "description": "Server response to reconnect (step 7): welcome message with reconnected=true, current projection snapshot at sequence 1, empty missedEvents. Per operational.network.reconnect-duplicate-intent-protection: server replays state from lastSequence+1 and sends full snapshot."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "e5f6a7b8-c9d4-4e01-f2a3-b4c5d6e780e7",
+      "result": "rejected",
+      "diagnostic": "DUPLICATE_INTENT_REJECTED",
+      "transport": {
+        "frameType": "text",
+        "encoding": "JSON"
+      },
+      "description": "Server rejects the duplicate submit_intent (step 9). The sequence value 1 is <= lastSequence=1, making this an already-acknowledged intent. Per operational.network.reconnect-duplicate-intent-protection: 'Already-acknowledged intents (sequence <= lastSequence) are NOT re-executed. Duplicate execution -> diagnostic DUPLICATE_INTENT_REJECTED.' The server returns ack with status rejected and diagnostic DUPLICATE_INTENT_REJECTED. The intent must not be re-executed; no state change occurs."
+    }
+  ],
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "DUPLICATE_INTENT_REJECTED",
+        "severity": "error",
+        "ruleRef": {
+          "factId": "operational.network.reconnect-duplicate-intent-protection"
+        }
+      }
+    ],
+    "responseMessages": [],
+    "protocolErrors": [
+      {
+        "code": "DUPLICATE_INTENT_REJECTED",
+        "lastSequence": 1,
+        "receivedSequence": 1,
+        "message": "Duplicate intent detected after reconnect. The submitted intent has sequence=1 which is <= lastSequence=1. This intent was already acknowledged in the previous session. Per reconnect duplicate intent protection: already-acknowledged intents are NOT re-executed.",
+        "sourceFactId": "operational.network.reconnect-duplicate-intent-protection",
+        "intentWasReExecuted": false
+      }
+    ],
+    "connectionRejected": false,
+    "intentRejected": true,
+    "ackReturned": true,
+    "reconnected": true,
+    "snapshotReturned": true,
+    "missedEventsReplayed": true,
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {},
+    "canonicalStateMutated": false
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  },
+  "negativeCase": {
+    "description": "The client, after a successful reconnect with lastSequence=1, resends a submit_intent with sequence=1 — the same sequence number and payload as an intent that was already acknowledged before the disconnect. Per operational.network.reconnect-duplicate-intent-protection: 'on reconnect with lastSequence, server replays all events and projections from lastSequence+1 forward. Already-acknowledged intents (sequence <= lastSequence) are NOT re-executed. Duplicate execution -> diagnostic DUPLICATE_INTENT_REJECTED.' The server detects that sequence=1 <= lastSequence=1 and identifies this as a duplicate intent. The server must reject with DUPLICATE_INTENT_REJECTED and must NOT re-execute the intent or mutate canonical state.",
+    "expectedDiagnosticCode": "DUPLICATE_INTENT_REJECTED",
+    "expectedSeverity": "error",
+    "violation": "duplicate-intent-after-reconnect",
+    "lastSequence": 1,
+    "receivedSequence": 1,
+    "intentAlreadyAcknowledged": true,
+    "factStatement": "Duplicate intent protection: on reconnect with lastSequence, server replays all events and projections from lastSequence+1 forward. Already-acknowledged intents (sequence <= lastSequence) are NOT re-executed. Server sends full snapshot at lastSequence + missed events. Duplicate execution -> diagnostic DUPLICATE_INTENT_REJECTED."
+  }
+}

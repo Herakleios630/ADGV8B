@@ -1,0 +1,119 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.patch-chain-valid.error",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Error scenario: Patch-Kette mit gebrochenem parentHash-Link. operation=load eines Save-Artefakts mit baseSnapshot und patchChain von 2 Patches. Patch 2 referenziert einen parentHash, der nicht dem resultingHash von Patch 1 entspricht — die Kette ist gebrochen. Erwartet: hashMatches=false, diagnostics=[{code:'REPLAY_INTEGRITY_VIOLATION'}]. Gegenstueck zum legal-Szenario mit korrekter Hash-Kette.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.integrity-check",
+      "operational.replay-schema.snapshot-format"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "patch-chain-error-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-patch-chain-error-01"
+    },
+    "turn": 1,
+    "phase": "combat",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 1, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 2, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 64, "facing": "S" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false },
+      "corps-b": { "corpsId": "corps-b", "ownerId": "player-b", "name": "Centre B", "commanderId": "cmd-b", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } },
+      "cmd-b": { "commanderId": "cmd-b", "ownerId": "player-b", "corpsId": "corps-b", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 62, "facing": "S" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-patch-chain-error-01", "seed": "f1e2d3c4b5a60718293a4b5c6d7e8f90", "drawSequenceNumber": 3 },
+    "drawLog": [
+      { "drawId": "draw-shooting-01", "purpose": "shooting-damage-unit-b1", "sequence": 1, "result": 4 },
+      { "drawId": "draw-combat-01", "purpose": "combat-damage-unit-a1-impact", "sequence": 2, "result": 5 },
+      { "drawId": "draw-combat-02", "purpose": "combat-damage-unit-a1-melee", "sequence": 3, "result": 3 }
+    ]
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "load",
+  "inputState": {
+    "artifactType": "save",
+    "schemaVersion": "1.0",
+    "rulesetReleaseId": "standard-200-core-r1",
+    "gameId": "patch-chain-error-01",
+    "geometryPolicyId": "standard-table-120x80",
+    "baseSnapshot": {
+      "checkpointId": "cp-movement-turn1",
+      "sequence": 0,
+      "phase": "movement",
+      "state": {
+        "units": {
+          "unit-a1": { "unitId": "unit-a1", "cohesion": 3, "position": { "x": 12, "y": 16, "facing": "N" } },
+          "unit-b1": { "unitId": "unit-b1", "cohesion": 3, "position": { "x": 12, "y": 64, "facing": "S" } }
+        },
+        "rngState": { "drawSequenceNumber": 0 },
+        "drawLog": []
+      },
+      "hash": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2"
+    },
+    "patchChain": [
+      {
+        "patchId": "patch-shooting-turn1",
+        "parentHash": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2",
+        "sequence": 1,
+        "phase": "shooting",
+        "delta": { "units": { "unit-b1": { "cohesion": 2 } }, "rngState": { "drawSequenceNumber": 1 } },
+        "resultingHash": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3"
+      },
+      {
+        "patchId": "patch-combat-turn1",
+        "parentHash": "BROKEN_HASH_00000000000000000000000000000000000000000000000000000000",
+        "sequence": 2,
+        "phase": "combat",
+        "delta": { "units": { "unit-a1": { "cohesion": 1 } } },
+        "resultingHash": "c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4"
+      }
+    ],
+    "hash": "c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4",
+    "hashAlgorithm": "sha256"
+  },
+  "expectedOutput": {
+    "artifactType": "save",
+    "fileExists": true,
+    "hashMatches": false,
+    "canonicalStateDelta": {}
+  },
+  "integrityCheck": {
+    "hashInput": "patch-chain",
+    "tamperedInput": true,
+    "expectedDiagnosticCode": "REPLAY_INTEGRITY_VIOLATION"
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "REPLAY_INTEGRITY_VIOLATION",
+        "severity": "error",
+        "message": "Patch chain integrity violated: patch 'patch-combat-turn1' references broken parentHash. Expected 'b2c3d4e5...', got 'BROKEN_HASH_00...'.",
+        "ruleRef": { "factId": "operational.replay-schema.integrity-check" }
+      }
+    ],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": { "requiredForReplayIdentity": true }
+}

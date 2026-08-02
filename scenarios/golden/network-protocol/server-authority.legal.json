@@ -1,0 +1,349 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "network-protocol.server-authority.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "network-protocol",
+  "description": "Server-authoritative model per operational.network.server-authority: client sends submit_intent, server validates intent legality (phase, player turn, corps activation), runs resolvers, updates Canonical State, records replay, and returns ack with events + projection. Client never directly mutates Canonical State — state mutation occurs exclusively on the server. Client receives only the projection, not direct state access. Per ADR-013 §1 Authority Model: server is single source of truth for game state, scores, and replay integrity.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.network.server-authority",
+      "operational.network.session-lifecycle",
+      "operational.network.message-envelope-fields",
+      "operational.network.message-types",
+      "operational.network.message-sequence"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "network-protocol-v1"
+    ],
+    "adrIds": [
+      "013"
+    ]
+  },
+  "serverState": {
+    "status": "listening",
+    "host": "localhost",
+    "protocol": "wss",
+    "tls": true,
+    "activeSessions": {
+      "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d": {
+        "clientId": "player-blue",
+        "sessionToken": "tok-srv-auth-c0ffee",
+        "connectedAt": "2026-07-18T12:00:00.000Z",
+        "sequence": 0
+      }
+    },
+    "canonicalState": {
+      "game": {
+        "phase": "command-phase",
+        "turn": 1,
+        "activePlayerId": "player-blue",
+        "year": 1812
+      },
+      "players": {
+        "player-blue": {
+          "corps": {
+            "corps-iii": {
+              "status": "inactive",
+              "commander": "ney",
+              "units": ["inf-01", "inf-02", "cav-01", "art-01"]
+            },
+            "corps-iv": {
+              "status": "inactive",
+              "commander": "soult",
+              "units": ["inf-03", "inf-04", "cav-02"]
+            }
+          }
+        }
+      },
+      "rng": {
+        "seed": 0x4A3B2C1D,
+        "drawCount": 0
+      },
+      "replay": {
+        "eventLog": []
+      }
+    }
+  },
+  "messageSequence": [
+    {
+      "step": 1,
+      "direction": "client->server",
+      "transportEvent": "websocket-upgrade",
+      "transport": {
+        "protocol": "wss",
+        "scheme": "wss://"
+      },
+      "description": "Client initiates WebSocket upgrade over TLS-encrypted connection (wss://). Session lifecycle step 1 per operational.network.session-lifecycle: client connects via WebSocket."
+    },
+    {
+      "step": 2,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "hello",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "11111111-1111-4111-8111-111111111111",
+        "sequence": 0,
+        "payload": {
+          "clientId": "player-blue"
+        }
+      },
+      "description": "Client sends hello per operational.network.session-lifecycle step 2: protocolVersion '1.0' (per operational.network.message-envelope-fields), messageType 'hello' (C->S client announcement per operational.network.message-types), clientId 'player-blue'. Sequence=0 initiates the monotonically increasing counter per operational.network.message-sequence."
+    },
+    {
+      "step": 3,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "22222222-2222-4222-8222-222222222222",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-srv-auth-c0ffee",
+          "projection": {
+            "phase": "command-phase",
+            "turn": 1,
+            "activePlayerId": "player-blue",
+            "corps": {
+              "corps-iii": {
+                "status": "inactive",
+                "commander": "ney"
+              },
+              "corps-iv": {
+                "status": "inactive",
+                "commander": "soult"
+              }
+            }
+          },
+          "sequence": 0
+        }
+      },
+      "description": "Server responds welcome per operational.network.session-lifecycle step 3: sessionToken 'tok-srv-auth-c0ffee', current projection (player-blue's corps statuses), and sequence=0 in payload. messageType 'welcome' is S->C per operational.network.message-types: sessionToken + projection + sequence. The projection is a filtered view — the client does NOT receive the full Canonical State (e.g., RNG seed, replay log, opponent data are hidden). Per operational.network.server-authority: server is single source of truth; client receives projection, not direct state access."
+    },
+    {
+      "step": 4,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "submit_intent",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "33333333-3333-4333-8333-333333333333",
+        "sequence": 1,
+        "payload": {
+          "intent": {
+            "action": "activate_corps",
+            "playerId": "player-blue",
+            "corpsId": "corps-iii"
+          }
+        }
+      },
+      "description": "Client sends submit_intent (C->S) per operational.network.message-types: player sends intent. Sequence=1, monotonically increasing from previous client message (hello had sequence=0) per operational.network.message-sequence. The intent is 'activate_corps' for corps-iii by player-blue. Per operational.network.server-authority: 'Clients send intents; server validates intent legality (phase, player turn, corps activation).' The client does NOT mutate state — it only expresses intent. The client has no access to Canonical State, RNG seed, or replay log."
+    },
+    {
+      "step": 5,
+      "direction": "server-internal",
+      "description": "SERVER-SIDE PROCESSING (not network-visible): Server validates intent legality per operational.network.server-authority: (a) checks phase is 'command-phase' — valid, (b) checks player turn belongs to 'player-blue' — valid, (c) checks corps 'corps-iii' is inactive and belongs to player-blue — valid. Server runs resolvers: marks corps-iii as 'active', advances RNG seed, records event in replay log. Server updates Canonical State — state mutation occurs EXCLUSIVELY on the server. Client has no visibility into this internal step; client cannot directly mutate Canonical State. Per ADR-013 §1 Authority Model: server owns Canonical State, runs resolvers, manages RNG, records replay."
+    },
+    {
+      "step": 6,
+      "direction": "server->client",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame"
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "44444444-4444-4444-8444-444444444444",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "corps-activated",
+              "corpsId": "corps-iii",
+              "playerId": "player-blue",
+              "commander": "ney",
+              "timestamp": "2026-07-18T12:00:01.000Z"
+            }
+          ],
+          "projection": {
+            "phase": "command-phase",
+            "turn": 1,
+            "activePlayerId": "player-blue",
+            "corps": {
+              "corps-iii": {
+                "status": "active",
+                "commander": "ney"
+              },
+              "corps-iv": {
+                "status": "inactive",
+                "commander": "soult"
+              }
+            }
+          }
+        }
+      },
+      "description": "Server returns ack (S->C) per operational.network.message-types: accepted/rejected + events + projection. Status 'accepted' — the intent was legal. Events array contains the 'corps-activated' event. The projection shows the updated state: corps-iii is now 'active'. Per operational.network.server-authority: 'returns ack (accepted/rejected) with updated projection and events.' The client receives ONLY the projection — not the full Canonical State. The RNG seed, replay log, and opponent data remain server-side only. Server correlates via requestId per operational.network.message-sequence. Note: server-originated responses do NOT increment the client sequence counter."
+    }
+  ],
+  "expectedResponses": [
+    {
+      "direction": "server->client",
+      "messageType": "welcome",
+      "correlatesTo": "11111111-1111-4111-8111-111111111111",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to hello (step 2): welcome with sessionToken, projection, and sequence=0. Session established."
+    },
+    {
+      "direction": "server->client",
+      "messageType": "ack",
+      "correlatesTo": "33333333-3333-4333-8333-333333333333",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response to submit_intent (step 4): server validated intent legality (phase, player turn, corps activation per operational.network.server-authority), ran resolvers, updated Canonical State, and returns ack with accepted status, events, and updated projection. The ack demonstrates server authority: state mutation happened server-side; client receives projection, not direct state access."
+    }
+  ],
+  "expected": {
+    "diagnostics": [],
+    "accepted": true,
+    "sessionCreated": true,
+    "ackReturned": true,
+    "projectionUpdated": true,
+    "canonicalStateMutated": true,
+    "noCanonicalStateAccess": true,
+    "responseMessages": [
+      {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "22222222-2222-4222-8222-222222222222",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-srv-auth-c0ffee",
+          "projection": {
+            "phase": "command-phase",
+            "turn": 1,
+            "activePlayerId": "player-blue",
+            "corps": {
+              "corps-iii": {
+                "status": "inactive",
+                "commander": "ney"
+              },
+              "corps-iv": {
+                "status": "inactive",
+                "commander": "soult"
+              }
+            }
+          },
+          "sequence": 0
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "messageType": "ack",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "44444444-4444-4444-8444-444444444444",
+        "sequence": 0,
+        "payload": {
+          "status": "accepted",
+          "events": [
+            {
+              "type": "corps-activated",
+              "corpsId": "corps-iii",
+              "playerId": "player-blue",
+              "commander": "ney",
+              "timestamp": "2026-07-18T12:00:01.000Z"
+            }
+          ],
+          "projection": {
+            "phase": "command-phase",
+            "turn": 1,
+            "activePlayerId": "player-blue",
+            "corps": {
+              "corps-iii": {
+                "status": "active",
+                "commander": "ney"
+              },
+              "corps-iv": {
+                "status": "inactive",
+                "commander": "soult"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "protocolErrors": [],
+    "connectionRejected": false,
+    "stateMutation": {
+      "description": "State mutation occurred exclusively server-side after intent validation and resolver execution. Client never directly accessed or mutated Canonical State.",
+      "serverSideMutation": true,
+      "clientSideMutation": false,
+      "beforeIntent": {
+        "canonicalState.corps.corps-iii.status": "inactive",
+        "canonicalState.rng.seed": "0x4A3B2C1D",
+        "canonicalState.rng.drawCount": 0,
+        "canonicalState.replay.eventLog.length": 0
+      },
+      "afterIntent": {
+        "canonicalState.corps.corps-iii.status": "active",
+        "canonicalState.rng.seed": "0x7E2F9A1B",
+        "canonicalState.rng.drawCount": 1,
+        "canonicalState.replay.eventLog.length": 1,
+        "canonicalState.replay.eventLog[0].type": "corps-activated",
+        "canonicalState.replay.eventLog[0].corpsId": "corps-iii"
+      },
+      "clientReceivedOnly": {
+        "projection": "updated projection with corps-iii active status",
+        "canonicalStateAccess": false,
+        "rngSeedAccess": false,
+        "replayLogAccess": false
+      }
+    }
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true,
+    "description": "The server records the corps-activated event in the replay log. Replay integrity depends on the server being the single source of truth — the deterministic sequence of intents + RNG draws can be replayed to reproduce identical state. Per operational.network.server-authority: server records replay."
+  }
+}

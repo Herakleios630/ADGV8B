@@ -1,0 +1,20 @@
+{
+  "factId": "operational.units-and-bases.unit-instance-schema",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "UnitInstance beschreibt eine Einheit innerhalb eines Matches zum aktuellen Zeitpunkt. Felder: id, ownerId, armyId, corpsId, definitionId, listEntryId, quality, cohesion, maxCohesion, abilities, base, pose, status, visibilityState, temporaryEffects, actionFlags. Enthaltene Daten: aktuelle Position und Winkel, aktueller Cohesion- oder Disorder-Status, ob die Einheit bewegt/geroutet/engaged/dismounted/revealed wurde, ob sie in Ambush/Off-Table/In-Command/In-Contact ist. Ausdrücklich NICHT enthalten: globale Movement-Allowance-Tabellen, Standard-Format-Punkte-Obergrenze, Battle-Region-Terrain-Quotas, universelle Combat-Factor-Tabellen, hartcodierte Command-Kosten.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "units-and-bases",
+      "location": "§unit-instance",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["units-and-bases"],
+  "domainTags": ["units-and-bases", "data-model"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.command-and-cp.max-orders-per-unit",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A commander can issue a maximum of 3 move orders per game-turn to the same unit or group of units. Orders that cost 0 CP (Spontaneous Charge, Uncontrolled Charge) do not count toward this limit.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "command-and-cp",
+      "location": "§max-orders",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["command-and-cp"],
+  "domainTags": ["command-and-cp", "order-limits"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

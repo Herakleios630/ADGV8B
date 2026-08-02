@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.adjustment-attempts",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Anzahl der Adjustment-Versuche: 2 gewählte Geländestücke = 2 Versuche; 3 Stücke = 1 Versuch; 4 Stücke = 0 Versuche. Das vom Defender platzierte Compulsory-Gelände zählt nicht zu diesen Summen. Nur ein Versuch pro Spieler pro Geländestück (Ausnahme Strategist). Hat die Armee einen Strategist als Kommandeur, darf der Spieler ein zusätzliches Geländestück anpassen ODER einmalig einen fehlgeschlagenen 1D6-Wurf wiederholen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§terrain-adjustment",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "setup", "terrain-adjustment"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

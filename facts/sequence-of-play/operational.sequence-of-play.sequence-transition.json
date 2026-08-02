@@ -1,0 +1,20 @@
+{
+  "factId": "operational.sequence-of-play.sequence-transition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "After the Victory Check: if the game has not ended, start the next player sequence. If both players have completed their sequence in the current game-turn, start a new game-turn with the first player's sequence. If the game has ended, the game is over.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "sequence-of-play",
+      "location": "§phase-sequence",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["sequence-of-play"],
+  "domainTags": ["sequence-of-play", "phase-sequence"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

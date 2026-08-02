@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.corner-contact",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A corner-to-corner contact is not sufficient to cause units to be in a melee. Units must be at least partially conformed. A unit is in melee only when it is the main unit in a combat; other units participating in the combat are in support.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§corner-contact",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "combatants"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

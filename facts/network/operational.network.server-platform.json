@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.server-platform",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Server-Plattform: Ubuntu Server (Dyndns) als Host, Node.js Runtime. Kommunikation ausschließlich über WebSocket (ws oder socket.io). Persistenz über SQLite-Datenbank (identisch zum Client-Schema) für drei Datentypen: Spiele (games), Reports und User-Daten.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "infrastructure"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

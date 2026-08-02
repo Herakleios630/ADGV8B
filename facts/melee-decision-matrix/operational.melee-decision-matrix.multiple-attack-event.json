@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee-decision-matrix.multiple-attack-event",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Multiple Attack Event (Stage 0, VOR Stage 1): Trigger = Einheit in Melee/Melee Support wird neu auf Flank/Rear attackiert, Angreifer ist Nicht-Light, vollstaendig conformed, nicht Artillery/War Wagon. Effekt = sofort −1 Cohesion vor normaler Melee-Resolution. Max 1× pro Player Sequence pro Einheit. Wenn letzter Cohesion-Punkt verloren → sofort Rout, keine normale Resolution.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee-decision-matrix",
+      "location": "§multiple-attack-event",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["melee-decision-matrix"],
+  "domainTags": ["melee-decision-matrix", "melee", "multiple-attack"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

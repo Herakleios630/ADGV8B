@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.setup-subphases",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Setup-Phase besteht aus 11 Subphasen in fester Reihenfolge: (1) Initiative — ROLL_INITIATIVE bestimmt Attacker/Defender, (2) Region — SELECT_REGION, Attacker waehlt aus legalen Optionen, (3) Terrain Selection — SELECT_COMPULSORY_TERRAIN und SELECT_OPTIONAL_TERRAIN gemaess Region, (4) Terrain Placement — PLACE_TERRAIN, MOVE_TERRAIN, ADJUST_TERRAIN in fester Reihenfolge, (5) Roads — PLACE_ROAD, muss Table Edge verbinden, zuletzt platziert, (6) Camps & Fortifications — PLACE_CAMP, PLACE_FORTIFICATION, PLACE_OBSTACLE, (7) Battle Plans (privat) — DECLARE_BATTLE_PLAN: Left/Center/Right/Flank-March pro Corps, (8) Ambush Markers — PLACE_AMBUSH_MARKER, ASSIGN_UNIT_TO_AMBUSH, DECLARE_FAKE_MARKER, (9) Flank March — DECLARE_FLANK_MARCH: Corps + Arrival Flank, (10) Deployment — PLACE_UNIT, PLACE_COMMANDER, PLACE_CORPS in Deployment-Zonen, (11) Dismounting — DECLARE_DISMOUNT vor Turn 1.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Setup > Subphasen",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "setup"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

@@ -1,0 +1,131 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "ui-capability.glyph-render-error.error",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "ui-capability",
+  "description": "Glyph rendering error scenario: A cavalry unit with glyphId 'cavalry-noble' requests rendering. The glyph registry entry exists but has a null/missing SVG path field. The renderer cannot render the glyph and emits GLYPH_RENDER_ERROR diagnostic. The canvas renders a fallback placeholder rectangle (grey, dashed border) at the unit's position instead of the actual glyph. Per the glyph-render-error family contract: 'Glyph rendering failed (missing glyph path, invalid fill color, corrupted registry) -> diagnostic GLYPH_RENDER_ERROR. Canvas shows fallback placeholder rectangle.'",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ui.glyph-identity-registry",
+      "operational.ui.projection-to-view-mapping",
+      "operational.ui.unit-category-visual-semantics"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "ui-capability-v1"
+    ],
+    "adrIds": [
+      "005"
+    ]
+  },
+  "initialState": {
+    "phase": "battle.corps-activation",
+    "phaseGateStatus": "available",
+    "uiState": "idle",
+    "playerId": "p1",
+    "units": [
+      {
+        "unitId": "unit-cv-noble-01",
+        "glyphId": "cavalry-noble",
+        "unitCategory": "Cv",
+        "position": { "xUd": 150.0, "yUd": 300.0 },
+        "facingDegrees": 45
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "phaseGateStatus": "available",
+    "visibleUnits": ["unit-cv-noble-01"],
+    "canvasLayers": ["background", "terrain", "units", "overlay"],
+    "uiState": "idle"
+  },
+  "capability": "glyph-render-error",
+  "preconditions": {
+    "unit": {
+      "unitId": "unit-cv-noble-01",
+      "glyphId": "cavalry-noble",
+      "unitCategory": "Cv",
+      "position": { "xUd": 150.0, "yUd": 300.0 },
+      "facingDegrees": 45
+    },
+    "glyphRegistryState": "entry-exists-but-path-corrupted",
+    "glyphRegistryLookup": {
+      "glyphId": "cavalry-noble",
+      "fill": "blue",
+      "overlay": "diagonal",
+      "unitCategory": "Cv",
+      "path": null
+    },
+    "reason": "Glyph registry entry for 'cavalry-noble' has a null/missing SVG path field. Fill color 'blue' and overlay 'diagonal' are valid per operational.ui.unit-category-visual-semantics ('Cavalry/Knights/Cataphracts: blue, diagonal overlay'). The glyphId 'cavalry-noble' exists in the registry per operational.ui.glyph-identity-registry (kebab-case, permanent ID), but the path data is corrupted/missing, so rendering fails."
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "GLYPH_RENDER_ERROR",
+        "severity": "error",
+        "message": "Glyph rendering failed for glyphId 'cavalry-noble': SVG path is missing or null. The glyph registry entry exists but is corrupted. Canvas renders fallback placeholder rectangle instead.",
+        "ruleRef": {
+          "factId": "operational.ui.glyph-identity-registry",
+          "releaseId": "adg-v3-operational",
+          "paragraph": "Glyph-Registry"
+        },
+        "affectedEntities": [
+          {
+            "entityType": "unit",
+            "entityId": "unit-cv-noble-01"
+          }
+        ],
+        "playerVisibility": ["p1", "p2"]
+      }
+    ],
+    "glyphFound": false,
+    "playerVisibleDelta": {
+      "visualChange": "fallback-rectangle-instead-of-glyph",
+      "affectedUnitId": "unit-cv-noble-01",
+      "glyphId": "cavalry-noble",
+      "description": "Instead of the expected blue cavalry glyph with diagonal overlay, a grey dashed-border fallback placeholder rectangle is rendered at (xUd=150.0, yUd=300.0) facing 45 degrees."
+    }
+  },
+  "expectedRender": {
+    "glyphRendering": {
+      "attempted": true,
+      "glyphId": "cavalry-noble",
+      "result": "failed",
+      "reason": "missing-path",
+      "diagnostic": "GLYPH_RENDER_ERROR"
+    },
+    "fallbackPlaceholder": {
+      "rendered": true,
+      "shape": "rectangle",
+      "style": "dashed-border",
+      "fill": "grey",
+      "position": { "xUd": 150.0, "yUd": 300.0 },
+      "dimensions": "standard-unit-bounds",
+      "canvasLayer": "units",
+      "facingDegrees": 45,
+      "description": "A grey rectangle with dashed border is rendered at the unit's position as a fallback placeholder. This indicates the glyph could not be rendered. All other canvas layers (background, terrain, overlay) render normally."
+    },
+    "canvasLayerOrder": ["background", "terrain", "units", "overlay"],
+    "udCoordinatesOnly": true,
+    "description": "Per operational.ui.projection-to-view-mapping: 4-layer canvas renders normally, except the units layer shows a fallback placeholder rectangle for unit-cv-noble-01 instead of its cavalry glyph. Background and terrain layers are unaffected. The overlay layer is empty (no selection or ghost preview active)."
+  },
+  "negativeCase": {
+    "description": "The glyph registry contains an entry for glyphId 'cavalry-noble' (Cv category, blue fill, diagonal overlay) but the SVG path field is null. The registry entry was corrupted — the path data is missing. When the canvas renderer attempts to look up the glyph and render it on the units layer, the missing path causes the render to fail and emit GLYPH_RENDER_ERROR.",
+    "errorIntent": {
+      "capability": "glyph-render",
+      "glyphId": "cavalry-noble",
+      "unitId": "unit-cv-noble-01",
+      "position": { "xUd": 150.0, "yUd": 300.0 },
+      "facingDegrees": 45
+    },
+    "expectedDiagnosticCode": "GLYPH_RENDER_ERROR",
+    "expectedSeverity": "error"
+  },
+  "replayCheck": {
+    "description": "Glyph render error for cavalry-noble: corrupted path in glyph registry causes GLYPH_RENDER_ERROR diagnostic and fallback placeholder rectangle rendering. Deterministic given the same corrupted registry state. Reproducible for any render attempt of the affected glyphId.",
+    "requiredForReplayIdentity": true
+  }
+}

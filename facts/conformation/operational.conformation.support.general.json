@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.support.general",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "During movement, a unit or group can conform to an enemy to give support to a friendly unit already in melee.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§support",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "support"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

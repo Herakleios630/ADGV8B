@@ -1,0 +1,23 @@
+{
+  "factId": "product.combat.settings-toggle",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Zwei Toggles in den Einstellungen: 'Combat Breakdown vor jedem Kampf anzeigen' (aktiviert/deaktiviert das automatische Popup vor jedem Kampf) und 'Nur bei Mouseover/Klick anzeigen' (ersetzt automatisches Popup durch manuelle Aktivierung).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§5.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "ui"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter"]
+  }
+}

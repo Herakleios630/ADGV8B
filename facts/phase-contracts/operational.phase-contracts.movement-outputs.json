@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.movement-outputs",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Movement-Phase Outputs: movedUnitIds[] (welche Einheiten wurden bewegt), stayedUnitIds[] (welche Einheiten blieben stehen), chargedUnitIds[] (welche Einheiten haben Charge begonnen), spentCp (Number, ausgegebene CP), unitPositions (neue Positionen aller bewegten Einheiten).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Movement > Outputs",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "movement"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.zoc.voluntary-exit-non-evade",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Non-evade-capable units exit a ZoC by: (1) Pivot in place — if enemy on flank or rear, quarter-turn or half-turn to face the MTE (allowed even if front edge leaves ZoC during pivot); if enemy on front, no orientation change. (2) Move straight backwards without changing orientation: Foot troops max 1 UD, Mounted troops max 2 UD. (3) Stop immediately on contact with an enemy unit, non-interpenetrable friendly unit, impassable terrain, or table edge. Restrictions: no enemy contact allowed, no shooting allowed. Costs: 2 CP (1 CP order + 1 CP Difficult-Manoeuvre surcharge), unit becomes Disordered upon completion, cannot be performed as a group move.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "zoc",
+      "location": "§voluntary-exit-non-evade",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["zoc"],
+  "domainTags": ["zoc", "exit"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

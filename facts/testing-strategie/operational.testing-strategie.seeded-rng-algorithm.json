@@ -1,0 +1,20 @@
+{
+  "factId": "operational.testing-strategie.seeded-rng-algorithm",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Alle Zufallszahlen im Spiel verwenden einen einzigen Seeded-RNG in src/engine/core/random.js. Algorithmus: Mulberry32. setSeed(seed) setzt currentSeed. getRandomDieRoll() gibt Integer 1-6 zurueck mittels: currentSeed |= 0; currentSeed = currentSeed + 0x6D2B79F5 | 0; t = Math.imul(currentSeed ^ currentSeed >>> 15, 1 | currentSeed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) % 6 + 1.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "testing-strategie",
+      "location": "§Seed-basierte Zufallszahlen",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["testing-strategie"],
+  "domainTags": ["testing-strategie", "replay", "engine"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

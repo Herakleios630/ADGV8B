@@ -1,0 +1,80 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.patch-chain-wrong-hash.legal",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Legal scenario: Patch-Kette mit korrekten Hashes wird geladen. operation=load eines Save-Artefakts mit baseSnapshot und patchChain von 2 Patches. Beide Patches haben korrekte parentHash-Referenzen: Patch 1 referenziert den baseSnapshot-Hash, Patch 2 referenziert den resultingHash von Patch 1. Erwartet: hashMatches=true, diagnostics=[], canonicalStateDelta={}. Gegenstueck zum error-Szenario mit falschem Hash.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.integrity-check"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "operation": "load",
+  "inputState": {
+    "baseSnapshot": {
+      "gameMeta": {
+        "gameId": "patch-chain-legal-hash-01",
+        "rulesetReleaseId": "standard-200-core-r1",
+        "schemaVersion": "1.1",
+        "geometryPolicyId": "standard-table-120x80",
+        "replayId": "replay-patch-chain-legal-hash-01"
+      },
+      "turn": 1,
+      "phase": "movement",
+      "activePlayerId": "player-a",
+      "players": {
+        "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+        "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+      },
+      "units": {
+        "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false },
+        "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 64, "facing": "S" }, "routed": false }
+      },
+      "corps": {
+        "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false },
+        "corps-b": { "corpsId": "corps-b", "ownerId": "player-b", "name": "Centre B", "commanderId": "cmd-b", "activatedThisTurn": false }
+      },
+      "commanders": {
+        "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } },
+        "cmd-b": { "commanderId": "cmd-b", "ownerId": "player-b", "corpsId": "corps-b", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 62, "facing": "S" } }
+      },
+      "rngState": { "rngSessionId": "rng-session-patch-hash-legal-01", "seed": "e1d2c3b4a5f6e7d8c9b0a1f2e3d4c5b6", "drawSequenceNumber": 0 },
+      "drawLog": []
+    },
+    "patchChain": [
+      {
+        "patchId": "patch-001",
+        "parentHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "intentId": "intent-001",
+        "eventId": "event-001",
+        "delta": { "turn": 1, "phase": "movement", "units": { "unit-a1": { "position": { "x": 14, "y": 16, "facing": "N" } } }, "events": [{ "eventId": "event-001", "type": "unit-moved", "unitId": "unit-a1", "sequence": 1 }], "rngDraws": [] },
+        "computedHash": "sha256:a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a"
+      },
+      {
+        "patchId": "patch-002",
+        "parentHash": "sha256:a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a",
+        "intentId": "intent-002",
+        "eventId": "event-002",
+        "delta": { "turn": 1, "phase": "movement", "units": { "unit-b1": { "position": { "x": 14, "y": 62, "facing": "S" } } }, "events": [{ "eventId": "event-002", "type": "unit-moved", "unitId": "unit-b1", "sequence": 2 }], "rngDraws": [] }
+      }
+    ]
+  },
+  "expectedOutput": {
+    "artifactType": "server-canonical-checkpoint",
+    "fileExists": true,
+    "hashMatches": true,
+    "canonicalStateDelta": {}
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "patch-chain",
+    "tamperedInput": false,
+    "expectedDiagnosticCode": ""
+  },
+  "expected": { "diagnostics": [], "playerVisibleDelta": {} },
+  "replayCheck": { "requiredForReplayIdentity": true }
+}

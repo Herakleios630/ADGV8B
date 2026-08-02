@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "network-protocol.tls-required.error",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "network-protocol",
+  "description": "Error scenario: A remote (non-localhost) client attempts to establish a WebSocket connection via ws:// (insecure, no TLS). Per ADR-017 §3: 'Transport: WebSocket + JSON-Intents/Events. wss:// bei Remote, ws:// bei localhost.' Per operational.network.message-transport: 'Connection is TLS-encrypted in production.' Remote connections must use TLS (wss://). The server detects the insecure ws:// scheme from a non-localhost origin and rejects the connection at the transport layer before any WebSocket frames or game messages are exchanged. Expected: connectionRejected=true, diagnostics=[TLS_REQUIRED].",
+  "recordDependencies": {
+    "factIds": [
+      "operational.network.message-transport",
+      "operational.network.message-envelope-fields",
+      "operational.network.session-lifecycle"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "network-protocol-v1"
+    ],
+    "adrIds": [
+      "013",
+      "017"
+    ]
+  },
+  "serverState": {
+    "host": "localhost",
+    "port": 4096,
+    "status": "listening",
+    "activeSessions": 0,
+    "connectedClients": 0,
+    "tlsPolicy": {
+      "localAllowed": "ws",
+      "remoteRequired": "wss",
+      "enforcementDescription": "Connections from localhost may use ws:// (plain WebSocket). Connections from any non-localhost origin must use wss:// (TLS-encrypted WebSocket). Server inspects the WebSocket upgrade request: if the scheme is ws:// and the client origin is not localhost, the connection is refused before any frames are exchanged."
+    },
+    "description": "Server is running on localhost:4096, listening for WebSocket connections. TLS is enforced for remote origins per ADR-017."
+  },
+  "messageSequence": [
+    {
+      "step": 1,
+      "direction": "client-to-server",
+      "transportEvent": "tcp-connect",
+      "clientOrigin": "remote",
+      "sourceAddress": "remote",
+      "description": "A remote client (not localhost) opens a TCP connection to the server. The client initiates a WebSocket upgrade handshake with scheme ws:// (plain, no TLS). This is the first step of the connection — no WebSocket frames have been exchanged yet. The server must inspect the upgrade request and determine whether TLS is required for this origin."
+    },
+    {
+      "step": 2,
+      "direction": "client-to-server",
+      "transportEvent": "websocket-upgrade-request",
+      "clientOrigin": "remote",
+      "upgradeRequest": {
+        "scheme": "ws://",
+        "isTls": false,
+        "isLocalhost": false,
+        "headers": {
+          "Upgrade": "websocket",
+          "Connection": "Upgrade"
+        }
+      },
+      "description": "The remote client sends a WebSocket upgrade request using the ws:// scheme (no TLS). Per ADR-017 §3, remote connections must use wss://. The server detects: (a) client origin is not localhost, (b) scheme is ws:// (insecure). This violates the TLS requirement for remote connections. The server must reject the upgrade before proceeding to any message exchange."
+    },
+    {
+      "step": 3,
+      "direction": "server-to-client",
+      "transportEvent": "upgrade-rejected",
+      "rejectionReason": "TLS_REQUIRED",
+      "serverResponse": {
+        "httpStatus": 426,
+        "reason": "Upgrade Required — TLS is mandatory for non-localhost connections. Use wss:// instead of ws://."
+      },
+      "description": "The server rejects the WebSocket upgrade attempt. HTTP 426 Upgrade Required or equivalent close frame. The rejection occurs at the transport/connection layer — before any WebSocket text frames are exchanged, before any JSON envelope parsing, and before any game-intent processing. The connection is terminated immediately."
+    }
+  ],
+  "expectedResponses": [
+    {
+      "direction": "server-to-client",
+      "result": "rejected",
+      "diagnostic": "TLS_REQUIRED",
+      "description": "Server rejects the WebSocket upgrade from the remote client because the connection is not TLS-encrypted. The server requires wss:// for all non-localhost origins per ADR-017 §3. The rejection happens at connection-establishment time — no WebSocket message frames were sent or received."
+    }
+  ],
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "TLS_REQUIRED",
+        "severity": "error",
+        "message": "Remote connection refused: TLS is required for non-localhost clients. The client attempted ws:// (insecure) from a remote origin. Per ADR-017 §3: 'Transport: wss:// bei Remote, ws:// bei localhost.' Per operational.network.message-transport: 'Connection is TLS-encrypted in production.' Use wss:// for remote connections.",
+        "ruleRef": {
+          "adrId": "017",
+          "factId": "operational.network.message-transport"
+        }
+      }
+    ],
+    "responseMessages": [],
+    "protocolErrors": [
+      {
+        "code": "TLS_REQUIRED",
+        "message": "Client connected from remote origin via ws:// (no TLS). Remote connections must use wss://. Server rejected the WebSocket upgrade at the transport layer."
+      }
+    ],
+    "connectionRejected": true,
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  },
+  "negativeCase": {
+    "description": "TLS violation: A remote client (non-localhost) attempts to connect via ws:// (plain WebSocket, no TLS encryption). Per ADR-017 §3: 'Transport: WebSocket + JSON-Intents/Events. wss:// bei Remote, ws:// bei localhost.' Per operational.network.message-transport: 'Connection is TLS-encrypted in production.' Remote connections are required to use wss:// (TLS-encrypted WebSocket). The ws:// scheme provides no transport-layer encryption. The server must detect this at connection-establishment time — before any WebSocket frames or game messages are exchanged — and reject the connection with TLS_REQUIRED.",
+    "violation": "remote-ws-no-tls",
+    "expectedDiagnosticCode": "TLS_REQUIRED",
+    "failureLayer": "transport",
+    "remediation": "Client must use wss:// scheme for remote connections (e.g., wss://192.168.1.100:4096). ws:// is only permitted for localhost connections."
+  }
+}

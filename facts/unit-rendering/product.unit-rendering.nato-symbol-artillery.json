@@ -1,0 +1,20 @@
+{
+  "factId": "product.unit-rendering.nato-symbol-artillery",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "NATO-Symbol für Artillerie (ART): Gefüllter Kreis in der Mitte der Einheit. Position = Zentrum der Base. Durchmesser = ~40% der Base-Breite.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-rendering",
+      "location": "§4.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-rendering"],
+  "domainTags": ["unit-rendering"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

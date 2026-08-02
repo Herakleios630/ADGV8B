@@ -1,0 +1,23 @@
+{
+  "factId": "operational.rallying.procedure",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Rally procedure: (1) Player declares which Disordered unit will rally. (2) CP costs are paid (0/1/2 base + surcharges). (3) A rally test is made with 1D6 against a target number (3+ or 5+). (4) On success, the unit regains exactly one cohesion point; on failure, cohesion remains unchanged. (5) Each unit may attempt to rally only once per game-turn. Unit quality does not affect the rally test die roll.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rallying",
+      "location": "§procedure",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["rallying"],
+  "domainTags": ["rallying"],
+  "taskType": {
+    "primary": "usecase",
+    "allowed": ["usecase"]
+  }
+}

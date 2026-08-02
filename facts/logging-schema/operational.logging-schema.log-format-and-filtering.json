@@ -1,0 +1,20 @@
+{
+  "factId": "operational.logging-schema.log-format-and-filtering",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Logs werden als JSONL gespeichert (eine Zeile = ein JSON-Objekt). Filter-Moeglichkeiten fuer den Debug-Inspector: nach Level (level >= WARN), nach Modul (module === 'movement'), nach Code (code === 'zoc-blocked'), nach Phase (phase === 'shooting'), nach Zeitbereich (timestamp > '2025-07-11T14:00:00Z'), sowie Kombinationen (level >= DEBUG && module !== 'trace').",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "logging", "persistence"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence", "adapter"] }
+}

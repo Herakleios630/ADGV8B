@@ -1,0 +1,20 @@
+{
+  "factId": "operational.victory-screen.trigger-condition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Der Victory Screen erscheint wenn eine Armee die Rout-Schwelle ueberschreitet: Verlust-Punkte >= Rout-Schwelle → Armee routet → Gegner gewinnt. Ergebnis-Typen: Sieg (Gegner ueberschreitet Rout-Schwelle), Niederlage (eigene Armee ueberschreitet), Draw (beide Armeen ueberschreiten gleichzeitig). Keine Decisive/Marginal-Unterscheidung in V1.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "victory-screen",
+      "location": "§1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["victory-screen"],
+  "domainTags": ["victory-screen", "endgame"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

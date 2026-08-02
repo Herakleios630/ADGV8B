@@ -1,0 +1,20 @@
+{
+  "factId": "operational.contacting-enemy.sliding-enemy-in-melee",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit is allowed to slide along the flank or rear of an enemy (or a column of enemies) when the enemy unit — or the front unit of a column — is already in melee, and the sliding unit is charging, pursuing, or is providing support.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "contacting-enemy",
+      "location": "§sliding (case 1)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["contacting-enemy"],
+  "domainTags": ["contacting-enemy", "sliding"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

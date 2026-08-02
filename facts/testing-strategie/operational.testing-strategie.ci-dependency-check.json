@@ -1,0 +1,20 @@
+{
+  "factId": "operational.testing-strategie.ci-dependency-check",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Der Dependency-Checker (npm run deps:check, dependency-cruiser) prueft drei Regeln: (1) Keine zirkulaeren Abhaengigkeiten — no-circular auf error, (2) State und Engine importieren kein UI, (3) maximal 8 Importer pro Datei, ausgenommen Core- und Constants-Dateien.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "testing-strategie",
+      "location": "§Dependency-Checker",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["testing-strategie"],
+  "domainTags": ["testing-strategie", "ci-cd"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

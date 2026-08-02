@@ -1,0 +1,20 @@
+{
+  "factId": "operational.sequence-of-play.corps-activation-order",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "The phasing player activates each of their army corps in succession until all have been activated. Corps may be activated in any order. Each corps can only be activated once per game-turn, and the activation of one corps must be completed before moving on to the next. Corps in ambush or making a flank march must also be activated even if they stay hidden or off the table.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "sequence-of-play",
+      "location": "§corps-activation",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["sequence-of-play"],
+  "domainTags": ["sequence-of-play", "corps-activation"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

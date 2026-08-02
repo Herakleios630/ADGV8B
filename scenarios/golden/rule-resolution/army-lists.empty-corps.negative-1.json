@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "army-lists.empty-corps.negative-1",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "rule-resolution",
+  "description": "Negative-1 boundary scenario: Jedes Corps hat mindestens 1 Einheit. Left-Wing-Corps hat exakt 1 Medium Spearmen — knapp ueber 0, VALIDATION BESTEHT. Budget 95 ≤ 200, 3 Corps, 3 Commanders. Erwartet: ruleEvents=[], diagnostics=[], Validierung erfolgreich.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.army-composition.corps-composition",
+      "operational.standard-200.corps-per-army",
+      "operational.standard-200.points-per-army",
+      "operational.army-builder.validation-rules"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": []
+  },
+  "initialState": {
+    "rulesetReleaseId": "standard-200-core-r1",
+    "armyList": {
+      "budget": 200, "totalPointsSpent": 95,
+      "camp": { "type": "standard", "cost": 0 },
+      "corps": [
+        {
+          "corpsId": "centre", "name": "Centre", "commanderId": "cmd-centre-cic",
+          "units": [
+            { "unitId": "centre-hi-sword-01", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-hi-sword-02", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-cv-hvy-01", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv" },
+            { "unitId": "centre-li-01", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI" }
+          ]
+        },
+        {
+          "corpsId": "right-wing", "name": "Right Wing", "commanderId": "cmd-right-wing",
+          "units": [
+            { "unitId": "right-hi-spear-01", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-hi-spear-02", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-lh-01", "unitType": "Light Cavalry", "quality": "Ordinary", "cost": 6, "unitClass": "LH" },
+            { "unitId": "right-lmi-jav-01", "unitType": "Javelinmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" },
+            { "unitId": "right-cv-med-01", "unitType": "Medium Cavalry", "quality": "Ordinary", "cost": 7, "unitClass": "Cv" }
+          ]
+        },
+        {
+          "corpsId": "left-wing", "name": "Left Wing", "commanderId": "cmd-left-wing",
+          "units": [
+            { "unitId": "left-mi-spear-01", "unitType": "Medium Spearmen", "quality": "Ordinary", "cost": 7, "unitClass": "MI" }
+          ]
+        }
+      ],
+      "commanders": [
+        { "commanderId": "cmd-centre-cic", "type": "Competent", "corpsId": "centre", "isCic": true, "cost": 3 },
+        { "commanderId": "cmd-right-wing", "type": "Ordinary", "corpsId": "right-wing", "isCic": false, "cost": 0 },
+        { "commanderId": "cmd-left-wing", "type": "Ordinary", "corpsId": "left-wing", "isCic": false, "cost": 0 }
+      ]
+    }
+  },
+  "playerViewPreconditions": { "viewerId": "player-a", "visibleUnitIds": [] },
+  "intent": { "kind": "validate-army-list", "playerId": "player-a" },
+  "expected": { "ruleEvents": [], "diagnostics": [], "canonicalStateDelta": {}, "playerVisibleDelta": {} },
+  "replayCheck": { "requiredForReplayIdentity": true }
+}

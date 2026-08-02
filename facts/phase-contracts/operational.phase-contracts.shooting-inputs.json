@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.shooting-inputs",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Shooting-Phase Inputs: activePlayerId (aktiver Spieler schiesst zuerst), units[] (alle Einheiten beider Spieler), shootingUnits[] (Einheiten mit Fernkampf-Faehigkeit), targetsInRange (pro Schuetze: welche Ziele sind in Reichweite).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Shooting > Inputs",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "shooting"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

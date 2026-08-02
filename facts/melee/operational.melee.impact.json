@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.impact",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Impact is a first-round ability effective only when charging or being charged on the front edge; not after conformation of existing contact or after pursuit. Errata: Mounted Impact does not apply in rough or difficult terrain that penalizes the mounted unit (foot Impact unaffected). Medium Spearmen (Almughavars) Impact counts only against foot units, not against mounted. Foot Impact does not apply when foot attacks mounted. Javelin bonus is cancelled if the opponent has Impact and fights on front edge, or against WWg. Javelin bonus does apply against Scythed Chariots and Elephants. Heavy Chariot/Cataphract Impact does not count in frontal combat against Knights with Impact; it counts only if Knights lack Impact or if HCh/Ct attack flank/rear.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§impact",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "abilities", "impact"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.already-in-contact.zoc-precedence",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Zones of Control and restrictions on contact with the enemy must be respected and take precedence over the obligation to conform when units are already in contact.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§already-in-contact",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "already-in-contact", "zoc"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

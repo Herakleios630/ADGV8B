@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.client-export-privacy.negative-2",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Negative-2 scenario: Grenzfall knapp UEBER Schwelle — kompletter Privacy-Leak mit allen privaten Feldern. Der inputState enthaelt opponentHand (kompletter Battle-Plan von player-b), hiddenUnits (alle versteckten Einheiten), und private Army-Daten. Der Export gibt ALLE diese Felder aus — ein Totalverstoß gegen ADR-007 Privacy-Grenze. Erwartet: diagnostics=[{code:'PRIVACY_LEAK', severity:'error'}]. Testet den Worst-Case des Privacy-Bruchs.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.metadata-schema"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "export-privacy-neg2-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-export-privacy-neg2-01"
+    },
+    "turn": 2,
+    "phase": "setup",
+    "step": "ambushes-placed-deployment-ongoing",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-export-privacy-neg2-01", "seed": "f9e8d7c6b5a49876543210fedcba9876", "drawSequenceNumber": 0 },
+    "drawLog": []
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "export",
+  "viewerId": "player-a",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "export-privacy-neg2-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-export-privacy-neg2-01"
+    },
+    "turn": 2,
+    "phase": "setup",
+    "step": "ambushes-placed-deployment-ongoing",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false }
+    },
+    "opponentHand": {
+      "player-b": {
+        "battlePlan": {
+          "corps": [{ "corpsId": "corps-b", "name": "Centre B", "position": "centre", "flankMarch": false }, { "corpsId": "corps-b2", "name": "Right B", "position": "right", "flankMarch": true }],
+          "ambushes": [
+            { "ambushId": "ambush-b-1", "markerId": "ambush-marker-b-1", "corpsId": "corps-b", "terrain": "wood", "distanceFromEdge": 4, "units": [{ "unitId": "unit-b3", "unitType": "Light Infantry Javelinmen", "unitClass": "LI", "quality": "Ordinary" }], "fake": false },
+            { "ambushId": "ambush-b-2", "markerId": "ambush-marker-b-2", "corpsId": "corps-b", "terrain": "marsh", "distanceFromEdge": 6, "units": [{ "unitId": "unit-b4", "unitType": "Skirmishers", "unitClass": "SI", "quality": "Ordinary" }], "fake": true }
+          ],
+          "flankMarchCorps": ["corps-b2"]
+        },
+        "armyRoster": { "armyId": "army-b", "totalUnits": 12, "deployedUnits": 8, "hiddenUnits": 4 }
+      }
+    },
+    "hiddenUnits": {
+      "unit-b3": { "unitId": "unit-b3", "ownerId": "player-b", "unitType": "Light Infantry Javelinmen", "quality": "Ordinary", "unitClass": "LI", "corpsId": "corps-b", "cohesion": 2, "protection": 0, "abilities": ["skirmish"], "formation": "open", "position": null, "hidden": true, "hiddenReason": "ambush", "ambushId": "ambush-b-1", "routed": false },
+      "unit-b4": { "unitId": "unit-b4", "ownerId": "player-b", "unitType": "Skirmishers", "quality": "Ordinary", "unitClass": "SI", "corpsId": "corps-b", "cohesion": 2, "protection": 0, "abilities": ["skirmish"], "formation": "open", "position": null, "hidden": true, "hiddenReason": "ambush", "ambushId": "ambush-b-2", "routed": false }
+    },
+    "rngState": { "rngSessionId": "rng-session-export-privacy-neg2-01", "seed": "f9e8d7c6b5a49876543210fedcba9876", "drawSequenceNumber": 0 },
+    "drawLog": []
+  },
+  "expectedOutput": {
+    "artifactType": "client-export",
+    "fileExists": true,
+    "containsPrivateFields": true
+  },
+  "integrityCheck": {
+    "privacyScope": "client-export-viewer-boundary",
+    "description": "Totaler Privacy-Leak: Alle privaten Felder opponentHand (Battle-Plan, Army-Roster), hiddenUnits (2 Einheiten) sind im Export enthalten. Dies ist der schwerste Verstoss gegen ADR-007.",
+    "leakedFields": ["opponentHand", "hiddenUnits"],
+    "viewerId": "player-a",
+    "tamperedInput": false,
+    "expectedDiagnosticCode": "PRIVACY_LEAK"
+  },
+  "expected": {
+    "diagnostics": [
+      {
+        "code": "PRIVACY_LEAK",
+        "severity": "error",
+        "message": "Client export for viewer 'player-a' contains private opponent data: opponentHand (battlePlan, armyRoster), hiddenUnits (2 units). Total privacy boundary violation per ADR-007.",
+        "ruleRef": { "factId": "operational.replay-schema.metadata-schema" }
+      }
+    ],
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

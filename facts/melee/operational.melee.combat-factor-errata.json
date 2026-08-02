@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.combat-factor-errata",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Combat Factor errata: (1) Cavalry in melee support or on the flank/rear of HI has CF=1 plus flank bonus for a total of +2. (2) Cavalry gets +1 on first melee round against LMI and medium swordsmen, unless cavalry has Impact or is penalised by terrain/fighting across fortification/obstacle/stakes. (3) Knights have CF +2 against LMI, LH, and Cavalry. (4) When attacking on flank/rear, the defender's CF is reduced to 0 — this includes ALL bonuses such as +1 for spearmen/pikemen/bowmen against mounted in the first round and LI incendiary against El and WWg.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§combat-factors",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "combat-factors", "errata"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

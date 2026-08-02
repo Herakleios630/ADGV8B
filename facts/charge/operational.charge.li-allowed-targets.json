@@ -1,0 +1,20 @@
+{
+  "factId": "operational.charge.li-allowed-targets",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "In open terrain, Light Infantry can only charge an enemy if after conformation they would be in melee with: Light Infantry, Light Cavalry, Elephant, Scythed Chariot, Artillery, Enemy Camp, or be in a support position. In rough or difficult terrain, LI may charge any enemy penalised in that terrain. Additionally: LI may charge enemy LI in rough or difficult terrain; LI may charge an elephant in rough terrain.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "charge",
+      "location": "§li-contact-restrictions",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["charge"],
+  "domainTags": ["charge", "li"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

@@ -1,0 +1,15 @@
+﻿{
+  "factId": "operational.setup.dismounting-rules",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Vor Turn 1 können Spieler Dismounting deklarieren: Cavalry wird zu Heavy Infantry, Camelry wird zu Medium Infantry (Werte ändern sich entsprechend). Dismounting ist irreversibel für das gesamte Spiel. Action: DECLARE_DISMOUNT.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    { "sourceId": "phase-setup", "location": "§dismounting", "sourceType": "operation-spec", "version": "1.0" }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "dismounting"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

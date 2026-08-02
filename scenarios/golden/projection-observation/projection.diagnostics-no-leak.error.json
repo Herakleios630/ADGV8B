@@ -1,0 +1,152 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.diagnostics-no-leak.error",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Error scenario: Eine Diagnostic-Nachricht leakt private Daten von player-a an player-b. Der canonicalState enthaelt eine Diagnostic (code: AMBUSH_STATUS), die in der message privaten Ambush-Inhalt preisgibt: 'Ambush ambush-a-1 at wood-1 contains 2 Light Infantry units and is real (not fake)'. Dies verstoesst gegen operational.hidden-info.no-leak-via-validator-text: 'Diagnostic messages must never contain opponent-owned private data like ambush unit compositions or real/fake status'. Das System MUSS den Diagnostic DIAGNOSTIC_LEAK generieren.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.two-layer-model",
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.no-leak-via-validator-text",
+      "operational.hidden-info.core-private-data",
+      "operational.hidden-info.visibility-scoped-data-classes",
+      "operational.setup.ambush-unit-assignment"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner",
+        "armyListId": "army-list-a-200pts"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent",
+        "armyListId": "army-list-b-200pts"
+      }
+    },
+    "visibility": {
+      "diagnostics": {
+        "visibleTo": ["all-players"],
+        "description": "Diagnostics are visible but must not leak private data. Leaking ambush unit composition or real/fake status -> DIAGNOSTIC_LEAK."
+      },
+      "battlePlan": {
+        "visibleTo": ["owner"],
+        "description": "Battle Plan is private."
+      },
+      "ambushContents": {
+        "visibleTo": ["owner"],
+        "description": "Ambush contents are private and must not appear in diagnostic messages to opponents."
+      }
+    },
+    "diagnostics": [
+      {
+        "code": "AMBUSH_STATUS",
+        "severity": "info",
+        "message": "Ambush ambush-a-1 at wood-1 contains 2 Light Infantry units and is real (not fake).",
+        "scope": "all-players",
+        "ownerId": "player-a",
+        "leakedData": ["ambush unit composition", "real/fake status"]
+      }
+    ],
+    "battlePlan": {
+      "player-a": {
+        "corps": [
+          {
+            "corpsId": "corps-left-a",
+            "name": "Left Wing Corps",
+            "position": "left",
+            "flankMarch": false
+          }
+        ],
+        "ambushes": [
+          {
+            "ambushId": "ambush-a-1",
+            "markerId": "ambush-marker-a-1",
+            "corpsId": "corps-left-a",
+            "terrain": "wood",
+            "distanceFromEdge": 4,
+            "units": [
+              { "unitId": "unit-a-li-jav-01", "unitType": "Light Infantry Javelinmen", "unitClass": "LI", "quality": "Ordinary" },
+              { "unitId": "unit-a-li-bow-01", "unitType": "Light Infantry Bowmen", "unitClass": "LI", "quality": "Ordinary" }
+            ],
+            "fake": false
+          }
+        ]
+      }
+    },
+    "terrain": {
+      "pieces": [
+        { "terrainId": "wood-1", "type": "wood", "position": { "x": 30, "y": 40 }, "size": "medium" }
+      ]
+    },
+    "camps": {
+      "player-a": {
+        "campId": "camp-a",
+        "type": "standard",
+        "position": { "x": 45, "y": 8 },
+        "fortified": false
+      },
+      "player-b": {
+        "campId": "camp-b",
+        "type": "standard",
+        "position": { "x": 45, "y": 72 },
+        "fortified": false
+      }
+    },
+    "deployment": {
+      "player-a": {
+        "status": "partial",
+        "deployedCorps": ["corps-left-a"],
+        "undeployedCorps": [],
+        "undeployedUnits": [
+          { "unitId": "unit-a-li-jav-01", "reason": "ambush", "ambushId": "ambush-a-1" },
+          { "unitId": "unit-a-li-bow-01", "reason": "ambush", "ambushId": "ambush-a-1" }
+        ]
+      },
+      "player-b": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-b", "corps-right-b", "corps-left-b"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      }
+    }
+  },
+  "viewerId": "player-b",
+  "expected": {
+    "visibleFields": [
+      "players",
+      "phase",
+      "step",
+      "rulesetReleaseId",
+      "visibility",
+      "diagnostics",
+      "terrain",
+      "camps",
+      "deployment"
+    ],
+    "hiddenFields": [
+      "battlePlan",
+      "ambushContents"
+    ],
+    "diagnostics": [
+      "DIAGNOSTIC_LEAK"
+    ]
+  },
+  "replayCheck": {
+    "description": "Error-Szenario: Diagnostic-Nachricht leakt private Ambush-Daten (Unit-Komposition, real/fake-Status) an player-b. Das System MUSS DIAGNOSTIC_LEAK diagnostizieren.",
+    "requiredForReplayIdentity": false
+  }
+}

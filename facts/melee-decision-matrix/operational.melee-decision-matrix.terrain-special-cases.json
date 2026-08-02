@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee-decision-matrix.terrain-special-cases",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Terrain-Spezialfaelle in Stage 4: Camels in Brush gelten als Open. Camels in Sand Dunes gelten als Rough fuer Movement, sind aber NICHT penalisiert im Combat. Elephants in Fields/Brush gelten als Open.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee-decision-matrix",
+      "location": "§terrain-stage",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["melee-decision-matrix"],
+  "domainTags": ["melee-decision-matrix", "melee", "terrain"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

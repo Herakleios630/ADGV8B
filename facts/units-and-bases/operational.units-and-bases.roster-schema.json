@@ -1,0 +1,20 @@
+{
+  "factId": "operational.units-and-bases.roster-schema",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Roster hält Armee-Zusammenstellungs- und Pre-Battle-Legalitätsstatus, nicht Live-Schlachtfeld-Bewegung. Felder: id, playerId, armyListId, formatId, selectedEntries, corpsAssignments, commanderSelections, campSelection, pointsSpent, validationState, sourceRefs. Roster-Daten dürfen später Setup und Deployment speisen, müssen aber von der Live-UnitInstance-Schicht getrennt bleiben.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "units-and-bases",
+      "location": "§roster",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["units-and-bases"],
+  "domainTags": ["units-and-bases", "data-model", "roster"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

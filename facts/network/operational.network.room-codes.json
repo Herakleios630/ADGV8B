@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.room-codes",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Room-Code-Generierung: Host erstellt Raum → Server generiert 6-stelligen alphanumerischen Code in Großbuchstaben (Format: ADG-XXXX, z.B. ADG-7XK2). Code wird dem Host im UI angezeigt mit Text 'Teile diesen Code: ADG-7XK2'. Beitretender Client gibt den Code ein und joint dem Raum. Keine Passwörter; nur der Code berechtigt zum Beitritt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "V4 Room Codes",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "lobby"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase", "resolver"] }
+}

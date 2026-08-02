@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.commander",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "When a commander is attached to the main unit of a melee, the player must declare whether the commander is engaged before rolling the dice; if in doubt, the commander is not engaged. Commanders included in a unit are automatically engaged in that unit's melee. Errata: Only a commander fighting with the main unit of a melee counts as Engaged for CP purposes, combat bonus, and risk of elimination. A commander with a unit in Melee Support is not Engaged.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§commander",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "commander"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

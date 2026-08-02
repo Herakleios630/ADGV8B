@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.rout-no-conformation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "If a unit is routed, there is no conformation before the pursuit move.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§rout-conformation",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "rout"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "product.replay-schema.load-errors",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Fehlermeldungen beim Replay-Laden: Version inkompatibel → 'Replay wurde mit Version X erstellt, aktuell ist Version Y. Bitte updaten.'; Beschädigte Action (fehlendes Feld) → 'Replay ist korrupt (Action N: fehlendes actionType). Replay kann nicht geladen werden.'; Hash-Konflikt → 'Replay-Integritätsprüfung fehlgeschlagen. Das Replay könnte manipuliert sein.'; Seed nicht gesetzt → 'Kein Seed gefunden. Replay ist nicht deterministisch wiederholbar.'; Unbekannter Action-Typ → Warnung 'Unbekannte Aktion X in Action N. Wird übersprungen.' (kein Abbruch).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§9.4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "loading"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

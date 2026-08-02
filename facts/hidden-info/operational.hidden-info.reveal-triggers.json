@@ -1,0 +1,20 @@
+{
+  "factId": "operational.hidden-info.reveal-triggers",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "6 potentielle Reveal-Trigger muessen verifiziert werden: (1) Gegner naehert sich einem Ambush-Marker auf eine spezifizierte Distanz, (2) klare Sichtlinie zu einem Marker, (3) freundliche Einheit bewegt sich durch einen Marker, (4) Spieler revealed freiwillig waehrend der eigenen Movement-Phase, (5) Flank-March-Arrival-Roll ist erfolgreich, (6) feindliche Einheiten fliehen vor einer Flank-March-Ankunft. Jeder Trigger benoetigt Identifikation von: ausloesendem State/Phase, Owner, was public wird, was private bleibt, optional/mandatory, und was das Event logged.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "hidden-info",
+      "location": "§reveal-events",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["hidden-info"],
+  "domainTags": ["hidden-info", "reveal", "triggers"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

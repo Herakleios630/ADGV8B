@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.height-advantage",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Units higher than their opponents receive +1 in combat. Hill: a unit has height advantage if entirely on the hill and the highest point or crest line is behind the line extending its front edge. Riverbank: defender gets +1 if not in the river (even partially) and fighting an enemy at least partially in the river. Gully edge: defender gets +1 if not in the gully (even partially) and fighting an enemy at least partially in the gully. Applied in Stage 4 of the resolution pipeline.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§height-advantage",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "resolution", "terrain"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

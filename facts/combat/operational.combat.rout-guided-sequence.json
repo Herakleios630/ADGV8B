@@ -1,0 +1,23 @@
+{
+  "factId": "operational.combat.rout-guided-sequence",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Rout Guided Sequence (nach Combat-Phase, engine-gesteuert mit Spieler-Bestätigung): Schritt 1 — Engine identifiziert alle routenden Einheiten. Schritt 2 — Pro Einheit: Engine zeigt EINE routende Einheit an und erklärt den Effekt (z.B. 'Javelinmen routen, fliehen 2 UD [OK]'). Schritt 3 — Kollateralschaden: Wenn eine Friendly Unit <1 UD hinter dem Router steht, wird sie überrannt und erleidet -1 Cohesion (Anzeige: 'Friendly Unit X wird überrannt → -1 Cohesion [OK]'). Schritt 4 — Cascade: Neue Routs durch Kollateralschaden wiederholen Schritt 2-3. Schritt 5 — Pursuit: Pro Pursuer — Impetuous = Pflicht-Pursuit (kein Button, automatisch), Non-Impetuous = Button-Auswahl [Pursue] / [Stay]. Schritt 6 — Army Cohesion Update nach allen Routs + Pursuits.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§V4 (Rout Guided Sequence)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "rout", "engine"],
+  "taskType": {
+    "primary": "runner",
+    "allowed": ["runner"]
+  }
+}

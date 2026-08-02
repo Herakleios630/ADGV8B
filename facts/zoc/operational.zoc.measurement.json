@@ -1,0 +1,20 @@
+{
+  "factId": "operational.zoc.measurement",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "ZoC measurement: Place a 1 UD square marker adjacent to and aligned with the enemy's front edge. If the marker covers at least part of the unit's base, the unit is in the ZoC. If the marker merely touches the unit's base, the unit is exactly 1 UD from the enemy and is NOT in the ZoC.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "zoc",
+      "location": "§measurement",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["zoc"],
+  "domainTags": ["zoc", "measurement"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

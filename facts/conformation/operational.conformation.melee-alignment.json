@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.melee-alignment",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit in melee or melee support aligns its front edge against the enemy, with a front corner against a front corner of the enemy. If this is not possible (in a flank or rear attack), alignment is with a front corner against the enemy's rear corner.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§definition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "alignment"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.overhead-artillery-enemy",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Artillery can shoot over enemy light infantry and light cavalry without any restriction. Artillery may ignore enemy LI and LH and choose another target instead.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§overhead",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "overhead"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

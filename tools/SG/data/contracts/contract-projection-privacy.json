@@ -1,0 +1,53 @@
+{
+  "$schema": "../schemas/domain-contract.schema.json",
+  "contractId": "projection-privacy-v1",
+  "domain": "projection",
+  "contractKind": "projection-observation",
+  "relevantFactIds": [
+    "setup.battle-plan.required-corps-flank-march-and-ambush-information",
+    "setup.ambush.automatic-discovery-triggers",
+    "setup.ambush-marker.distance-and-terrain-eligibility"
+  ],
+  "relevantContractIds": [],
+  "relevantAdrIds": ["007"],
+  "scenarioFamilies": [
+    {
+      "familyId": "s11-battleplan-hidden",
+      "description": "Gegner sieht KEINEN Battle Plan (S11)",
+      "variants": ["legal", "boundary"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "s12-ambush-position-public",
+      "description": "Gegner sieht Marker-Position (S12)",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "s12-ambush-contents-hidden",
+      "description": "Gegner sieht NICHT Ambush-Inhalt (S12)",
+      "variants": ["legal", "boundary"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "owner-sees-all",
+      "description": "Besitzer sieht alle eigenen Daten",
+      "variants": ["legal"],
+      "expectedDiagnostics": []
+    },
+    {
+      "familyId": "spectator-no-intent",
+      "description": "Spectator hat keine Intent-Rechte",
+      "variants": ["error"],
+      "expectedDiagnostics": ["SPECTATOR_NO_INTENT"]
+    },
+    {
+      "familyId": "diagnostics-no-leak",
+      "description": "Diagnostics leaken keine privaten Daten",
+      "variants": ["boundary"],
+      "expectedDiagnostics": []
+    }
+  ],
+  "requiredFields": ["players", "visibility", "battlePlan"],
+  "releaseId": "setup-lifecycle-r1"
+}

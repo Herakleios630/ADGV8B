@@ -1,0 +1,196 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "playback-ui.jump-to-turn.error",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "playback-ui",
+  "description": "Jump-to-Turn error: Replay artifact loaded and validated (hash verified, read-only). Replay contains turnCount=3 (turns 0, 1, 2). Playback is paused at sequence position 5 (turn 1). User enters turn number 3 (N+1, beyond replay — last turn is 2) in the Jump-to-Turn input and submits. System validates the target turn against replay metadata turnCount=3. Turn 3 is not less than turnCount — rejected. Diagnostic TURN_NOT_FOUND is emitted with severity error. No checkpoint loaded, no events replayed, projection unchanged at sequence position 5. Replay artifact not mutated (read-only). Jump-to-Turn input remains enabled but the invalid value triggers an inline validation error. State unchanged: playbackState remains paused, sequencePosition remains 5, projection unchanged.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.playback.load",
+      "operational.playback.controls",
+      "operational.playback.speed-control",
+      "operational.playback.timeline-navigation",
+      "operational.playback.projection-consistency"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["playback-ui-v1", "replay-save-v1", "projection-privacy-v1"],
+    "adrIds": ["005", "010"]
+  },
+  "initialState": {
+    "playbackState": "paused",
+    "sequencePosition": 5,
+    "speed": "1x",
+    "replayArtifact": {
+      "artifactType": "replay",
+      "schemaVersion": "1.1",
+      "rulesetReleaseId": "adg-v3-operational",
+      "gameId": "game-2025-06-15-001",
+      "createdAt": "2025-06-15T14:30:00Z",
+      "turnCount": 3,
+      "duration": "2h15m",
+      "participants": ["p1", "p2"],
+      "hash": "sha256-abc123def4567890011223344556677889900",
+      "hashVerified": true,
+      "readOnly": true
+    },
+    "checkpoints": [
+      { "checkpointId": "cp-0", "turn": 0, "phase": "game.start", "sequencePosition": 0 },
+      { "checkpointId": "cp-1", "turn": 1, "phase": "battle.corps-activation", "sequencePosition": 12 },
+      { "checkpointId": "cp-2", "turn": 2, "phase": "battle.corps-activation", "sequencePosition": 24 }
+    ],
+    "events": [
+      { "eventId": "evt-001", "sequencePosition": 1, "turn": 1, "type": "movement-order", "unitId": "unit-cav-01" },
+      { "eventId": "evt-002", "sequencePosition": 2, "turn": 1, "type": "movement-order", "unitId": "unit-hi-01" },
+      { "eventId": "evt-003", "sequencePosition": 3, "turn": 1, "type": "shooting-resolution", "attackerId": "unit-cav-01", "targetId": "unit-hi-02" },
+      { "eventId": "evt-004", "sequencePosition": 4, "turn": 1, "type": "cohesion-test", "unitId": "unit-hi-02", "result": "disordered" },
+      { "eventId": "evt-005", "sequencePosition": 5, "turn": 1, "type": "charge-order", "unitId": "unit-cav-01" }
+    ],
+    "projection": {
+      "sequencePosition": 5,
+      "computedFromCheckpoint": "cp-0",
+      "eventsApplied": 5,
+      "units": {
+        "unit-cav-01": { "position": { "xUd": 180.0, "yUd": 200.0 }, "facingDegrees": 90, "cohesion": "steady" },
+        "unit-hi-01": { "position": { "xUd": 120.0, "yUd": 250.0 }, "facingDegrees": 0, "cohesion": "steady" },
+        "unit-hi-02": { "position": { "xUd": 180.0, "yUd": 300.0 }, "facingDegrees": 180, "cohesion": "disordered" }
+      }
+    },
+    "timeline": {
+      "checkpointMarkers": [
+        { "checkpointId": "cp-0", "sequencePosition": 0, "turn": 0, "phase": "game.start" },
+        { "checkpointId": "cp-1", "sequencePosition": 12, "turn": 1, "phase": "battle.corps-activation" },
+        { "checkpointId": "cp-2", "sequencePosition": 24, "turn": 2, "phase": "battle.corps-activation" }
+      ],
+      "eventTicks": [
+        { "eventId": "evt-001", "sequencePosition": 1 },
+        { "eventId": "evt-002", "sequencePosition": 2 },
+        { "eventId": "evt-003", "sequencePosition": 3 },
+        { "eventId": "evt-004", "sequencePosition": 4 },
+        { "eventId": "evt-005", "sequencePosition": 5 }
+      ],
+      "currentPosition": 5,
+      "lastSequencePosition": 24
+    }
+  },
+  "capability": "jump-to-turn",
+  "preconditions": {
+    "replayLoaded": true,
+    "hashVerified": true,
+    "replayArtifactReadOnly": true,
+    "playbackState": "paused",
+    "currentSequencePosition": 5,
+    "currentTurn": 1,
+    "speed": "1x",
+    "jumpToTurnEnabled": true,
+    "jumpToTurnInputVisible": true,
+    "validTurnRange": { "min": 0, "max": 2 },
+    "turnCount": 3,
+    "lastTurn": 2
+  },
+  "intent": {
+    "playerId": "p1",
+    "type": "jump-to-turn",
+    "payload": {
+      "targetTurn": 3
+    }
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "TURN_NOT_FOUND",
+        "severity": "error",
+        "message": "Turn 3 not found. Replay contains turns 0 to 2 (turnCount=3). Valid range: 0–2.",
+        "ruleRef": {
+          "factId": "operational.playback.controls",
+          "paragraph": "Jump-to-Turn"
+        },
+        "context": {
+          "requestedTurn": 3,
+          "lastTurn": 2,
+          "turnCount": 3,
+          "validRange": { "min": 0, "max": 2 }
+        }
+      }
+    ],
+    "accepted": false,
+    "intentSubmitted": false,
+    "intentRejected": true,
+    "projectionUpdated": false,
+    "canonicalStateMutated": false,
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {
+      "playbackState": "paused",
+      "sequencePosition": 5,
+      "currentTurn": 1,
+      "projectionUpdated": false,
+      "jumpToTurnEnabled": true,
+      "diagnosticToastVisible": true,
+      "diagnosticCode": "TURN_NOT_FOUND",
+      "jumpToTurnInputInvalid": true,
+      "jumpToTurnInputValue": 3,
+      "projection": {
+        "sequencePosition": 5,
+        "unchanged": true,
+        "units": {
+          "unit-cav-01": { "position": { "xUd": 180.0, "yUd": 200.0 }, "facingDegrees": 90, "cohesion": "steady" },
+          "unit-hi-01": { "position": { "xUd": 120.0, "yUd": 250.0 }, "facingDegrees": 0, "cohesion": "steady" },
+          "unit-hi-02": { "position": { "xUd": 180.0, "yUd": 300.0 }, "facingDegrees": 180, "cohesion": "disordered" }
+        }
+      }
+    }
+  },
+  "expectedRender": {
+    "timeline": {
+      "currentPosition": 5,
+      "unchanged": true,
+      "lastSequencePosition": 24,
+      "checkpointMarkers": [
+        { "checkpointId": "cp-0", "sequencePosition": 0, "turn": 0 },
+        { "checkpointId": "cp-1", "sequencePosition": 12, "turn": 1 },
+        { "checkpointId": "cp-2", "sequencePosition": 24, "turn": 2 }
+      ],
+      "eventTicks": [
+        { "eventId": "evt-001", "sequencePosition": 1 },
+        { "eventId": "evt-002", "sequencePosition": 2 },
+        { "eventId": "evt-003", "sequencePosition": 3 },
+        { "eventId": "evt-004", "sequencePosition": 4 },
+        { "eventId": "evt-005", "sequencePosition": 5 }
+      ]
+    },
+    "projection": {
+      "sequencePosition": 5,
+      "unchanged": true,
+      "units": {
+        "unit-cav-01": { "position": { "xUd": 180.0, "yUd": 200.0 }, "facingDegrees": 90, "cohesion": "steady" },
+        "unit-hi-01": { "position": { "xUd": 120.0, "yUd": 250.0 }, "facingDegrees": 0, "cohesion": "steady" },
+        "unit-hi-02": { "position": { "xUd": 180.0, "yUd": 300.0 }, "facingDegrees": 180, "cohesion": "disordered" }
+      }
+    },
+    "controls": {
+      "jumpToTurnEnabled": true,
+      "jumpToTurnInputValue": 3,
+      "jumpToTurnInputInvalid": true,
+      "stepForwardEnabled": true,
+      "stepBackwardEnabled": true,
+      "playEnabled": true,
+      "pauseEnabled": false,
+      "speedControlEnabled": true
+    },
+    "diagnosticToast": {
+      "visible": true,
+      "code": "TURN_NOT_FOUND",
+      "severity": "error",
+      "message": "Turn 3 not found. Replay contains turns 0 to 2 (turnCount=3). Valid range: 0–2."
+    },
+    "playbackIndicator": "paused",
+    "sequencePositionDisplay": "5 / 24",
+    "turnDisplay": "Turn 1 / 2"
+  },
+  "replayCheck": {
+    "description": "Error jump-to-turn beyond replay: Replay artifact loaded and validated per operational.playback.load (hash verified, metadata extracted, read-only). Playback paused at sequence position 5 (turn 1). User submits jump-to-turn for target turn 3 (N+1=3 where N=lastTurn=2) per operational.playback.controls: 'Jump-to-Turn loads the checkpoint nearest to the requested turn number and replays events up to that turn's start.' Contract specifies jump-to-turn family expectedDiagnostics includes TURN_NOT_FOUND for 'Jump to turn N+1 (beyond replay) -> rejected.' System validates targetTurn=3 against replayArtifact.turnCount=3 (valid turns: 0-2). Turn 3 is >= turnCount, rejected with TURN_NOT_FOUND diagnostic. No checkpoint loaded, no events replayed, projection unchanged at position 5 per operational.playback.projection-consistency: navigation does not mutate state on rejection. Replay artifact never mutated (read-only per operational.playback.load). Diagnostic toast shown to user, jump-to-turn input marked invalid. State unchanged: playbackState=paused, sequencePosition=5, projection unchanged. This scenario verifies that: (1) out-of-range turn request is rejected, (2) TURN_NOT_FOUND diagnostic is emitted, (3) state and projection are not mutated, (4) replay artifact remains read-only, and (5) UI shows diagnostic toast without altering timeline position.",
+    "requiredForReplayIdentity": true
+  }
+}

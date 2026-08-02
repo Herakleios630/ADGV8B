@@ -1,0 +1,101 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "army-lists.empty-corps.error",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "rule-resolution",
+  "description": "Error scenario: 3 Corps deklariert, aber das left-wing Corps hat KEINE Einheiten (units: []). Regel aus 300DPI p.10: 'Each corps has a commander and must include one or more units.' Die Armee hat sonst korrekte Struktur — 3 Corps mit Commandern, Budget 200, Standard Camp kostenlos, Punktesumme 133 ≤ 200. Erwartet: diagnostics=['CORPS_EMPTY'], ruleEvents=[], keine State-Änderungen.",
+  "recordDependencies": {
+    "factIds": [
+        "operational.standard-200.points-per-army",
+        "operational.standard-200.corps-per-army",
+        "operational.army-composition.structure",
+      "operational.army-composition.corps-composition"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": []
+  },
+  "initialState": {
+    "rulesetReleaseId": "standard-200-core-r1",
+    "armyList": {
+      "budget": 200,
+      "totalPointsSpent": 133,
+      "camp": {
+        "type": "standard",
+        "cost": 0
+      },
+      "corps": [
+        {
+          "corpsId": "centre",
+          "name": "Centre",
+          "commanderId": "cmd-centre-cic",
+          "units": [
+            { "unitId": "centre-hi-sword-01", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-hi-sword-02", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-hi-sword-03", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-hi-sword-04", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-cv-hvy-01", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv" },
+            { "unitId": "centre-cv-hvy-02", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv" },
+            { "unitId": "centre-li-01", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI" },
+            { "unitId": "centre-li-02", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI" }
+          ]
+        },
+        {
+          "corpsId": "right-wing",
+          "name": "Right Wing",
+          "commanderId": "cmd-right-wing",
+          "units": [
+            { "unitId": "right-hi-spear-01", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-hi-spear-02", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-hi-spear-03", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-hi-spear-04", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-lh-01", "unitType": "Light Cavalry", "quality": "Ordinary", "cost": 6, "unitClass": "LH" },
+            { "unitId": "right-lh-02", "unitType": "Light Cavalry", "quality": "Ordinary", "cost": 6, "unitClass": "LH" },
+            { "unitId": "right-cv-med-01", "unitType": "Medium Cavalry", "quality": "Ordinary", "cost": 7, "unitClass": "Cv" },
+            { "unitId": "right-cv-med-02", "unitType": "Medium Cavalry", "quality": "Ordinary", "cost": 7, "unitClass": "Cv" },
+            { "unitId": "right-lmi-bow-01", "unitType": "Bowmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" },
+            { "unitId": "right-lmi-bow-02", "unitType": "Bowmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" }
+          ]
+        },
+        {
+          "corpsId": "left-wing",
+          "name": "Left Wing",
+          "commanderId": "cmd-left-wing",
+          "units": []
+        }
+      ],
+      "commanders": [
+        { "commanderId": "cmd-centre-cic", "type": "Competent", "corpsId": "centre", "isCic": true, "cost": 3 },
+        { "commanderId": "cmd-right-wing", "type": "Ordinary", "corpsId": "right-wing", "isCic": false, "cost": 0 },
+        { "commanderId": "cmd-left-wing", "type": "Ordinary", "corpsId": "left-wing", "isCic": false, "cost": 0 }
+      ]
+    }
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": []
+  },
+  "intent": {
+    "kind": "validate-army-list",
+    "playerId": "player-a"
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "CORPS_EMPTY",
+        "severity": "error",
+        "message": "Corps has no units",
+        "ruleRef": {
+          "factId": "operational.standard-200.corps-per-army"
+        }
+      }
+    ],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

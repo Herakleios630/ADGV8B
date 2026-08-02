@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai-training-data.self-play-config",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "SelfPlayConfig has 6 fields: agentA (GameAgent, typically the current best model), agentB (GameAgent, typically a candidate model), scenarios (GameScenario[], various matchup starting scenarios), gamesPerScenario (number, must be an even number to allow equal side-switching), parallelism (number, count of worker threads for concurrent game execution), outputDir (string, directory path for training data output).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-training-data",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-training-data"],
+  "domainTags": ["ai-training-data", "self-play"],
+  "taskType": { "primary": "policy", "allowed": ["policy"] }
+}

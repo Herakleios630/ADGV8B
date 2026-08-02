@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.cavalry-impact-bow",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Cavalry with front ranks equipped with lances and rear ranks with bows (Byzantine, Armenian, Jurchen-Chin) shoot as if one quality level lower: Elite becomes Ordinary, Ordinary becomes Mediocre, Mediocre remains Mediocre. These cavalry also retain the Impact ability.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§missile-cv-impact-bow",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "missile", "cavalry"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

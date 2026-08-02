@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai-army-analyzer.simulation-game-range",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Matchup-Simulation laeuft mit 100 bis 1000 Spielen pro Armeelisten-Paarung. Die Spielanzahl (games) muss eine gerade Zahl sein.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-army-analyzer",
+      "location": "§1.1, §1.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-army-analyzer"],
+  "domainTags": ["ai-army-analyzer", "simulation"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

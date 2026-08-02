@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.incomplete.fallback",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "When complete conformation is not possible: if a unit cannot fully conform on the flank of an enemy and it contacts a rear corner, it must fully conform on the rear; if it contacts a front corner, it must fully conform on the front. If a unit cannot fully conform on the rear of an enemy, it must fully conform on the nearest flank if possible. If none of the above is possible, units remain in a position of incomplete conformation.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§incomplete",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "incomplete"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

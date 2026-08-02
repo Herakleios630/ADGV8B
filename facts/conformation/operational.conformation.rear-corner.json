@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.rear-corner",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "If contact is made on the flank and conformation on the front corner is not possible for physical reasons (impassable terrain, table edge, enemy unit or friendly unit that cannot be shifted), then conformation may be done on the rear corner and is considered to be complete conformation. This option does not allow the unit to avoid zone of control.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§rear-corner",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "alignment"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.logging-schema.engine-validation-contract",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Verbindliche Regeln fuer Engine-Validierungsfunktionen: (1) Jede Validierungsfunktion gibt DiagnosticsResult zurueck, nie boolean oder undefined. (2) Keine Exceptions fuer erwartete Regelverstoesse werfen — Exception = Programmfehler, nicht Regelverstoss. (3) DiagnosticEntry.code ist kebab-case und modulweit eindeutig. (4) DiagnosticEntry.text ist Deutsch, als i18n-Template (keine Hartkodierung von UI-Texten in der Engine). (5) DiagnosticEntry.rule optional, aber bei regelspezifischen Pruefungen anzugeben. (6) Diagnostics-Erzeugung hat keine Side-Effects.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "diagnostics", "engine"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

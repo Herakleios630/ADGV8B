@@ -1,0 +1,20 @@
+{
+  "factId": "operational.naming-conventions.filename-rules",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Dateinamen folgen dem Schema <bereich>-<funktion>.js in Kebab-Case (z.B. movement-reducer.js). Verboten: Praefixe wie p0-, v2- oder old-; Underscores (nicht movement_validator.js); Abkuerzungen ausserhalb des Glossars (nicht mov.js). Tests liegen als .test.js neben der Source-Datei (advance.test.js neben advance.js). Index-Dateien (index.js) nur wenn noetig fuer Barrel-Exports.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "naming-conventions",
+      "location": "§Dateinamen",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["naming-conventions"],
+  "domainTags": ["naming-conventions", "architecture"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

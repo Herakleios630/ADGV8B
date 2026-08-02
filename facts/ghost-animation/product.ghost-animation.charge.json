@@ -1,0 +1,20 @@
+{
+  "factId": "product.ghost-animation.charge",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "runtime",
+  "statement": "Charge Ghost: Gestrichelte Linie vom Charger zum Target. Distanz-Anzeige im Format 'Charge: X UD (MA=Y)'. Target-Highlight: Blau wenn vom Charger erreichbar, Grau wenn nicht erreichbar. Bei Evade-Reaktion des Ziels: Ghost zeigt den Evade-Pfad DES ZIELS an (nicht den Pfad des Chargers).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ghost-animation",
+      "location": "§2.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ghost-animation"],
+  "domainTags": ["ghost-animation", "ui", "charge"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

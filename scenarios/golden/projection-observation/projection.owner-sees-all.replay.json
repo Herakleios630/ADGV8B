@@ -1,0 +1,164 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.owner-sees-all.replay",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Replay scenario: Die Projektion fuer player-a (owner) muss DETERMINISTISCH bei jeder Replay-Ausfuehrung ALLE eigenen Daten sichtbar machen. Der canonicalState enthaelt player-a's vollstaendige private Daten (Battle Plan, Ambush-Inhalte, Flank-March). Jede Replay-Ausfuehrung mit viewerId='player-a' muss battlePlan, ambushContents und flankMarch in visibleFields und NIEMALS in hiddenFields listen. Abweichungen zwischen Replay-Durchlaeufen wuerden die Replay-Identitaet brechen. Assertion gemaess ADR-007: replay identity requires deterministic owner-full-access.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.two-layer-model",
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.battle-plan-assignment-areas",
+      "operational.hidden-info.visibility-modes",
+      "operational.hidden-info.core-private-data",
+      "operational.hidden-info.visibility-scoped-data-classes"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner",
+        "armyListId": "army-list-a-200pts"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent",
+        "armyListId": "army-list-b-200pts"
+      }
+    },
+    "visibility": {
+      "battlePlan": {
+        "visibleTo": ["owner"],
+        "description": "Battle Plan is fully visible to the owning player. Replay must deterministically expose all owner data."
+      },
+      "ambushContents": {
+        "visibleTo": ["owner"],
+        "description": "Ambush contents are fully visible to the owning player."
+      },
+      "flankMarch": {
+        "visibleTo": ["owner"],
+        "description": "Flank march assignment is fully visible to the owning player."
+      }
+    },
+    "battlePlan": {
+      "player-a": {
+        "corps": [
+          {
+            "corpsId": "corps-centre-a",
+            "name": "Centre Corps",
+            "position": "centre",
+            "flankMarch": false
+          },
+          {
+            "corpsId": "corps-right-a",
+            "name": "Right Wing Corps",
+            "position": "right",
+            "flankMarch": true,
+            "flankMarchEdge": "right"
+          },
+          {
+            "corpsId": "corps-left-a",
+            "name": "Left Wing Corps",
+            "position": "left",
+            "flankMarch": false
+          }
+        ],
+        "ambushes": [
+          {
+            "ambushId": "ambush-a-1",
+            "markerId": "ambush-marker-a-1",
+            "corpsId": "corps-left-a",
+            "terrain": "wood",
+            "distanceFromEdge": 4,
+            "units": [
+              { "unitId": "unit-a-li-jav-01", "unitType": "Light Infantry Javelinmen", "unitClass": "LI", "quality": "Ordinary" },
+              { "unitId": "unit-a-li-bow-01", "unitType": "Light Infantry Bowmen", "unitClass": "LI", "quality": "Ordinary" }
+            ],
+            "fake": false
+          },
+          {
+            "ambushId": "ambush-a-2",
+            "markerId": "ambush-marker-a-2",
+            "corpsId": "corps-centre-a",
+            "terrain": "plantation",
+            "distanceFromEdge": 5,
+            "units": [],
+            "fake": true
+          }
+        ]
+      }
+    },
+    "terrain": {
+      "pieces": [
+        { "terrainId": "wood-1", "type": "wood", "position": { "x": 30, "y": 40 }, "size": "medium" },
+        { "terrainId": "plantation-1", "type": "plantation", "position": { "x": 60, "y": 30 }, "size": "small" }
+      ]
+    },
+    "camps": {
+      "player-a": {
+        "campId": "camp-a",
+        "type": "standard",
+        "position": { "x": 45, "y": 8 },
+        "fortified": false
+      },
+      "player-b": {
+        "campId": "camp-b",
+        "type": "standard",
+        "position": { "x": 45, "y": 72 },
+        "fortified": false
+      }
+    },
+    "deployment": {
+      "player-a": {
+        "status": "partial",
+        "deployedCorps": ["corps-centre-a", "corps-left-a"],
+        "undeployedCorps": [
+          { "corpsId": "corps-right-a", "reason": "flank-march" }
+        ],
+        "undeployedUnits": [
+          { "unitId": "unit-a-li-jav-01", "reason": "ambush", "ambushId": "ambush-a-1" },
+          { "unitId": "unit-a-li-bow-01", "reason": "ambush", "ambushId": "ambush-a-1" }
+        ]
+      },
+      "player-b": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-b", "corps-right-b", "corps-left-b"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      }
+    }
+  },
+  "viewerId": "player-a",
+  "expected": {
+    "visibleFields": [
+      "battlePlan",
+      "ambushContents",
+      "flankMarch",
+      "players",
+      "phase",
+      "step",
+      "rulesetReleaseId",
+      "visibility",
+      "terrain",
+      "camps",
+      "deployment"
+    ],
+    "hiddenFields": [],
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Replay-Determinismus: Der canonicalState enthaelt battlePlan, ambushContents und flankMarch als replay-identitaetsrelevante Daten. Die Projektion fuer player-a muss bei JEDER Replay-Ausfuehrung ALLE diese Felder deterministisch in visibleFields fuehren. hiddenFields muss immer leer sein.",
+    "requiredForReplayIdentity": true
+  }
+}

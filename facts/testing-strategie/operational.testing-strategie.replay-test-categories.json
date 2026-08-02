@@ -1,0 +1,20 @@
+{
+  "factId": "operational.testing-strategie.replay-test-categories",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Das Replay-System benoetigt 8 Test-Kategorien: (1) Validator (replay-validator.test.js) — gueltiges JSON, erforderliche Felder, Version, Hash-Format; (2) Snapshot-Konsistenz (snapshot-stack.test.js) — saveSnapshot → load → State identisch; (3) Reverse-Roundtrip (replay-controller.test.js) — Step(0→5) → reverseStep(3) → Step(3→5) → identischer State; (4) Sprung-Konsistenz (replay-controller.test.js) — jumpToAction(7) = step(0→1→...→7); (5) Seed-Determinismus (replay-controller.test.js) — gleiche Aktionen + gleicher Seed = gleiche Wuerfelergebnisse; (6) Korruption (replay-validator.test.js) — fehlerhafte Actions, fehlende Felder, inkonsistente Hashes; (7) Header-Schema (replay-header-schema.test.js) — Valid/Invalid Header gegen JSON-Schema; (8) Versionierung (replay-validator.test.js) — kompatible/inkompatible Versionen, Migration.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "testing-strategie",
+      "location": "§Test-Kategorien",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["testing-strategie"],
+  "domainTags": ["testing-strategie", "replay"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.ui-responsibilities",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "UI ist ausschließlich zuständig für: DOM-Elemente erzeugen/aktualisieren, Event-Handling (onClick), Farben basierend auf State wählen, und Preview-Ghost anzeigen. UI liest NUR den State und berechnet nichts selbst — alle Werte kommen aus dem State. UI verwendet Selectors statt direktem State-Zugriff.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§Wer darf was? (Matrix)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "ui"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

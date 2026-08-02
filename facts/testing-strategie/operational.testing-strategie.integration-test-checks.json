@@ -1,0 +1,20 @@
+{
+  "factId": "operational.testing-strategie.integration-test-checks",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Integrations-Tests pruefen das Zusammenspiel mehrerer Phasen in vier Bereichen: (1) Phasen-Übergaenge (Movement → Shooting → Melee), (2) Spieler-Wechsel (P1 → P2), (3) Setup → Battle-Übergang, (4) der gesamte Spielzyklus (Setup → Bewegung → Schiessen → Nahkampf → Ergebnis).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "testing-strategie",
+      "location": "§Integrations-Tests",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["testing-strategie"],
+  "domainTags": ["testing-strategie", "integration-tests"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

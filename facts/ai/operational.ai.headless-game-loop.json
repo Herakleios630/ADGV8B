@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai.headless-game-loop",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Headless Game Mode: kein Canvas, kein DOM, keine Animation. Pure Game-Loop: Agent A → Action → State → Agent B → Action → State, alternierend bis Spielende.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "headless"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

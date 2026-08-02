@@ -1,0 +1,140 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product.screen-navigation-flow.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "Validates the complete screen navigation flow: START -> New Game -> SETUP (S1-S15). S15 [Start Battle] -> BATTLE. Victory condition -> Victory screen. Army Builder accessible from START, returns to START. Back-navigation via explicit menu only.",
+  "recordDependencies": {
+    "factIds": ["product.screens.navigation"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "appPhase": "START",
+    "screen": {
+      "currentScreen": "START",
+      "availableButtons": [
+        {"id": "btn-new-game", "label": "New Game", "enabled": true, "targetScreen": "SETUP"},
+        {"id": "btn-army-builder", "label": "Army Builder", "enabled": true, "targetScreen": "ARMY_BUILDER"},
+        {"id": "btn-load-game", "label": "Load Game", "enabled": true, "targetScreen": "BATTLE"},
+        {"id": "btn-replay", "label": "Replay", "enabled": true, "targetScreen": "REPLAY_VIEWER"},
+        {"id": "btn-ai-match", "label": "AI Match", "enabled": true, "targetScreen": "BATTLE"},
+        {"id": "btn-options", "label": "Options", "enabled": true, "targetScreen": "OPTIONS_OVERLAY"},
+        {"id": "btn-quit", "label": "Quit", "enabled": true, "targetAction": "CLOSE_APP"}
+      ]
+    },
+    "navigationRules": {
+      "flowDirection": "one-directional",
+      "forwardPath": ["START", "SETUP", "BATTLE", "VICTORY"],
+      "backNavigation": "explicit-menu-only",
+      "armyBuilder": "standalone-roundtrip-to-START",
+      "setupSubStates": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15"]
+    }
+  },
+  "intent": {
+    "intentKind": "NAVIGATE",
+    "sequence": [
+      {
+        "step": 1,
+        "from": "START",
+        "trigger": "btn-new-game",
+        "to": "SETUP",
+        "targetSubState": "S1",
+        "description": "User selects 'New Game' from START screen. Navigates to SETUP at sub-state S1."
+      },
+      {
+        "step": 2,
+        "from": "SETUP",
+        "trigger": "btn-start-battle",
+        "subState": "S15",
+        "to": "BATTLE",
+        "description": "User completes SETUP sub-states S1-S15. At S15, user clicks [Start Battle] which validates all setup states and transitions to BATTLE."
+      },
+      {
+        "step": 3,
+        "from": "BATTLE",
+        "trigger": "victoryConditionMet",
+        "to": "VICTORY",
+        "description": "During BATTLE turn-loop, a victory condition is met (win/loss/draw). Game transitions to Victory screen."
+      }
+    ]
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "nav-start-to-setup",
+        "type": "SCREEN_TRANSITION",
+        "from": "START",
+        "to": "SETUP",
+        "subState": "S1",
+        "direction": "forward"
+      },
+      {
+        "eventId": "nav-setup-s15-to-battle",
+        "type": "SCREEN_TRANSITION",
+        "from": "SETUP",
+        "to": "BATTLE",
+        "subState": "S15",
+        "trigger": "Start Battle",
+        "direction": "forward"
+      },
+      {
+        "eventId": "nav-battle-to-victory",
+        "type": "SCREEN_TRANSITION",
+        "from": "BATTLE",
+        "to": "VICTORY",
+        "trigger": "victoryConditionMet",
+        "direction": "forward"
+      }
+    ],
+    "diagnostics": [],
+    "intentGenerated": true,
+    "intentSent": true,
+    "accepted": true,
+    "allTransitionsValid": true,
+    "canonicalStateDelta": {
+      "screen": {
+        "previousScreen": "BATTLE",
+        "currentScreen": "VICTORY",
+        "flowPath": ["START", "SETUP", "BATTLE", "VICTORY"],
+        "flowDirection": "one-directional",
+        "backNavigationOnlyViaExplicitMenu": true,
+        "armyBuilderAccessibleFromStart": true,
+        "armyBuilderReturnsToStart": true,
+        "setupSubStatesCompleted": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15"],
+        "battleTurnLoopActive": true,
+        "victoryConditionResolved": true
+      }
+    }
+  },
+  "expectedRender": {
+    "VICTORY": {
+      "rendered": true,
+      "elements": {
+        "victoryAnnouncement": "visible",
+        "gameStats": "visible",
+        "returnToMenu": "enabled"
+      },
+      "description": "Victory screen renders after win/loss/draw. Shows victory announcement, game statistics, and return-to-menu option."
+    },
+    "flowIntegrity": {
+      "oneDirectional": true,
+      "forwardOnlyTransitions": ["START->SETUP", "SETUP->BATTLE", "BATTLE->VICTORY"],
+      "backNavigationOnlyViaExplicitMenu": true,
+      "armyBuilderStandaloneRoundtrip": true,
+      "armyBuilderReturnsToStart": true,
+      "noImplicitBackNavigation": true
+    },
+    "screenSequence": {
+      "order": ["START", "SETUP", "BATTLE", "VICTORY"],
+      "description": "Screen transitions are one-directional per product.screens.navigation fact: START->SETUP->BATTLE->Victory. Back-navigation only via explicit menu."
+    }
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true,
+    "description": "Screen navigation flow START -> SETUP -> BATTLE -> VICTORY is deterministic given the same user navigation intents. Army Builder accessible from START, returns to START — both paths replayable. Back-navigation via explicit menu only is replayable."
+  }
+}

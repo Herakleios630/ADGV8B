@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.migration-path",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Migrationspfad bei Breaking Changes (Major-Bump): 1) Erkennung: Replay-Version wird beim Laden geprüft; 2) Hinweis: 'Dieses Replay wurde mit einer älteren/nicht-kompatiblen Version erstellt.'; 3) Option A: Automatische Migration via migrateReplayV1ToV2(replay) falls möglich; 4) Option B: Manuelle Konvertierung über separates Tool (für komplexe Änderungen); 5) Option C: Ablehnung mit Upgrade-Hinweis.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§10.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "versioning"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

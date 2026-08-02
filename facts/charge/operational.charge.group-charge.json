@@ -1,0 +1,20 @@
+{
+  "factId": "operational.charge.group-charge",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A group can charge if at least one unit of the group is within charge range of the enemy. Only units that start within charge range can conform with the enemy to enter melee. The other units in the group benefit from a bonus of +1 UD to remain aligned with the group and conform in simple support. A charge can take place on the enemy's front, flank, or rear depending on the initial position of the charging unit.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "charge",
+      "location": "§charge-range",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["charge"],
+  "domainTags": ["charge"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

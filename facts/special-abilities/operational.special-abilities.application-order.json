@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.application-order",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "When opponents each have special abilities, modifiers are applied in this fixed sequence: (1) Quality of the units (Elite or Mediocre), (2) Combat factors and bonuses (Impact etc.), (3) 2HW or Polearm bonus for the unit that wins the combat (or 2HW in case of a tie against spearmen or pikemen), (4) Armour / Heavy armour bonus for the unit that loses the combat, (5) Missile support bonus for the unit that loses the combat.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§application-order",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "combat"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

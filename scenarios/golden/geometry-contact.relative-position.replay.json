@@ -1,0 +1,91 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "geometry-contact.relative-position.replay",
+  "rulesetReleaseId": "adg-v4-standard-200-foundation-r3",
+  "description": "Replay determinism: Relative position classification must produce identical results on every evaluation. Observer HI at (12,12) facing 90 (down/+Y). Three candidates: one directly in front (at x=12, y=14), one on the right flank (at x=10, y=12), one on the rear (at x=12, y=10). Per ADR-006: +X=right, +Y=down, 90=down. Directly-in-front zone is 1 UD wide corridor extending forward (+Y direction) from front edge at y=12.375. All units HI 40x30mm (widthUd=1.0, depthUd=0.75 at UD=4cm).",
+  "contractKind": "geometry-observation",
+  "recordDependencies": {
+    "factIds": [
+      "operational.geometry.orientation",
+      "operational.geometry.directly-in-front",
+      "operational.geometry.on-the-flank",
+      "operational.geometry.on-the-rear",
+      "operational.geometry.nearest-unit",
+      "operational.geometry.most-in-front"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["006"]
+  },
+  "initialState": {
+    "geometryPolicyId": "adr-006-geometry-coordinate-system",
+    "units": [
+      {
+        "unitId": "hi-observer-90",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 12.0, "yUd": 12.0 },
+        "facingDegrees": 90
+      },
+      {
+        "unitId": "hi-in-front",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 12.0, "yUd": 14.0 },
+        "facingDegrees": 90
+      },
+      {
+        "unitId": "hi-on-flank",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 12.0 },
+        "facingDegrees": 0
+      },
+      {
+        "unitId": "hi-on-rear",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 12.0, "yUd": 10.0 },
+        "facingDegrees": 180
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": ["hi-observer-90", "hi-in-front", "hi-on-flank", "hi-on-rear"]
+  },
+  "observationRequest": {
+    "kind": "classify-relative-positions",
+    "observerUnitId": "hi-observer-90",
+    "candidateUnitIds": ["hi-in-front", "hi-on-flank", "hi-on-rear"]
+  },
+  "expected": {
+    "observationResult": {
+      "geometryPolicyId": "adr-006-geometry-coordinate-system",
+      "relativePositions": [
+        {
+          "candidateUnitId": "hi-in-front",
+          "onFlank": false,
+          "onRear": false,
+          "directlyInFront": true
+        },
+        {
+          "candidateUnitId": "hi-on-flank",
+          "onFlank": true,
+          "onRear": false,
+          "directlyInFront": false
+        },
+        {
+          "candidateUnitId": "hi-on-rear",
+          "onFlank": true,
+          "onRear": true,
+          "directlyInFront": false
+        }
+      ],
+      "mostInFrontUnitId": "hi-in-front",
+      "nearestUnitId": "hi-on-flank"
+    },
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Relative position classification must be deterministic. Same observer (facing 90 degrees) and same three candidates must produce identical classification results on every replay evaluation. Per ADR-006: directly-in-front zone extends 1 UD wide forward from front edge.",
+    "requiredForReplayIdentity": true
+  }
+}

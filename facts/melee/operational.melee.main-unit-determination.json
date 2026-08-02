@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.main-unit-determination",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "After conformation, the main unit is determined by priority: (1) The unit in contact with the enemy's front edge other than just corner-to-corner contact. (2) If units are not fully conformed, the unit most in front of the enemy. (3) If the enemy is contacted only on its flank and/or rear, the first unit to make contact.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§main-unit",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "combatants"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

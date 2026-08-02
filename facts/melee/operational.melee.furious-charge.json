@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.furious-charge",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Furious Charge: If a unit with this ability wins the first round of a melee after a charge, it inflicts one additional cohesion point on the enemy. Applies only in the first round when charging or being charged on the front edge; not after conformation of existing contact or pursuit. Errata: Furious Charge can be applied even if Impact is cancelled; when Furious Charge is applied, the Armour ability does not apply for the defender. Missile Support vs Furious Charge: when Mounted charges a unit with Missile Support on its front, the Furious Charge of the Mounted unit is cancelled (but not Furious Charge of Foot).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§furious-charge",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "abilities", "charge"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

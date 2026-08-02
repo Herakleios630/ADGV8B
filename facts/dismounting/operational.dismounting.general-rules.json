@@ -1,0 +1,20 @@
+{
+  "factId": "operational.dismounting.general-rules",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Three general rules apply to all dismounting. (1) Quality maintained: The dismounted unit keeps the same quality it had when mounted (e.g. Elite remains Elite, Mediocre remains Mediocre). (2) Exception — Camel bowmen: Light and medium camelry with bow lose their Mediocre quality when dismounting. (3) Army list override: Troops dismount as the types specified in the general dismount-type rules, UNLESS the specific army list specifies otherwise; army list specifications take precedence over the general dismount type rules.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "dismounting",
+      "location": "§general-rules",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["dismounting"],
+  "domainTags": ["dismounting", "rules"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

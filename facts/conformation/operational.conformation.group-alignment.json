@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.group-alignment",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "If the conforming unit is part of a group, other units in the group may also be moved up to 1 UD to remain aligned as a group.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§definition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "group"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

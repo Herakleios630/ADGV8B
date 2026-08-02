@@ -1,0 +1,20 @@
+{
+  "factId": "operational.burst-through.terrain-restrictions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Ein Burst Through ist blockiert, wenn der Bewegungspfad Hindernisse (Obstacles) oder Befestigungen (Fortifications) kreuzen wuerde. Einheiten koennen keinen Burst Through durchfuehren, der ueber Obstacles oder Fortifications fuehrt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "burst-through",
+      "location": "§terrain-restrictions",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["burst-through"],
+  "domainTags": ["burst-through", "terrain"],
+  "taskType": { "primary": "validator", "allowed": ["validator", "resolver"] }
+}

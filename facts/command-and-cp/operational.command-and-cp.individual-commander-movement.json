@@ -1,0 +1,20 @@
+{
+  "factId": "operational.command-and-cp.individual-commander-movement",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "An individually based commander has 5 UD movement allowance. Movement is not slowed by terrain, but the commander cannot cross impassable terrain. The commander can rotate and move in any direction (sideways or backwards). The commander does not block movement — friendly units can pass through him in any direction without restriction. The commander can be displaced by the minimum necessary to make room for friendly or enemy units; this does not prevent him from moving later in the game-turn. If there is not enough room for the commander's base, a marker temporarily indicates his position. An individually based commander does NOT count as a unit and does not form a group like a unit.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "command-and-cp",
+      "location": "§commander-movement",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["command-and-cp"],
+  "domainTags": ["command-and-cp", "commander-movement"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

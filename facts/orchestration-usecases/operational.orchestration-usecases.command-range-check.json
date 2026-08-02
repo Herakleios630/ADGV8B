@@ -1,0 +1,23 @@
+{
+  "factId": "operational.orchestration-usecases.command-range-check",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Nach jeder Order wird ein Command-Range-Check durchgefuehrt: checkCommandRange(unit, commander) → boolean. Die maximale Command-Range betraegt 8 UD zwischen Einheit und Commander.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "orchestration-usecases",
+      "location": "§2.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["orchestration-usecases"],
+  "domainTags": ["orchestration-usecases", "corps-activation"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

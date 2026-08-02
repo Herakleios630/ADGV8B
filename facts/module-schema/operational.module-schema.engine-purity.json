@@ -1,0 +1,20 @@
+{
+  "factId": "operational.module-schema.engine-purity",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Engine-Funktionen sind pure Funktionen ohne Seiteneffekte. Jede Engine-Funktion bekommt Eingaben und liefert eine Ausgabe. Engine darf NICHT: UI importieren (z.B. import { renderUnit } from '../ui/battlefield.js'), State mutieren oder importieren (z.B. import { gameState } from '../state/game-state.js'), DOM lesen. Erlaubte Imports aus engine/<domain>: nur engine/core und constants.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "module-schema",
+      "location": "§Engine",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["module-schema"],
+  "domainTags": ["module-schema", "engine"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

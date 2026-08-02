@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.game-data-model",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "db.games Schema (Server-seitig): id (UUID string), scenarioId (string), playerA (userId), playerB (userId), status (enum: 'waiting'|'deployment'|'playing'|'finished'), currentPhase (string), activePlayer (enum: 'A'|'B'), actionLog (JSONL — vollständiges Action-Log), snapshots (JSON-Array — Server-Snapshots alle 50 Aktionen), createdAt (timestamp), updatedAt (timestamp), winner (null|'A'|'B'|'draw').",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§5.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "persistence"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

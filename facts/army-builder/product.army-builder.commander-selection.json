@@ -1,0 +1,20 @@
+{
+  "factId": "product.army-builder.commander-selection",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Drei Commander-Dropdowns im Corps-Bereich: CiC (Commander-in-Chief), Corps 2 Commander, Corps 3 Commander. Jedes Dropdown zeigt drei Optionen mit Kosten: Ordinary (0 Punkte), Competent (+3 Punkte), Brilliant (variable Kosten aus dem Army-JSON). Eine Strategist-Checkbox ist nur für den CiC verfügbar und gewährt +1 Initiative. VALIDIERUNG: Genau 1 CiC MUSS gesetzt sein — die UI zeigt ✅ oder ❌ im RIGHT PANEL.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "army-builder",
+      "location": "§4.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["army-builder"],
+  "domainTags": ["army-builder", "commander"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.light-infantry-auto-destroy",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "If a Light Infantry (LI) unit is the main unit of a melee in open terrain against LMI, MI, HI, WWg, Cv, Ct, HCh, or Kn, it is automatically routed and eliminated at the end of the melee phase; the melee is not resolved, and the opponent may pursue. Exceptions (no auto-destroy): LI fully in rough or difficult terrain; LI defending a fortification (but not an obstacle); opponent is Light Troops, Elephants, or Scythed Chariots; LI in melee with a WWg. Errata: For terrain checks, consider the portion of the LI's base contacted by the enemy after conformation — if that contacted part is in rough/difficult terrain, LI is not auto-destroyed. An LI is also routed if its flank is contacted by a heavy unit in a melee support position, if that contacted flank/rear is in clear terrain (even partially).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§light-infantry",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "units", "light-infantry"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

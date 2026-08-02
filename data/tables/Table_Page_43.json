@@ -1,0 +1,15 @@
+{
+  "tableId": "Table_Page_43",
+  "source": "p.43",
+  "type": "lookup",
+  "description": "Adjusted Charge Distance by D6 Roll",
+  "data": [
+    { "rowKey": "1–2", "adjustedChargeDistance": "Movement −1 UD (except HI)" },
+    { "rowKey": "3–4", "adjustedChargeDistance": "Normal Movement" },
+    { "rowKey": "5–6", "adjustedChargeDistance": "Movement +1 UD" }
+  ],
+  "notes": [
+    "Heavy Infantry (HI) does not suffer reduction on 1–2. Their charge distance remains at least Normal Movement."
+  ],
+  "status": "user-transcribed"
+}

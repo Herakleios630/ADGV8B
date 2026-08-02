@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai-training-data.self-play-execution",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Self-play execution rules: For each scenario in SelfPlayConfig.scenarios, exactly gamesPerScenario games are played. Half the games assign agentA as Player 1 and agentB as Player 2; the other half swap sides (agentA as P2, agentB as P1). Games execute concurrently in worker threads, with parallelism controlling the maximum number of simultaneous games. All results are collected and saved as a single TrainingDataset to outputDir.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-training-data",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-training-data"],
+  "domainTags": ["ai-training-data", "self-play"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

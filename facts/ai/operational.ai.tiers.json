@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai.tiers",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Die KI-Architektur definiert drei Tiers: Tier 1 — Scripted CPU (regelbasierte Heuristik zur direkten Aktionsauswahl), Tier 2 — MCTS (Monte Carlo Tree Search mit Heuristik am Ende von Simulationen), Tier 3 — Learned AI (Neural Network + Self-Play, Heuristik durch NN-Output ersetzt).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "architecture"],
+  "taskType": { "primary": "policy", "allowed": ["policy"] }
+}

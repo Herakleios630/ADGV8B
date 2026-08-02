@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.ambush-corps-cp",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Befindet sich ein gesamtes Army Corps im Ambush, darf der Spieler dennoch jede Runde den CP-Würfel werfen (auch wenn die CP nicht genutzt werden). Dies dient der Täuschung, damit der Gegner nicht weiß, ob das Corps im Ambush oder auf Flank March ist.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§ambushes",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "ambush"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

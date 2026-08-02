@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.phase-sequence",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Das Spiel durchlaeuft diese Phasen in fester Reihenfolge: Pre-Game (Initiative → Attacker/Defender → Region → Terrain → Battle Plans) → Setup (Deployment → Ambush Markers → Flank March → Dismounting) → Battle pro Spieler, pro Corps: Command → Movement → Shooting → Melee → Rout → Naechster Corps / Spieler / Game Over.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Das Phasen-Modell",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "phase-sequence"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

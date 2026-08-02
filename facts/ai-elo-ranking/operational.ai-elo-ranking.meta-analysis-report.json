@@ -1,0 +1,23 @@
+{
+  "factId": "operational.ai-elo-ranking.meta-analysis-report",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "MetaReport aggregiert Matchup-Daten in fuenf Kategorien: topArmies (hoechste Winrate, mindestens 100 Spiele gespielt), mostPlayed (Armeen mit hoechster Spielanzahl), rockPaperScissors (zirkulaere Staerken/Schwaechen zwischen Armeen), underrated (hohe Winrate bei niedriger Spielanzahl), overrated (niedrige Winrate bei hoher Spielanzahl). Mindestschwelle fuer topArmies ist 100 gespielte Spiele.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-elo-ranking",
+      "location": "§3.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-elo-ranking"],
+  "domainTags": ["ai-elo-ranking", "army-analysis"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter", "resolver"]
+  }
+}

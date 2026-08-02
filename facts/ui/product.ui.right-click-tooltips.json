@@ -1,0 +1,20 @@
+{
+  "factId": "product.ui.right-click-tooltips",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "runtime",
+  "statement": "Rechtsklick-Tooltips: Rechtsklick auf eigene Einheit → Profil-Popup (Typ, Qualitaet, Kohaesion, Bewegungswerte). Rechtsklick auf gegnerische Einheit → oeffentliche Infos (Typ, Status). Rechtsklick auf UI-Element (z.B. Rally-Button) → Popup mit Fact-Statement, Regel-Quellenangabe, Zielwerten und 300DPI-Referenz. Ab Spielstart verfuegbar, kein Feature-Gate.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ui-layout",
+      "location": "§V4-Ergaenzungen - Rechtsklick-Tooltips",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ui-layout"],
+  "domainTags": ["ui", "interaction"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

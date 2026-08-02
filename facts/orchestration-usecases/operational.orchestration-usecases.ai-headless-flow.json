@@ -1,0 +1,20 @@
+{
+  "factId": "operational.orchestration-usecases.ai-headless-flow",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "AI-Headless laeuft ohne UI als reine State-Machine in 5 Schritten: (1) Phase erkennen → (2) Evaluator berechnet Score pro moeglicher Aktion → (3) Beste Aktion auswaehlen → (4) Reducer wendet Action → State an → (5) Snapshot vor naechstem Decision-Point speichern. Output ist Replay-tauglich via Action-Log, kein UI-Rendering.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "orchestration-usecases",
+      "location": "§2.5",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["orchestration-usecases"],
+  "domainTags": ["orchestration-usecases", "ai-headless"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-profiles.category-property-matrix",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "product",
+  "statement": "Valid property combinations per category and type, derived from CSV data: MI swordsmen allows {armour, impact, 2hw, polearm, support, bow, longbow, impetuous, stakes, atlatl}. MI spearmen allows {armour, impact, support, pavise}. HI swordsmen allows {armour, impact, 2hw, polearm, support, missile_support, impetuous}. HI spearmen allows {armour, support, pavise}. LH allows {bow, crossbow, javelin, impact, firearm}. Cv allows {bow, crossbow, javelin, impact, firearm, impetuous}. Kn allows {impact, impetuous}. Properties not listed for a given category+type combination are not selectable in the builder.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§6.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "validation"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

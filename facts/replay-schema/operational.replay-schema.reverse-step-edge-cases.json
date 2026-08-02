@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.reverse-step-edge-cases",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Reverse-Step Edge Cases: Erste Aktion (Index 0) → initialer Zustand wird als Snapshot 0 gespeichert, kein weiterer Snapshot nötig. Snapshot direkt vor Ziel → nur 0–9 Aktionen vorzuspulen (schnell, da keine Animation). Kein Snapshot verfügbar → Fallback: von Snapshot 0 von Anfang spulen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§3.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "reverse-step"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

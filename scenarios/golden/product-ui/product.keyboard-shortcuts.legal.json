@@ -1,0 +1,187 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product.keyboard-shortcuts.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "Pressing the 'A' key during the Movement Phase sets the active movement mode to Advance. The keyboard shortcuts overlay reflects the newly active mode. Follows INTENT-BASED model: keyboard keypress generates SetMovementMode Intent, Resolver validates, Reducer applies, MovementModeChanged event emitted, Projection updates overlay rendering. Per fact product.interaction.board-controls: 'Keyboard: A=Advance mode, S=Slide mode, W=Wheel mode, T/Shift+T=Quarter-turn L/R, H=Half-turn, Enter=Commit, Escape=Reset/In-game-menu, 1-9=Corps selection.'",
+  "recordDependencies": {
+    "factIds": ["product.interaction.board-controls"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "keyboard-shortcuts-test-01",
+      "rulesetReleaseId": "adg-v3-product",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-40x30"
+    },
+    "turn": 1,
+    "phase": "battle",
+    "step": "movement-phase",
+    "activePlayerId": "p1",
+    "players": {
+      "p1": {"playerId": "p1", "name": "Player 1", "role": "attacker", "armyId": "army-p1"},
+      "p2": {"playerId": "p2", "name": "Player 2", "role": "defender", "armyId": "army-p2"}
+    },
+    "board": {
+      "widthUd": 40,
+      "heightUd": 30,
+      "coordinateSystem": {"xAxisDirection": "right", "yAxisDirection": "down", "perAdr": "006"}
+    },
+    "movementMode": {
+      "active": null,
+      "availableModes": ["Advance", "Slide", "Wheel"],
+      "advanceKey": "A",
+      "slideKey": "S",
+      "wheelKey": "W"
+    },
+    "rotationControls": {
+      "quarterTurnLeft": {"key": "T", "enabled": true},
+      "quarterTurnRight": {"key": "Shift+T", "enabled": true},
+      "halfTurn": {"key": "H", "enabled": true}
+    },
+    "actionKeys": {
+      "commit": {"key": "Enter", "label": "Commit"},
+      "reset": {"key": "Escape", "label": "Reset/Menu"}
+    },
+    "corpsSelection": {
+      "keys": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+      "activeCorpsId": null
+    },
+    "keyboardOverlay": {
+      "visible": true,
+      "position": "bottom-right",
+      "shortcutsDisplayed": ["A:Advance", "S:Slide", "W:Wheel", "T:Quarter-turn L", "Shift+T:Quarter-turn R", "H:Half-turn", "Enter:Commit", "Escape:Reset/Menu", "1-9:Corps"],
+      "activeModeHighlighted": null
+    },
+    "corps": {
+      "corps-p1-1": {
+        "corpsId": "corps-p1-1",
+        "ownerId": "p1",
+        "name": "1st Corps",
+        "corpsIndex": 1,
+        "commanderId": "cmd-p1-1",
+        "unitIds": ["unit-hi-01", "unit-cv-01"]
+      }
+    },
+    "units": {
+      "unit-hi-01": {
+        "unitId": "unit-hi-01",
+        "ownerId": "p1",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-p1-1",
+        "formation": "line",
+        "status": "good-order",
+        "cohesion": 3,
+        "maxCohesion": 3,
+        "position": {"xUd": 10, "yUd": 10},
+        "facingDegrees": 0,
+        "selected": false
+      },
+      "unit-cv-01": {
+        "unitId": "unit-cv-01",
+        "ownerId": "p1",
+        "unitType": "Medium Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "Cv",
+        "corpsId": "corps-p1-1",
+        "formation": "line",
+        "status": "good-order",
+        "cohesion": 3,
+        "maxCohesion": 3,
+        "position": {"xUd": 20, "yUd": 10},
+        "facingDegrees": 0,
+        "selected": false
+      }
+    }
+  },
+  "intent": {
+    "playerId": "p1",
+    "type": "SET_MOVEMENT_MODE",
+    "source": "keyboard",
+    "payload": {
+      "key": "A",
+      "mode": "Advance",
+      "action": "set-movement-mode"
+    }
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "mode-advance-activated",
+        "type": "MOVEMENT_MODE_CHANGED",
+        "mode": "Advance",
+        "previousMode": null,
+        "playerId": "p1",
+        "triggeredBy": "keyboard-A",
+        "phase": "movement-phase"
+      }
+    ],
+    "diagnostics": [],
+    "canonicalStateDelta": {
+      "movementMode": {
+        "active": "Advance",
+        "previous": null
+      },
+      "keyboardOverlay": {
+        "activeModeHighlighted": "Advance"
+      }
+    },
+    "intentGenerated": true,
+    "intentSent": true,
+    "accepted": true,
+    "allTransitionsValid": true,
+    "canonicalStateMutated": false,
+    "udPreserved": true,
+    "pxOnlyInRenderer": true
+  },
+  "expectedRender": {
+    "keyboardOverlay": {
+      "visible": true,
+      "position": "bottom-right",
+      "activeMode": "Advance",
+      "modeIndicators": {
+        "Advance": {"key": "A", "active": true, "highlighted": true, "label": "Advance"},
+        "Slide": {"key": "S", "active": false, "highlighted": false, "label": "Slide"},
+        "Wheel": {"key": "W", "active": false, "highlighted": false, "label": "Wheel"}
+      },
+      "rotationControls": {
+        "quarterTurnLeft": {"key": "T", "label": "Quarter-turn L", "visible": true},
+        "quarterTurnRight": {"key": "Shift+T", "label": "Quarter-turn R", "visible": true},
+        "halfTurn": {"key": "H", "label": "Half-turn", "visible": true}
+      },
+      "actionKeys": {
+        "commit": {"key": "Enter", "label": "Commit", "visible": true},
+        "reset": {"key": "Escape", "label": "Reset/Menu", "visible": true}
+      },
+      "corpsSelection": {
+        "keys": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+        "label": "Corps 1-9",
+        "visible": true,
+        "activeCorpsKey": null
+      },
+      "allShortcutsRendered": true,
+      "advanceModeIndicator": {
+        "visible": true,
+        "text": "Advance",
+        "color": "highlight-active",
+        "position": "mode-bar"
+      }
+    },
+    "boardRender": {
+      "unchanged": true,
+      "unitPositionsPreserved": true,
+      "noGhostPreview": true
+    }
+  },
+  "replayCheck": {
+    "description": "Keyboard shortcut inputs are identity-critical for replay: each key press must produce deterministic UI state changes. The keyboard mapping (A=Advance, S=Slide, W=Wheel, T/Shift+T=Quarter-turn L/R, H=Half-turn, Enter=Commit, Escape=Reset/Menu, 1-9=Corps) is defined in product.interaction.board-controls and pinned to rulesetReleaseId adg-v3-product. Movement mode changes triggered by keyboard intents must be recordable and replayable deterministically.",
+    "requiredForReplayIdentity": true
+  }
+}

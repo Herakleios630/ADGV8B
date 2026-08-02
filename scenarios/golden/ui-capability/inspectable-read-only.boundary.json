@@ -1,0 +1,350 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "ui-capability.inspectable-read-only.boundary",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "ui-capability",
+  "description": "Boundary scenario: A phase with gate status 'inspectable' renders projection data and allows rule-data inspection, but accepts no intents and produces no replay. Per ADR-005 §2: 'inspectable: read-only scenario/replay or rule-data inspection.' The gate progression is placeholder -> inspectable -> available -> playable. In this scenario, a viewer watches a replay of the battle phase (battle.shooting = inspectable). The UI renders projection data on the 4-layer canvas: units with glyphs, status markers behind bases, and an inspect overlay. The user can click on any unit glyph to open the inspect panel (showing unit stats, cohesion, abilities). However, since the phase is inspectable (not available/playable), intent submission is blocked: the submit button is greyed/disabled, no intents are accepted, and no intent is sent. This is the boundary between read-only inspection and active phase interaction. Per ADR-005: 'Developer fixtures may open a read-only inspection state but cannot create a valid replay that bypasses a phase.' Per operational.ui.state-machine: 'UI state machine: idle -> selected -> ghost -> submitted -> accepted/rejected.' The state machine in inspectable mode cannot advance beyond 'selected' — clicking a unit enters 'selected' state (inspect overlay opens), but no ghost/submitted/accepted transitions are possible. Per operational.ui.projection-to-view-mapping: 'Projection to view mapping: PlayerProjection -> Canvas rendering. 4-layer canvas: background (static), terrain, units (glyphs + markers), overlay (selections, legal moves, ghosts).' In inspectable mode, only the inspect overlay is active on the overlay layer — legal moves and ghost previews are not rendered. Per operational.ui.glyph-identity-registry: 'Glyph identity registry: stable, unchanging glyph IDs for all unit types.' Glyphs render with category-appropriate colors per the registry.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ui.state-machine",
+      "operational.ui.projection-to-view-mapping",
+      "operational.ui.glyph-identity-registry"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "ui-capability-v1"
+    ],
+    "adrIds": [
+      "005"
+    ]
+  },
+  "capability": "inspectable-read-only",
+  "preconditions": {
+    "phase": "battle.shooting",
+    "gateStatus": "inspectable",
+    "viewerMode": "replay-inspection",
+    "description": "A viewer is watching a replay of the Battle phase. The Shooting sub-phase has gate status 'inspectable' per the capability manifest (ADR-005). The viewer sees projection data for both players rendered on the 4-layer canvas. Units are visible with their registered glyphs and status markers. The UI state machine starts in 'idle'. The submit button is rendered but disabled/greyed-out because the phase is inspectable, not available/playable. No intent submission is possible.",
+    "viewerId": "player-a",
+    "activePlayerId": "player-b",
+    "uiStateMachineState": "idle",
+    "uiCapabilityState": "inspectable",
+    "projectionRendered": true,
+    "intentSubmissionEnabled": false
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "inspectable-read-only-test-01",
+      "rulesetReleaseId": "adg-v3-operational",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": null
+    },
+    "turn": 3,
+    "phase": "battle",
+    "step": "shooting-phase",
+    "activePlayerId": "player-b",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "attacker",
+        "armyId": "army-a",
+        "armyRouted": false
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "defender",
+        "armyId": "army-b",
+        "armyRouted": false
+      }
+    },
+    "units": {
+      "unit-archers-b1": {
+        "unitId": "unit-archers-b1",
+        "ownerId": "player-b",
+        "unitType": "Archers",
+        "quality": "Ordinary",
+        "unitClass": "LI",
+        "corpsId": "corps-b-centre",
+        "cohesion": 3,
+        "protection": 0,
+        "abilities": ["shoot"],
+        "formation": "open",
+        "position": { "x": 35, "y": 58, "facing": "N" },
+        "routed": false,
+        "glyphId": "li-archer-open-n"
+      },
+      "unit-spearmen-a1": {
+        "unitId": "unit-spearmen-a1",
+        "ownerId": "player-a",
+        "unitType": "Heavy Spearmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-a-centre",
+        "cohesion": 2,
+        "protection": 1,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 35, "y": 42, "facing": "S" },
+        "routed": false,
+        "glyphId": "hi-spear-line-s",
+        "statusMarkers": ["disorder"]
+      },
+      "unit-cav-a2": {
+        "unitId": "unit-cav-a2",
+        "ownerId": "player-a",
+        "unitType": "Medium Cavalry",
+        "quality": "Ordinary",
+        "unitClass": "Cv",
+        "corpsId": "corps-a-right",
+        "cohesion": 3,
+        "protection": 0,
+        "abilities": [],
+        "formation": "line",
+        "position": { "x": 55, "y": 38, "facing": "SW" },
+        "routed": false,
+        "glyphId": "cv-medium-line-sw"
+      },
+      "unit-chariots-b2": {
+        "unitId": "unit-chariots-b2",
+        "ownerId": "player-b",
+        "unitType": "Light Chariots",
+        "quality": "Ordinary",
+        "unitClass": "Ch",
+        "corpsId": "corps-b-right",
+        "cohesion": 2,
+        "protection": 0,
+        "abilities": ["shoot"],
+        "formation": "line",
+        "position": { "x": 58, "y": 62, "facing": "NW" },
+        "routed": false,
+        "glyphId": "ch-light-line-nw"
+      }
+    },
+    "corps": {
+      "corps-a-centre": {
+        "corpsId": "corps-a-centre",
+        "ownerId": "player-a",
+        "name": "Centre A",
+        "commanderId": "cmd-a",
+        "activatedThisTurn": true,
+        "deployed": true,
+        "offTable": false
+      },
+      "corps-a-right": {
+        "corpsId": "corps-a-right",
+        "ownerId": "player-a",
+        "name": "Right Wing A",
+        "commanderId": "cmd-a2",
+        "activatedThisTurn": false,
+        "deployed": true,
+        "offTable": false
+      },
+      "corps-b-centre": {
+        "corpsId": "corps-b-centre",
+        "ownerId": "player-b",
+        "name": "Centre B",
+        "commanderId": "cmd-b",
+        "activatedThisTurn": true,
+        "deployed": true,
+        "offTable": false
+      },
+      "corps-b-right": {
+        "corpsId": "corps-b-right",
+        "ownerId": "player-b",
+        "name": "Right Wing B",
+        "commanderId": "cmd-b2",
+        "activatedThisTurn": false,
+        "deployed": true,
+        "offTable": false
+      }
+    },
+    "commanders": {
+      "cmd-a": {
+        "commanderId": "cmd-a",
+        "ownerId": "player-a",
+        "corpsId": "corps-a-centre",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 30, "y": 44, "facing": "S" }
+      },
+      "cmd-a2": {
+        "commanderId": "cmd-a2",
+        "ownerId": "player-a",
+        "corpsId": "corps-a-right",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": false,
+        "isEngaged": false,
+        "position": { "x": 52, "y": 40, "facing": "SW" }
+      },
+      "cmd-b": {
+        "commanderId": "cmd-b",
+        "ownerId": "player-b",
+        "corpsId": "corps-b-centre",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": true,
+        "isEngaged": false,
+        "position": { "x": 32, "y": 56, "facing": "N" }
+      },
+      "cmd-b2": {
+        "commanderId": "cmd-b2",
+        "ownerId": "player-b",
+        "corpsId": "corps-b-right",
+        "type": "Competent",
+        "commandValue": 1,
+        "isCic": false,
+        "isEngaged": false,
+        "position": { "x": 55, "y": 60, "facing": "NW" }
+      }
+    },
+    "rngState": {
+      "rngSessionId": "rng-session-inspectable-01",
+      "seed": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+      "drawSequenceNumber": 14
+    },
+    "drawLog": []
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "viewerIsActivePlayer": false,
+    "activePlayerId": "player-b",
+    "viewerRole": "replay-inspector",
+    "description": "player-a is viewing the game in replay-inspection mode. The active player is player-b (defender). player-a can see all public projection data (both players' unit positions, status markers, corps assignments) but cannot submit intents because the phase is inspectable, and player-a is not the active player."
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {},
+    "intentSubmitted": false,
+    "accepted": false,
+    "intentRejected": true,
+    "intentSent": false,
+    "intentGenerated": false,
+    "selectedCorpsId": null,
+    "hoveredUnitId": null,
+    "ghostPreview": {},
+    "selectedAction": {},
+    "projectionUpdated": true,
+    "canonicalStateMutated": false,
+    "noCanonicalStateAccess": false,
+    "allTransitionsValid": true,
+    "layersRendered": ["background", "terrain", "units", "overlay"],
+    "glyphFound": true,
+    "udPreserved": true,
+    "pxOnlyInRenderer": true
+  },
+  "expectedRender": {
+    "canvasLayers": {
+      "background": {
+        "rendered": true,
+        "description": "Static background layer rendered. Table surface with standard geometry policy (120x80 UD)."
+      },
+      "terrain": {
+        "rendered": true,
+        "description": "Terrain features rendered from projection data (woods, hills, etc.)."
+      },
+      "units": {
+        "rendered": true,
+        "description": "Unit glyphs rendered with correct glyphId lookups from the glyph identity registry. Status markers (disorder dot on unit-spearmen-a1) rendered behind unit base per operational.ui.projection-to-view-mapping: 'Status markers: rendered behind unit base (charge arrow, rout X, disorder dot).' Glyph colors per category: HI red (unit-spearmen-a1), LI green (unit-archers-b1), Cv blue (unit-cav-a2), Ch orange (unit-chariots-b2). Overlays: chevron on chariot glyph (unit-chariots-b2). All glyph IDs are permanent and unchanging per operational.ui.glyph-identity-registry: 'Glyph ID never changes — new types get new IDs.'",
+        "glyphsRendered": [
+          {
+            "glyphId": "hi-spear-line-s",
+            "unitId": "unit-spearmen-a1",
+            "category": "HI",
+            "fill": "red",
+            "facingDegrees": 180,
+            "statusMarkers": [
+              { "type": "disorder", "position": "behind-base" }
+            ]
+          },
+          {
+            "glyphId": "li-archer-open-n",
+            "unitId": "unit-archers-b1",
+            "category": "LI",
+            "fill": "green",
+            "facingDegrees": 0
+          },
+          {
+            "glyphId": "cv-medium-line-sw",
+            "unitId": "unit-cav-a2",
+            "category": "Cv",
+            "fill": "blue",
+            "facingDegrees": 225,
+            "overlay": "diagonal"
+          },
+          {
+            "glyphId": "ch-light-line-nw",
+            "unitId": "unit-chariots-b2",
+            "category": "Ch",
+            "fill": "orange",
+            "facingDegrees": 315,
+            "overlay": "chevron"
+          }
+        ]
+      },
+      "overlay": {
+        "rendered": true,
+        "description": "Overlay layer active with inspect overlay when a unit is clicked. In inspectable mode, legal moves and ghost previews are NOT rendered — only the inspect panel overlay is shown. Submit button is rendered as disabled/greyed-out.",
+        "inspectOverlayActive": true,
+        "inspectPanelVisible": false,
+        "legalMovesVisible": false,
+        "ghostPreviewVisible": false
+      }
+    },
+    "uiControls": {
+      "submitButton": {
+        "visible": true,
+        "enabled": false,
+        "state": "greyed-out",
+        "description": "Submit button is visible in the UI shell but rendered as disabled/greyed-out because the current phase (battle.shooting) has gate status 'inspectable'. Intent submission requires the phase to be at least 'available' (ADR-005: 'available: accepts intents backed by a resolver, reducer, release facts, and diagnostics')."
+      },
+      "inspectPanel": {
+        "available": true,
+        "trigger": "click-on-unit-glyph",
+        "description": "Clicking on any visible unit glyph opens the inspect panel overlay showing unit stats: unitType, quality, unitClass, cohesion, protection, abilities, formation, corps assignment, and current status markers. The inspect panel is read-only — no values can be edited."
+      },
+      "keyboardShortcuts": {
+        "active": true,
+        "description": "Keyboard navigation active: Arrow keys pan camera, Tab cycles between visible units. Number keys 1-9 and Spacebar for submit are present but submit-related shortcuts have no effect in inspectable mode."
+      },
+      "zoomControl": {
+        "currentZoom": 1.0,
+        "minZoom": 0.5,
+        "maxZoom": 3.0,
+        "description": "Zoom control enabled. Viewer can zoom 0.5x to 3.0x to inspect the battlefield."
+      }
+    },
+    "diagnostics": {
+      "toastVisible": false,
+      "tooltipVisible": false,
+      "description": "No diagnostics displayed. The rendering is successful and the inspectable boundary is intact."
+    }
+  },
+  "replayCheck": {
+    "description": "The inspectable-read-only boundary is identity-critical: the phase gate status 'inspectable' must be deterministically enforced. No replay can be produced from an inspectable phase (per ADR-005: 'Developer fixtures may open a read-only inspection state but cannot create a valid replay that bypasses a phase'). This scenario verifies that: (1) projection data is correctly rendered from PlayerProjection to the 4-layer canvas, (2) unit glyphs are rendered via glyph identity registry lookup, (3) the inspect overlay can be opened on unit click, (4) no intents are submitted or accepted, (5) the submit button is disabled, (6) the UI state machine never advances beyond 'selected' (or remains in 'idle'), and (7) per operational.ui.projection-to-view-mapping, UD_TO_PX conversion is renderer-only — pixel values never appear in canonical state, events, or replay. The boundary between read-only inspection and active phase interaction must be re-verified when new phases are added.",
+    "requiredForReplayIdentity": true
+  },
+  "accessibility": {
+    "colorBlindMode": {
+      "supported": true,
+      "glyphPatterns": true,
+      "description": "Glyphs use distinct shapes/patterns in addition to category colors. Overlays (diagonal for cavalry, chevron for chariots) provide redundant encoding."
+    },
+    "keyboardNavigation": {
+      "supported": true,
+      "shortcuts": ["Arrow keys: pan camera", "Tab: cycle units", "ESC: close inspect panel"]
+    },
+    "screenReader": {
+      "unitInfoExposed": true,
+      "description": "Inspect panel content is exposed to screen readers. Unit type, quality, cohesion, and status markers are announced."
+    }
+  }
+}

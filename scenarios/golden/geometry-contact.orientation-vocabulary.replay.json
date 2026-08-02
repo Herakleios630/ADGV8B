@@ -1,0 +1,55 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "geometry-contact.orientation-vocabulary.replay",
+  "rulesetReleaseId": "adg-v4-standard-200-foundation-r3",
+  "description": "Replay determinism: Edge center derivation from a Heavy Infantry unit (40x30mm base, widthUd=1.0, depthUd=0.75 at 15mm scale UD=4cm) placed at (15.0, 15.0) UD and facing 270 degrees (up/-Y). Must produce byte-identical edge center coordinates on every evaluation regardless of replay iteration. Per ADR-006: +X=right, +Y=down, 0=right, 90=down, 180=left, 270=up, positive rotation clockwise. f=(cos(theta), sin(theta))=(0,-1). r=(-sin(theta), cos(theta))=(1,0). Front centre=pos+f*(d/2)=(15.0,14.625). Rear centre=pos-f*(d/2)=(15.0,15.375). Right flank=pos+r*(w/2)=(15.5,15.0). Left flank=pos-r*(w/2)=(14.5,15.0).",
+  "contractKind": "geometry-observation",
+  "recordDependencies": {
+    "factIds": [
+      "operational.geometry.orientation",
+      "operational.units-and-bases.base-profile-schema"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["006"]
+  },
+  "initialState": {
+    "geometryPolicyId": "adr-006-geometry-coordinate-system",
+    "units": [
+      {
+        "unitId": "hi-replay-270",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 15.0, "yUd": 15.0 },
+        "facingDegrees": 270
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": ["hi-replay-270"]
+  },
+  "observationRequest": {
+    "kind": "derive-edge-centers",
+    "unitIds": ["hi-replay-270"]
+  },
+  "expected": {
+    "observationResult": {
+      "geometryPolicyId": "adr-006-geometry-coordinate-system",
+      "edgeCenters": [
+        {
+          "unitId": "hi-replay-270",
+          "frontCenter": { "xUd": 15.0, "yUd": 14.625 },
+          "rearCenter": { "xUd": 15.0, "yUd": 15.375 },
+          "rightFlankCenter": { "xUd": 15.5, "yUd": 15.0 },
+          "leftFlankCenter": { "xUd": 14.5, "yUd": 15.0 }
+        }
+      ]
+    },
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Edge center derivation must be deterministic from unit pose and base profile dimensions per ADR-006. Same input (unit at (15,15) facing 270 degrees, HI 40x30mm) must produce identical output coordinates on every replay evaluation. widthUd=1.0, depthUd=0.75 at UD=4cm.",
+    "requiredForReplayIdentity": true
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.owner-sees-all.legal",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Legal scenario: Player-A (owner) sieht ALLE eigenen Daten in ihrer Projektion — einschließlich Battle Plan, Ambush-Inhalt (ambushContents) und Flank-March-Zuordnung (flankMarch). Der canonicalState enthält vollständige private Daten für player-a: drei Corps (eines auf flank march), zwei Ambushes (einer real mit LI-Einheiten, einer fake), und Deployment-Status. Der viewerId='player-a' erhält eine Projektion, die battlePlan, ambushContents und flankMarch explizit sichtbar macht. hiddenFields ist leer, da der Besitzer nichts von den EIGENEN Daten verborgen sieht. Assertion gemäß ADR-007 §3 Owner View und J3.2 projection-privacy: owner full access — owning player always receives ALL their own data.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.battle-plan-assignment-areas",
+      "operational.setup.ambush-reveal-conditions",
+      "operational.setup.ambush-marker-placement"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner",
+        "armyListId": "army-list-a-200pts"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent",
+        "armyListId": "army-list-b-200pts"
+      }
+    },
+    "visibility": {
+      "battlePlan": {
+        "visibleTo": ["owner"],
+        "description": "Battle Plan is private to the owning player; opponent must not see corps positions, flank march assignments, or ambush compositions."
+      },
+      "ambushContents": {
+        "visibleTo": ["owner"],
+        "description": "Unrevealed Ambush contents (unit composition, real/fake status) are private to the owning player."
+      },
+      "flankMarch": {
+        "visibleTo": ["owner"],
+        "description": "Flank march assignment (which corps, which flank) is private to the owning player and must be indicated on the battle plan."
+      }
+    },
+    "battlePlan": {
+      "player-a": {
+        "corps": [
+          {
+            "corpsId": "corps-centre-a",
+            "name": "Centre Corps",
+            "position": "centre",
+            "flankMarch": false
+          },
+          {
+            "corpsId": "corps-right-a",
+            "name": "Right Wing Corps",
+            "position": "right",
+            "flankMarch": true,
+            "flankMarchEdge": "right"
+          },
+          {
+            "corpsId": "corps-left-a",
+            "name": "Left Wing Corps",
+            "position": "left",
+            "flankMarch": false
+          }
+        ],
+        "ambushes": [
+          {
+            "ambushId": "ambush-a-1",
+            "markerId": "ambush-marker-a-1",
+            "corpsId": "corps-left-a",
+            "terrain": "wood",
+            "distanceFromEdge": 4,
+            "units": [
+              { "unitId": "unit-a-li-jav-01", "unitType": "Light Infantry Javelinmen", "unitClass": "LI", "quality": "Ordinary" },
+              { "unitId": "unit-a-li-bow-01", "unitType": "Light Infantry Bowmen", "unitClass": "LI", "quality": "Ordinary" }
+            ],
+            "fake": false
+          },
+          {
+            "ambushId": "ambush-a-2",
+            "markerId": "ambush-marker-a-2",
+            "corpsId": "corps-centre-a",
+            "terrain": "plantation",
+            "distanceFromEdge": 5,
+            "units": [],
+            "fake": true
+          }
+        ]
+      }
+    },
+    "terrain": {
+      "pieces": [
+        { "terrainId": "wood-1", "type": "wood", "position": { "x": 30, "y": 40 }, "size": "medium" },
+        { "terrainId": "plantation-1", "type": "plantation", "position": { "x": 60, "y": 30 }, "size": "small" },
+        { "terrainId": "hill-1", "type": "hill", "position": { "x": 80, "y": 50 }, "size": "large" }
+      ]
+    },
+    "camps": {
+      "player-a": {
+        "campId": "camp-a",
+        "type": "standard",
+        "position": { "x": 45, "y": 8 },
+        "fortified": false
+      },
+      "player-b": {
+        "campId": "camp-b",
+        "type": "standard",
+        "position": { "x": 45, "y": 72 },
+        "fortified": false
+      }
+    },
+    "deployment": {
+      "player-a": {
+        "status": "partial",
+        "deployedCorps": ["corps-centre-a", "corps-left-a"],
+        "undeployedCorps": [
+          { "corpsId": "corps-right-a", "reason": "flank-march" }
+        ],
+        "undeployedUnits": [
+          { "unitId": "unit-a-li-jav-01", "reason": "ambush", "ambushId": "ambush-a-1" },
+          { "unitId": "unit-a-li-bow-01", "reason": "ambush", "ambushId": "ambush-a-1" }
+        ]
+      },
+      "player-b": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-b", "corps-right-b", "corps-left-b"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      }
+    }
+  },
+  "viewerId": "player-a",
+  "expected": {
+    "visibleFields": [
+      "battlePlan",
+      "ambushContents",
+      "flankMarch",
+      "players",
+      "phase",
+      "step",
+      "rulesetReleaseId",
+      "visibility",
+      "terrain",
+      "camps",
+      "deployment"
+    ],
+    "hiddenFields": [],
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Replay-Projektion für player-a (owner) muss battlePlan, ambushContents und flankMarch vollständig enthalten; canonicalState enthält alle privaten Daten von player-a als replay-identitätsrelevante Daten.",
+    "requiredForReplayIdentity": true
+  }
+}
+

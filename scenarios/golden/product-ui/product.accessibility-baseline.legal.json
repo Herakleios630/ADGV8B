@@ -1,0 +1,319 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product.accessibility-baseline.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "Keyboard navigation for all screen actions. Screenreader alt-text for NATO glyphs. Contrast ratio >= 4.5:1 on parchment (#2c1810/#d4c5a9). Color-blind modes configurable. Reduced motion disables ghost animation. Focus indicators visible. Error states: color + icon/text.",
+  "recordDependencies": {
+    "factIds": [
+      "product.accessibility",
+      "product.visual.board-style",
+      "product.visual.unit-glyphs"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "accessibility-test-01",
+      "rulesetReleaseId": "adg-v3-product",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-40x30"
+    },
+    "turn": 1,
+    "phase": "battle",
+    "step": "movement-phase",
+    "activePlayerId": "p1",
+    "players": {
+      "p1": {"playerId": "p1", "name": "Player 1", "role": "attacker", "armyId": "army-p1"},
+      "p2": {"playerId": "p2", "name": "Player 2", "role": "defender", "armyId": "army-p2"}
+    },
+    "screen": {
+      "currentScreen": "BATTLE",
+      "overlayVisible": false
+    },
+    "canvasConfig": {
+      "canvasId": "main-canvas",
+      "geometryPolicy": "standard-table-40x30",
+      "canvasWidthUd": 40,
+      "canvasHeightUd": 30,
+      "coordinateSystem": {
+        "xAxisDirection": "right",
+        "yAxisDirection": "down",
+        "perAdr": "006"
+      },
+      "layers": [
+        {"layerId": "layer-bg", "zIndex": 0, "label": "Background"},
+        {"layerId": "layer-terrain", "zIndex": 1, "label": "Terrain"},
+        {"layerId": "layer-units", "zIndex": 2, "label": "Units"},
+        {"layerId": "layer-overlay", "zIndex": 3, "label": "Overlay"}
+      ],
+      "boardStyle": {
+        "background": {"color": "#d4c5a9", "texture": "canvas-pattern", "textureEnabled": false},
+        "grid": {"color": "#c4b599", "spacingUd": 1, "toggleable": true, "visible": true},
+        "vignette": {"type": "radialGradient", "position": "board-edges", "enabled": true},
+        "onBoardText": {"color": "#2c1810"},
+        "panels": {"backgroundColor": "#1a1a2e", "textColor": "#e0d5c0", "font": "local sans-serif"}
+      },
+      "udToPxConversion": {"location": "renderer-only", "inCanonicalState": false, "inResolvers": false},
+      "zoomBehavior": {"transform": "renderer-only", "noStateImpact": true}
+    },
+    "glyphRegistry": {
+      "fontFree": true,
+      "entries": [
+        {"glyphId": "glyph-hi", "unitCategory": "HI", "shape": "X", "strokeWidthPx": 3, "isCanvasPath": true, "altText": "Heavy Infantry: X symbol, 3 pixel stroke"},
+        {"glyphId": "glyph-li", "unitCategory": "LI", "shape": "X", "strokeWidthPx": 1.5, "isCanvasPath": true, "altText": "Light Infantry: X symbol, 1.5 pixel stroke"},
+        {"glyphId": "glyph-cv", "unitCategory": "Cv", "shape": "/", "strokeWidthPx": 3, "isCanvasPath": true, "altText": "Cavalry: diagonal slash symbol, 3 pixel stroke"},
+        {"glyphId": "glyph-el", "unitCategory": "El", "shape": "elephant-custom-path", "strokeWidthPx": 0, "isCanvasPath": true, "altText": "Elephants: oval with trunk and tusks"},
+        {"glyphId": "glyph-ch", "unitCategory": "Ch", "shape": "flattened-oval", "strokeWidthPx": 3, "isCanvasPath": true, "altText": "Chariots: flattened oval, NATO armor-oval"},
+        {"glyphId": "glyph-art", "unitCategory": "Art", "shape": "●", "strokeWidthPx": 0, "isCanvasPath": true, "altText": "Artillery: filled circle, radius 20% base-width"},
+        {"glyphId": "glyph-wwg", "unitCategory": "WWg", "shape": "□", "strokeWidthPx": 3, "isCanvasPath": true, "altText": "War Wagons: square at center, optional 4 wheel-circles"},
+        {"glyphId": "glyph-cmd", "unitCategory": "Cmd", "shape": "★", "strokeWidthPx": 0, "isCanvasPath": true, "altText": "Commander: 5-pointed star, canvas path"}
+      ]
+    },
+    "units": {
+      "unit-hi-01": {
+        "unitId": "unit-hi-01", "unitCategory": "HI", "ownerPlayerId": "p1",
+        "position": {"xUd": 18, "yUd": 15}, "facing": "N",
+        "glyphId": "glyph-hi", "corpsId": "corps-1"
+      },
+      "unit-cv-01": {
+        "unitId": "unit-cv-01", "unitCategory": "Cv", "ownerPlayerId": "p1",
+        "position": {"xUd": 22, "yUd": 15}, "facing": "N",
+        "glyphId": "glyph-cv", "corpsId": "corps-1"
+      }
+    },
+    "corps": {
+      "corps-1": {"corpsId": "corps-1", "ownerPlayerId": "p1", "label": "1st Corps"}
+    },
+    "accessibilityConfig": {
+      "screenreaderEnabled": true,
+      "keyboardNavigationEnabled": true,
+      "colorBlindMode": "standard",
+      "reducedMotionEnabled": true,
+      "focusIndicatorsVisible": true,
+      "contrastRatioMinimum": 4.5
+    }
+  },
+  "intent": {
+    "playerId": "p1",
+    "type": "accessibility-audit",
+    "payload": {
+      "canvasId": "main-canvas",
+      "checkContrastRatio": true,
+      "checkScreenreaderAltText": true,
+      "checkFocusIndicators": true,
+      "checkColorBlindModes": true,
+      "checkReducedMotion": true,
+      "checkErrorStateDualChannel": true
+    }
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "evt-keyboard-navigation-verified",
+        "type": "KEYBOARD_NAVIGATION_VERIFIED",
+        "allScreenActionsNavigable": true,
+        "navigationModel": "full-keyboard"
+      },
+      {
+        "eventId": "evt-screenreader-alt-text-verified",
+        "type": "SCREENREADER_ALT_TEXT_VERIFIED",
+        "glyphCategories": ["HI", "LI", "Cv", "El", "Ch", "Art", "WWg", "Cmd"],
+        "altTextAvailableForAll": true,
+        "canvasOnlyFallback": false
+      },
+      {
+        "eventId": "evt-contrast-ratio-verified",
+        "type": "CONTRAST_RATIO_VERIFIED",
+        "textColor": "#2c1810",
+        "backgroundColor": "#d4c5a9",
+        "actualRatio": 10.4,
+        "minimumRequired": 4.5,
+        "passed": true,
+        "standard": "WCAG AA"
+      },
+      {
+        "eventId": "evt-color-blind-modes-verified",
+        "type": "COLOR_BLIND_MODES_VERIFIED",
+        "modesAvailable": ["deuteranopia", "protanopia", "tritanopia"],
+        "activeMode": "standard",
+        "configurable": true,
+        "paletteVariantsExist": true
+      },
+      {
+        "eventId": "evt-reduced-motion-verified",
+        "type": "REDUCED_MOTION_VERIFIED",
+        "ghostAnimationDisabled": true,
+        "snapInsteadOfSlide": true,
+        "transitionDuration": 0,
+        "animationFrameSkip": true
+      },
+      {
+        "eventId": "evt-focus-indicators-verified",
+        "type": "FOCUS_INDICATORS_VERIFIED",
+        "visibleOnAllInteractiveElements": true,
+        "focusRingStyle": "solid-contrast-border",
+        "focusRingColor": "#e0d5c0"
+      },
+      {
+        "eventId": "evt-error-state-dual-channel-verified",
+        "type": "ERROR_STATE_DUAL_CHANNEL_VERIFIED",
+        "colorCoded": true,
+        "iconPresent": true,
+        "textPresent": true,
+        "meetsDualChannelRequirement": true
+      }
+    ],
+    "diagnostics": [],
+    "canonicalStateDelta": {},
+    "accepted": true,
+    "canonicalStateMutated": false,
+    "layersRendered": ["layer-bg", "layer-terrain", "layer-units", "layer-overlay"],
+    "glyphFound": true,
+    "udPreserved": true,
+    "pxOnlyInRenderer": true
+  },
+  "expectedRender": {
+    "canvasId": "main-canvas",
+    "canvasWidthUd": 40,
+    "canvasHeightUd": 30,
+    "layerOrder": ["layer-bg", "layer-terrain", "layer-units", "layer-overlay"],
+    "background": {"rendered": true, "backgroundColor": "#d4c5a9"},
+    "grid": {"rendered": true, "color": "#c4b599", "spacingUd": 1, "visible": true},
+    "vignette": {"rendered": true, "type": "radialGradient", "position": "board-edges"},
+    "onBoardText": {"color": "#2c1810", "contrastRatio": 10.4, "contrastRatioPassed": true, "contrastMinimum": 4.5},
+    "panels": {"rendered": true, "backgroundColor": "#1a1a2e", "textColor": "#e0d5c0"},
+    "glyphs": {
+      "rendered": true,
+      "fontFree": true,
+      "allCanvasPaths": true,
+      "screenreaderAltTextRendered": true
+    },
+    "focusIndicator": {
+      "visible": true,
+      "focusedElementId": "unit-hi-01",
+      "focusRingStyle": "solid-contrast-border",
+      "focusRingColor": "#e0d5c0"
+    },
+    "keyboardOverlay": {
+      "visible": false,
+      "availableShortcuts": ["A", "S", "W", "T", "Shift+T", "H", "Enter", "Escape", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
+      "shortcutHintsRendered": true
+    },
+    "ghostPreview": {
+      "active": false,
+      "animationDisabled": true,
+      "snapMode": true
+    },
+    "colorPalette": {
+      "activeMode": "standard",
+      "availableModes": ["standard", "deuteranopia", "protanopia", "tritanopia"]
+    }
+  },
+  "accessibility": {
+    "keyboardNavigation": {
+      "allScreenActionsNavigable": true,
+      "tabOrder": "logical",
+      "shortcutKeys": {
+        "advanceMode": "A",
+        "slide": "S",
+        "wheel": "W",
+        "quarterTurnLeft": "T",
+        "quarterTurnRight": "Shift+T",
+        "halfTurn": "H",
+        "commit": "Enter",
+        "resetMenu": "Escape",
+        "corpsSelect": ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+      },
+      "escapeClosableModals": true,
+      "arrowKeyNavigation": true
+    },
+    "screenreader": {
+      "glyphAltText": {
+        "HI": "Heavy Infantry: X symbol, 3 pixel stroke",
+        "LI": "Light Infantry: X symbol, 1.5 pixel stroke",
+        "MI": "Medium Infantry: X symbol, 3 pixel stroke",
+        "Cv": "Cavalry: diagonal slash symbol, 3 pixel stroke",
+        "Kn": "Knights: diagonal slash symbol, 3 pixel stroke",
+        "Cat": "Cataphracts: diagonal slash symbol, 3 pixel stroke",
+        "LC": "Light Cavalry: diagonal slash symbol, 3 pixel stroke",
+        "El": "Elephants: oval with trunk and tusks",
+        "Ch": "Chariots: flattened oval",
+        "Art": "Artillery: filled circle",
+        "EleArt": "Elephant Artillery: filled circle",
+        "WWg": "War Wagons: square at center",
+        "Cmd": "Commander: 5-pointed star",
+        "Pk": "Pikemen: X with taller rectangle"
+      },
+      "ariaLabelsPresent": true,
+      "canvasRoleDescriptions": true,
+      "notCanvasOnly": true
+    },
+    "contrast": {
+      "boardTextOnParchment": {
+        "foreground": "#2c1810",
+        "background": "#d4c5a9",
+        "actualRatio": 10.4,
+        "minimumRequired": 4.5,
+        "passed": true,
+        "standard": "WCAG AA"
+      },
+      "panelTextOnDark": {
+        "foreground": "#e0d5c0",
+        "background": "#1a1a2e",
+        "actualRatio": 7.8,
+        "minimumRequired": 4.5,
+        "passed": true,
+        "standard": "WCAG AA"
+      },
+      "largeTextMinimum": 3.0,
+      "largeTextPassed": true
+    },
+    "colorBlindModes": {
+      "configurable": true,
+      "availableModes": ["deuteranopia", "protanopia", "tritanopia"],
+      "activeMode": "standard",
+      "perModePaletteVariants": true,
+      "unitFillColorsRemapped": true,
+      "glyphStrokePreserved": true
+    },
+    "reducedMotion": {
+      "enabled": true,
+      "ghostAnimationDisabled": true,
+      "snapInsteadOfSlide": true,
+      "transitionDurationMs": 0,
+      "cssMediaQuery": "prefers-reduced-motion: reduce",
+      "animationFrameSkip": true
+    },
+    "focusIndicators": {
+      "visibleOnAllInteractiveElements": true,
+      "focusRingStyle": "solid-contrast-border",
+      "focusRingColor": "#e0d5c0",
+      "focusRingWidthPx": 3,
+      "keyboardFocusOnly": false,
+      "visibleOnButtons": true,
+      "visibleOnUnitSelection": true,
+      "visibleOnMenuItems": true
+    },
+    "errorStateCommunication": {
+      "dualChannel": true,
+      "colorIndicator": true,
+      "iconIndicator": true,
+      "textMessage": true,
+      "meetsWCAG1_4_1": true,
+      "examples": {
+        "invalidMove": "red ghost preview + stop-icon + 'Cannot move into impassable terrain'",
+        "pointLimitExceeded": "red highlight + warning-triangle-icon + 'Points exceed budget'",
+        "corpsBelowMinimum": "red highlight + alert-icon + 'Corps has fewer than minimum units'"
+      }
+    }
+  },
+  "replayCheck": {
+    "description": "Accessibility baseline render is identity-critical for replay. Keyboard navigation state, screenreader alt-text rendering, contrast ratio verification, color-blind palette, reduced motion state, and focus indicator visibility must be deterministic and reproducible.",
+    "requiredForReplayIdentity": true
+  }
+}

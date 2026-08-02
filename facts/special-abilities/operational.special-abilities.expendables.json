@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.expendables",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Expendable units (Scythed chariots, levy hostages/POWs) do not count when calculating army cohesion. Expendable units cannot be rallied.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§expendables",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "expendables", "rout", "cohesion"],
+  "taskType": { "primary": "validator", "allowed": ["validator", "resolver"] }
+}

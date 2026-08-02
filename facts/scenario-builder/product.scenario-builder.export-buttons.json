@@ -1,0 +1,20 @@
+{
+  "factId": "product.scenario-builder.export-buttons",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Drei Export-Buttons: (1) 'Export als JSON' — laedt eine .json-Datei herunter. (2) 'Export als Share-Link' — kodiert das Szenario als Base64 in die URL, sodass es per Link geteilt werden kann. (3) 'Export fuer Browser-Test' — erzeugt eine JavaScript-Testdatei, die das Szenario laedt und den erwarteten Ausgang prueft.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§6",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "export", "buttons"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter", "persistence"] }
+}

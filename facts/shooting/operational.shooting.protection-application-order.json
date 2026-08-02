@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.protection-application-order",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Protection modifiers MUST be applied in this exact sequence: Step 1 — Crossbow/Firearm: Armour/Heavy Armour negated, base protection set to 1 (except elephants and war wagons). Step 2 — Longbow: −1 to basic protection (minimum 0, except war wagons, artillery, and all light troops). Step 3 — Artillery/Incendiary: protection set to 0 (light troops remain at 1). Step 4 — Pavise: +1 (does not apply vs Artillery/Incendiary; not cumulative with terrain/fortification). Step 5 — Terrain Cover/Fortification: +X (only if LoS passes through).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§protection",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "protection"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

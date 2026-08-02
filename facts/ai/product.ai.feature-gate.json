@@ -1,0 +1,20 @@
+{
+  "factId": "product.ai.feature-gate",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "runtime",
+  "statement": "Feature-Gate AI: PvAI-Modus wird aktiviert wenn alle 412 AI-Tests gruen sind. Vor Aktivierung ist der PvAI-Button disabled.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§V4-PvAI",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "feature-gate"],
+  "taskType": { "primary": "policy", "allowed": ["policy"] }
+}

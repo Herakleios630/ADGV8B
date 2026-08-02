@@ -1,0 +1,23 @@
+{
+  "factId": "operational.combat.tooltip-generation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Tooltip-Texte im Combat Breakdown werden aus den Faktor-Objekten der Engine generiert und sind nicht im UI-Code hardgecoded. Jeder Faktor traegt seine eigene Erklaerung als Datenfeld.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§6 (CB3)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "architecture"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter"]
+  }
+}

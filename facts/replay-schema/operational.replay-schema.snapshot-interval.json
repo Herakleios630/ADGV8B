@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.snapshot-interval",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Snapshot-Aufnahmestrategie: Ein Snapshot wird alle SNAPSHOT_INTERVAL = 10 Aktionen erstellt (Default, konfigurierbar). Zusätzlich wird ein Snapshot bei jedem Phasenwechsel (Phase-Transition) und bei jedem Spielerwechsel (P1 → P2) erstellt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§2.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "snapshot"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

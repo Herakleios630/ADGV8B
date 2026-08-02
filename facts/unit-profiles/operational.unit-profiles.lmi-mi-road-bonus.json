@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-profiles.lmi-mi-road-bonus",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "LMI and MI units on Road terrain use their Open-terrain movement allowance as the base, and may optionally add +1 UD. This bonus is not automatic: the player may choose whether to apply the +1 UD or use the base Open allowance.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§2.1 footnote *",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "movement"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

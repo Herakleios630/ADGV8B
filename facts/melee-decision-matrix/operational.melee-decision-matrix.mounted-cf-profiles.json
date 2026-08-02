@@ -1,0 +1,13 @@
+{
+  "factId": "operational.melee-decision-matrix.mounted-cf-profiles",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Mounted CF-Profile (Coh/Prot): M1a Light Cavalry (1/2) CF=+1 vs LI(Open). M1b Light Camelry (1/2) CF=+1 vs LI(Open), Footnote: (1). M2a Medium Cavalry (0/3) CF=+1 vs Mounted/LI/LMI/MI/Levies, +1 vs HI(Flank/Rear), +1 Bonus 1st Round vs LMI & Medium Spearmen(Front) außer wenn bereits Impact oder terrain-penalised. M2b Light Chariot (0/3) wie M2a. M2c Medium Camelry (0/3) wie M2a, Footnote: (1). M2d Heavy Cavalry ([1]/3) wie M2a. M3 Heavy Chariot ([1]/3) CF=+2 vs LMI/LH, 0 vs WWg, +1 vs others, No Impact vs Kn-Front, Armour. M4a Cataphract ([2]/3) CF=+2 vs LMI/LH, 0 vs WWg, +1 vs others, No Impact vs Kn-Front, Heavy Armour. M4b Cataphract Camelry ([2]/3) wie M4a, Footnotes: Heavy Armour, (1). M5 Medium Knight ([1]/3) CF=+2 vs LMI/LH/Cv, 0 vs WWg, +1 vs others, Armour. M6 Heavy Knight ([2]/3) CF=+2 vs LMI/LH/Cv, 0 vs WWg, +1 vs others, Heavy Armour. M7 Elephant (0/3) CF=+2 vs Mounted, +1 vs Foot, Impact(außer vs LI/LH/Javelinmen), Footnote: (1). M8 Scythed Chariot (0/1) CF=0 vs all, Enemy CF=0 in 1st Round(außer LI/LH/LMI/WWg/El), cancels enemy Support in 1st Round, cancels Impact of Mounted(außer El) bei Front-Charge-Empfang, Furious Charge bleibt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [{ "sourceId": "melee-decision-matrix", "location": "§mounted-profiles", "sourceType": "operation-spec", "version": "2.0" }],
+  "authorityOrder": ["melee-decision-matrix"],
+  "domainTags": ["melee-decision-matrix", "combat-factor", "mounted"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

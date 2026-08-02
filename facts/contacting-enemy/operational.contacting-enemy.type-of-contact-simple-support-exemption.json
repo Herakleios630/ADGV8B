@@ -1,0 +1,20 @@
+{
+  "factId": "operational.contacting-enemy.type-of-contact-simple-support-exemption",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "When moving to give simple support (not a charge or melee support move), a unit can always contact the flank or rear of an opposing unit regardless of its starting position. The geometric flank and rear contact restrictions — requiring the attacker's front edge to originate behind the enemy's front line — do not apply to simple support moves.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "contacting-enemy",
+      "location": "§type-of-contact (errata note: errata.charge.flank-rear-contact-restrictions)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["contacting-enemy"],
+  "domainTags": ["contacting-enemy", "contact-type", "support"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

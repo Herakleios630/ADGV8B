@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.war-wagon-battle-ready",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Battle-Ready WWg: Applies to ALL WWg except Mediocre and WWg with Blades. Deploy (become Battle-Ready) costs 1 CP; WWg must not be in melee; simultaneous Quarter/Half-Turn on the spot possible for +1 CP. Effect: +1 in melee against all opponents. Recover (remove stakes) to move costs 1 CP first; WWg can then move in same phase but cannot become Battle-Ready again that phase.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§war-wagons",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "special-rules"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "reducer"] }
+}

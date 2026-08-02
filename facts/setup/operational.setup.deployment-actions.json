@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.deployment-actions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Deployment-Actions: PLACE_UNIT (Einheit in Deployment-Zone platzieren), PLACE_COMMANDER (Commander platzieren), MOVE_DEPLOYED_UNIT (platzierte Einheit vor Bestätigung umplatzieren), CONFIRM_CORPS_DEPLOYMENT (Deployment des aktuellen Corps abschließen).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§deployment-actions",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "deployment"],
+  "taskType": {
+    "primary": "reducer",
+    "allowed": ["reducer"]
+  }
+}

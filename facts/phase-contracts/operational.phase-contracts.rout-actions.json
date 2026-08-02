@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.rout-actions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Rout-Phase hat 4 Actions, alle automatisch (keine Spieler-Interaktion): EVALUATE_ROUT (fuer jede Einheit pruefen ob sie flieht), APPLY_ROUT_MOVES (Fluchtbewegungen durchfuehren), EVALUATE_ARMY_COHESION (Armee-Kohaesion pruefen), CHECK_VICTORY (Siegbedingungen pruefen).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Rout > Actions",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "rout"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

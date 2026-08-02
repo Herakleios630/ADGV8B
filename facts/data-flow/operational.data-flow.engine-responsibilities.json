@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.engine-responsibilities",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Engine ist ausschließlich zuständig für: Geometrie-Berechnung (Winkel, Distanz), Regel-Validierung (ist Bewegung legal?), ZOC-Erkennung (Feind in ZOC?), und Kampf-Modifier berechnen. Engine sind pure Funktionen ohne Seiteneffekte — sie erhalten Daten, berechnen Ergebnisse, speichern nichts.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§Wer darf was? (Matrix)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "engine"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

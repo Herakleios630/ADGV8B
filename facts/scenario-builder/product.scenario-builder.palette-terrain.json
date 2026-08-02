@@ -1,0 +1,20 @@
+{
+  "factId": "product.scenario-builder.palette-terrain",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Die Gelaende-Palette enthaelt 7 Typen: Hill, Forest, Marsh, River, Road, Camp, Fortification. Drag & Drop wie Einheiten. Gelaende hat eine feste Groesse oder eine vom Benutzer ziehbare Groesse.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "palette", "terrain"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

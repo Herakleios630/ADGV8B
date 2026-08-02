@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.battle-plan",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Jeder Spieler muss in einem Battle Plan Folgendes angeben: die Position jedes Army Corps relativ zu den anderen (Left Wing, Center, Right Wing), welches Corps auf Flank March geht und auf welcher Flanke es ankommt, die Zusammensetzung jedes Ambush. Die genaue Position aller Einheiten muss nicht festgelegt werden. Der Battle Plan bleibt bis zum Ende des Spiels privat; nur Reveal-Trigger legen Teile davon offen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§battle-plan",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "setup", "battle-plan"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence", "validator"] }
+}

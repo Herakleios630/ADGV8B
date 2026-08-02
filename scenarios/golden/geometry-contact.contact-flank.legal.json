@@ -1,0 +1,68 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "geometry-contact.contact-flank.legal",
+  "rulesetReleaseId": "adg-v4-standard-200-foundation-r3",
+  "description": "Contact classification: flank contact. Two Heavy Infantry units (HI, base 40x30mm, widthUd=1.0, depthUd=0.75 at 15mm scale UD=4cm) face the same direction (0=+X/right) and are offset by exactly 1.0 UD along the Y/down axis. Unit A at (10, 10): right-flank centre = (10, 10.5). Unit B at (10, 11): left-flank centre = (10, 10.5). Both flank edges coincide at y=10.5 along the segment x=[9.625, 10.375], yielding full-depth flank-to-flank contact of length min(0.75, 0.75)=0.75 UD. Per ADR-006: +X=right, +Y=down, facingDegrees=0 points right, positive rotation clockwise. Forward vector f=(cos, sin), right-lateral r=(-sin, cos). Edge centres: front=pos+f*(d/2), rear=pos-f*(d/2), right flank=pos+r*(w/2), left flank=pos-r*(w/2). Per p.41 300DPI: 'Flank contact: A unit can contact the flank edge of an enemy if it begins its movement with its front edge either entirely or partially directly behind the straight line extending the front of the enemy unit and provided no part of the attacking unit's front edge is directly in front of the enemy's front or rear edge.'",
+  "contractKind": "geometry-observation",
+  "recordDependencies": {
+        "factIds": [
+      "operational.geometry.orientation",
+      "operational.geometry.on-the-flank",
+      "operational.units-and-bases.base-profile-schema"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["006"]
+  },
+  "initialState": {
+    "geometryPolicyId": "adr-006-geometry-coordinate-system",
+    "units": [
+      {
+        "unitId": "hi-unit-a",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 10.0 },
+        "facingDegrees": 0
+      },
+      {
+        "unitId": "hi-unit-b",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 11.0 },
+        "facingDegrees": 0
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": ["hi-unit-a", "hi-unit-b"]
+  },
+  "observationRequest": {
+    "kind": "derive-edge-centers",
+    "unitIds": ["hi-unit-a", "hi-unit-b"]
+  },
+  "expected": {
+    "observationResult": {
+      "geometryPolicyId": "adr-006-geometry-coordinate-system",
+      "edgeCenters": [
+        {
+          "unitId": "hi-unit-a",
+          "frontCenter": { "xUd": 10.375, "yUd": 10.0 },
+          "rearCenter": { "xUd": 9.625, "yUd": 10.0 },
+          "rightFlankCenter": { "xUd": 10.0, "yUd": 10.5 },
+          "leftFlankCenter": { "xUd": 10.0, "yUd": 9.5 }
+        },
+        {
+          "unitId": "hi-unit-b",
+          "frontCenter": { "xUd": 10.375, "yUd": 11.0 },
+          "rearCenter": { "xUd": 9.625, "yUd": 11.0 },
+          "rightFlankCenter": { "xUd": 10.0, "yUd": 11.5 },
+          "leftFlankCenter": { "xUd": 10.0, "yUd": 10.5 }
+        }
+      ]
+    }
+  },
+  "replayCheck": {
+    "description": "Flank contact detection must be deterministic from unit poses and base profile dimensions per ADR-006. widthUd=1.0, depthUd=0.75 for HI 40x30mm at UD=4cm. Unit A right-flank centre (10.0, 10.5) coincides with Unit B left-flank centre (10.0, 10.5) — exact full-depth flank contact.",
+    "requiredForReplayIdentity": true
+  }
+}

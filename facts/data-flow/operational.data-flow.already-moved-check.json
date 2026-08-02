@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.already-moved-check",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Vor BEGIN_ADVANCE_PREVIEW prüft der Reducer, ob die Einheit bereits bewegt wurde: if (state.movedUnitIds.includes(action.unitId)). Wenn ja → Reducer gibt State unverändert zurück mit lastError: { code: 'already-moved', text: 'Einheit wurde bereits bewegt.' }. Kein State-Change, kein Crash — UI zeigt lastError an.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§Fehler-Fälle / Fall 2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "state", "validation"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

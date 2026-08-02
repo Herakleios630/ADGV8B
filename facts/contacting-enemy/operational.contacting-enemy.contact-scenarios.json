@@ -1,0 +1,20 @@
+{
+  "factId": "operational.contacting-enemy.contact-scenarios",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Contact can take place in three scenarios: (1) during a charge, (2) when moving to contact an enemy already in melee to support a friendly unit, (3) during a pursuit after combat.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "contacting-enemy",
+      "location": "§general-principles",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["contacting-enemy"],
+  "domainTags": ["contacting-enemy", "contact"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,26 @@
+{
+  "factId": "operational.standard-200.profile-classification",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "standard-200 ist ein Regelprofil (rules profile), kein UI-Preset. Commander-Struktur, Camp-Anforderungen, Budget-Hooks, Schlachtfeldprofil, Initiative-Eingaben und Setup-Ablauf referenzieren dieses Profil oder verlinkte Tabellen und duerfen nicht als isolierte UI-Einstellungen behandelt werden.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "standard-200",
+      "location": "§engine-invariants",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    },
+    {
+      "sourceId": "standard-200",
+      "location": "§data-separation",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["standard-200"],
+  "domainTags": ["standard-200", "architecture"],
+  "taskType": { "primary": "policy", "allowed": ["policy"] }
+}

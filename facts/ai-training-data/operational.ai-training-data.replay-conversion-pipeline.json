@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai-training-data.replay-conversion-pipeline",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "convertReplayToTraining executes a 4-step pipeline: (1) extract replay metadata into TrainingData header fields (gameId, playedAt, format, players, result), (2) iterate all actions and extract/compute state snapshots for each, (3) compute evaluation per state if ReplayToTrainingConfig.computeEvaluation is true, (4) annotate result as win/loss/draw. batchConvert reads all .json replay files from a directory and produces a single combined TrainingDataset.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-training-data",
+      "location": "§2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-training-data"],
+  "domainTags": ["ai-training-data", "converter"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

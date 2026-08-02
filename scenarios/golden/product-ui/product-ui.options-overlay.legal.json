@@ -1,0 +1,361 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product-ui.options-overlay.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "Options overlay: accessible from START screen. Renders on top of START without navigation. All settings present: sound volume (mute/low/high), music toggle, grid toggle, unit labels toggle, color-blind mode (none/deuteranopia/protanopia/tritanopia), language selector (English-only in v1, dropdown prepared for i18n). User changes color-blind mode to deuteranopia, setting persisted to localStorage. [Back] closes overlay, returns to START screen without navigation.",
+  "recordDependencies": {
+    "factIds": [
+      "product.screens.options-overlay",
+      "product.screens.navigation",
+      "product.accessibility",
+      "product.visual.board-style"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "appPhase": "START",
+    "screen": {
+      "currentScreen": "START",
+      "overlayVisible": true,
+      "overlayId": "options-overlay",
+      "overlayZIndex": 4,
+      "overlayRenderedOnTopOf": "START",
+      "noNavigationOccurred": true,
+      "availableButtons": [
+        {"id": "btn-new-game", "label": "New Game", "enabled": true, "targetScreen": "SETUP"},
+        {"id": "btn-army-builder", "label": "Army Builder", "enabled": true, "targetScreen": "ARMY_BUILDER"},
+        {"id": "btn-load-game", "label": "Load Game", "enabled": true, "targetScreen": "BATTLE"},
+        {"id": "btn-replay", "label": "Replay", "enabled": true, "targetScreen": "REPLAY_VIEWER"},
+        {"id": "btn-ai-match", "label": "AI Match", "enabled": true, "targetScreen": "BATTLE"},
+        {"id": "btn-options", "label": "Options", "enabled": true, "targetScreen": "OPTIONS_OVERLAY"},
+        {"id": "btn-quit", "label": "Quit", "enabled": true, "targetAction": "CLOSE_APP"}
+      ]
+    },
+    "optionsOverlay": {
+      "visible": true,
+      "panelStyle": {
+        "backgroundColor": "#1a1a2e",
+        "textColor": "#e0d5c0",
+        "font": "local sans-serif"
+      },
+      "settings": {
+        "soundVolume": {
+          "type": "radio",
+          "options": ["mute", "low", "high"],
+          "currentValue": "high",
+          "label": "Sound Volume"
+        },
+        "musicToggle": {
+          "type": "checkbox",
+          "currentValue": true,
+          "label": "Music"
+        },
+        "boardGridToggle": {
+          "type": "checkbox",
+          "currentValue": true,
+          "label": "Board Grid"
+        },
+        "unitLabelsToggle": {
+          "type": "checkbox",
+          "currentValue": true,
+          "label": "Unit Labels"
+        },
+        "colorBlindMode": {
+          "type": "select",
+          "options": ["none", "deuteranopia", "protanopia", "tritanopia"],
+          "currentValue": "none",
+          "label": "Color-Blind Mode"
+        },
+        "language": {
+          "type": "dropdown",
+          "options": ["English"],
+          "currentValue": "English",
+          "label": "Language",
+          "note": "English-only in v1, dropdown prepared for i18n"
+        }
+      },
+      "controls": {
+        "backButton": {
+          "id": "btn-options-back",
+          "label": "Back",
+          "action": "close-overlay",
+          "targetScreen": "START",
+          "navigation": false
+        }
+      }
+    },
+    "localStorage": {
+      "adg-sound-volume": "high",
+      "adg-music-toggle": "true",
+      "adg-board-grid-toggle": "true",
+      "adg-unit-labels-toggle": "true",
+      "adg-color-blind-mode": "none",
+      "adg-language": "English"
+    },
+    "visualStyle": {
+      "board": {
+        "background": {"color": "#d4c5a9", "texture": "canvas-pattern"},
+        "grid": {"color": "#c4b599", "spacingUd": 1, "toggleable": true},
+        "onBoardText": {"color": "#2c1810"},
+        "panels": {"backgroundColor": "#1a1a2e", "textColor": "#e0d5c0"}
+      }
+    },
+    "accessibilityConfig": {
+      "keyboardNavigationEnabled": true,
+      "focusIndicatorsVisible": true,
+      "contrastRatioMinimum": 4.5,
+      "colorBlindMode": "none",
+      "reducedMotionEnabled": false
+    }
+  },
+  "preconditions": {
+    "localStorage": {
+      "adg-color-blind-mode": "none",
+      "previousValue": "none"
+    },
+    "userAction": "Opened Options overlay from START screen via [Options] button. Overlay renders on top of START screen without navigation — START screen remains as base layer beneath the overlay."
+  },
+  "intent": {
+    "intentKind": "OPTIONS_SETTING_CHANGE",
+    "source": "OPTIONS_OVERLAY",
+    "playerId": "p1",
+    "sequence": [
+      {
+        "step": 1,
+        "action": "change-setting",
+        "settingKey": "colorBlindMode",
+        "settingType": "select",
+        "previousValue": "none",
+        "newValue": "deuteranopia",
+        "description": "User selects 'deuteranopia' from the color-blind mode select dropdown."
+      },
+      {
+        "step": 2,
+        "action": "save-to-localStorage",
+        "settingKey": "adg-color-blind-mode",
+        "value": "deuteranopia",
+        "description": "Setting change is immediately persisted to localStorage under key 'adg-color-blind-mode'."
+      },
+      {
+        "step": 3,
+        "action": "click-back-button",
+        "trigger": "btn-options-back",
+        "description": "User clicks [Back] button. Overlay closes, revealing START screen. No navigation occurs — overlay is merely hidden."
+      }
+    ]
+  },
+  "expected": {
+    "ruleEvents": [
+      {
+        "eventId": "options-setting-changed",
+        "type": "OPTIONS_SETTING_CHANGED",
+        "settingKey": "colorBlindMode",
+        "previousValue": "none",
+        "newValue": "deuteranopia",
+        "settingType": "select",
+        "persistedToLocalStorage": true,
+        "localStorageKey": "adg-color-blind-mode"
+      },
+      {
+        "eventId": "options-localStorage-persisted",
+        "type": "LOCAL_STORAGE_WRITTEN",
+        "key": "adg-color-blind-mode",
+        "value": "deuteranopia",
+        "persistenceConfirmed": true
+      },
+      {
+        "eventId": "options-overlay-closed",
+        "type": "OVERLAY_CLOSED",
+        "overlayId": "options-overlay",
+        "targetScreen": "START",
+        "noNavigation": true,
+        "description": "Overlay closed via [Back] button. START screen was preserved beneath overlay. No SCREEN_TRANSITION event emitted — overlay hide is not a navigation."
+      },
+      {
+        "eventId": "options-color-blind-palette-applied",
+        "type": "COLOR_BLIND_PALETTE_APPLIED",
+        "activeMode": "deuteranopia",
+        "configurable": true,
+        "paletteVariantsExist": true,
+        "unitFillColorsRemapped": true,
+        "glyphStrokePreserved": true
+      }
+    ],
+    "diagnostics": [],
+    "accepted": true,
+    "intentGenerated": true,
+    "intentSent": false,
+    "localOnly": true,
+    "canonicalStateDelta": {
+      "optionsOverlay": {
+        "visible": false
+      },
+      "screen": {
+        "currentScreen": "START",
+        "overlayVisible": false,
+        "previousOverlayId": "options-overlay"
+      },
+      "settings": {
+        "colorBlindMode": "deuteranopia"
+      },
+      "localStorage": {
+        "adg-color-blind-mode": "deuteranopia",
+        "previousValue": "none"
+      },
+      "accessibilityConfig": {
+        "colorBlindMode": "deuteranopia"
+      }
+    },
+    "canonicalStateMutated": false
+  },
+  "expectedRender": {
+    "overlayId": "options-overlay",
+    "rendered": true,
+    "panelStyle": {
+      "backgroundColor": "#1a1a2e",
+      "textColor": "#e0d5c0",
+      "font": "local sans-serif",
+      "contrastRatio": 7.8,
+      "contrastRatioPassed": true,
+      "contrastMinimum": 4.5
+    },
+    "settingsElements": [
+      {
+        "settingKey": "soundVolume",
+        "elementType": "radio-group",
+        "label": "Sound Volume",
+        "options": ["mute", "low", "high"],
+        "currentValue": "high",
+        "rendered": true
+      },
+      {
+        "settingKey": "musicToggle",
+        "elementType": "checkbox",
+        "label": "Music",
+        "currentValue": true,
+        "checked": true,
+        "rendered": true
+      },
+      {
+        "settingKey": "boardGridToggle",
+        "elementType": "checkbox",
+        "label": "Board Grid",
+        "currentValue": true,
+        "checked": true,
+        "rendered": true
+      },
+      {
+        "settingKey": "unitLabelsToggle",
+        "elementType": "checkbox",
+        "label": "Unit Labels",
+        "currentValue": true,
+        "checked": true,
+        "rendered": true
+      },
+      {
+        "settingKey": "colorBlindMode",
+        "elementType": "select",
+        "label": "Color-Blind Mode",
+        "options": ["none", "deuteranopia", "protanopia", "tritanopia"],
+        "currentValue": "deuteranopia",
+        "previousValue": "none",
+        "changedDuringTest": true,
+        "rendered": true
+      },
+      {
+        "settingKey": "language",
+        "elementType": "dropdown",
+        "label": "Language",
+        "options": ["English"],
+        "currentValue": "English",
+        "i18nPrepared": true,
+        "englishOnlyInV1": true,
+        "rendered": true
+      }
+    ],
+    "controls": [
+      {
+        "controlId": "btn-options-back",
+        "elementType": "button",
+        "label": "Back",
+        "action": "close-overlay",
+        "navigates": false,
+        "rendered": true,
+        "keyboardAccessible": true,
+        "focusIndicatorVisible": true
+      }
+    ],
+    "overlayBehavior": {
+      "renderedOnTopOf": "START",
+      "noNavigationOccurred": true,
+      "startScreenPreservedBeneath": true,
+      "zIndex": 4,
+      "dismissedViaBack": true
+    },
+    "boardStyleBeneath": {
+      "background": {"color": "#d4c5a9"},
+      "grid": {"color": "#c4b599", "spacingUd": 1},
+      "visibleThroughOverlay": false,
+      "preservedOnClose": true
+    },
+    "colorPalette": {
+      "activeMode": "deuteranopia",
+      "availableModes": ["none", "deuteranopia", "protanopia", "tritanopia"],
+      "unitFillColorsRemapped": true,
+      "glyphStrokePreserved": true
+    }
+  },
+  "accessibility": {
+    "keyboardNavigation": {
+      "allOverlayControlsNavigable": true,
+      "tabOrder": "logical",
+      "escapeClosesOverlay": true,
+      "backButtonReachableViaTab": true,
+      "selectDropdownKeyboardOperable": true,
+      "radioGroupArrowKeyNavigable": true,
+      "checkboxToggleViaSpace": true
+    },
+    "contrast": {
+      "panelTextOnDark": {
+        "foreground": "#e0d5c0",
+        "background": "#1a1a2e",
+        "actualRatio": 7.8,
+        "minimumRequired": 4.5,
+        "passed": true,
+        "standard": "WCAG AA"
+      }
+    },
+    "focusIndicators": {
+      "visibleOnAllInteractiveElements": true,
+      "focusRingStyle": "solid-contrast-border",
+      "focusRingColor": "#e0d5c0",
+      "visibleOnButtons": true,
+      "visibleOnSelect": true,
+      "visibleOnCheckboxes": true,
+      "visibleOnRadioButtons": true,
+      "visibleOnDropdown": true
+    },
+    "screenreader": {
+      "settingLabelsReadable": true,
+      "currentValuesAnnounced": true,
+      "valueChangeAnnounced": true,
+      "ariaLabelsPresent": true,
+      "backButtonLabelAnnounced": "Back to START"
+    },
+    "colorBlindModes": {
+      "configurable": true,
+      "changedDuringTest": true,
+      "deuteranopiaApplied": true,
+      "perModePaletteVariants": true
+    }
+  },
+  "replayCheck": {
+    "description": "Options overlay settings are identity-relevant for replay. localStorage persistence of user preferences (color-blind mode, grid toggle, unit labels, sound, music, language) must be captured at replay start. Overlay open/close state is not navigation and does not emit SCREEN_TRANSITION — replay must reproduce overlay visibility independently of screen transitions.",
+    "requiredForReplayIdentity": true
+  }
+}

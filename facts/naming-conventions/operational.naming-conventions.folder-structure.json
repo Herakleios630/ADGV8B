@@ -1,0 +1,20 @@
+{
+  "factId": "operational.naming-conventions.folder-structure",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Das Projekt verwendet folgende src/-Ordnerstruktur: engine/ (Regel-Logik, pure Funktionen) mit Unterordnern core/, movement/, charge/, evade/, conformation/, shooting/, melee/, command/, zoc/, phase-protocol/; state/ (State-Management: Reducer, Selectors); ui/ (DOM-Rendering, Event-Handling); data/ (Profile, Szenarien, Tabellen); constants/ (Regel-Konstanten, Enums); debug/ (Debug-Tooling, Logging).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "naming-conventions",
+      "location": "§Ordner-Struktur",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["naming-conventions"],
+  "domainTags": ["naming-conventions", "architecture"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

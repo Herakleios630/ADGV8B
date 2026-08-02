@@ -1,0 +1,20 @@
+{
+  "factId": "operational.testing-strategie.test-governance-rules",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Test-Governance-Regeln (6 Regeln): (1) Jede neue Engine-Funktion MUSS einen Test haben — kein Code ohne Test. (2) State-Actions brauchen mindestens einen Test. (3) Integration-Tests fuer jeden Phasen-Uebergang. (4) Browser-Tests fuer kritische Pfade (Charge, Evade, Melee). (5) Tests werden mit der Aufgabenkarte geschrieben, nicht nachtraeglich. (6) Test-Fehler = Task nicht fertig — kein Merge ohne gruene Tests.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "testing-strategie",
+      "location": "§Test-Governance",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["testing-strategie"],
+  "domainTags": ["testing-strategie", "governance"],
+  "taskType": { "primary": "policy", "allowed": ["policy"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.gully",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Gully (eine Senke unterhalb des umgebenden Geländeniveaus) gilt als Rough Terrain, bietet aber kein Cover. Ambush: Alle Truppen außer Elephants. Nahkampf: Einheiten außerhalb des Gully erhalten +1 im Nahkampf gegen Gegner, die sich mindestens teilweise im Gully befinden. Sichtbarkeit: Vollständig im Gully befindliche Einheiten sind von außen unsichtbar, außer für Einheiten innerhalb von 1 UD vom Rand des Gully. Schießen: Einheiten im Gully können nicht auf Gegner schießen oder von ihnen beschossen werden, die weiter als 1 UD vom Rand des Gully entfernt sind. Einheiten im Gully können aufeinander schießen. Es ist möglich, über einen Gully hinwegzuschießen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§gully",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "terrain", "gully"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.snapshot-compaction.negative-2",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Negative-2 scenario: Grenzfall knapp UEBER Schwelle — Kompaktierung einer sehr grossen Patch-Kette (20 Patches). operation=save (compaction) mit fullSnapshot und 20 Patches ueber mehrere Phasen und Turns. Testet Skalierung: kann der Compaction-Algorithmus grosse Patch-Volumen korrekt zu einem einzigen Snapshot zusammenfuehren? Erwartet: artifactType='compacted-snapshot', fileExists=true, hashMatches=true, diagnostics=[], patchCountIntegrated=20.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.snapshot-format",
+      "operational.replay-schema.snapshot-serialization",
+      "operational.replay-schema.integrity-check"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "compaction-neg2-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-compaction-neg2-01"
+    },
+    "turn": 1, "phase": "movement", "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false }
+    },
+    "corps": { "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": false } },
+    "commanders": { "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 18, "facing": "N" } } },
+    "rngState": { "rngSessionId": "rng-session-compaction-neg2-01", "seed": "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9", "drawSequenceNumber": 0 },
+    "drawLog": []
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "save",
+  "inputState": {
+    "fullSnapshot": {
+      "gameMeta": { "gameId": "compaction-neg2-01", "rulesetReleaseId": "standard-200-core-r1", "schemaVersion": "1.1", "geometryPolicyId": "standard-table-120x80", "replayId": "replay-compaction-neg2-01" },
+      "turn": 1, "phase": "movement", "activePlayerId": "player-a",
+      "units": { "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 16, "facing": "N" }, "routed": false } },
+      "rngState": { "rngSessionId": "rng-session-compaction-neg2-01", "seed": "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9", "drawSequenceNumber": 0 },
+      "drawLog": []
+    },
+    "patchChain": [
+      { "patchIndex": 0, "patchId": "p00", "phase": "movement", "canonicalStateDelta": { "units": { "unit-a1": { "position": { "x": 12, "y": 15, "facing": "N" } } } } },
+      { "patchIndex": 1, "patchId": "p01", "phase": "movement", "canonicalStateDelta": { "units": { "unit-a1": { "position": { "x": 12, "y": 14, "facing": "N" } } } } },
+      { "patchIndex": 2, "patchId": "p02", "phase": "movement", "canonicalStateDelta": { "units": { "unit-a1": { "position": { "x": 12, "y": 13, "facing": "N" } } } } },
+      { "patchIndex": 3, "patchId": "p03", "phase": "movement", "canonicalStateDelta": { "units": { "unit-a1": { "position": { "x": 12, "y": 12, "facing": "N" } } } } },
+      { "patchIndex": 4, "patchId": "p04", "phase": "movement", "canonicalStateDelta": { "units": { "unit-a1": { "position": { "x": 12, "y": 11, "facing": "N" } } } } },
+      { "patchIndex": 5, "patchId": "p05", "phase": "shooting", "canonicalStateDelta": { "units": { "unit-a1": { "cohesion": 2 } }, "rngState": { "drawSequenceNumber": 1 } } },
+      { "patchIndex": 6, "patchId": "p06", "phase": "charge", "canonicalStateDelta": { "units": { "unit-a1": { "position": { "x": 12, "y": 10, "facing": "N" } } } } },
+      { "patchIndex": 7, "patchId": "p07", "phase": "combat", "canonicalStateDelta": { "units": { "unit-a1": { "cohesion": 1 } }, "rngState": { "drawSequenceNumber": 2 } } },
+      { "patchIndex": 8, "patchId": "p08", "phase": "combat", "canonicalStateDelta": { "units": { "unit-a1": { "cohesion": 0, "routed": true } } } },
+      { "patchIndex": 9, "patchId": "p09", "phase": "end", "canonicalStateDelta": { "turn": 2, "phase": "movement" } },
+      { "patchIndex": 10, "patchId": "p10", "phase": "movement", "canonicalStateDelta": { "phase": "shooting" } },
+      { "patchIndex": 11, "patchId": "p11", "phase": "shooting", "canonicalStateDelta": { "phase": "charge" } },
+      { "patchIndex": 12, "patchId": "p12", "phase": "charge", "canonicalStateDelta": { "phase": "combat" } },
+      { "patchIndex": 13, "patchId": "p13", "phase": "combat", "canonicalStateDelta": { "phase": "end" } },
+      { "patchIndex": 14, "patchId": "p14", "phase": "end", "canonicalStateDelta": { "turn": 3, "phase": "movement" } },
+      { "patchIndex": 15, "patchId": "p15", "phase": "movement", "canonicalStateDelta": { "phase": "shooting" } },
+      { "patchIndex": 16, "patchId": "p16", "phase": "shooting", "canonicalStateDelta": { "phase": "charge" } },
+      { "patchIndex": 17, "patchId": "p17", "phase": "charge", "canonicalStateDelta": { "phase": "combat" } },
+      { "patchIndex": 18, "patchId": "p18", "phase": "combat", "canonicalStateDelta": { "phase": "end" } },
+      { "patchIndex": 19, "patchId": "p19", "phase": "end", "canonicalStateDelta": { "turn": 4, "phase": "movement", "gameEnded": true } }
+    ]
+  },
+  "expectedOutput": { "artifactType": "compacted-snapshot", "fileExists": true, "hashMatches": true, "canonicalStateDelta": {}, "patchCountIntegrated": 20 },
+  "integrityCheck": { "hashAlgorithm": "SHA-256", "hashInput": "snapshot+patches", "tamperedInput": false, "expectedDiagnosticCode": "" },
+  "expected": { "diagnostics": [], "canonicalStateDelta": {}, "playerVisibleDelta": {} },
+  "replayCheck": { "requiredForReplayIdentity": true }
+}

@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.terrain-selection",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Compulsory Terrain (Pflicht) wird automatisch hinzugefügt. Optional Terrain wählen die Spieler aus den verfügbaren Typen der Region. Die Selection Quota (Anzahl der zu wählenden Stücke) folgt den Tabellen auf p.73-74. Actions: SELECT_COMPULSORY_TERRAIN, SELECT_OPTIONAL_TERRAIN.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§terrain-selection",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "terrain"],
+  "taskType": {
+    "primary": "usecase",
+    "allowed": ["usecase"]
+  }
+}

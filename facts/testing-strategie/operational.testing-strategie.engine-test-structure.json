@@ -1,0 +1,20 @@
+{
+  "factId": "operational.testing-strategie.engine-test-structure",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Jede Engine-Funktion bekommt einen eigenen Test. Test-Framework ist node:test (describe/it/assert). Jeder Test muss vier Fall-Kategorien abdecken: normale Faelle (einfache Bewegung, Front-Angriff), Edge-Cases (Rotation 0°, 90°, 180°, 270°), Grenzwerte (Entfernung 0, maximale Entfernung) und Fehlerfaelle (ungueltige Eingaben, null, undefined).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "testing-strategie",
+      "location": "§Engine-Tests",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["testing-strategie"],
+  "domainTags": ["testing-strategie", "engine-tests"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

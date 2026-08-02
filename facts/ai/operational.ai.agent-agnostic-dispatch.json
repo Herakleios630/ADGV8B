@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai.agent-agnostic-dispatch",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Der Action-Dispatch ist agent-agnostisch: Der Reducer verarbeitet alle Actions identisch, unabhaengig davon ob sie von UI-Klick, CPU-Heuristik oder Netzwerk stammen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "agent", "dispatch"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

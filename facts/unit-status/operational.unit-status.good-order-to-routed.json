@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-status.good-order-to-routed",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Good Order → Routed is NOT a direct transition. A unit must pass through the Disordered state first before it can become Routed. Cohesion must be reduced to 0, which implies at least one step through Disordered where cohesion was partially lost.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-status",
+      "location": "§good-order",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-status"],
+  "domainTags": ["unit-status", "good-order"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

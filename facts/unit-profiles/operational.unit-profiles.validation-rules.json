@@ -1,0 +1,23 @@
+{
+  "factId": "operational.unit-profiles.validation-rules",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Validierungs-Regeln (Kategorie → Typ → gültige Properties): MI swordsmen: armour, impact, 2HW, polearm, support, bow, longbow, impetuous, stakes, atlatl. MI spearmen: armour, impact, support, pavise. HI swordsmen: armour, impact, 2HW, polearm, support, missile_support, impetuous. HI spearmen: armour, support, pavise. LH (–): bow, crossbow, javelin, impact, firearm. Cv (–): bow, crossbow, javelin, impact, firearm, impetuous. Kn (–): impact, impetuous. Diese Regeln sind aus TroopTypes.csv abgeleitet; nicht gelistete Properties sind für die jeweilige Kategorie/Typ-Kombination deaktiviert.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§6.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "validation"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

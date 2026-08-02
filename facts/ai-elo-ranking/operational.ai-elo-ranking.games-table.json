@@ -1,0 +1,23 @@
+{
+  "factId": "operational.ai-elo-ranking.games-table",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Die Tabelle 'games' speichert jedes Spiel mit id (TEXT PK), player_a_id und player_b_id (TEXT, FK → players.id), army_list_a und army_list_b (TEXT NOT NULL), format (TEXT, default 'standard-200'), winner_id (TEXT, FK → players.id), rating_delta_a und rating_delta_b (REAL), played_at (TIMESTAMP, default CURRENT_TIMESTAMP) und replay_ref (TEXT, Pfad/ID zum Replay).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-elo-ranking",
+      "location": "§1.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-elo-ranking"],
+  "domainTags": ["ai-elo-ranking", "elo"],
+  "taskType": {
+    "primary": "persistence",
+    "allowed": ["persistence"]
+  }
+}

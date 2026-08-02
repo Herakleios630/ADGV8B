@@ -1,0 +1,20 @@
+{
+  "factId": "operational.victory-screen.surrender-rules",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Bei Aufgabe ueber das In-Game Menu gilt: Der aufgebende Spieler ist der Verlierer. In der Verlust-Tabelle werden ALLE verbleibenden Einheiten des Aufgebenden als 'Routed' gewertet. Der Gegner erhaelt einen vollen Sieg.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "victory-screen",
+      "location": "§5",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["victory-screen"],
+  "domainTags": ["victory-screen", "endgame", "surrender"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

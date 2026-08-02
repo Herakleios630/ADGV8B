@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.eligibility",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Only the following unit types can shoot: Light infantry; Javelinmen; Bowmen, crossbowmen or handgunners; Medium swordsmen equipped with bows or spear-throwers (atlatl); Mixed units with bows or crossbows; Light cavalry, medium cavalry or heavy cavalry and light chariots with bows, crossbows, javelins or firearms; Light, medium and heavy artillery; War wagons (except with blades); Elephants with light artillery.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§eligibility",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "eligibility"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

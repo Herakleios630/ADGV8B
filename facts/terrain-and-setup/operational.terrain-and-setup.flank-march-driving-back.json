@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.flank-march-driving-back",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Haben beide Spieler einen Flank March auf derselben Tischkante, wird das Corps mit den wenigsten Einheiten zurückgedrängt. Light Units zählen als halbe Einheit. Bei gleicher Größe werden beide zurückgedrängt. Ist einer der Flank Marches hesitant, wird er sofort reliable, wenn der feindliche Flank March den Tisch betritt. Ein zurückgedrängter Flank March betritt den Tisch in der nächsten Bewegungsphase seines Spielers, bis zu 5 UD von der eigenen Aufstellkante entfernt. Der erste Move muss ein Simple Move geradeaus sein (kein Manöver, kein Charge). Die Ankunft eines zurückgedrängten Flank March verursacht keine Flucht bei feindlichen Einheiten. Einheiten eines zurückgedrängten Flank March, die sich 4 UD oder weniger einem Feind nähern, werden Disordered. Die Einheiten des siegreichen Flank March betreten den Tisch in der nächsten Bewegungsphase; ihre Ankunft verursacht Flucht beim Feind.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§flank-march",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "flank-march"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

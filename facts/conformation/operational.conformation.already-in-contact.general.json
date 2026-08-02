@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.already-in-contact.general",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Due to melee results or movements in the previous sequence, a unit may still be in contact with an enemy without being in melee or in a support position. The phasing player must resolve all such situations during his movement phase if possible, either by conformation, by moving units, or by making charges against other enemies.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§already-in-contact",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "already-in-contact"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

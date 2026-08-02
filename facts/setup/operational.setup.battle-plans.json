@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.battle-plans",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Jeder Spieler deklariert für jedes Corps genau ein Battle Plan-Feld: 'left' (linkes Deployment-Drittel), 'center' (mittleres Deployment-Drittel), 'right' (rechtes Deployment-Drittel) oder 'flank-march' (Flankenmarsch mit späterer Ankunft, Entry-Edge wählbar). Battle Plans sind PRIVAT — der Gegner sieht sie nicht. Mindestens 1 Corps MUSS auf dem Feld deployen (nicht alle Corps als Flank March deklarieren). Action: DECLARE_BATTLE_PLAN.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§battle-plans",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "battle-plans"],
+  "taskType": {
+    "primary": "reducer",
+    "allowed": ["reducer"]
+  }
+}

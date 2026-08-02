@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.result-mapping",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "After comparing final results, the player with the highest result wins. The difference determines the outcome: Tie → no cohesion loss; Difference of 1 or 2 points → −1 Cohesion Point; Difference of 3 or 4 points → −2 Cohesion Points; Difference of 5 or 6 points → −3 Cohesion Points; Difference of 7 points or more → Automatic Rout. Applied in Stage 7 of the resolution pipeline.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§result-mapping",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "resolution", "result"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

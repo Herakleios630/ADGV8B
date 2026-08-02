@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.snapshot-serialization",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "State-Serialisierung: JSON.stringify(State). State muss vollständig serialisierbar sein — keine Funktionen, keine Zirkelreferenzen. Snapshots werden nicht komprimiert und sind für Entwickler lesbar.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§2.5",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "snapshot"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.melee-end-condition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Melee-Phase End Condition: Die Phase endet wenn alle Kontakt-Paare aufgeloest wurden (kein 'pending'-Status mehr vorhanden). Danach Uebergang zu Rout.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Melee > End Condition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "melee"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "product.ghost-animation.tooltips",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "runtime",
+  "statement": "Jeder Schritt der Ghost-Animation hat einen Tooltip mit kurzer Begruendung und @rule-Quellenangabe (z.B. 'Front-Charge → Half-Turn, §4'). Tooltips werden dynamisch mit Engine-berechneten Werten generiert und zeigen bei Rechtsklick auch im Reduced-Motion-Modus.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ghost-animation",
+      "location": "§1, §3 (G4)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ghost-animation"],
+  "domainTags": ["ghost-animation", "ui"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

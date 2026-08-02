@@ -1,0 +1,20 @@
+{
+  "factId": "product.scenario-builder.properties-scenario",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Szenario-weite Eigenschaften umfassen: Szenario-Name (Freitext) und Battlefield-Groesse (Breite x Hoehe in UD). Das erwartete Ergebnis (Expected Outcome) ist nur im Entwickler-Modus sichtbar.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§5",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "properties", "scenario"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "product.army-builder.camp-selection",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Camp-Dropdown mit drei Optionen: Standard (0 Punkte), Fortified (+6 Punkte), Sacred (+8 Punkte). Die Optionen Fortified und Sacred sind nur auswählbar, wenn das gewählte Army-JSON sie explizit erlaubt. Andernfalls sind sie ausgegraut. Die Camp-Kosten werden live zum Budget addiert.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "army-builder",
+      "location": "§4.4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["army-builder"],
+  "domainTags": ["army-builder", "camp"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

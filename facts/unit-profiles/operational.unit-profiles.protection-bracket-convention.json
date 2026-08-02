@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-profiles.protection-bracket-convention",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "product",
+  "statement": "Protection values shown in square brackets (e.g., [3], [1], [2], [1]–[2]) in the base category tables already include the Armour or Heavy Armour bonus. The bracket notation means: do not add Armour/Heavy Armour cost again; the listed value is the final Protection with that equipment included. Applies to KNI_FT [3], Cv [1], HCh [1], Ct [2], Kn [1]–[2]. Values without brackets (e.g., 1, 2) are base Protection before any Armour property is added.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§2 footnote ²",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "categories"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "persistence"] }
+}

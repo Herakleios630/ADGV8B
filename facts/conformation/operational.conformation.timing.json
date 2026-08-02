@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.timing",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Conformation occurs during the Movement Phase or the Rout and Pursuit Phase in five cases: (T1) after a charge to align with the enemy — Movement Phase; (T2) to support a friendly unit already in melee — Movement Phase; (T3) to align with an enemy the unit is already in contact with but not in melee — Movement Phase; (T4) to align units already in melee that could not fully conform in the previous turn — Movement Phase; (T5) during Rout and Pursuit phase when a pursuer contacts a new enemy — Rout and Pursuit Phase.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§definition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "timing"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "policy-legality.policy-priority-evaluation.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "policy-legality",
+  "description": "Legal scenario: Policy-Priority-Evaluation — P1 survival action (rally) correctly selected over P2 tactics (flank), P3 positioning (advance), and P4 preservation (no-op) because higher priority beats lower. P1-P4 are evaluated in order; the highest-priority legal action (P1 rally) is selected. Within the same priority, utility evaluation would break ties, but no tie occurs here since P1 has a single candidate. P0 pre-filter already executed with no mandatory obligations found.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ai.policy-priority-order",
+      "operational.ai.evaluator-policy",
+      "operational.ai.tie-break",
+      "operational.ai.legal-action-set"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["policy-legality-v1"],
+    "adrIds": ["015"]
+  },
+  "playerProjection": {
+    "projectionId": "proj-prio-eval-001",
+    "projectionHash": "sha256:a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0",
+    "phase": "movement",
+    "activePlayerId": "player1",
+    "activeCorpsId": "corps-1",
+    "availableCP": 3,
+    "policyProfile": "balanced",
+    "turnNumber": 3,
+    "units": [
+      {
+        "unitId": "cav-1",
+        "unitType": "heavy_cavalry",
+        "unitIndex": 0,
+        "corpsId": "corps-1",
+        "currentCohesion": 3,
+        "maxCohesion": 6,
+        "status": "disordered",
+        "position": { "x": 12, "y": 8 },
+        "facing": "N",
+        "inCommandRange": true,
+        "inZOC": false,
+        "canRally": true,
+        "rallyCPCost": 1,
+        "nearDangerousPosition": true,
+        "enemyInContact": false,
+        "flankTargetAvailable": true,
+        "flankTargetId": "enemy-1"
+      },
+      {
+        "unitId": "inf-1",
+        "unitType": "heavy_infantry",
+        "unitIndex": 1,
+        "corpsId": "corps-1",
+        "currentCohesion": 6,
+        "maxCohesion": 6,
+        "status": "steady",
+        "position": { "x": 5, "y": 5 },
+        "facing": "N",
+        "inCommandRange": true,
+        "inZOC": false,
+        "canAdvance": true,
+        "advanceCPCost": 1,
+        "canGroupMove": true
+      },
+      {
+        "unitId": "cmd-1",
+        "unitType": "commander",
+        "unitIndex": 2,
+        "corpsId": "corps-1",
+        "position": { "x": 5, "y": 5 },
+        "commandRange": 8,
+        "attached": false,
+        "isCic": true,
+        "commanderQuality": "Competent"
+      }
+    ],
+    "visibleEnemies": [
+      {
+        "enemyId": "enemy-1",
+        "enemyType": "medium_cavalry",
+        "position": { "x": 16, "y": 8 },
+        "facing": "S",
+        "flankExposed": true,
+        "distanceTo": { "cav-1": 8 }
+      },
+      {
+        "enemyId": "enemy-2",
+        "enemyType": "light_infantry",
+        "position": { "x": 10, "y": 10 },
+        "facing": "W",
+        "distanceTo": { "inf-1": 7 }
+      }
+    ]
+  },
+  "legalActionSet": {
+    "actionSetId": "las-prio-eval-001",
+    "actionSetHash": "sha256:f0e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5",
+    "phase": "movement",
+    "playerId": "player1",
+    "corpsId": "corps-1",
+    "p0Filtered": true,
+    "p0ActionsExecuted": [],
+    "p0Executed": false,
+    "actions": [
+      {
+        "actionId": "action-rally-cav1",
+        "actionType": "rally",
+        "unitId": "cav-1",
+        "priority": "P1",
+        "priorityLabel": "survival",
+        "description": "Rally disordered heavy cavalry to recover cohesion — survival action to prevent unit loss",
+        "cpCost": 1,
+        "validInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true,
+        "isLegal": true,
+        "utility": {
+          "total": 0.85,
+          "breakdown": {
+            "damage_dealt": 0.0,
+            "damage_taken": 0.30,
+            "position_advantage": 0.0,
+            "cohesion_preservation": 0.45,
+            "objective_proximity": 0.10
+          }
+        },
+        "evaluationComplete": true
+      },
+      {
+        "actionId": "action-flank-cav1",
+        "actionType": "flank_attack",
+        "unitId": "cav-1",
+        "targetId": "enemy-1",
+        "priority": "P2",
+        "priorityLabel": "tactics",
+        "description": "Flank attack exposed enemy medium cavalry — tactical offensive action",
+        "cpCost": 2,
+        "validInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true,
+        "isLegal": true,
+        "utility": {
+          "total": 0.72,
+          "breakdown": {
+            "damage_dealt": 0.35,
+            "damage_taken": 0.12,
+            "position_advantage": 0.20,
+            "cohesion_preservation": 0.0,
+            "objective_proximity": 0.05
+          }
+        },
+        "evaluationComplete": true
+      },
+      {
+        "actionId": "action-advance-inf1",
+        "actionType": "advance",
+        "unitId": "inf-1",
+        "priority": "P3",
+        "priorityLabel": "positioning",
+        "description": "Advance heavy infantry to improve battlefield position",
+        "cpCost": 1,
+        "validInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true,
+        "isLegal": true,
+        "utility": {
+          "total": 0.55,
+          "breakdown": {
+            "damage_dealt": 0.0,
+            "damage_taken": 0.0,
+            "position_advantage": 0.30,
+            "cohesion_preservation": 0.0,
+            "objective_proximity": 0.25
+          }
+        },
+        "evaluationComplete": true
+      },
+      {
+        "actionId": "action-noop",
+        "actionType": "no_action",
+        "priority": "P4",
+        "priorityLabel": "preservation",
+        "description": "Take no action — preserve CP for future use",
+        "cpCost": 0,
+        "validInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true,
+        "isLegal": true,
+        "utility": {
+          "total": 0.10,
+          "breakdown": {
+            "damage_dealt": 0.0,
+            "damage_taken": 0.0,
+            "position_advantage": 0.0,
+            "cohesion_preservation": 0.05,
+            "objective_proximity": 0.05
+          }
+        },
+        "evaluationComplete": true
+      }
+    ]
+  },
+  "constraints": {
+    "policyProfile": "balanced",
+    "timeBudgetMs": 5000,
+    "evaluatorWeights": {
+      "balanced": {
+        "damage_dealt": 0.20,
+        "damage_taken": 0.20,
+        "position_advantage": 0.20,
+        "cohesion_preservation": 0.20,
+        "objective_proximity": 0.20
+      }
+    },
+    "requiresDeterministicTieBreak": true,
+    "maxPriorityLevels": 4,
+    "priorityEvaluationOrder": ["P1", "P2", "P3", "P4"]
+  },
+  "expectedIntent": {
+    "actionId": "action-rally-cav1",
+    "actionType": "rally",
+    "unitId": "cav-1",
+    "priority": "P1",
+    "parameters": {
+      "rallyUnitId": "cav-1",
+      "corpsId": "corps-1"
+    },
+    "reason": "P1 (survival) is the highest priority level with a legal and valid candidate. Rallying the disordered cavalry unit prevents cohesion loss and potential unit break. Lower-priority P2/P3/P4 actions are not considered once a valid P1 action is selected."
+  },
+  "expected": {
+    "diagnostics": [],
+    "selectedAction": {
+      "actionId": "action-rally-cav1",
+      "actionType": "rally",
+      "unitId": "cav-1",
+      "priority": "P1",
+      "priorityLabel": "survival",
+      "selectionReason": "Highest priority action evaluated and selected. P1 (survival) beats P2 (tactics), P3 (positioning), P4 (preservation)."
+    },
+    "allPrioritiesEvaluated": [true, true, true, true],
+    "p0Executed": false,
+    "p0Action": "",
+    "candidatesTotal": 4,
+    "candidatesEvaluated": 1,
+    "legalActionCount": 4,
+    "legalIntentCount": 4,
+    "remainingCandidates": 3,
+    "tieBreakApplied": false,
+    "tieBreakReason": "",
+    "traceWritten": true,
+    "traceFields": [
+      "projectionHash",
+      "candidates",
+      "selectedAction",
+      "tieBreakReason",
+      "priorityEvaluationOrder",
+      "evaluatorWeights",
+      "policyProfile"
+    ]
+  },
+  "replayCheck": {
+    "description": "Replay must produce identical priority evaluation: same unit ordering, same P1 check first, same selectedAction (action-rally-cav1). Utility values from evaluator must be identical with same projection and balanced profile.",
+    "requiredForReplayIdentity": true
+  }
+}

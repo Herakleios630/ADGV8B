@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product.board-render-parchment.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "Board renders with parchment background (#d4c5a9), grid (#c4b599, 1 UD), dark panels (#1a1a2e). Vignette at edges. Text in #2c1810 on board.",
+  "recordDependencies": {
+    "factIds": ["product.visual.board-style", "product.visual.canvas-architecture"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "gameMeta": {"gameId": "board-render-test-01", "rulesetReleaseId": "adg-v3-product", "schemaVersion": "1.1", "geometryPolicyId": "standard-table-40x30"},
+    "turn": 1, "phase": "battle", "step": "movement-phase", "activePlayerId": "p1",
+    "players": {
+      "p1": {"playerId": "p1", "name": "Player 1", "role": "attacker", "armyId": "army-p1"},
+      "p2": {"playerId": "p2", "name": "Player 2", "role": "defender", "armyId": "army-p2"}
+    },
+    "canvasConfig": {
+      "canvasId": "main-canvas", "geometryPolicy": "standard-table-40x30", "canvasWidthUd": 40, "canvasHeightUd": 30,
+      "coordinateSystem": {"xAxisDirection": "right", "yAxisDirection": "down", "perAdr": "006"},
+      "layers": [
+        {"layerId": "layer-bg", "zIndex": 0, "label": "Background"},
+        {"layerId": "layer-terrain", "zIndex": 1, "label": "Terrain"},
+        {"layerId": "layer-units", "zIndex": 2, "label": "Units"},
+        {"layerId": "layer-overlay", "zIndex": 3, "label": "Overlay"}
+      ],
+      "boardStyle": {
+        "background": {"color": "#d4c5a9", "texture": "canvas-pattern", "textureEnabled": false},
+        "grid": {"color": "#c4b599", "spacingUd": 1, "toggleable": true, "visible": true},
+        "vignette": {"type": "radialGradient", "position": "board-edges", "enabled": true},
+        "onBoardText": {"color": "#2c1810"},
+        "panels": {"backgroundColor": "#1a1a2e", "textColor": "#e0d5c0", "font": "local sans-serif"}
+      },
+      "udToPxConversion": {"location": "renderer-only", "inCanonicalState": false, "inResolvers": false},
+      "zoomBehavior": {"transform": "renderer-only", "noStateImpact": true}
+    },
+    "units": {}, "corps": {},
+    "terrain": {"hill-centre": {"terrainId": "hill-centre", "type": "hill", "difficulty": "rough", "vertices": [{"xUd": 15, "yUd": 10}, {"xUd": 25, "yUd": 10}, {"xUd": 25, "yUd": 20}, {"xUd": 15, "yUd": 20}]}}
+  },
+  "intent": {
+    "playerId": "p1", "type": "render-board",
+    "payload": {"canvasId": "main-canvas", "requestLayers": ["layer-bg", "layer-terrain", "layer-units", "layer-overlay"]}
+  },
+  "expected": {
+    "ruleEvents": [
+      {"eventId": "render-bg-layer", "type": "LAYER_RENDERED", "layer": "layer-bg"},
+      {"eventId": "render-grid", "type": "GRID_RENDERED", "color": "#c4b599", "spacingUd": 1}
+    ],
+    "diagnostics": [],
+    "canonicalStateDelta": {},
+    "layersRendered": ["layer-bg", "layer-terrain", "layer-units", "layer-overlay"],
+    "glyphFound": false, "udPreserved": true, "pxOnlyInRenderer": true,
+    "accepted": true, "canonicalStateMutated": false
+  },
+  "expectedRender": {
+    "canvasId": "main-canvas", "canvasWidthUd": 40, "canvasHeightUd": 30,
+    "layerOrder": ["layer-bg", "layer-terrain", "layer-units", "layer-overlay"],
+    "background": {"rendered": true, "backgroundColor": "#d4c5a9"},
+    "grid": {"rendered": true, "color": "#c4b599", "spacingUd": 1, "visible": true},
+    "vignette": {"rendered": true, "type": "radialGradient", "position": "board-edges"},
+    "onBoardText": {"color": "#2c1810"},
+    "panels": {"rendered": true, "backgroundColor": "#1a1a2e", "textColor": "#e0d5c0"}
+  },
+  "replayCheck": {"description": "Board render style is identity-critical for replay. All colors, grids, vignette, and layer compositing must be deterministic.", "requiredForReplayIdentity": true}
+}

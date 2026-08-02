@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.armour-protection",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Armour ability adds +1 to protection value against shooting. Heavy armour adds +2. Base protection is 0 for mounted units and 1 for foot units. Resulting protection values: Foot with Armour = 2, Foot with Heavy armour = 3, Mounted with Armour = 1, Mounted with Heavy armour = 2.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§armour",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "armour", "shooting"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

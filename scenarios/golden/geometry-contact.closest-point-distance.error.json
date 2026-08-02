@@ -1,0 +1,54 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "geometry-contact.closest-point-distance.error",
+  "rulesetReleaseId": "adg-v4-standard-200-foundation-r3",
+  "description": "Error case: Two Heavy Infantry units placed at identical positions (both at (10,10) UD, same facing 0 degrees). Their bounding rectangles fully overlap, which is an invalid state — units may not occupy the same position. The system must detect the overlap and emit a diagnostic error rather than computing a meaningless negative distance. Per ADR-006: unit positions must not result in overlapping base rectangles. All units HI 40x30mm (widthUd=1.0, depthUd=0.75 at UD=4cm).",
+  "contractKind": "geometry-observation",
+  "recordDependencies": {
+    "factIds": [
+      "operational.geometry.orientation",
+      "operational.geometry.nearest-unit",
+      "operational.units-and-bases.core-separation"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["006"]
+  },
+  "initialState": {
+    "geometryPolicyId": "adr-006-geometry-coordinate-system",
+    "units": [
+      {
+        "unitId": "hi-unit-a",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 10.0 },
+        "facingDegrees": 0
+      },
+      {
+        "unitId": "hi-unit-b",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 10.0 },
+        "facingDegrees": 0
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": ["hi-unit-a", "hi-unit-b"]
+  },
+  "observationRequest": {
+    "kind": "derive-edge-centers",
+    "unitIds": ["hi-unit-a", "hi-unit-b"]
+  },
+  "expected": {
+    "observationResult": {},
+    "diagnostics": [
+      {
+        "code": "geometry.unit-overlap",
+        "severity": "error",
+        "sourceUnitIds": ["hi-unit-a", "hi-unit-b"],
+        "message": "Units hi-unit-a and hi-unit-b occupy the same position (10.0, 10.0). Base rectangles fully overlap. Closest-point distance is undefined for overlapping units."
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.testing-strategie.state-test-checks",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "State-Tests pruefen vier Aspekte: (1) Jeder Action-Typ veraendert den State korrekt, (2) unbekannte Actions veraendern NICHTS und loesen keinen Crash aus, (3) Selektoren geben korrekte Werte zurueck, (4) der State bleibt serialisierbar (JSON.stringify und JSON.parse duerfen keinen Datenverlust verursachen).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "testing-strategie",
+      "location": "§State-Tests",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["testing-strategie"],
+  "domainTags": ["testing-strategie", "state-tests"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

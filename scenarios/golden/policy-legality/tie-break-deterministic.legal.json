@@ -1,0 +1,247 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "policy-legality.tie-break-deterministic.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "policy-legality",
+  "description": "Legal scenario: Two P3 advance candidates with identical utility (0.75) under a balanced evaluator profile (equal weights). Both units are Heavy Swordsmen with identical cohesion, position advantage, and objective proximity. Deterministic tie-break by (1) higher priority, (2) lower unit index, (3) lower candidate index. Since both candidates have identical P3 priority, tie breaks at level 2: lower unit index selects unit-1 (index 0) over unit-2 (index 1). No random selection. Identical state and seed produce identical decision trace. Diagnostics: empty.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ai.tie-break",
+      "operational.ai.evaluator-policy",
+      "operational.ai.policy-priority-order",
+      "operational.ai.legal-action-set"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "policy-legality-v1"
+    ],
+    "adrIds": [
+      "015"
+    ]
+  },
+  "initialState": {
+    "phase": "movement",
+    "turn": 3,
+    "activePlayerId": "player-1",
+    "activeCorpsId": "corps-1",
+    "units": [
+      {
+        "unitId": "unit-1",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-1",
+        "position": { "x": 10.0, "y": 15.0 },
+        "orientation": "N",
+        "cohesion": 5,
+        "maxCohesion": 5,
+        "status": "steady"
+      },
+      {
+        "unitId": "unit-2",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "unitClass": "HI",
+        "corpsId": "corps-1",
+        "position": { "x": 20.0, "y": 15.0 },
+        "orientation": "N",
+        "cohesion": 5,
+        "maxCohesion": 5,
+        "status": "steady"
+      }
+    ]
+  },
+  "playerProjection": {
+    "playerId": "player-1",
+    "phase": "movement",
+    "turn": 3,
+    "activeCorpsId": "corps-1",
+    "policyProfile": "balanced",
+    "projectionHash": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2",
+    "corps": [
+      {
+        "corpsId": "corps-1",
+        "commanderId": "cmd-1",
+        "units": [
+          {
+            "unitId": "unit-1",
+            "unitIndex": 0,
+            "unitType": "Heavy Swordsmen",
+            "quality": "Ordinary",
+            "unitClass": "HI",
+            "position": { "x": 10.0, "y": 15.0 },
+            "orientation": "N",
+            "cohesion": 5,
+            "maxCohesion": 5,
+            "status": "steady",
+            "commandRange": true
+          },
+          {
+            "unitId": "unit-2",
+            "unitIndex": 1,
+            "unitType": "Heavy Swordsmen",
+            "quality": "Ordinary",
+            "unitClass": "HI",
+            "position": { "x": 20.0, "y": 15.0 },
+            "orientation": "N",
+            "cohesion": 5,
+            "maxCohesion": 5,
+            "status": "steady",
+            "commandRange": true
+          }
+        ]
+      }
+    ],
+    "objectives": [
+      {
+        "objectiveId": "obj-1",
+        "position": { "x": 30.0, "y": 15.0 },
+        "controlledBy": "neutral"
+      }
+    ]
+  },
+  "legalActionSet": {
+    "legalActionSetHash": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3",
+    "phase": "movement",
+    "producedFromProjectionHash": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2",
+    "candidates": [
+      {
+        "candidateId": "c3d4e5f6-a7b8-4901-8d34-ef56ab789012",
+        "candidateIndex": 0,
+        "unitId": "unit-1",
+        "unitIndex": 0,
+        "action": "advance",
+        "priority": "P3",
+        "priorityLabel": "positioning",
+        "utility": 0.75,
+        "weightBreakdown": {
+          "damage_dealt": 0.0,
+          "damage_taken": 0.0,
+          "position_advantage": 0.30,
+          "cohesion_preservation": 0.22,
+          "objective_proximity": 0.23
+        }
+      },
+      {
+        "candidateId": "d4e5f6a7-b8c9-4012-9e45-fa67bc890123",
+        "candidateIndex": 1,
+        "unitId": "unit-2",
+        "unitIndex": 1,
+        "action": "advance",
+        "priority": "P3",
+        "priorityLabel": "positioning",
+        "utility": 0.75,
+        "weightBreakdown": {
+          "damage_dealt": 0.0,
+          "damage_taken": 0.0,
+          "position_advantage": 0.30,
+          "cohesion_preservation": 0.22,
+          "objective_proximity": 0.23
+        }
+      }
+    ],
+    "p0Filtered": []
+  },
+  "constraints": {
+    "tieBreak": "deterministic",
+    "noRandomSelection": true,
+    "seed": "e4f5a6b7-c8d9-4012-8f34-56ab789012cd",
+    "timeBudgetMs": 5000
+  },
+  "expectedIntent": {
+    "kind": "advance",
+    "unitId": "unit-1",
+    "corpsId": "corps-1",
+    "playerId": "player-1"
+  },
+  "expected": {
+    "diagnostics": [],
+    "selectedAction": {
+      "candidateId": "c3d4e5f6-a7b8-4901-8d34-ef56ab789012",
+      "candidateIndex": 0,
+      "unitId": "unit-1",
+      "unitIndex": 0,
+      "action": "advance",
+      "priority": "P3",
+      "utility": 0.75
+    },
+    "tieBreakApplied": true,
+    "tieBreakReason": "lower-unit-index",
+    "candidatesEvaluated": 2,
+    "candidatesTotal": 2,
+    "legalIntentCount": 2,
+    "legalActionCount": 2,
+    "decisionTrace": {
+      "projectionHash": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2",
+      "legalActionSetHash": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3",
+      "policyProfile": "balanced",
+      "candidates": [
+        {
+          "candidateId": "c3d4e5f6-a7b8-4901-8d34-ef56ab789012",
+          "candidateIndex": 0,
+          "unitId": "unit-1",
+          "unitIndex": 0,
+          "action": "advance",
+          "priority": "P3",
+          "utility": 0.75,
+          "weightBreakdown": {
+            "damage_dealt": 0.0,
+            "damage_taken": 0.0,
+            "position_advantage": 0.30,
+            "cohesion_preservation": 0.22,
+            "objective_proximity": 0.23
+          }
+        },
+        {
+          "candidateId": "d4e5f6a7-b8c9-4012-9e45-fa67bc890123",
+          "candidateIndex": 1,
+          "unitId": "unit-2",
+          "unitIndex": 1,
+          "action": "advance",
+          "priority": "P3",
+          "utility": 0.75,
+          "weightBreakdown": {
+            "damage_dealt": 0.0,
+            "damage_taken": 0.0,
+            "position_advantage": 0.30,
+            "cohesion_preservation": 0.22,
+            "objective_proximity": 0.23
+          }
+        }
+      ],
+      "selectedAction": {
+        "candidateId": "c3d4e5f6-a7b8-4901-8d34-ef56ab789012",
+        "candidateIndex": 0,
+        "unitId": "unit-1",
+        "unitIndex": 0,
+        "action": "advance",
+        "priority": "P3",
+        "utility": 0.75
+      },
+      "tieBreakReason": "lower-unit-index",
+      "tieBreakRule": "deterministic-tie-break-order",
+      "tieBreakEvaluation": [
+        {
+          "level": 1,
+          "criterion": "higher-priority",
+          "resolved": false,
+          "detail": "Both candidates have priority P3"
+        },
+        {
+          "level": 2,
+          "criterion": "lower-unit-index",
+          "resolved": true,
+          "detail": "unit-1 (index 0) selected over unit-2 (index 1)"
+        }
+      ],
+      "allPrioritiesEvaluated": [true, true, true, true],
+      "traceWritten": true
+    }
+  },
+  "replayCheck": {
+    "description": "Deterministic tie-break must produce identical result for identical state + seed. Verifies that unit-1 (lower unit index) is always selected when both P3 advance candidates have identical utility.",
+    "requiredForReplayIdentity": true
+  }
+}

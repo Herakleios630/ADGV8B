@@ -1,0 +1,20 @@
+{
+  "factId": "operational.orchestration-usecases.corps-activation-contracts",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Corps-Activation Contracts: (a) rollCP(commander) → number — wuerfelt CP mit ceil((1D6 + CV) / 2). (b) checkCommandRange(unit, commander) → boolean — prueft ob Einheit innerhalb von 8 UD zum Commander steht. (c) selectOrder(unit, orderType) → ActionResult — erteilt Einheit eine Order (Move, Charge, Rally).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "orchestration-usecases",
+      "location": "§2.3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["orchestration-usecases"],
+  "domainTags": ["orchestration-usecases", "corps-activation"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "army-lists.shared-pool-exceeded.error",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "rule-resolution",
+  "description": "Error scenario: Eine Armee-Liste mit einem Shared Pool (maxUnits=4) referenziert 5 Einheiten aus diesem Pool und ueberschreitet damit die Kapazitaet. Die 5 Light Infantry (Ordinary, je 4 pts) sind ueber alle drei Corps verteilt und tragen alle eine poolReference auf 'shared-pool-01'. Die uebrige Armee liegt mit 171 Gesamtpunkten innerhalb des 200er-Budgets, die Validierung scheitert ausschliesslich an der Shared-Pool-Ueberschreitung. Erwartet: ruleEvents=[], diagnostics=[POOL_CAPACITY_EXCEEDED], keine State-Aenderungen.",
+  "recordDependencies": {
+    "factIds": [
+        "operational.standard-200.points-per-army",
+        "operational.standard-200.corps-per-army",
+        "operational.army-composition.structure"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": []
+  },
+  "initialState": {
+    "rulesetReleaseId": "standard-200-core-r1",
+    "armyList": {
+      "budget": 200,
+      "totalPointsSpent": 175,
+      "camp": {
+        "type": "standard",
+        "cost": 0
+      },
+      "sharedPools": [
+        {
+          "poolId": "shared-pool-01",
+          "poolType": "light-infantry-skirmishers",
+          "maxUnits": 4,
+          "description": "Aufklaerer/LI-Kontingent, das corps-uebergreifend eingesetzt werden kann"
+        }
+      ],
+      "corps": [
+        {
+          "corpsId": "centre",
+          "name": "Centre",
+          "commanderId": "cmd-centre-cic",
+          "units": [
+            { "unitId": "centre-li-pool-01", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI", "poolReference": "shared-pool-01" },
+            { "unitId": "centre-li-pool-02", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI", "poolReference": "shared-pool-01" },
+            { "unitId": "centre-hi-sword-01", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-hi-sword-02", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-hi-sword-03", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "centre-cv-hvy-01", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv" },
+            { "unitId": "centre-cv-hvy-02", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv" }
+          ]
+        },
+        {
+          "corpsId": "right-wing",
+          "name": "Right Wing",
+          "commanderId": "cmd-right-wing",
+          "units": [
+            { "unitId": "right-li-pool-03", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI", "poolReference": "shared-pool-01" },
+            { "unitId": "right-hi-spear-01", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-hi-spear-02", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-hi-spear-03", "unitType": "Heavy Spearmen", "quality": "Ordinary", "cost": 8, "unitClass": "HI" },
+            { "unitId": "right-lh-01", "unitType": "Light Cavalry", "quality": "Ordinary", "cost": 6, "unitClass": "LH" },
+            { "unitId": "right-lmi-jav-01", "unitType": "Javelinmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" },
+            { "unitId": "right-lmi-jav-02", "unitType": "Javelinmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" },
+            { "unitId": "right-cv-med-01", "unitType": "Medium Cavalry", "quality": "Ordinary", "cost": 7, "unitClass": "Cv" }
+          ]
+        },
+        {
+          "corpsId": "left-wing",
+          "name": "Left Wing",
+          "commanderId": "cmd-left-wing",
+          "units": [
+            { "unitId": "left-li-pool-04", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI", "poolReference": "shared-pool-01" },
+            { "unitId": "left-li-pool-05", "unitType": "Light Infantry", "quality": "Ordinary", "cost": 4, "unitClass": "LI", "poolReference": "shared-pool-01" },
+            { "unitId": "left-mi-spear-01", "unitType": "Medium Spearmen", "quality": "Ordinary", "cost": 7, "unitClass": "MI" },
+            { "unitId": "left-mi-spear-02", "unitType": "Medium Spearmen", "quality": "Ordinary", "cost": 7, "unitClass": "MI" },
+            { "unitId": "left-lmi-bow-01", "unitType": "Bowmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" },
+            { "unitId": "left-lmi-bow-02", "unitType": "Bowmen", "quality": "Ordinary", "cost": 7, "unitClass": "LMI" },
+            { "unitId": "left-cv-hvy-01", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv" },
+            { "unitId": "left-cv-hvy-02", "unitType": "Heavy Cavalry", "quality": "Ordinary", "cost": 9, "unitClass": "Cv" },
+            { "unitId": "left-el-01", "unitType": "Elephants", "quality": "Ordinary", "cost": 13, "unitClass": "El" }
+          ]
+        }
+      ],
+      "commanders": [
+        { "commanderId": "cmd-centre-cic", "type": "Competent", "corpsId": "centre", "isCic": true, "cost": 3 },
+        { "commanderId": "cmd-right-wing", "type": "Ordinary", "corpsId": "right-wing", "isCic": false, "cost": 0 },
+        { "commanderId": "cmd-left-wing", "type": "Ordinary", "corpsId": "left-wing", "isCic": false, "cost": 0 }
+      ]
+    }
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": []
+  },
+  "intent": {
+    "kind": "validate-army-list",
+    "playerId": "player-a"
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [{ "code": "POOL_CAPACITY_EXCEEDED", "severity": "error", "message": "Shared pool capacity of 4 exceeded", "ruleRef": { "factId": "operational.standard-200.points-per-army" } }],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}
+

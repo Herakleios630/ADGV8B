@@ -1,0 +1,20 @@
+{
+  "factId": "operational.hidden-info.visibility-policy-data-families",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Die Visibility Policy definiert 5 Datenfamilien mit spezifischen Sichtbarkeitsregeln: (1) public battlefield objects — immer sichtbar fuer beide Spieler sobald legal platziert oder revealed, (2) public setup metadata — sichtbar fuer beide Seiten sobald der relevante Setup-State gelockt ist, (3) private declarations — nur sichtbar fuer den besitzenden Spieler bis eine Reveal-Regel den Status aendert, (4) hidden battlefield state — canonical truth existiert, aber Gegner sieht nichts oder nur eine public shell (z.B. Marker), (5) replay-only knowledge — omniscient review zeigt mehr als player-view replay, ohne den canonical log zu aendern.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "hidden-info",
+      "location": "§visibility-policy",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["hidden-info"],
+  "domainTags": ["hidden-info", "visibility", "policy"],
+  "taskType": { "primary": "policy", "allowed": ["policy", "adapter"] }
+}

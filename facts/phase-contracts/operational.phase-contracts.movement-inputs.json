@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.movement-inputs",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Movement-Phase Inputs: activePlayerId, activeCorpsId, units[] (alle Einheiten des aktiven Corps), enemyUnits[] (alle gegnerischen Einheiten, fuer ZOC), terrain[] (Gelaende-Stuecke), commandContext (commander, cpAvailable, cpSpent, inCommandUnitIds[]).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Movement > Inputs",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "movement"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

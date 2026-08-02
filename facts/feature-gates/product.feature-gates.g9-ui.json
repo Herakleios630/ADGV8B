@@ -1,0 +1,23 @@
+{
+  "factId": "product.feature-gates.g9-ui",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "G9 UI enthaelt Tooltips (Rechtsklick), Ghost-Anzeige, In-Game Menu (Save/Load/Options), Army-Builder UI, Battle-HUD. Erfordert 20+ UI-Tests. Kein eigener UseCase (UI-Ebene — alle UseCases visuell). Key-Checkpoints: Tooltips zeigen @rule-Quellen an, Ghost gruen/rot, In-Game Menu komplett.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "feature-gates",
+      "location": "§2 Gates — G9 UI",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["feature-gates"],
+  "domainTags": ["feature-gates", "ui"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

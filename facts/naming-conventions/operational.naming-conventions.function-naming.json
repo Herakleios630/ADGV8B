@@ -1,0 +1,20 @@
+{
+  "factId": "operational.naming-conventions.function-naming",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Funktionsnamen folgen dem Schema <verb><Objekt> in camelCase (z.B. calculateAdvanceEndPose, validateMove, getEnemyUnits). Erlaubte Verben pro Schicht: Engine → calculate, validate, detect, classify, resolve, apply; State → reduce, select, get, create, transform; UI → render, handle, show, hide, update; Data → find, lookup, has. Verboten: snake_case (calculate_advance_end_pose), SCREAMING_CASE fuer Funktionen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "naming-conventions",
+      "location": "§Funktionsnamen",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["naming-conventions"],
+  "domainTags": ["naming-conventions", "architecture"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

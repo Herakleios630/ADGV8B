@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.auto-play",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Auto-Play-Mechanismus: Timer-basiert mit setInterval und aktueller Verzögerung. Dispatch nächste Action aus actionLog. Bei Geschwindigkeitswechsel: Timer neu starten. Replay-Start: pausiert bei Aktion 0 (wartet auf Play-Klick). Replay-Ende: automatische Pause nach letzter Aktion. Optionale Pause bei jeder Charge-, Shooting- und Melee-Aktion.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§5.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "speed"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

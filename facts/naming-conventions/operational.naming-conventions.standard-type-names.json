@@ -1,0 +1,20 @@
+{
+  "factId": "operational.naming-conventions.standard-type-names",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Folgende standardisierte Typ-Namen werden projektweit verwendet: Pose (Position + Rotation: xUd, yUd, rotationRadians), Point (2D-Punkt ohne Rotation: xUd, yUd), UnitInstance (Live-Einheit im Spiel), UnitDefinition (Statische Einheiten-Daten aus Profilen), BaseProfile (Base-Masse: widthUd, depthUd), ContactEvent (Charge/Melee-Kontakt), DiagnosticEntry (Einzelne Regel-Diagnose), DiagnosticsResult (Ergebnis einer Validation), ActionResult<T> ({ ok: true; value: T } | { ok: false; diagnostics: DiagnosticEntry[] }), PhaseContract (Interface fuer Phase-Contracts), Selector<T> ((state: GameState) => T), Unsubscribe (() => void).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "naming-conventions",
+      "location": "§TypeScript-Konventionen > Standardisierte Typ-Namen",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["naming-conventions"],
+  "domainTags": ["naming-conventions", "typescript"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

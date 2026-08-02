@@ -1,0 +1,20 @@
+{
+  "factId": "operational.testing-strategie.ci-typecheck",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Der CI-TypeCheck fuehrt tsc --noEmit aus (npm run typecheck). Er schlaegt fehl bei: Typfehlern, any ohne explizite Annotation, und fehlenden Imports.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "testing-strategie",
+      "location": "§TypeScript-Typecheck",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["testing-strategie"],
+  "domainTags": ["testing-strategie", "ci-cd"],
+  "taskType": { "primary": "validator", "allowed": ["validator"] }
+}

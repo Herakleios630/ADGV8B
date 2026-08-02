@@ -1,0 +1,23 @@
+{
+  "factId": "operational.ai-elo-ranking.replay-analysis-output",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Die Replay-Analyse gibt ein JSON-Objekt mit gameId und analysis zurueck. analysis.criticalMoments ist ein Array aus Objekten mit actionIndex (Integer), description (String), missedDamage (Integer) und alternative (String). analysis.statistics enthaelt avgCpPerTurn (Float), chargesAttempted (Integer), chargesSuccessful (Integer) und evadesForced (Integer).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-elo-ranking",
+      "location": "§2.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-elo-ranking"],
+  "domainTags": ["ai-elo-ranking", "replay"],
+  "taskType": {
+    "primary": "adapter",
+    "allowed": ["adapter"]
+  }
+}

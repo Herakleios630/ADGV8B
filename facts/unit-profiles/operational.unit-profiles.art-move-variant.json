@@ -1,0 +1,23 @@
+{
+  "factId": "operational.unit-profiles.art-move-variant",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Schwere Artillerie (Heavy Artillery) hat 0 UD Movement und kann nur Center-Pivot ausführen. Leichte und mittlere Artillerie (Light/Medium Artillery) hat 2 UD Movement in Open und 1 UD in Rough. Keine Artillerie kann sich in Difficult-Gelände bewegen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§2.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "categories", "movement"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

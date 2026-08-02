@@ -1,0 +1,20 @@
+{
+  "factId": "operational.shooting.results",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "If the shooter's modified result is higher than the target's modified result, the target loses exactly 1 cohesion point — cohesion loss from shooting is capped at 1 per phase. If the shooter's result is equal to or less than the target's result, there is no effect. When two units shoot at each other (counterfire), resolve A→B then B→A and apply both results simultaneously afterwards; both units can lose cohesion or both can Rout in the same phase.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "shooting",
+      "location": "§results",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["shooting"],
+  "domainTags": ["shooting", "results"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

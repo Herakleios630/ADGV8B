@@ -1,0 +1,20 @@
+{
+  "factId": "product.ghost-animation.canvas-layer",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "Ghost wird auf einem dedizierten Canvas-Layer gerendert, der ueber dem Battlefield-Canvas liegt. Dies stellt sicher, dass Ghost-Elemente immer ueber Einheiten, Terrain und anderen Battlefield-Elementen sichtbar sind.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ghost-animation",
+      "location": "§3 (G1)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ghost-animation"],
+  "domainTags": ["ghost-animation", "ui", "architecture"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

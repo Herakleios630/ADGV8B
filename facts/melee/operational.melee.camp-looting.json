@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.camp-looting",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "When a camp is lost, all units that participated in the attack start looting. A looting unit remains in place and cannot do anything else. To give orders to a looting unit, its commander must roll 4+ on 1D6; if this fails, no orders can be given and the unit continues looting that turn. A looting unit is considered in melee and does not make uncontrolled charges. The camp is never removed from the table when lost and looted — it remains an obstacle to movement.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§camp-assault",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "camp", "looting"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer", "resolver"] }
+}

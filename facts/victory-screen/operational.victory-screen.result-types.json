@@ -1,0 +1,20 @@
+{
+  "factId": "operational.victory-screen.result-types",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Drei Ergebnis-Typen: Sieg (gegnerische Armee ueberschreitet Rout-Schwelle), Niederlage (eigene Armee ueberschreitet Rout-Schwelle), Draw (beide Armeen ueberschreiten gleichzeitig die Rout-Schwelle). Keine Unterscheidung zwischen Decisive und Marginal in V1.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "victory-screen",
+      "location": "§1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["victory-screen"],
+  "domainTags": ["victory-screen", "trigger"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

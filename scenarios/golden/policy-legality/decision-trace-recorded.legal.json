@@ -1,0 +1,373 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "policy-legality.decision-trace-recorded.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "policy-legality",
+  "description": "Legal scenario: Die AI produziert waehrend eines normalen Spielzugs einen vollstaendigen Decision Trace mit projectionHash, candidates[{action, priority, utility, weightBreakdown}], selectedAction, und tieBreakReason. Der Trace wird in das Replay-Artefakt geschrieben. P1 rally hat hoehere Prioritaet als P2 charge und wird daher selektiert, obwohl P2 charge einen hoeheren Utility-Score (0.85) hat. Alle weightBreakdowns verwenden NUR die 5 autorisierten Evaluator-Faktoren: damage_dealt, damage_taken, position_advantage, cohesion_preservation, objective_proximity. Gewichte sind balanced (je 0.2, alle im Bereich 0.0-1.0). projectionHash ist echter SHA-256 der playerProjection.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ai.decision-trace",
+      "operational.ai.evaluator-policy",
+      "operational.ai.policy-priority-order",
+      "operational.ai.legal-action-set"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["policy-legality-v1"],
+    "adrIds": ["015"]
+  },
+  "playerProjection": {
+    "releaseId": "adg-v3-operational",
+    "playerId": "p1",
+    "phase": "movement-phase",
+    "turn": 3,
+    "cpPool": {
+      "available": 3,
+      "maximum": 4
+    },
+    "corps": [
+      {
+        "corpsId": "centre",
+        "commanderId": "cmd-centre-cic",
+        "commanderQuality": "Competent",
+        "commandRange": 4
+      },
+      {
+        "corpsId": "right-wing",
+        "commanderId": "cmd-right-wing",
+        "commanderQuality": "Ordinary",
+        "commandRange": 3
+      }
+    ],
+    "units": [
+      {
+        "unitId": "centre-hi-sword-01",
+        "corpsId": "centre",
+        "unitType": "Heavy Swordsmen",
+        "quality": "Ordinary",
+        "cohesion": 3,
+        "maxCohesion": 3,
+        "position": { "x": 12, "y": 8, "facing": "N" },
+        "formation": "close"
+      },
+      {
+        "unitId": "centre-cv-hvy-01",
+        "corpsId": "centre",
+        "unitType": "Heavy Cavalry",
+        "quality": "Ordinary",
+        "cohesion": 3,
+        "maxCohesion": 3,
+        "position": { "x": 14, "y": 10, "facing": "NE" },
+        "formation": "close"
+      },
+      {
+        "unitId": "centre-li-01",
+        "corpsId": "centre",
+        "unitType": "Light Infantry",
+        "quality": "Ordinary",
+        "cohesion": 2,
+        "maxCohesion": 2,
+        "position": { "x": 8, "y": 6, "facing": "N" },
+        "formation": "open"
+      },
+      {
+        "unitId": "right-cv-hvy-01",
+        "corpsId": "right-wing",
+        "unitType": "Heavy Cavalry",
+        "quality": "Ordinary",
+        "cohesion": 2,
+        "maxCohesion": 3,
+        "position": { "x": 22, "y": 12, "facing": "NW" },
+        "formation": "close"
+      }
+    ],
+    "visibleEnemies": [
+      {
+        "unitId": "enemy-lh-01",
+        "unitType": "Light Cavalry",
+        "quality": "Ordinary",
+        "position": { "x": 14, "y": 4, "facing": "S" },
+        "distance": 4
+      },
+      {
+        "unitId": "enemy-el-01",
+        "unitType": "Elephants",
+        "quality": "Ordinary",
+        "position": { "x": 26, "y": 14, "facing": "W" },
+        "distance": 5
+      }
+    ],
+    "objectives": [
+      {
+        "objectiveId": "camp-enemy",
+        "position": { "x": 30, "y": 2 },
+        "controlled": false
+      }
+    ],
+    "armyCohesion": {
+      "p1": 18,
+      "p2": 22
+    }
+  },
+  "legalActionSet": {
+    "phase": "movement-phase",
+    "playerId": "p1",
+    "actions": [
+      {
+        "actionId": "act-advance-centre-hi-01",
+        "actionType": "advance",
+        "unitId": "centre-hi-sword-01",
+        "corpsId": "centre",
+        "cpCost": 1,
+        "params": { "distance": 2, "direction": "forward" }
+      },
+      {
+        "actionId": "act-charge-cv-hvy-enemy-lh",
+        "actionType": "declare-charge",
+        "unitId": "centre-cv-hvy-01",
+        "corpsId": "centre",
+        "targetUnitId": "enemy-lh-01",
+        "cpCost": 1,
+        "params": { "chargeDistance": 6 }
+      },
+      {
+        "actionId": "act-rally-right-cv",
+        "actionType": "rally",
+        "unitId": "right-cv-hvy-01",
+        "corpsId": "right-wing",
+        "cpCost": 1,
+        "params": { "targetCohesion": 3 }
+      },
+      {
+        "actionId": "act-select-corps-centre",
+        "actionType": "select-corps",
+        "corpsId": "centre",
+        "cpCost": 0,
+        "params": {}
+      },
+      {
+        "actionId": "act-select-corps-right",
+        "actionType": "select-corps",
+        "corpsId": "right-wing",
+        "cpCost": 0,
+        "params": {}
+      },
+      {
+        "actionId": "act-roll-cp",
+        "actionType": "roll-cp",
+        "corpsId": "centre",
+        "cpCost": 0,
+        "params": {}
+      },
+      {
+        "actionId": "act-end-activation",
+        "actionType": "end-activation",
+        "cpCost": 0,
+        "params": {}
+      },
+      {
+        "actionId": "act-advance-li-01",
+        "actionType": "advance",
+        "unitId": "centre-li-01",
+        "corpsId": "centre",
+        "cpCost": 1,
+        "params": { "distance": 3, "direction": "forward-left" }
+      }
+    ]
+  },
+  "expectedIntent": {
+    "actionId": "act-rally-right-cv",
+    "actionType": "rally",
+    "unitId": "right-cv-hvy-01",
+    "corpsId": "right-wing",
+    "playerId": "p1",
+    "priority": "P1"
+  },
+  "constraints": {
+    "timeBudgetMs": 5000,
+    "policyProfile": "balanced",
+    "evaluatorWeights": {
+      "damage_dealt": 0.2,
+      "damage_taken": 0.2,
+      "position_advantage": 0.2,
+      "cohesion_preservation": 0.2,
+      "objective_proximity": 0.2
+    },
+    "seed": "a1b2c3d4-e5f6-4789-ab12-cd34ef567890"
+  },
+  "expected": {
+    "diagnostics": [],
+    "traceWritten": true,
+    "legalIntentCount": 8,
+    "decisionTrace": {
+      "projectionHash": "95573fa40ba711af3f3c8124c949a8f6ce8ddb7f964273112dbe469b69a0ac04",
+      "legalActionSetHash": "0d77b2f1fae5b657a2d99cb379aaa200ac7dc0fa703176c6560848e14015cc8b",
+      "candidates": [
+        {
+          "action": {
+            "actionId": "act-rally-right-cv",
+            "actionType": "rally",
+            "unitId": "right-cv-hvy-01"
+          },
+          "priority": "P1",
+          "utility": 0.72,
+          "weightBreakdown": {
+            "damage_dealt": 0.2,
+            "damage_taken": 0.9,
+            "position_advantage": 0.7,
+            "cohesion_preservation": 1.0,
+            "objective_proximity": 0.8
+          }
+        },
+        {
+          "action": {
+            "actionId": "act-charge-cv-hvy-enemy-lh",
+            "actionType": "declare-charge",
+            "unitId": "centre-cv-hvy-01",
+            "targetUnitId": "enemy-lh-01"
+          },
+          "priority": "P2",
+          "utility": 0.85,
+          "weightBreakdown": {
+            "damage_dealt": 1.0,
+            "damage_taken": 0.5,
+            "position_advantage": 1.0,
+            "cohesion_preservation": 0.75,
+            "objective_proximity": 1.0
+          }
+        },
+        {
+          "action": {
+            "actionId": "act-advance-centre-hi-01",
+            "actionType": "advance",
+            "unitId": "centre-hi-sword-01"
+          },
+          "priority": "P3",
+          "utility": 0.45,
+          "weightBreakdown": {
+            "damage_dealt": 0.3,
+            "damage_taken": 0.6,
+            "position_advantage": 0.7,
+            "cohesion_preservation": 0.5,
+            "objective_proximity": 0.15
+          }
+        },
+        {
+          "action": {
+            "actionId": "act-advance-li-01",
+            "actionType": "advance",
+            "unitId": "centre-li-01"
+          },
+          "priority": "P3",
+          "utility": 0.38,
+          "weightBreakdown": {
+            "damage_dealt": 0.2,
+            "damage_taken": 0.7,
+            "position_advantage": 0.6,
+            "cohesion_preservation": 0.3,
+            "objective_proximity": 0.1
+          }
+        },
+        {
+          "action": {
+            "actionId": "act-end-activation",
+            "actionType": "end-activation"
+          },
+          "priority": "P4",
+          "utility": 0.10,
+          "weightBreakdown": {
+            "damage_dealt": 0.0,
+            "damage_taken": 0.1,
+            "position_advantage": 0.1,
+            "cohesion_preservation": 0.2,
+            "objective_proximity": 0.1
+          }
+        }
+      ],
+      "rejected": [
+        {
+          "action": {
+            "actionId": "act-select-corps-centre",
+            "actionType": "select-corps",
+            "corpsId": "centre"
+          },
+          "reason": "P4 filtered — administrative action below priority threshold after P1 candidate selected"
+        },
+        {
+          "action": {
+            "actionId": "act-select-corps-right",
+            "actionType": "select-corps",
+            "corpsId": "right-wing"
+          },
+          "reason": "P4 filtered — administrative action below priority threshold after P1 candidate selected"
+        },
+        {
+          "action": {
+            "actionId": "act-roll-cp",
+            "actionType": "roll-cp"
+          },
+          "reason": "P4 filtered — administrative action below priority threshold after P1 candidate selected"
+        }
+      ],
+      "selectedAction": {
+        "actionId": "act-rally-right-cv",
+        "actionType": "rally",
+        "unitId": "right-cv-hvy-01",
+        "priority": "P1",
+        "utility": 0.72
+      },
+      "tieBreakReason": "no-tie-highest-priority-p1-selected",
+      "rngDraws": [
+        {
+          "drawId": "d550e840-e29b-41d4-a716-446655440001",
+          "purpose": "rally-cohesion-recovery-roll",
+          "result": 4
+        }
+      ],
+      "timeBudget": {
+        "allocated": 5000,
+        "used": 342
+      }
+    },
+    "tieBreakApplied": false,
+    "tieBreakReason": "no-tie-highest-priority-p1-selected",
+    "candidatesEvaluated": 5,
+    "candidatesTotal": 8,
+    "legalActionCount": 8,
+    "selectedAction": {
+      "actionId": "act-rally-right-cv",
+      "actionType": "rally",
+      "unitId": "right-cv-hvy-01",
+      "corpsId": "right-wing",
+      "priority": "P1",
+      "utility": 0.72
+    },
+    "traceFields": [
+      "projectionHash",
+      "legalActionSetHash",
+      "candidates",
+      "candidates[].action",
+      "candidates[].priority",
+      "candidates[].utility",
+      "candidates[].weightBreakdown",
+      "candidates[].weightBreakdown.damage_dealt",
+      "candidates[].weightBreakdown.damage_taken",
+      "candidates[].weightBreakdown.position_advantage",
+      "candidates[].weightBreakdown.cohesion_preservation",
+      "candidates[].weightBreakdown.objective_proximity",
+      "rejected",
+      "selectedAction",
+      "tieBreakReason",
+      "rngDraws",
+      "timeBudget"
+    ],
+    "allPrioritiesEvaluated": [true, true, true, true],
+    "p0Executed": false,
+    "p0Action": "none"
+  },
+  "replayCheck": {
+    "description": "Der Entscheidungs-Trace muss replay-deterministisch sein: gleiche playerProjection + gleicher policy config + gleicher seed -> identischer Trace inklusive aller Hash-Werte, Kandidatenlisten und utility scores.",
+    "requiredForReplayIdentity": true
+  }
+}

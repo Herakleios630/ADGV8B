@@ -1,0 +1,101 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.missing-rng-draw.negative-2",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Negative-2 scenario: Grenzfall knapp UEBER Schwelle — drawLog hat N Eintraege, Intent benoetigt N+1 Draws. Der inputState enthaelt einen drawLog mit 1 Draw, aber der Intent (charge) benoetigt 2 Draws — genau 1 Draw fehlt. Dies ist der minimal-illegale Fall direkt ueber der Schwelle. Erwartet: RNG_DRAW_MISSING, hashMatches=false, ruleEvents=[].",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.replay-validation"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "missing-rng-neg2-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-missing-rng-neg2-01"
+    },
+    "turn": 2,
+    "phase": "charge",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 24, "facing": "S" }, "routed": false },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 56, "facing": "N" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": true },
+      "corps-b": { "corpsId": "corps-b", "ownerId": "player-b", "name": "Centre B", "commanderId": "cmd-b", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 26, "facing": "S" } },
+      "cmd-b": { "commanderId": "cmd-b", "ownerId": "player-b", "corpsId": "corps-b", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 54, "facing": "N" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-missing-rng-neg2-01", "seed": "f1e2d3c4b5a69788091a2b3c4d5e6f7a8", "drawSequenceNumber": 1 },
+    "drawLog": [
+      { "drawId": "draw-charge-rxn-01", "intentId": "intent-charge-01", "ordinal": 0, "value": 4, "rawDie": "d6", "purpose": "charge-reaction" }
+    ]
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "replay",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "missing-rng-neg2-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-missing-rng-neg2-01"
+    },
+    "turn": 2,
+    "phase": "charge",
+    "activePlayerId": "player-a",
+    "rngState": { "rngSessionId": "rng-session-missing-rng-neg2-01", "seed": "f1e2d3c4b5a69788091a2b3c4d5e6f7a8", "drawSequenceNumber": 1 },
+    "drawLog": [
+      { "drawId": "draw-charge-rxn-01", "intentId": "intent-charge-01", "ordinal": 0, "value": 4, "rawDie": "d6", "purpose": "charge-reaction" }
+    ],
+    "intent": {
+      "intentId": "intent-charge-01",
+      "type": "charge",
+      "playerId": "player-a",
+      "payload": { "unitId": "unit-a1", "targetUnitId": "unit-b1", "route": [{ "x": 12, "y": 24 }, { "x": 12, "y": 54 }], "requiresRngDraw": true, "drawCount": 2 },
+      "sequence": 1
+    }
+  },
+  "expectedOutput": {
+    "artifactType": "server-canonical-checkpoint",
+    "fileExists": false,
+    "hashMatches": false,
+    "canonicalStateDelta": {}
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot+log",
+    "tamperedInput": false,
+    "expectedDiagnosticCode": "RNG_DRAW_MISSING"
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "RNG_DRAW_MISSING",
+        "severity": "error",
+        "message": "Intent 'intent-charge-01' requires 2 RNG draws but only 1 found in drawLog. Missing ordinal 1 (adjusted-charge-distance).",
+        "ruleRef": { "factId": "operational.replay-schema.replay-validation" }
+      }
+    ],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

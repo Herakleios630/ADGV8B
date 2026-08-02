@@ -1,0 +1,20 @@
+{
+  "factId": "operational.hidden-info.ambush-marker-visibility-model",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Ambush-Marker bestehen aus zwei Schichten: Die Marker-Shell (Identitaet, Position, Footprint) wird oeffentlich, sobald der Marker platziert ist. Die privaten Inhalte (welche Einheiten sich im Marker befinden) bleiben canonical hidden information, bis eine verifizierte Reveal-Regel greift. Der Marker-Inhalt darf nicht in unstrukturierte oeffentliche Notizen kollabieren.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "hidden-info",
+      "location": "§p3-tournament-battle-plan-ui",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["hidden-info"],
+  "domainTags": ["hidden-info", "ambush", "visibility"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "reducer"] }
+}

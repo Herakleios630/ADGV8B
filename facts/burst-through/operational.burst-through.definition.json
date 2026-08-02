@@ -1,0 +1,20 @@
+{
+  "factId": "operational.burst-through.definition",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Burst Through ist ein Subtyp der Interpenetration: Eine Einheit zwingt sich durch befreundete Einheiten, die sie normalerweise nicht interpenetrieren duerfte. Burst Through bringt zusaetzliche Einschraenkungen und Konsequenzen mit sich, die ueber normale Interpenetration hinausgehen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "burst-through",
+      "location": "§definition",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["burst-through"],
+  "domainTags": ["burst-through", "interpenetration"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

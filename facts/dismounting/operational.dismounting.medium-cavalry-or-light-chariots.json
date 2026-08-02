@@ -1,0 +1,20 @@
+{
+  "factId": "operational.dismounting.medium-cavalry-or-light-chariots",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Medium Cavalry or Light Chariots dismount as follows: With missile weapon (bow, crossbow, handgun) → Bowmen, Crossbowmen, Handgunner, or Medium Swordsmen with Missile support. With Javelin → Javelinmen or Medium Swordsmen. Otherwise (no missile weapon, no Javelin) → Medium Spearmen or Heavy Spearmen with 3 cohesion points.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "dismounting",
+      "location": "§dismount-types",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["dismounting"],
+  "domainTags": ["dismounting", "medium-cavalry", "light-chariots"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

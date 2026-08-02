@@ -1,0 +1,669 @@
+{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "$id":  "https://adg-online.local/schemas/scenario-contract.schema.json",
+    "title":  "ADG V3 Scenario Contract",
+    "type":  "object",
+    "additionalProperties":  false,
+    "required":  [
+                     "schemaVersion",
+                     "scenarioId",
+                     "rulesetReleaseId",
+                     "recordDependencies",
+                     "contractKind",
+                     "expected"
+                 ],
+    "properties":  {
+                       "schemaVersion":  {
+                                             "const":  "1.1"
+                                         },
+                       "$schema":  {
+                                       "type":  "string",
+                                       "description":  "Reference to scenario-contract.schema.json"
+                                   },
+                       "scenarioId":  {
+                                          "type":  "string",
+                                          "pattern":  "^[a-z][a-z0-9.-]*$"
+                                      },
+                       "rulesetReleaseId":  {
+                                                "type":  "string",
+                                                "pattern":  "^[a-z0-9][a-z0-9.-]*$"
+                                            },
+                       "description":  {
+                                           "type":  "string",
+                                           "description":  "Human-readable scenario description"
+                                       },
+                       "contractKind":  {
+                                            "enum":  [
+                                                         "rule-resolution",
+                                                         "geometry-observation",
+                                                         "projection-observation",
+                                                         "persistence-roundtrip",
+                                                         "network-protocol",
+                                                         "policy-legality",
+                                                          "ui-capability",
+                                                          "playback-ui",
+                                                          "product-ui"
+                                                      ]
+                                        },
+                       "recordDependencies":  {
+                                                  "type":  "object",
+                                                  "additionalProperties":  false,
+                                                  "required":  [
+                                                                   "procedureIds",
+                                                                   "decisionTableIds"
+                                                               ],
+                                                  "properties":  {
+                                                                     "factIds":  {
+                                                                                     "type":  "array",
+                                                                                     "uniqueItems":  true,
+                                                                                     "items":  {
+                                                                                                   "type":  "string",
+                                                                                                   "pattern":  "^[a-z][a-z0-9.-]*$"
+                                                                                               }
+                                                                                 },
+                                                                     "procedureIds":  {
+                                                                                          "type":  "array",
+                                                                                          "uniqueItems":  true,
+                                                                                          "items":  {
+                                                                                                        "type":  "string",
+                                                                                                        "pattern":  "^[a-z][a-z0-9.-]*$"
+                                                                                                    }
+                                                                                      },
+                                                                     "decisionTableIds":  {
+                                                                                              "type":  "array",
+                                                                                              "uniqueItems":  true,
+                                                                                              "items":  {
+                                                                                                            "type":  "string",
+                                                                                                            "pattern":  "^[a-z][a-z0-9.-]*$"
+                                                                                                        }
+                                                                                          },
+                                                                     "contractIds":  {
+                                                                                         "type":  "array",
+                                                                                         "uniqueItems":  true,
+                                                                                         "items":  {
+                                                                                                       "type":  "string"
+                                                                                                   },
+                                                                                         "description":  "Domain contract IDs for non-rule scenarios"
+                                                                                     },
+                                                                     "adrIds":  {
+                                                                                    "type":  "array",
+                                                                                    "uniqueItems":  true,
+                                                                                    "items":  {
+                                                                                                  "type":  "string"
+                                                                                              },
+                                                                                    "description":  "Architecture Decision Record IDs"
+                                                                                },
+                                                                     "policyIds":  {
+                                                                                       "type":  "array",
+                                                                                       "uniqueItems":  true,
+                                                                                       "items":  {
+                                                                                                     "type":  "string"
+                                                                                                 },
+                                                                                       "description":  "Operational policy IDs"
+                                                                                   }
+                                                                 }
+                                              },
+                       "initialState":  {
+                                            "type":  "object"
+                                        },
+                       "playerViewPreconditions":  {
+                                                       "type":  "object"
+                                                   },
+                       "randomInputs":  {
+                                            "type":  "array"
+                                        },
+                       "intent":  {
+                                      "type":  "object"
+                                  },
+                       "observationRequest":  {
+                                                  "type":  "object"
+                                              },
+                       "expected":  {
+                                        "type":  "object",
+                                        "additionalProperties":  false,
+                                        "properties":  {
+                                                           "ruleEvents":  {
+                                                                              "type":  "array"
+                                                                          },
+                                                           "diagnostics":  {
+                                                                               "type":  "array"
+                                                                           },
+                                                           "canonicalStateDelta":  {
+                                                                                       "type":  "object"
+                                                                                   },
+                                                           "playerVisibleDelta":  {
+                                                                                      "type":  "object"
+                                                                                  },
+                                                           "observationResult":  {
+                                                                                     "type":  "object"
+                                                                                 },
+                                                           "visibleFields":  {
+                                                                                 "type":  "array",
+                                                                                 "items":  {
+                                                                                               "type":  "string"
+                                                                                           },
+                                                                                 "description":  "For projection-observation"
+                                                                             },
+                                                           "hiddenFields":  {
+                                                                                "type":  "array",
+                                                                                "items":  {
+                                                                                              "type":  "string"
+                                                                                          },
+                                                                                "description":  "For projection-observation"
+                                                                            },
+                                                           "artifactType":  {
+                                                                                "type":  "string",
+                                                                                "description":  "For persistence-roundtrip"
+                                                                            },
+                                                           "fileExists":  {
+                                                                              "type":  "boolean",
+                                                                              "description":  "For persistence-roundtrip"
+                                                                          },
+                                                           "hashMatches":  {
+                                                                               "type":  "boolean",
+                                                                               "description":  "For persistence-roundtrip"
+                                                                           },
+                                                           "accepted":  {
+                                                                            "type":  "boolean",
+                                                                            "description":  "For ui-capability: was intent accepted?"
+                                                                        },
+                                                           "zoomLevel":  {
+                                                                             "type":  "number",
+                                                                             "description":  "For ui-capability: current zoom level"
+                                                                         },
+                                                           "selectedCorpsId":  {
+                                                                                   "type":  "string",
+                                                                                   "description":  "For ui-capability: selected corps"
+                                                                               },
+                                                           "hoveredUnitId":  {
+                                                                                 "type":  "string",
+                                                                                 "description":  "For ui-capability: hovered unit"
+                                                                             },
+                                                           "intentSubmitted":  {
+                                                                                   "type":  "boolean",
+                                                                                   "description":  "For ui-capability: was intent submitted?"
+                                                                               },
+                                                           "ghostPreview":  {
+                                                                                "type":  "object",
+                                                                                "description":  "For ui-capability: ghost preview rendering"
+                                                                            },
+                                                           "selectedAction":  {
+                                                                                  "type":  "object",
+                                                                                  "description":  "For policy-legality: selected AI action"
+                                                                              },
+                                                           "tieBreakApplied":  {
+                                                                                   "type":  "boolean",
+                                                                                   "description":  "For policy-legality: was tie-break used?"
+                                                                               },
+                                                           "decisionTrace":  {
+                                                                                 "type":  "object",
+                                                                                 "description":  "For policy-legality: decision trace"
+                                                                             },
+                                                           "legalIntentCount":  {
+                                                                                    "type":  "integer",
+                                                                                    "description":  "For policy-legality: count of legal actions"
+                                                                                },
+                                                           "responseMessages":  {
+                                                                                    "type":  "array",
+                                                                                    "description":  "For network-protocol: server response messages"
+                                                                                },
+                                                           "protocolErrors":  {
+                                                                                  "type":  "array",
+                                                                                  "description":  "For network-protocol: protocol-level errors"
+                                                                              },
+                                                           "stateMutation":  {
+                                                                                 "type":  "object",
+                                                                                 "description":  "For network-protocol: state mutation check"
+                                                                             },
+                                                           "udPreserved":  {
+                                                                               "type":  "boolean",
+                                                                               "description":  ""
+                                                                           },
+                                                           "pxOnlyInRenderer":  {
+                                                                                    "type":  "boolean",
+                                                                                    "description":  ""
+                                                                                },
+                                                           "glyphFound":  {
+                                                                              "type":  "boolean",
+                                                                              "description":  ""
+                                                                          },
+                                                           "intentRejected":  {
+                                                                                  "type":  "boolean",
+                                                                                  "description":  ""
+                                                                              },
+                                                           "intentSent":  {
+                                                                              "type":  "boolean",
+                                                                              "description":  ""
+                                                                          },
+                                                           "localOnly":  {
+                                                                             "type":  "boolean",
+                                                                             "description":  ""
+                                                                         },
+                                                           "intentGenerated":  {
+                                                                                   "type":  "boolean",
+                                                                                   "description":  ""
+                                                                               },
+                                                           "privacyOverlayActive":  {
+                                                                                        "type":  "boolean",
+                                                                                        "description":  ""
+                                                                                    },
+                                                           "allTransitionsValid":  {
+                                                                                       "type":  "boolean",
+                                                                                       "description":  ""
+                                                                                   },
+                                                           "layersRendered":  {
+                                                                                  "description":  "",
+                                                                                  "items":  {
+                                                                                                "type":  "string"
+                                                                                            },
+                                                                                  "type":  "array"
+                                                                              },
+                                                           "reconnected":  {
+                                                                               "type":  "boolean",
+                                                                               "description":  ""
+                                                                           },
+                                                           "missedEventsReplayed":  {
+                                                                                        "type":  "boolean",
+                                                                                        "description":  ""
+                                                                                    },
+                                                           "snapshotReturned":  {
+                                                                                    "type":  "boolean",
+                                                                                    "description":  ""
+                                                                                },
+                                                           "sessionCreated":  {
+                                                                                  "type":  "boolean",
+                                                                                  "description":  ""
+                                                                              },
+                                                           "sessionTerminated":  {
+                                                                                     "type":  "boolean",
+                                                                                     "description":  ""
+                                                                                 },
+                                                           "roomCreated":  {
+                                                                               "type":  "boolean",
+                                                                               "description":  ""
+                                                                           },
+                                                           "roomState":  {
+                                                                             "type":  "string",
+                                                                             "description":  ""
+                                                                         },
+                                                           "roomArchived":  {
+                                                                                "type":  "boolean",
+                                                                                "description":  ""
+                                                                            },
+                                                           "playerCount":  {
+                                                                               "type":  "integer",
+                                                                               "description":  ""
+                                                                           },
+                                                           "ackReturned":  {
+                                                                               "type":  "boolean",
+                                                                               "description":  ""
+                                                                           },
+                                                           "projectionUpdated":  {
+                                                                                     "type":  "boolean",
+                                                                                     "description":  ""
+                                                                                 },
+                                                           "canonicalStateMutated":  {
+                                                                                         "type":  "boolean",
+                                                                                         "description":  ""
+                                                                                     },
+                                                           "connectionRejected":  {
+                                                                                      "type":  "boolean",
+                                                                                      "description":  ""
+                                                                                  },
+                                                           "noCanonicalStateAccess":  {
+                                                                                          "type":  "boolean",
+                                                                                          "description":  ""
+                                                                                      },
+                                                           "p0Executed":  {
+                                                                              "type":  "boolean",
+                                                                              "description":  ""
+                                                                          },
+                                                           "p0Action":  {
+                                                                            "type":  "string",
+                                                                            "description":  ""
+                                                                        },
+                                                           "remainingCandidates":  {
+                                                                                       "type":  "integer",
+                                                                                       "description":  ""
+                                                                                   },
+                                                           "allPrioritiesEvaluated":  {
+                                                                                          "description":  "",
+                                                                                          "items":  {
+                                                                                                        "type":  "boolean"
+                                                                                                    },
+                                                                                          "type":  "array"
+                                                                                      },
+                                                           "tieBreakReason":  {
+                                                                                  "type":  "string",
+                                                                                  "description":  ""
+                                                                              },
+                                                           "traceWritten":  {
+                                                                                "type":  "boolean",
+                                                                                "description":  ""
+                                                                            },
+                                                           "traceFields":  {
+                                                                               "description":  "",
+                                                                               "items":  {
+                                                                                             "type":  "string"
+                                                                                         },
+                                                                               "type":  "array"
+                                                                           },
+                                                           "candidatesEvaluated":  {
+                                                                                       "type":  "integer",
+                                                                                       "description":  ""
+                                                                                   },
+                                                           "candidatesTotal":  {
+                                                                                   "type":  "integer",
+                                                                                   "description":  ""
+                                                                               },
+                                                           "legalActionCount":  {
+                                                                                    "type":  "integer",
+                                                                                    "description":  ""
+                                                                                }
+                                                       }
+                                    },
+                       "replayCheck":  {
+                                           "type":  "object",
+                                           "properties":  {
+                                                              "description":  {
+                                                                                  "type":  "string"
+                                                                              },
+                                                              "requiredForReplayIdentity":  {
+                                                                                                "type":  "boolean"
+                                                                                            }
+                                                          },
+                                           "required":  [
+                                                            "requiredForReplayIdentity"
+                                                        ]
+                                       },
+                       "canonicalState":  {
+                                              "type":  "object",
+                                              "description":  "Full canonical state for projection/persistence scenarios"
+                                          },
+                       "viewerId":  {
+                                        "type":  "string",
+                                        "description":  "Player ID for projection scenarios"
+                                    },
+                       "operation":  {
+                                         "type":  "string",
+                                         "enum":  [
+                                                      "save",
+                                                      "load",
+                                                      "export",
+                                                      "replay"
+                                                  ],
+                                         "description":  "Persistence operation"
+                                     },
+                       "inputState":  {
+                                          "type":  "object",
+                                          "description":  "Input state for persistence roundtrip"
+                                      },
+                       "expectedOutput":  {
+                                              "type":  "object",
+                                              "description":  "Expected output for persistence scenarios"
+                                          },
+                       "integrityCheck":  {
+                                              "type":  "object",
+                                              "description":  "Integrity/tamper check for persistence"
+                                          },
+                       "messageSequence":  {
+                                               "type":  "array",
+                                               "description":  "Network message sequence"
+                                           },
+                       "serverState":  {
+                                           "type":  "object",
+                                           "description":  "Server state for network scenarios"
+                                       },
+                       "expectedResponses":  {
+                                                 "type":  "array",
+                                                 "description":  "Expected server responses"
+                                             },
+                       "negativeCase":  {
+                                            "type":  "object",
+                                            "description":  "Negative test case data"
+                                        },
+                       "playerProjection":  {
+                                                "type":  "object",
+                                                "description":  "Player projection for AI policy scenarios"
+                                            },
+                       "legalActionSet":  {
+                                              "type":  "object",
+                                              "description":  "Legal action set for AI policy scenarios"
+                                          },
+                       "expectedIntent":  {
+                                              "type":  "object",
+                                              "description":  "Expected AI intent output"
+                                          },
+                       "constraints":  {
+                                           "type":  "object",
+                                           "description":  "AI policy constraints (timeout, tieBreak)"
+                                       },
+                       "capability":  {
+                                          "type":  "string",
+                                          "description":  "UI capability name"
+                                      },
+                       "preconditions":  {
+                                             "type":  "object",
+                                             "description":  "UI test preconditions"
+                                         },
+                       "expectedRender":  {
+                                              "type":  "object",
+                                              "description":  "Expected render output"
+                                          },
+                       "accessibility":  {
+                                             "type":  "object",
+                                             "description":  "Accessibility check expectations"
+                                         }
+                   },
+    "allOf":  [
+                  {
+                      "if":  {
+                                 "properties":  {
+                                                    "contractKind":  {
+                                                                         "const":  "rule-resolution"
+                                                                     }
+                                                }
+                             },
+                      "then":  {
+                                   "required":  [
+                                                    "initialState",
+                                                    "playerViewPreconditions",
+                                                    "intent"
+                                                ],
+                                   "properties":  {
+                                                      "expected":  {
+                                                                       "required": ["ruleEvents", "diagnostics", "canonicalStateDelta", "playerVisibleDelta"]
+                                                                   }
+                                                  }
+                               }
+                  },
+                  {
+                      "if":  {
+                                 "properties":  {
+                                                    "contractKind":  {
+                                                                         "const":  "geometry-observation"
+                                                                     }
+                                                }
+                             },
+                      "then":  {
+                                   "required":  [
+                                                    "initialState",
+                                                    "playerViewPreconditions",
+                                                    "observationRequest"
+                                                ],
+                                   "properties":  {
+                                                      "initialState":  {
+                                                                           "$ref":  "foundation-geometry-observation.schema.json#/properties/initialState"
+                                                                       },
+                                                      "playerViewPreconditions":  {
+                                                                                      "$ref":  "foundation-geometry-observation.schema.json#/properties/playerViewPreconditions"
+                                                                                  },
+                                                      "observationRequest":  {
+                                                                                 "$ref":  "foundation-geometry-observation.schema.json#/properties/observationRequest"
+                                                                             },
+                                                      "expected":  {
+                                                                       "required": ["observationResult"]
+                                                                       
+                                                                   }
+                                                  }
+                               }
+                  },
+                  {
+                      "if":  {
+                                 "properties":  {
+                                                    "contractKind":  {
+                                                                         "const":  "projection-observation"
+                                                                     }
+                                                }
+                             },
+                      "then":  {
+                                   "required":  [
+                                                    "canonicalState",
+                                                    "viewerId"
+                                                ],
+                                   "properties":  {
+                                                      "expected":  {
+                                                                       "required": ["visibleFields", "hiddenFields"]
+                                                                   }
+                                                  }
+                               }
+                  },
+                  {
+                      "if":  {
+                                 "properties":  {
+                                                    "contractKind":  {
+                                                                         "const":  "persistence-roundtrip"
+                                                                     }
+                                                }
+                             },
+                      "then":  {
+                                   "required":  [
+                                                    "operation"
+                                                ],
+                                   "properties":  {
+                                                      "inputState":  {
+                                                                         "type":  "object"
+                                                                     },
+                                                      "expectedOutput":  {
+                                                                             "type":  "object"
+                                                                         },
+                                                      "integrityCheck":  {
+                                                                             "type":  "object"
+                                                                         }
+                                                  }
+                               }
+                  },
+                  {
+                      "if":  {
+                                 "properties":  {
+                                                    "contractKind":  {
+                                                                         "const":  "network-protocol"
+                                                                     }
+                                                }
+                             },
+                      "then":  {
+                                   "required":  [
+                                                    "messageSequence"
+                                                ],
+                                   "properties":  {
+                                                      "messageSequence":  {
+                                                                              "type":  "array"
+                                                                          },
+                                                      "serverState":  {
+                                                                          "type":  "object"
+                                                                      },
+                                                      "expectedResponses":  {
+                                                                                "type":  "array"
+                                                                            },
+                                                      "negativeCase":  {
+                                                                           "type":  "object"
+                                                                       }
+                                                  }
+                               }
+                  },
+                  {
+                      "if":  {
+                                 "properties":  {
+                                                    "contractKind":  {
+                                                                         "const":  "policy-legality"
+                                                                     }
+                                                }
+                             },
+                      "then":  {
+                                   "required":  [
+                                                    "playerProjection",
+                                                    "legalActionSet"
+                                                ],
+                                   "properties":  {
+                                                      "playerProjection":  {
+                                                                               "type":  "object"
+                                                                           },
+                                                      "legalActionSet":  {
+                                                                             "type":  "object"
+                                                                         },
+                                                      "expectedIntent":  {
+                                                                             "type":  "object"
+                                                                         },
+                                                      "constraints":  {
+                                                                          "type":  "object"
+                                                                      }
+                                                  }
+                               }
+                  },
+                  {
+                      "if":  {
+                                 "properties":  {
+                                                    "contractKind":  {
+                                                                         "const":  "ui-capability"
+                                                                     }
+                                                }
+                             },
+                      "then":  {
+                                   "required":  [
+                                                    "capability"
+                                                ],
+                                   "properties":  {
+                                                      "capability":  {
+                                                                         "type":  "string"
+                                                                     },
+                                                      "preconditions":  {
+                                                                            "type":  "object"
+                                                                        },
+                                                      "expectedRender":  {
+                                                                             "type":  "object"
+                                                                         },
+                                                       "accessibility":  {
+                                                                             "type":  "object"
+                                                                         }
+                                                    }
+                                 }},
+                     {
+                              "if":  {
+                                         "properties":  {
+                                                            "contractKind":  {
+                                                                                 "const":  "playback-ui"
+                                                                             }
+                                                        }
+                                     },
+                              "then":  {
+                                           "required":  [
+                                                            "capability"
+                                                        ],
+                                           "properties":  {
+                                                              "capability":  {
+                                                                                 "type":  "string"
+                                                                             },
+                                                              "preconditions":  {
+                                                                                    "type":  "object"
+                                                                                },
+                                                              "expectedRender":  {
+                                                                                     "type":  "object"
+                                                                                 },
+                                                              "accessibility":  {
+                                                                                    "type":  "object"
+                                                                                }
+                                                }
+                                        }
+                                }
+                ]
+}

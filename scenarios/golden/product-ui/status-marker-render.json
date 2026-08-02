@@ -1,0 +1,84 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "product.status-marker-render.legal",
+  "rulesetReleaseId": "adg-v3-product",
+  "contractKind": "product-ui",
+  "description": "On-unit status: front activation bar (white/yellow/red per move state), rear info bar (type+quality+cohesion circles). Zoom-dependent: <0.5x only NATO symbol, 0.5-1.0x +cohesion circles, >1.0x full bars.",
+  "recordDependencies": {
+    "factIds": ["product.visual.status-markers", "product.visual.canvas-architecture"],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["product-ui-v1"],
+    "adrIds": ["003", "005", "006"]
+  },
+  "initialState": {
+    "gameMeta": {"gameId": "status-marker-test-01", "rulesetReleaseId": "adg-v3-product", "schemaVersion": "1.1"},
+    "turn": 1, "phase": "battle", "step": "movement-phase", "activePlayerId": "p1",
+    "players": {
+      "p1": {"playerId": "p1", "name": "Player 1", "role": "attacker", "armyId": "army-p1"},
+      "p2": {"playerId": "p2", "name": "Player 2", "role": "defender", "armyId": "army-p2"}
+    },
+    "board": {"widthUd": 40, "heightUd": 30},
+    "canvasLayers": {
+      "layer-units": {"zIndex": 2, "dirty": true, "description": "NATO glyphs + status markers"}
+    },
+    "units": {
+      "unit-hi-01": {
+        "unitId": "unit-hi-01", "ownerId": "p1", "unitType": "Heavy Swordsmen", "quality": "Ordinary",
+        "unitClass": "HI", "equipment": "sword+shield", "cohesion": 3, "maxCohesion": 3,
+        "corpsId": "corps-p1", "formation": "line", "status": "good-order",
+        "position": {"xUd": 10, "yUd": 10}, "facingDegrees": 0,
+        "moveState": "not-moved",
+        "activationBar": {"color": "white", "pattern": "solid", "heightUd": 0.125, "position": "front"},
+        "infoBar": {"backgroundColor": "black", "textColor": "light", "heightUd": 0.2, "position": "rear",
+          "content": "HI Ordinary sword+shield", "cohesionFilled": 3, "cohesionLost": 0}
+      },
+      "unit-cv-02": {
+        "unitId": "unit-cv-02", "ownerId": "p1", "unitType": "Cavalry", "quality": "Veteran",
+        "unitClass": "Cv", "equipment": "javelin", "cohesion": 2, "maxCohesion": 4,
+        "corpsId": "corps-p1", "formation": "line", "status": "good-order",
+        "position": {"xUd": 20, "yUd": 15}, "facingDegrees": 0,
+        "moveState": "already-moved",
+        "activationBar": {"color": "yellow", "pattern": "diagonal-hatch", "heightUd": 0.125, "position": "front"},
+        "infoBar": {"backgroundColor": "black", "textColor": "light", "heightUd": 0.2, "position": "rear",
+          "content": "Cv Veteran javelin", "cohesionFilled": 2, "cohesionLost": 2}
+      },
+      "unit-el-03": {
+        "unitId": "unit-el-03", "ownerId": "p1", "unitType": "Elephants", "quality": "Ordinary",
+        "unitClass": "El", "equipment": "none", "cohesion": 1, "maxCohesion": 3,
+        "corpsId": "corps-p1", "formation": "line", "status": "disordered",
+        "position": {"xUd": 30, "yUd": 20}, "facingDegrees": 0,
+        "moveState": "mandatory",
+        "activationBar": {"color": "red", "pattern": "exclamation-marker", "heightUd": 0.125, "position": "front"},
+        "infoBar": {"backgroundColor": "black", "textColor": "light", "heightUd": 0.2, "position": "rear",
+          "content": "El Ordinary none", "cohesionFilled": 1, "cohesionLost": 2}
+      }
+    }
+  },
+  "intent": {"intentKind": "RENDER_BOARD", "target": "layer-units", "action": "render-all-status-markers"},
+  "expected": {
+    "ruleEvents": [
+      {"eventId": "render-activation-bar-hi", "type": "STATUS_MARKER_RENDERED", "unitId": "unit-hi-01", "barColor": "white", "moveState": "not-moved"},
+      {"eventId": "render-activation-bar-cv", "type": "STATUS_MARKER_RENDERED", "unitId": "unit-cv-02", "barColor": "yellow", "moveState": "already-moved"},
+      {"eventId": "render-activation-bar-el", "type": "STATUS_MARKER_RENDERED", "unitId": "unit-el-03", "barColor": "red", "moveState": "mandatory"}
+    ],
+    "diagnostics": [], "accepted": true,
+    "layersRendered": ["layer-units"],
+    "udPreserved": true, "pxOnlyInRenderer": true,
+    "canonicalStateDelta": {"layer-units": {"dirty": false, "statusMarkersRendered": 3}}
+  },
+  "expectedRender": {
+    "zoomLevelTests": {
+      "belowHalf": {"zoom": 0.3, "visible": ["NATO-symbol", "color-rectangle", "owner-border"], "activationBar": false, "infoBar": false},
+      "midRange": {"zoom": 0.75, "visible": ["NATO-symbol", "cohesion-circles", "one-critical-status-marker"], "fullBars": false},
+      "aboveOne": {"zoom": 1.5, "visible": ["NATO-symbol", "cohesion-circles", "front-bar", "rear-bar"], "fullBars": true}
+    },
+    "renderChecks": {
+      "unit-hi-01": {"activationBarColor": "white", "activationBarPattern": "solid", "frontBarHeightUd": 0.125},
+      "unit-cv-02": {"activationBarColor": "yellow", "activationBarPattern": "diagonal-hatch", "frontBarHeightUd": 0.125},
+      "unit-el-03": {"activationBarColor": "red", "activationBarPattern": "exclamation-marker", "frontBarHeightUd": 0.125}
+    }
+  },
+  "replayCheck": {"description": "Status markers are identity-critical for replay.", "requiredForReplayIdentity": true}
+}

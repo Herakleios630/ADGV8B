@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.multiple-attacks",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A unit already in melee or in melee support that is attacked by a new enemy (other than light troops, artillery, or WWg) on its flank or rear edge immediately loses 1 cohesion point. This can occur during charge, movement, conformation, or pursuit. A unit also loses 1 cohesion point if engaged on multiple sides by multiple enemies during the same phase — at least one flanking/rear enemy must conform properly and be non-LI, non-LH, non-artillery, non-WWg. Cohesion loss is limited to 1 point per player's sequence regardless of how many flanks/rear are attacked. War wagons can neither initiate nor suffer multiple attacks. Artillery cannot initiate a multiple attack but may be subject to one. A unit moving into a position with an enemy on its flank/rear does not lose cohesion but fights as if attacked on the flank/rear.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§multiple-attacks",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "cohesion", "flank"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.scenario-builder.snap-distance",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Der Snap-Suchradius betraegt 1.0 UD (SNAP_DISTANCE_UD = 1.0). Nur Einheiten innerhalb dieser Distanz zur fallengelassenen Einheit kommen als Snap-Ziele in Frage. Einheiten ausserhalb dieses Radius werden ignoriert.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "scenario-builder",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["scenario-builder"],
+  "domainTags": ["scenario-builder", "snap", "distance"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

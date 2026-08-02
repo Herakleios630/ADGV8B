@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.command-actions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Command-Phase hat 11 Actions: ACTIVATE_CORPS (Corps fuer diesen Turn aktivieren), GENERATE_CP (CP basierend auf Commander Quality wuerfeln), SPEND_CP (CP fuer Order ausgeben), REFUND_CP (CP zurueckerstatten, z.B. bei Strategist), TOGGLE_COMMANDER_ENGAGED (Commander nimmt an Melee teil), MOVE_COMMANDER (Solo-Commander-Bewegung, 5 UD, vor Movement), ATTACH_COMMANDER (Commander an Einheit attachieren), DETACH_COMMANDER (Commander von Einheit loesen), EVALUATE_IN_COMMAND (automatisch pruefen welche Einheiten in Command Range sind), MARK_OUT_OF_COMMAND (Einheit ausserhalb Command Range, CP-Kosten erhoeht), SKIP_CORPS (Corps ueberspringen, z.B. wenn keine CP).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Command > Actions",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "command"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

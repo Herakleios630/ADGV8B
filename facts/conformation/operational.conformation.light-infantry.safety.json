@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.light-infantry.safety",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "If light infantry are in a position where they must conform to heavy troops that automatically destroy them, they are moved instead of conforming. This movement has no CP cost and is up to 1 UD in any direction. If a light infantry cannot break contact, it is automatically destroyed in the next combat phase.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§light-infantry",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "light-infantry"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

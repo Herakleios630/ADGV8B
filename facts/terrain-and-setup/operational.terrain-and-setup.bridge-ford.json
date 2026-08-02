@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.bridge-ford",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Kreuzt eine Straße den Fluss, gilt an dieser Stelle eine Brücke oder Furt als vorhanden. Eine Einheit auf einer Straße, die einen Fluss überquert, befindet sich auf einer Brücke. Sie wird dann behandelt, als ob sie sich in Open Terrain befände, und hat keinen Malus im Nahkampf oder beim Schießen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§rivers",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "terrain", "rivers"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

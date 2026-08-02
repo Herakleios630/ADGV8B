@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.pursuit-mandatory",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Pursuit is mandatory for Elephants and Impetuous units unless one of four exceptions applies: (1) the destroyed opponent was artillery, war wagon, scythed chariot, or elephant; (2) pursuit would cause the unit to exit the table or enter terrain that penalises it in combat; (3) the unit is defending a fortification, obstacle, or river bank; (4) it is an Impetuous foot unit pursuing mounted troops.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§pursuit.mandatory",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "pursuit"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "policy-legality.no-op-fallback.boundary",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "policy-legality",
+  "description": "Boundary scenario: No legal actions available in the Legal Action Set. Center corps has been devastated in prior combat phases — all its units have been routed or destroyed. Per p.1474 the corps must still be activated in sequence, but with zero units remaining the Legal Action Set computation yields an empty set. AI receives empty Legal Action Set, selects No-Op, sends no intent, and logs diagnostic AI_NO_LEGAL_ACTIONS. This is the no-op fallback: when all actions are filtered out, the AI produces no output rather than crashing or producing an invalid intent.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ai.legal-action-set",
+      "operational.ai.legal-obligation-filter",
+      "operational.ai.policy-priority-order"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["policy-legality-v1"],
+    "adrIds": ["015"]
+  },
+  "playerProjection": {
+    "projectionId": "proj-p1-move-t3-center",
+    "projectionHash": "b7e8f9a0-1b2c-43d4-e5f6-a7b8c9d0e1f2",
+    "viewerId": "player-1",
+    "phase": "movement",
+    "activePlayerId": "player-1",
+    "activeCorps": {
+      "corpsId": "center-corps",
+      "name": "Center Corps",
+      "commander": {
+        "commanderId": "cmd-center",
+        "quality": "Competent",
+        "commandValue": 1,
+        "commandRange": 4,
+        "commandRangeLight": 8,
+        "position": { "x": 10.0, "y": 10.0 },
+        "engagedInCombat": false,
+        "attachedToUnitId": null
+      },
+      "cpBudget": {
+        "d6Roll": 4,
+        "commanderValue": 1,
+        "adjustedTotal": 5,
+        "cpFromRoll": 3,
+        "freeCP": 1,
+        "cpRemaining": 3,
+        "freeCPRemaining": 1
+      },
+      "units": []
+    },
+    "opponentVisibleUnits": [
+      {
+        "unitId": "en-hi-spear-01",
+        "unitType": "Heavy Spearmen",
+        "unitClass": "HI",
+        "ownerId": "player-2",
+        "position": { "x": 20.0, "y": 10.0 },
+        "orientation": "W",
+        "cohesion": "Good Order"
+      }
+    ],
+    "corpsStatus": {
+      "center-corps": "devastated",
+      "devastationReason": "All units routed or destroyed in prior combat phases (game-turn 2). Corps commander (cmd-center) survived but has no remaining units to command."
+    }
+  },
+  "legalActionSet": {
+    "legalActionSetHash": "c8d9e0f1-2a3b-44c5-d6e7-f8a9b0c1d2e3",
+    "phase": "movement",
+    "activeCorpsId": "center-corps",
+    "cpBudget": {
+      "cpRemaining": 3,
+      "freeCPRemaining": 1
+    },
+    "actions": [],
+    "totalActionCount": 0,
+    "excludedActions": [],
+    "computationNote": "Legal Action Set is empty. Center corps has zero units (all destroyed/routed). No advance, charge, rally, shoot, or end-activation actions are computable. Even though cpRemaining=3 and freeCPRemaining=1, there are no units to apply them to. P0 mandatory obligation filter also yields nothing (no units, no obligations). The empty set triggers the no-op fallback per policy-priority-order P4 preservation clause: 'When NO legal actions remain (all filtered out), AI selects No-Op.'"
+  },
+  "constraints": {
+    "timeBudgetMs": 5000,
+    "deterministicSeed": "policy-legality-no-op-fallback-v1",
+    "tieBreakMode": "deterministic",
+    "policyProfile": "aggressive-priority"
+  },
+  "expectedIntent": {
+    "intentType": "ai-no-op",
+    "actionId": null,
+    "actionType": null,
+    "unitId": null,
+    "corpsId": "center-corps",
+    "playerId": "player-1",
+    "noOpReason": "empty-legal-action-set"
+  },
+  "expected": {
+    "diagnostics": [
+      {
+        "code": "AI_NO_LEGAL_ACTIONS",
+        "severity": "info",
+        "message": "No legal actions available in the Legal Action Set. AI selects No-Op. No intent sent.",
+        "ruleRef": {
+          "factId": "operational.ai.policy-priority-order",
+          "paragraph": "P4 preservation: When NO legal actions remain (all filtered out), AI selects No-Op."
+        },
+        "affectedEntities": [
+          {
+            "entityType": "corps",
+            "entityId": "center-corps"
+          },
+          {
+            "entityType": "player",
+            "entityId": "player-1"
+          }
+        ],
+        "playerVisibility": ["player-1"]
+      }
+    ],
+    "legalIntentCount": 0,
+    "intentSent": false,
+    "intentGenerated": false,
+    "tieBreakApplied": false,
+    "allPrioritiesEvaluated": [false, false, false, false],
+    "remainingCandidates": 0,
+    "p0Executed": true
+  },
+  "replayCheck": {
+    "description": "No-op fallback must be deterministic: an empty Legal Action Set with identical projectionHash must always produce No-Op with AI_NO_LEGAL_ACTIONS diagnostic. No intent is sent. The decision trace records the empty candidates list and the no-op selection.",
+    "requiredForReplayIdentity": true
+  },
+  "negativeCase": {
+    "description": "The Legal Action Set is empty because center-corps has no remaining units. Per fact operational.ai.legal-action-set: 'Legal Action Set: from the current PlayerProjection, compute all legally valid actions for the active player. Filter: only actions valid in current phase, within budget, within command range, not blocked by ZOC or other constraints.' With zero units in the corps, all action categories (advance, charge, rally, shoot, group-move, end-activation) yield zero legal actions. Even the free CP (1 remaining) and roll CP (3 remaining) cannot be applied — there are no units to receive orders. Per fact operational.ai.policy-priority-order: P4 (preservation) includes 'save CP, no action'. When no candidates exist after P0 filtering, the no-op fallback is selected: 'When NO legal actions remain (all filtered out), AI selects No-Op.' The expected diagnostic is AI_NO_LEGAL_ACTIONS. No intent is sent (intentSent: false).",
+    "errorIntent": null,
+    "expectedDiagnosticCode": "AI_NO_LEGAL_ACTIONS",
+    "expectedSeverity": "info"
+  }
+}

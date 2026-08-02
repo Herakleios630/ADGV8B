@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.missile-support",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Missile support grants +1 to the die roll before determining combat outcome if the unit loses the first round of a melee AND receives the enemy charge on the front edge (bonus not valid for subsequent rounds). Missile support cancels the Furious charge of mounted units (but NOT that of foot) when mounted units charge a unit with Missile support on its front. Units that do NOT have Missile support: Bowmen, crossbowmen, handgunners, medium swordsmen with bow, and mixed units. Missile support is applied in step 5 of the application order (last modifier, for the unit that loses).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§missile-support",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "missile-support", "combat"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver", "validator"] }
+}

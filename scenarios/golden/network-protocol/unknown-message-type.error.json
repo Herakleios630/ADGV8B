@@ -1,0 +1,84 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "network-protocol.unknown-message-type.error",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "network-protocol",
+  "description": "Error scenario: Client sends a WebSocket message whose messageType is not in the approved catalog. Per operational.network.message-types, there are exactly 8 required message types: hello, welcome, create_room, join_room, submit_intent, ack, leave_room, reconnect. Any messageType not in this catalog is unknown and must be rejected. All other envelope fields (protocolVersion, sessionId, requestId, sequence, payload) are present and valid per operational.network.message-envelope-fields to isolate the failure to the messageType field alone.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.network.message-types",
+      "operational.network.message-envelope-fields"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "network-protocol-v1"
+    ],
+    "adrIds": [
+      "013"
+    ]
+  },
+  "messageSequence": [
+    {
+      "direction": "client-to-server",
+      "transport": "WebSocket",
+      "serialization": "JSON",
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "bad_message",
+        "sessionId": "e1f2a3b4-c5d6-4e7f-8a9b-0c1d2e3f4a5b",
+        "requestId": "b4c5d6e7-f8a9-4b0c-1d2e-3f4a5b6c7d8e",
+        "sequence": 1,
+        "payload": {}
+      },
+      "note": "messageType 'bad_message' is NOT one of the 8 approved message types (hello, welcome, create_room, join_room, submit_intent, ack, leave_room, reconnect). Per operational.network.message-types: 'Unknown messageType -> rejected.' All other envelope fields are present and valid per operational.network.message-envelope-fields to isolate the error to messageType only."
+    }
+  ],
+  "serverState": {
+    "connected": false,
+    "activeSessions": 0,
+    "lastSequenceBySession": {}
+  },
+  "expectedResponses": [
+    {
+      "direction": "server-to-client",
+      "result": "rejected",
+      "diagnostic": "UNKNOWN_MESSAGE_TYPE",
+      "description": "Server rejects the message because messageType 'bad_message' is not in the approved catalog of 8 message types per operational.network.message-types."
+    }
+  ],
+  "negativeCase": {
+    "description": "The message envelope contains messageType 'bad_message', which is not one of the 8 approved message types (hello, welcome, create_room, join_room, submit_intent, ack, leave_room, reconnect). Per operational.network.message-types: '8 required message types: hello (C->S, client announces), welcome (S->C, sessionToken + projection + sequence), create_room (C->S, host creates room -> roomCode), join_room (C->S, client joins with roomCode), submit_intent (C->S, player sends intent), ack (S->C, accepted/rejected + events + projection), leave_room (C->S, client leaves), reconnect (C->S, sessionToken + lastSequence -> snapshot + missed events). Unknown messageType -> rejected.'",
+    "invalidField": "messageType",
+    "invalidValue": "bad_message",
+    "approvedMessageTypes": [
+      "hello",
+      "welcome",
+      "create_room",
+      "join_room",
+      "submit_intent",
+      "ack",
+      "leave_room",
+      "reconnect"
+    ],
+    "reason": "'bad_message' is not in the approved catalog. All other envelope fields are correct: protocolVersion is '1.0', sessionId is a valid uuid-v4, requestId is a valid uuid-v4, sequence is a valid integer, and payload is a valid object."
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      "UNKNOWN_MESSAGE_TYPE"
+    ],
+    "responseMessages": [],
+    "protocolErrors": [
+      {
+        "code": "UNKNOWN_MESSAGE_TYPE",
+        "message": "Unknown messageType 'bad_message'. Must be one of the 8 approved message types: hello, welcome, create_room, join_room, submit_intent, ack, leave_room, reconnect."
+      }
+    ],
+    "connectionRejected": true
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

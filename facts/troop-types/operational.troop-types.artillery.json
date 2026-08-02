@@ -1,0 +1,20 @@
+{
+  "factId": "operational.troop-types.artillery",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Artillery (Art): Protection=1, Cohesion=2. Bonus of +1 for shooting against elephants and war wagons. All opponents except LI and LH have +1 bonus in melee against artillery. Sub-types: Light artillery (mobile, very short range, can fire over some infantry); Medium artillery (can move, greater range than light); Heavy artillery (immobile, rotate only, greatest range).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "troop-types",
+      "location": "§artillery",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["troop-types"],
+  "domainTags": ["troop-types", "artillery"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

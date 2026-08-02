@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.rout-inputs",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Rout-Phase Inputs: units[] (alle Einheiten), cohesionLosses (kumulative Verluste aus Shooting + Melee), routedUnitIds[] (Einheiten, die zerstoert wurden).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Rout > Inputs",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "rout"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,23 @@
+{
+  "factId": "product.feature-gates.g2-setup",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "G2 Setup enthaelt S1-S16 State-Machine, Army-Listen (4 Starter-Listen), Privacy-Screens, Terrain, Deployment, Flank March. Erfordert 40+ Scenario-Tests. UseCase: Setup-Orchestrator. Key-Checkpoints: Alle 16 States durchlaufen, Armee laden/speichern, Privacy-Screen zwischen Aktionen aktiv.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "feature-gates",
+      "location": "§2 Gates — G2 Setup",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["feature-gates"],
+  "domainTags": ["feature-gates", "setup"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

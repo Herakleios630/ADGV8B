@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.army-rout-draw",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "If both armies are routed at the same time (losses >= cohesion value for both simultaneously), the game ends in a draw by simultaneous rout.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§army-rout.draw",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "army-rout"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

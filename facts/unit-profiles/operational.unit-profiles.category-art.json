@@ -1,0 +1,23 @@
+{
+  "factId": "operational.unit-profiles.category-art",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Artillery (ART): Base Width 1.0 UD, Base Depth 1.0 UD, Cohesion 2, Protection 1. Movement variiert: Heavy Artillery = 0 UD (nur Center-Pivot), Light/Medium Artillery = 2 UD Open / 1 UD Rough, Difficult – (keine Bewegung), Road – (kein Road-Bonus).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§2.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "categories", "foot"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

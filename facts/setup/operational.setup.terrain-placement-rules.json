@@ -1,0 +1,23 @@
+{
+  "factId": "operational.setup.terrain-placement-rules",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Bei der Terrain-Platzierung gelten vier Einschränkungen: (1) Mindestabstand zur Table-Edge gemäß p.75, (2) keine Platzierung auf Deployment-Zonen, (3) keine Überlappung mit anderen Terrain-Stücken, (4) Size-Bounds müssen eingehalten werden (gemäß p.72). Actions: PLACE_TERRAIN, MOVE_TERRAIN, RESIZE_TERRAIN.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-setup",
+      "location": "§placement-rules",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["phase-setup"],
+  "domainTags": ["setup", "terrain"],
+  "taskType": {
+    "primary": "validator",
+    "allowed": ["validator"]
+  }
+}

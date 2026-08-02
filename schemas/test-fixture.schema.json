@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": "1.0",
+  "title": "ADG V3 Test Fixture Envelope",
+  "description": "Common envelope for all domain-specific test fixtures. Shared structure; input/expected validated by kind-specific schemas.",
+  "type": "object",
+  "required": ["schemaVersion", "fixtureId", "variant", "sourceRefs", "input", "expected"],
+  "additionalProperties": false,
+  "properties": {
+    "fixtureId": { "type": "string", "description": "Unique stable ID, e.g. 'point-limit-exceeded-01'" },
+    "variant": { "type": "string", "enum": ["legal", "error", "replay", "boundary"] },
+    "sourceRefs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["factIds"],
+      "properties": {
+        "factIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "adrIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "contractIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "policyIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "armyListId": { "type": "string", "description": "Reference to an Army List JSON (e.g. '09-assyrian-empire-sargonid')" }
+      }
+    },
+    "input": { "type": "object", "description": "Domain-specific input — validated by kind-specific schema" },
+    "expected": {
+      "type": "object",
+      "required": ["valid"],
+      "properties": {
+        "valid": { "type": "boolean", "description": "Should validation pass?" },
+        "diagnosticsMode": { "type": "string", "enum": ["exact", "contains"], "default": "exact", "description": "Exact diagnostic match or contains check" },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code"],
+            "properties": {
+              "code": { "type": "string" },
+              "severity": { "type": "string", "enum": ["blocker", "error", "warning", "info"] },
+              "field": { "type": "string" }
+            }
+          }
+        },
+        "stateDelta": { "type": "object" }
+      }
+    },
+    "determinism": {
+      "type": "object",
+      "properties": {
+        "sameInputSameOutput": { "type": "boolean", "default": true },
+        "requiresRng": { "type": "boolean", "default": false },
+        "randomInputs": { "type": "array", "items": { "type": "number" } }
+      }
+    },
+    "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+  }
+}

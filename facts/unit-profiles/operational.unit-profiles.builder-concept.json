@@ -1,0 +1,20 @@
+{
+  "factId": "operational.unit-profiles.builder-concept",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Unit profiles are built via a 4-step modular system: (1) Select Kategorie from {HI, MI, LI, Cv, Kn, EL, LH, LMI, LEV, WW, ART, HCh, Ct, SCh, CAM_L, CAM_M, CH_L, KNI_FT}, (2) Select Typ from category-dependent list {Spearmen, Swordsmen, Bowmen, Pikemen, Cavalry, Knight, Impact, Crossbow, Firearm, Javelin, Impetuous, etc.}, (3) Select Qualität from {Elite, Ordinary, Mediocre, Levy}, (4) Add Properties via checkboxes from {Armour, Heavy Armour, Impact, 2HW, Polearm, Impetuous, Support, Pavise, Stakes, Missile Support, Bow, Longbow, Crossbow, Firearm, Javelin, Sling, Incendiary, Atlatl, Blades, Integrated, Expendable, Battle-Ready, Furious Charge}. The system validates all selections against TroopTypes.csv: only combinations that exist in the official army lists are selectable. Invalid combinations are not offered.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "builder"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase", "validator"] }
+}

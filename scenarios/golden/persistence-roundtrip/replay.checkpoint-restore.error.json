@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.checkpoint-restore.error",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Error scenario: Checkpoint-Restore mit Hash-Mismatch. operation=load eines Checkpoints, dessen SHA-256-Hash ueber snapshot+log nicht mit dem gespeicherten Hash uebereinstimmt. Der inputState ist identisch zum legal-Szenario bis auf den rngState.drawSequenceNumber (4 im gespeicherten vs. 5 im geladenen). Erwartet: hashMatches=false, diagnostics=[{code:'REPLAY_INTEGRITY_VIOLATION'}], canonicalStateDelta={}.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.integrity-check",
+      "operational.replay-schema.snapshot-format",
+      "operational.replay-schema.snapshot-serialization"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "checkpoint-restore-error-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-checkpoint-restore-error-01",
+      "checkpointId": "checkpoint-movement-phase1-error-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 24, "facing": "N" }, "routed": false },
+      "unit-a2": { "unitId": "unit-a2", "ownerId": "player-a", "unitType": "Light Cavalry", "quality": "Ordinary", "unitClass": "LH", "corpsId": "corps-a", "cohesion": 2, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 18, "y": 28, "facing": "N" }, "routed": false },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 64, "facing": "S" }, "routed": false },
+      "unit-b2": { "unitId": "unit-b2", "ownerId": "player-b", "unitType": "Medium Cavalry", "quality": "Ordinary", "unitClass": "Cv", "corpsId": "corps-b", "cohesion": 2, "protection": 0, "abilities": [], "formation": "line", "position": { "x": 18, "y": 64, "facing": "S" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": true },
+      "corps-b": { "corpsId": "corps-b", "ownerId": "player-b", "name": "Centre B", "commanderId": "cmd-b", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 26, "facing": "N" } },
+      "cmd-b": { "commanderId": "cmd-b", "ownerId": "player-b", "corpsId": "corps-b", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 62, "facing": "S" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-checkpoint-restore-error-01", "seed": "f1e2d3c4b5a69788091a2b3c4d5e6f7a", "drawSequenceNumber": 4 },
+    "drawLog": [
+      { "drawId": "draw-01", "ordinal": 1, "intentId": "move-corps-a", "purpose": "command-test", "result": 3 },
+      { "drawId": "draw-02", "ordinal": 2, "intentId": "move-corps-a", "purpose": "command-test", "result": 5 },
+      { "drawId": "draw-03", "ordinal": 3, "intentId": "move-corps-a", "purpose": "march-test", "result": 2 },
+      { "drawId": "draw-04", "ordinal": 4, "intentId": "move-corps-a", "purpose": "march-test", "result": 6 }
+    ]
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "load",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "checkpoint-restore-error-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-checkpoint-restore-error-01",
+      "checkpointId": "checkpoint-movement-phase1-error-01"
+    },
+    "turn": 1,
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 24, "facing": "N" }, "routed": false },
+      "unit-a2": { "unitId": "unit-a2", "ownerId": "player-a", "unitType": "Light Cavalry", "quality": "Ordinary", "unitClass": "LH", "corpsId": "corps-a", "cohesion": 2, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 18, "y": 28, "facing": "N" }, "routed": false },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 64, "facing": "S" }, "routed": false },
+      "unit-b2": { "unitId": "unit-b2", "ownerId": "player-b", "unitType": "Medium Cavalry", "quality": "Ordinary", "unitClass": "Cv", "corpsId": "corps-b", "cohesion": 2, "protection": 0, "abilities": [], "formation": "line", "position": { "x": 18, "y": 64, "facing": "S" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": true },
+      "corps-b": { "corpsId": "corps-b", "ownerId": "player-b", "name": "Centre B", "commanderId": "cmd-b", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 26, "facing": "N" } },
+      "cmd-b": { "commanderId": "cmd-b", "ownerId": "player-b", "corpsId": "corps-b", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 62, "facing": "S" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-checkpoint-restore-error-01", "seed": "f1e2d3c4b5a69788091a2b3c4d5e6f7a", "drawSequenceNumber": 5 },
+    "drawLog": [
+      { "drawId": "draw-01", "ordinal": 1, "intentId": "move-corps-a", "purpose": "command-test", "result": 3 },
+      { "drawId": "draw-02", "ordinal": 2, "intentId": "move-corps-a", "purpose": "command-test", "result": 5 },
+      { "drawId": "draw-03", "ordinal": 3, "intentId": "move-corps-a", "purpose": "march-test", "result": 2 },
+      { "drawId": "draw-04", "ordinal": 4, "intentId": "move-corps-a", "purpose": "march-test", "result": 6 }
+    ]
+  },
+  "expectedOutput": {
+    "artifactType": "server-canonical-checkpoint",
+    "fileExists": true,
+    "hashMatches": false,
+    "canonicalStateDelta": {}
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot+log",
+    "tamperedInput": true,
+    "expectedDiagnosticCode": "REPLAY_INTEGRITY_VIOLATION"
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "REPLAY_INTEGRITY_VIOLATION",
+        "severity": "error",
+        "message": "Checkpoint integrity check failed: computed SHA-256 hash over snapshot+log does not match stored hash. Draw sequence mismatch (stored: 4 vs loaded: 5).",
+        "ruleRef": { "factId": "operational.replay-schema.integrity-check" }
+      }
+    ],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": { "requiredForReplayIdentity": true }
+}

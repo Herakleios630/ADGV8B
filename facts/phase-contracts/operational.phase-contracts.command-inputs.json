@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.command-inputs",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Command-Phase Inputs: activePlayerId, activeCorpsId, commander (id, quality — Exceptional/Competent/Ordinary, strategist boolean, attachedUnitId), commandRange (4 UD, 8 UD wenn Strategist), corpsUnits[] (alle Einheiten im Corps), enemyUnits[] (fuer Command-Range-Blockierung).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Command > Inputs",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "command"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

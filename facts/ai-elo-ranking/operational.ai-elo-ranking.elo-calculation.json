@@ -1,0 +1,23 @@
+{
+  "factId": "operational.ai-elo-ranking.elo-calculation",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "ELO-Berechnung mit K-Faktor 32. Erwartungswert expectedA = 1 / (1 + 10^((ratingB - ratingA) / 400)). expectedB = 1 - expectedA. Ergebnis-Score: win_a → scoreA=1, draw → scoreA=0.5, win_b → scoreA=0. scoreB = 1 - scoreA. Neue Ratings: newRatingA = ratingA + 32 * (scoreA - expectedA), newRatingB = ratingB + 32 * (scoreB - expectedB).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-elo-ranking",
+      "location": "§1.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-elo-ranking"],
+  "domainTags": ["ai-elo-ranking", "elo"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

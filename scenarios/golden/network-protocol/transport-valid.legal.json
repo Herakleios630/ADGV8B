@@ -1,0 +1,157 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "network-protocol.transport-valid.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "network-protocol",
+  "description": "Demonstrates transport-level correctness: a WebSocket connection is established over TLS (wss://), and a valid JSON message is sent as a WebSocket text frame (opcode 1). Per operational.network.message-transport: 'JSON serialization over WebSocket. No binary encoding in v1. Text frames only. Connection is TLS-encrypted in production. Message boundaries are frame boundaries (one message per WebSocket frame).' The client sends exactly one complete, well-formed JSON envelope per text frame. The server parses the JSON successfully, validates the envelope, and responds with a welcome message — confirming the transport layer is correctly implemented. No binary frames, no malformed JSON, no multi-message frames. Per ADR-013 §4 Message Format and ADR-017 §4 Transport Security.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.network.message-transport",
+      "operational.network.message-envelope-fields",
+      "operational.network.message-types",
+      "operational.network.session-lifecycle",
+      "operational.network.message-sequence"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "network-protocol-v1"
+    ],
+    "adrIds": [
+      "013",
+      "017"
+    ]
+  },
+  "serverState": {
+    "status": "listening",
+    "host": "localhost",
+    "protocol": "wss",
+    "tls": true,
+    "activeSessions": {},
+    "activeRooms": {},
+    "transportPolicy": {
+      "allowedFrameTypes": ["text"],
+      "disallowedFrameTypes": ["binary"],
+      "encoding": "JSON",
+      "messageBoundary": "frame",
+      "maxMessagesPerFrame": 1
+    }
+  },
+  "messageSequence": [
+    {
+      "step": 1,
+      "direction": "client->server",
+      "transportEvent": "websocket-upgrade",
+      "transport": {
+        "protocol": "wss",
+        "scheme": "wss://"
+      },
+      "description": "Client initiates WebSocket upgrade over TLS-encrypted connection (wss://). Transport security required per ADR-017."
+    },
+    {
+      "step": 2,
+      "direction": "client->server",
+      "transportEvent": "send-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame",
+        "tls": true
+      },
+      "transportAssertions": {
+        "isTextFrame": true,
+        "isBinaryFrame": false,
+        "frameOpcodeIs": 1,
+        "binaryOpcodeDisallowed": true,
+        "jsonWellFormed": true,
+        "jsonParseable": true,
+        "singleMessagePerFrame": true,
+        "messageSizeBytes": 218,
+        "withinSizeLimit": true,
+        "encodingIsJson": true
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "hello",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+        "sequence": 0,
+        "payload": {
+          "clientId": "player-transport-test"
+        }
+      },
+      "description": "Client sends a well-formed JSON hello message as a WebSocket text frame (opcode 1). One complete JSON message per frame — message boundary equals frame boundary. No binary encoding. JSON is syntactically valid and parseable."
+    },
+    {
+      "step": 3,
+      "direction": "server->client",
+      "transportEvent": "receive-text-frame",
+      "transport": {
+        "protocol": "WebSocket",
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON",
+        "messageBoundary": "one-message-per-frame",
+        "tls": true
+      },
+      "message": {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-transport-a1b2c3d4",
+          "projection": {},
+          "sequence": 0
+        }
+      },
+      "description": "Server accepts the text frame, successfully parses the well-formed JSON, validates the envelope fields, and responds with a welcome message also sent as a text frame."
+    }
+  ],
+  "expectedResponses": [
+    {
+      "direction": "server->client",
+      "messageType": "welcome",
+      "correlatesTo": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+      "transport": {
+        "frameType": "text",
+        "frameOpcode": 1,
+        "encoding": "JSON"
+      },
+      "description": "Server response: welcome message with sessionToken, empty projection, and sequence=0. Transport: text frame, JSON-encoded."
+    }
+  ],
+  "expected": {
+    "diagnostics": [],
+    "accepted": true,
+    "sessionCreated": true,
+    "responseMessages": [
+      {
+        "protocolVersion": "1.0",
+        "messageType": "welcome",
+        "sessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "requestId": "c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f",
+        "sequence": 0,
+        "payload": {
+          "sessionToken": "tok-transport-a1b2c3d4",
+          "projection": {},
+          "sequence": 0
+        }
+      }
+    ],
+    "protocolErrors": [],
+    "connectionRejected": false,
+    "stateMutation": {
+      "previousActiveSessions": 0,
+      "newActiveSessions": 1,
+      "createdSessionId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"
+    }
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

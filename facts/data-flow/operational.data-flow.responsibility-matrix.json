@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.responsibility-matrix",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "Die Verantwortlichkeits-Matrix teilt Aufgaben strikt auf drei Schichten: Engine (Geometrie-Berechnung, Regel-Validierung, ZOC-Erkennung, Kampf-Modifier) — State/Reducer (Action-Verarbeitung, State-Serialisierung, State-Änderungs-Validierung) — UI (DOM-Erzeugung/-Aktualisierung, Event-Handling, Farbwahl aus State, Preview-Ghost-Rendering). Keine Schicht übernimmt Aufgaben einer anderen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§3",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "architecture"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

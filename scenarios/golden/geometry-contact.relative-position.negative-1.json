@@ -1,0 +1,75 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "geometry-contact.relative-position.negative-1",
+  "rulesetReleaseId": "adg-v4-standard-200-foundation-r3",
+  "description": "Boundary case just under threshold: Observer HI at (10,10) facing 0 (right/+X). Candidate hi-just-outside at (12, 11.01) has its base y-range [10.51, 11.51] — NO overlap with the directly-in-front zone y-range [9.5, 10.5] centred on observer's y=10.0 (gap = 0.01 UD). This candidate is classified as on-the-flank, not directly-in-front. A second candidate hi-clearly-inside at (12, 9.8) with y-range [9.3, 10.3] overlaps the zone and is directly-in-front. Tests that the 1 UD wide directly-in-front zone boundary is enforced with sub-UD precision. Per ADR-006: directly-in-front zone is 1 UD wide extending forward from front edge. All units HI 40x30mm (widthUd=1.0, depthUd=0.75 at UD=4cm).",
+  "contractKind": "geometry-observation",
+  "recordDependencies": {
+    "factIds": [
+      "operational.geometry.orientation",
+      "operational.geometry.directly-in-front",
+      "operational.geometry.on-the-flank",
+      "operational.geometry.on-the-rear",
+      "operational.geometry.nearest-unit",
+      "operational.geometry.most-in-front"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["006"]
+  },
+  "initialState": {
+    "geometryPolicyId": "adr-006-geometry-coordinate-system",
+    "units": [
+      {
+        "unitId": "hi-observer",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 10.0 },
+        "facingDegrees": 0
+      },
+      {
+        "unitId": "hi-just-outside",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 12.0, "yUd": 11.01 },
+        "facingDegrees": 0
+      },
+      {
+        "unitId": "hi-clearly-inside",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 12.0, "yUd": 9.8 },
+        "facingDegrees": 0
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": ["hi-observer", "hi-just-outside", "hi-clearly-inside"]
+  },
+  "observationRequest": {
+    "kind": "classify-relative-positions",
+    "observerUnitId": "hi-observer",
+    "candidateUnitIds": ["hi-just-outside", "hi-clearly-inside"]
+  },
+  "expected": {
+    "observationResult": {
+      "geometryPolicyId": "adr-006-geometry-coordinate-system",
+      "relativePositions": [
+        {
+          "candidateUnitId": "hi-just-outside",
+          "onFlank": true,
+          "onRear": false,
+          "directlyInFront": false
+        },
+        {
+          "candidateUnitId": "hi-clearly-inside",
+          "onFlank": false,
+          "onRear": false,
+          "directlyInFront": true
+        }
+      ],
+      "mostInFrontUnitId": "hi-clearly-inside",
+      "nearestUnitId": "hi-clearly-inside"
+    },
+    "diagnostics": []
+  }
+}

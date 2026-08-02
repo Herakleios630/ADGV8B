@@ -1,0 +1,23 @@
+{
+  "factId": "operational.ai-elo-ranking.players-table",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Die Tabelle 'players' speichert Spieler mit id (TEXT PK), name (TEXT NOT NULL), rating (REAL, default 1500), games_played (INTEGER, default 0), wins (INTEGER, default 0), losses (INTEGER, default 0), draws (INTEGER, default 0), created_at (TIMESTAMP, default CURRENT_TIMESTAMP) und last_game_at (TIMESTAMP).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-elo-ranking",
+      "location": "§1.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-elo-ranking"],
+  "domainTags": ["ai-elo-ranking", "elo"],
+  "taskType": {
+    "primary": "persistence",
+    "allowed": ["persistence"]
+  }
+}

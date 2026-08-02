@@ -1,0 +1,23 @@
+{
+  "factId": "operational.ai-elo-ranking.automated-army-tests",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Die Funktion testArmyMatchup(listA, listB, games=100) fuehrt CPU-vs-CPU-Spiele mit zwei Armeelisten durch und gibt ein MatchupResult zurueck. Die Spiele nutzen Seed-basierte Reproduzierbarkeit und laufen in parallelen Worker-Threads. Standardanzahl: 100 Spiele pro Matchup.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-elo-ranking",
+      "location": "§3.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-elo-ranking"],
+  "domainTags": ["ai-elo-ranking", "army-analysis"],
+  "taskType": {
+    "primary": "runner",
+    "allowed": ["runner"]
+  }
+}

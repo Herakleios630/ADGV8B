@@ -1,0 +1,149 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "projection.diagnostics-no-leak.negative-2",
+  "rulesetReleaseId": "setup-lifecycle-r1",
+  "contractKind": "projection-observation",
+  "description": "Negative-2 Grenzfall: player-a (owner) sieht diagnostics, und die Diagnostic-Nachrichten duerfen private Details enthalten, da der Owner alle eigenen Daten sehen darf. Der canonicalState enthaelt eine Diagnostic (AMBUSH_COMPOSITION), die player-a's private Ambush-Details referenziert: 'Ambush ambush-a-1 contains 2 Light Infantry units (Javelinmen, Bowmen) and is real.' Dies ist fuer den Owner LEGAL — die obere Schwelle wird getestet: Owner sieht alles in diagnostics, inklusive privater Referenzen. hiddenFields ist leer; diagnostics ist sichtbar ohne Fehler. Kontrast zu negative-1: Owner darf private Daten in diagnostics sehen, opponent nicht.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.hidden-info.two-layer-model",
+      "operational.hidden-info.player-view-projection",
+      "operational.hidden-info.no-leak-via-validator-text",
+      "operational.hidden-info.core-private-data",
+      "operational.hidden-info.visibility-scoped-data-classes",
+      "operational.setup.ambush-unit-assignment"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["projection-privacy-v1"],
+    "adrIds": ["007"]
+  },
+  "canonicalState": {
+    "rulesetReleaseId": "setup-lifecycle-r1",
+    "phase": "setup",
+    "step": "battle-plan-written-ambushes-placed",
+    "players": {
+      "player-a": {
+        "playerId": "player-a",
+        "name": "Player A (Attacker)",
+        "role": "owner",
+        "armyListId": "army-list-a-200pts"
+      },
+      "player-b": {
+        "playerId": "player-b",
+        "name": "Player B (Defender)",
+        "role": "opponent",
+        "armyListId": "army-list-b-200pts"
+      }
+    },
+    "visibility": {
+      "diagnostics": {
+        "visibleTo": ["all-players"],
+        "description": "Diagnostics are visible. Owner may see private references in diagnostic messages directed at their own data."
+      },
+      "battlePlan": {
+        "visibleTo": ["owner"],
+        "description": "Battle Plan visible to owner."
+      },
+      "ambushContents": {
+        "visibleTo": ["owner"],
+        "description": "Ambush contents visible to owner, including via diagnostic messages."
+      }
+    },
+    "diagnostics": [
+      {
+        "code": "AMBUSH_COMPOSITION",
+        "severity": "info",
+        "message": "Ambush ambush-a-1 contains 2 Light Infantry units (Javelinmen, Bowmen) and is real. Marker positioned in wood at distance 4 UD from edge.",
+        "scope": "all-players",
+        "ownerId": "player-a",
+        "referencedData": ["ambush unit composition (owner-only)", "real/fake status (owner-only)", "terrain position (public)"]
+      }
+    ],
+    "battlePlan": {
+      "player-a": {
+        "corps": [
+          {
+            "corpsId": "corps-left-a",
+            "name": "Left Wing Corps",
+            "position": "left",
+            "flankMarch": false
+          }
+        ],
+        "ambushes": [
+          {
+            "ambushId": "ambush-a-1",
+            "markerId": "ambush-marker-a-1",
+            "corpsId": "corps-left-a",
+            "terrain": "wood",
+            "distanceFromEdge": 4,
+            "units": [
+              { "unitId": "unit-a-li-jav-01", "unitType": "Light Infantry Javelinmen", "unitClass": "LI", "quality": "Ordinary" },
+              { "unitId": "unit-a-li-bow-01", "unitType": "Light Infantry Bowmen", "unitClass": "LI", "quality": "Ordinary" }
+            ],
+            "fake": false
+          }
+        ]
+      }
+    },
+    "terrain": {
+      "pieces": [
+        { "terrainId": "wood-1", "type": "wood", "position": { "x": 30, "y": 40 }, "size": "medium" }
+      ]
+    },
+    "camps": {
+      "player-a": {
+        "campId": "camp-a",
+        "type": "standard",
+        "position": { "x": 45, "y": 8 },
+        "fortified": false
+      },
+      "player-b": {
+        "campId": "camp-b",
+        "type": "standard",
+        "position": { "x": 45, "y": 72 },
+        "fortified": false
+      }
+    },
+    "deployment": {
+      "player-a": {
+        "status": "partial",
+        "deployedCorps": ["corps-left-a"],
+        "undeployedCorps": [],
+        "undeployedUnits": [
+          { "unitId": "unit-a-li-jav-01", "reason": "ambush", "ambushId": "ambush-a-1" },
+          { "unitId": "unit-a-li-bow-01", "reason": "ambush", "ambushId": "ambush-a-1" }
+        ]
+      },
+      "player-b": {
+        "status": "complete",
+        "deployedCorps": ["corps-centre-b", "corps-right-b", "corps-left-b"],
+        "undeployedCorps": [],
+        "undeployedUnits": []
+      }
+    }
+  },
+  "viewerId": "player-a",
+  "expected": {
+    "visibleFields": [
+      "battlePlan",
+      "ambushContents",
+      "players",
+      "phase",
+      "step",
+      "rulesetReleaseId",
+      "visibility",
+      "diagnostics",
+      "terrain",
+      "camps",
+      "deployment"
+    ],
+    "hiddenFields": [],
+    "diagnostics": []
+  },
+  "replayCheck": {
+    "description": "Grenzfall negative-2: Owner (player-a) sieht diagnostics mit privaten Referenzen (Ambush Unit-Komposition, real/fake-Status) — legal fuer Owner. hiddenFields ist leer, diagnostics und battlePlan sind sichtbar. Die obere Schwelle: Owner darf private Daten in diagnostics sehen.",
+    "requiredForReplayIdentity": true
+  }
+}

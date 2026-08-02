@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.uncontrolled-charge-penalty",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Units that make an uncontrolled charge fight with a −1 penalty in the first round of the melee. This penalty is cumulative with any Disorder penalty. Units still benefit from their special abilities if applicable.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§uncontrolled-charge-penalty",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "charge", "penalty"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

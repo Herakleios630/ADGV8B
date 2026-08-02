@@ -1,0 +1,20 @@
+{
+  "factId": "operational.module-schema.state-organization",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "architecture",
+  "statement": "State-Module sind pro Phase in 7 Dateien organisiert: src/state/game-state.js (Zentraler State: Screen, Player, Phase), src/state/setup-reducer.js (Setup-Phase), src/state/movement-reducer.js (Movement-Phase), src/state/charge-reducer.js (Charge-Phase), src/state/shooting-reducer.js (Shooting-Phase), src/state/melee-reducer.js (Melee-Phase), src/state/selectors.js (Abgeleitete State-Zugriffe).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "module-schema",
+      "location": "§State",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["module-schema"],
+  "domainTags": ["module-schema", "state"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

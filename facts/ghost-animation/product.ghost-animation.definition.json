@@ -1,0 +1,20 @@
+{
+  "factId": "product.ghost-animation.definition",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Ghost is a visual preview of a unit's movement before execution. Green indicates a legal position, red indicates an illegal position. Complex movements (Evade) use stepwise display with explanation text serving as a learning tool; each step includes a short justification, not just a visual.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ghost-animation",
+      "location": "§1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ghost-animation"],
+  "domainTags": ["ghost-animation", "ui"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

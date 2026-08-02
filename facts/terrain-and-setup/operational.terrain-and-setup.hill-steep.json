@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.hill-steep",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Ein Steep Hill ist identisch mit einem Gentle Hill, mit der Ausnahme, dass seine steilen Hänge ihn unabhängig von Vegetationsbedeckung immer zu Difficult Terrain machen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§hills",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "terrain", "hills"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

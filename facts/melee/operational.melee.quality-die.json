@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee.quality-die",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Each player rolls 1D6. Quality modifies the D6 before adding the combat differential and before any other modifier: Elite gets +1 if D6 ≤ 3; Ordinary gets no modifier; Mediocre gets −1 if D6 ≥ 4. After quality modification, the player with the highest combat differential (from Stages 1-4) adds that differential to their die result. The final result can be further modified by special abilities. Applied in Stage 5 of the resolution pipeline.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee",
+      "location": "§quality-die",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["melee"],
+  "domainTags": ["melee", "resolution", "die"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

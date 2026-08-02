@@ -1,0 +1,20 @@
+{
+  "factId": "operational.troop-types.light-infantry",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Light Infantry (LI): Protection=1, Cohesion=2. Combat factor 0 against all. Destroyed if in melee with a unit of LMI, MI, HI, Cv, Ct, HCh or Kn in open terrain. Some LI have Incendiary ability (grenades, flaming naphtha pots, Greek fire).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "troop-types",
+      "location": "§light-infantry",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["troop-types"],
+  "domainTags": ["troop-types", "infantry", "light"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

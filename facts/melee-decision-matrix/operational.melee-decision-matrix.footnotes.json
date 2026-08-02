@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee-decision-matrix.footnotes",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Footnotes zu CF-Profilen: * = Cancelt Impact of mounted (except elephants) bei Front-Charge-Empfang, Furious Charge bleibt. ** = Cancelt Impact of Impetuous Swordsmen bei Front-Charge-Empfang, Furious Charge bleibt. @ = +1 in 1st Round vs mounted (except elephants) bei Front-Charge-Empfang. # = Cancelt Impact, Javelin und Furious Charge (ausser vs elephants). (1) = Panic auf mounted units mit horses wenn camels, oder mit horses und camels wenn elephants. [x] = Protection-Wert enthaelt bereits Armour/Heavy Armour. WWg-Blades = WWg mit blades haben +2 vs elephants und cancel deren Impact und Furious Charge.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee-decision-matrix",
+      "location": "§footnotes",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["melee-decision-matrix"],
+  "domainTags": ["melee-decision-matrix", "melee", "footnotes"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

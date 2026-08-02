@@ -1,0 +1,20 @@
+{
+  "factId": "operational.terrain-and-setup.road-placement",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Die Straße wird als letztes Geländestück platziert. Der Spieler wirft 2D6, um zwei Sektoren des Tisches auszuwählen. Die Straße wird dann so platziert, dass sie beliebige Tischkanten in den beiden angezeigten Sektoren verbindet. Zeigen beide Würfel denselben Sektor, kann der Spieler zwei beliebige Sektoren wählen. Verläuft eine Straße entlang einer Tischkante, muss sie vollständig mehr als 2 UD von der Kante entfernt sein. Die Straße darf andere Geländestücke überqueren, außer Coastal Zone oder Impassable Terrain (nicht aber einen überschwemmten Fluss). Überquert die Straße einen Fluss (auch einen überschwemmten), gilt an der Kreuzung eine Brücke oder Furt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "terrain-and-setup",
+      "location": "§roads",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["terrain-and-setup"],
+  "domainTags": ["terrain-and-setup", "terrain", "roads"],
+  "taskType": { "primary": "runner", "allowed": ["runner", "validator"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.ai.self-play-loop",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Self-Play-Loop: CPU vs CPU mit aktuellem Modell generiert neue Trainingsdaten → Re-Training → besseres Modell. Iterativer Verbesserungsprozess.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§7",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "training", "self-play"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

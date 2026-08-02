@@ -1,0 +1,317 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "playback-ui.speed-change.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "playback-ui",
+  "description": "Speed change legal scenario: demonstrates the 1x -> 2x -> 4x speed cycle in the replay viewer. Speed change takes effect at the next event boundary, not mid-event. Projection is identical at the same sequence position regardless of speed. Per operational.playback.speed-control fact: '1x (real-time, events play at recorded speed), 2x (double speed, events every 50% of recorded interval), 4x (quadruple speed, events every 25% of recorded interval). Speed change takes effect at next event boundary. Speed does not affect projection computation (always computed correctly from checkpoint + events).' Per operational.playback.controls fact: 'Play resumes event replay from current checkpoint at selected speed. Pause halts event replay, holding current projection.' Per operational.playback.projection-consistency fact: 'regardless of navigation method (play, step, jump, timeline click), the projection displayed at sequence position N must be identical.' Per operational.playback.load fact: 'Loaded artifact is read-only; playback never mutates it.'",
+  "recordDependencies": {
+    "factIds": [
+      "operational.playback.load",
+      "operational.playback.controls",
+      "operational.playback.speed-control",
+      "operational.playback.timeline-navigation",
+      "operational.playback.projection-consistency"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "replay-save-v1",
+      "projection-privacy-v1",
+      "playback-ui-v1"
+    ],
+    "adrIds": [
+      "005",
+      "010"
+    ]
+  },
+  "initialState": {
+    "replay": {
+      "artifactId": "game-2025-06-15-abc123",
+      "status": "loaded",
+      "readOnly": true,
+      "header": {
+        "artifactType": "replay",
+        "schemaVersion": "1.1",
+        "rulesetReleaseId": "adg-v3-core"
+      },
+      "hashIntegrity": "verified",
+      "metadata": {
+        "gameId": "game-2025-06-15-abc123",
+        "turnCount": 6,
+        "duration": "00:45:00",
+        "participants": [
+          "player-1",
+          "player-2"
+        ]
+      }
+    },
+    "playback": {
+      "state": "paused",
+      "currentSpeed": "1x",
+      "speedInterval": "100%",
+      "currentPosition": {
+        "sequenceIndex": 0,
+        "turn": 0,
+        "phase": "initialState"
+      },
+      "checkpointIndex": 0,
+      "speedQueue": null
+    },
+    "controls": {
+      "playEnabled": true,
+      "pauseEnabled": false,
+      "stepForwardEnabled": true,
+      "stepBackwardEnabled": false,
+      "jumpToTurnEnabled": true,
+      "speedControlEnabled": true,
+      "availableSpeeds": [
+        "1x",
+        "2x",
+        "4x"
+      ],
+      "currentSpeedIndicator": "1x"
+    },
+    "timeline": {
+      "checkpoints": [
+        {
+          "turn": 0,
+          "phase": "initialState",
+          "sequenceIndex": 0
+        },
+        {
+          "turn": 1,
+          "phase": "post-setup",
+          "sequenceIndex": 3
+        },
+        {
+          "turn": 2,
+          "phase": "post-turn-2",
+          "sequenceIndex": 8
+        },
+        {
+          "turn": 3,
+          "phase": "post-turn-3",
+          "sequenceIndex": 13
+        },
+        {
+          "turn": 4,
+          "phase": "post-turn-4",
+          "sequenceIndex": 18
+        },
+        {
+          "turn": 5,
+          "phase": "post-turn-5",
+          "sequenceIndex": 23
+        },
+        {
+          "turn": 6,
+          "phase": "post-turn-6",
+          "sequenceIndex": 28
+        }
+      ],
+      "totalEvents": 30,
+      "currentMarker": "highlighted",
+      "description": "Timeline derived from replay artifact checkpoints + intents + events per operational.playback.timeline-navigation fact: 'Timeline is derived from replay artifact checkpoints + intents + events, not separately stored.'"
+    },
+    "projection": {
+      "sequenceIndex": 0,
+      "turn": 0,
+      "phase": "initialState",
+      "description": "Projection at sequence position 0 (initialState). This projection is the baseline reference for projection-consistency verification."
+    }
+  },
+  "capability": "speed-change",
+  "preconditions": {
+    "replayLoaded": true,
+    "replayValidated": true,
+    "hashIntegrity": "verified",
+    "artifactReadOnly": true,
+    "initialSpeed": "1x",
+    "speedInterval": "100%",
+    "playbackPaused": true,
+    "positionAtStart": true,
+    "controlsVisible": true,
+    "timelineRendered": true,
+    "description": "Replay artifact loaded and validated per operational.playback.load fact: 'Playback load: open replay artifact file, validate header fields (artifactType, schemaVersion, rulesetReleaseId), verify hash integrity.' Playback controls visible per operational.playback.controls fact. Current speed is 1x (100% interval). Position at sequence index 0 (initialState). Timeline shows all checkpoints per operational.playback.timeline-navigation fact: 'a visual timeline shows all checkpoints as markers and all events/intents as ticks between markers.'"
+  },
+  "intent": {
+    "sequence": [
+      {
+        "step": 1,
+        "action": "setSpeed",
+        "speed": "2x",
+        "speedInterval": "50%",
+        "description": "User selects speed 2x from speed control while paused. Speed change registered. Per operational.playback.speed-control fact: 'Speed change takes effect at next event boundary.' Since playback is paused and no event transition is in progress, the speed change takes effect immediately for the next Play action."
+      },
+      {
+        "step": 2,
+        "action": "play",
+        "fromSequenceIndex": 0,
+        "fromTurn": 0,
+        "description": "User presses Play. Playback resumes event replay from current checkpoint at 2x speed. Per operational.playback.controls fact: 'Play resumes event replay from current checkpoint at selected speed.' Events 1 through 5 replay at 2x (50% of recorded interval)."
+      },
+      {
+        "step": 3,
+        "action": "setSpeed",
+        "speed": "4x",
+        "speedInterval": "25%",
+        "whilePlaying": true,
+        "currentSequenceIndex": 5,
+        "description": "Mid-playback after event 5 has replayed, user selects speed 4x from speed control. Speed change is queued and takes effect at next event boundary (after event 5 completes, before event 6 begins). Per operational.playback.speed-control fact: 'Speed change takes effect at next event boundary.' Events 6 onward replay at 4x (25% of recorded interval)."
+      },
+      {
+        "step": 4,
+        "action": "setSpeed",
+        "speed": "1x",
+        "speedInterval": "100%",
+        "whilePlaying": true,
+        "currentSequenceIndex": 10,
+        "description": "Mid-playback after event 10 has replayed, user selects speed 1x from speed control. Speed change is queued and takes effect at next event boundary. Events 11 onward return to 1x (100% of recorded interval). This demonstrates the full 1x -> 2x -> 4x -> 1x cycle."
+      },
+      {
+        "step": 5,
+        "action": "pause",
+        "atSequenceIndex": 15,
+        "atTurn": 3,
+        "description": "User presses Pause. Playback halts at sequence position 15 (turn 3), holding current projection. Per operational.playback.controls fact: 'Pause halts event replay, holding current projection.' Final speed is 1x after completing the cycle. Projection at sequence position 15 must be identical to the projection that player-1 saw at this point in the original game, irrespective of the speed changes during replay. Per operational.playback.projection-consistency fact: 'the projection displayed at sequence position N must be identical to the projection that the owning player saw at that point during the original game.'"
+      }
+    ]
+  },
+  "expected": {
+    "diagnostics": [],
+    "accepted": true,
+    "intentSubmitted": true,
+    "projectionUpdated": true,
+    "canonicalStateDelta": {
+      "speedTransitions": [
+        {
+          "from": "1x",
+          "to": "2x",
+          "atSequenceIndex": 0,
+          "effectiveAtSequenceIndex": 1,
+          "effectiveAtNextEventBoundary": true,
+          "interval": "50%",
+          "description": "Speed change 1x -> 2x effective at first event boundary after intent."
+        },
+        {
+          "from": "2x",
+          "to": "4x",
+          "atSequenceIndex": 5,
+          "effectiveAtSequenceIndex": 6,
+          "effectiveAtNextEventBoundary": true,
+          "interval": "25%",
+          "description": "Mid-playback speed change 2x -> 4x queued at sequence 5, effective at event boundary before sequence 6."
+        },
+        {
+          "from": "4x",
+          "to": "1x",
+          "atSequenceIndex": 10,
+          "effectiveAtSequenceIndex": 11,
+          "effectiveAtNextEventBoundary": true,
+          "interval": "100%",
+          "description": "Mid-playback speed change 4x -> 1x queued at sequence 10, effective at event boundary before sequence 11. Completes the 1x->2x->4x->1x cycle."
+        }
+      ],
+      "playbackState": "paused",
+      "playbackStateFinal": "paused",
+      "finalSpeed": "1x",
+      "finalSpeedInterval": "100%",
+      "finalPosition": {
+        "sequenceIndex": 15,
+        "turn": 3
+      },
+      "eventsReplayed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "eventsAt2x": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "eventsAt4x": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "eventsAt1x": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "projectionVerifiedAtSequence15": true,
+      "projectionMatchesOriginalGame": true,
+      "artifactNotMutated": true
+    }
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true,
+    "description": "Speed change cycle 1x->2x->4x->1x is deterministic: same speed change intents at the same sequence positions produce identical playback behavior on every replay. Projection is always recomputed from the nearest prior checkpoint + events regardless of playback speed, ensuring replay identity. Per operational.playback.speed-control fact: 'Speed does not affect projection computation (always computed correctly from checkpoint + events).' Per operational.playback.projection-consistency fact: 'Projection is always recomputed from the nearest prior checkpoint + events up to N. Navigation never mutates the replay artifact.' Per operational.playback.load fact: 'Loaded artifact is read-only; playback never mutates it.'"
+  },
+  "expectedRender": {
+    "speedIndicator": {
+      "initial": "1x",
+      "afterStep1": "2x",
+      "duringPlaybackAt2x": "2x",
+      "afterStep3_queued": "4x",
+      "duringPlaybackAt4x": "4x",
+      "afterStep4_queued": "1x",
+      "final": "1x"
+    },
+    "playPauseButton": {
+      "initial": "Play",
+      "duringPlayback": "Pause",
+      "final": "Play"
+    },
+    "timeline": {
+      "currentPositionHighlighted": true,
+      "position": 15,
+      "checkpointsRendered": [
+        0,
+        3,
+        8,
+        13,
+        18,
+        23,
+        28
+      ],
+      "eventTicksRendered": 30
+    },
+    "speedControl": {
+      "availableOptions": [
+        "1x",
+        "2x",
+        "4x"
+      ],
+      "currentSelection": "1x",
+      "enabled": true
+    },
+    "projection": {
+      "sequenceIndex": 15,
+      "turn": 3,
+      "renderedFromCheckpoint": 2,
+      "renderedCorrectly": true,
+      "description": "Projection rendered at sequence position 15 matches original game projection. Speed changes did not affect projection computation. Per operational.playback.speed-control fact: 'Speed does not affect projection computation (always computed correctly from checkpoint + events).'"
+    }
+  }
+}

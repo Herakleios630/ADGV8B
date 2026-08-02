@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.already-in-contact.not-a-charge",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Conformation of units already in contact is not considered a charge since both units are already in contact. Abilities that are only valid in the first round of a melee (Impact, Javelin, etc.) and the effects of Furious Charge do not apply.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§already-in-contact",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "already-in-contact", "combat"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

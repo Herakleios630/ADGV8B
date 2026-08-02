@@ -1,0 +1,202 @@
+{
+    "$schema":  "../../../data/schemas/scenario-contract.schema.json",
+    "schemaVersion":  "1.1",
+    "scenarioId":  "product.game-lobby-ui.legal",
+    "rulesetReleaseId":  "adg-v3-product",
+    "contractKind":  "product-ui",
+    "description":  "Game lobby: Host creates room -\u003e receives roomCode to share. Opponent joins with roomCode. Lobby shows: connected players (max 2), ready status per player, army list name per player, roomCode display. Host starts game when both players ready. Reconnect: shows reconnection status with countdown. Room timeout: 30 min inactivity -\u003e archived with notification.",
+    "recordDependencies":  {
+                               "factIds":  [
+                                               "product.screens.game-lobby"
+                                           ],
+                               "procedureIds":  [
+
+                                                ],
+                               "decisionTableIds":  [
+
+                                                    ],
+                               "contractIds":  [
+                                                   "product-ui-v1"
+                                               ],
+                               "adrIds":  [
+                                              "003",
+                                              "005",
+                                              "006"
+                                          ]
+                           },
+    "initialState":  {
+                         "screen":  "GAME_LOBBY",
+                         "room":  {
+                                      "roomCode":  "ABCD",
+                                      "roomState":  "ready",
+                                      "createdBy":  "p1",
+                                      "createdAt":  "2026-07-21T10:00:00Z",
+                                      "maxPlayers":  2,
+                                      "spectatorsAllowed":  false
+                                  },
+                         "players":  [
+                                         {
+                                             "playerId":  "p1",
+                                             "clientId":  "player-host",
+                                             "role":  "host",
+                                             "ready":  true,
+                                             "readyTimestamp":  "2026-07-21T10:01:30Z",
+                                             "armyName":  "Punic War Romans",
+                                             "armyId":  "army-p1-001"
+                                         },
+                                         {
+                                             "playerId":  "p2",
+                                             "clientId":  "player-joiner",
+                                             "role":  "opponent",
+                                             "ready":  true,
+                                             "readyTimestamp":  "2026-07-21T10:02:45Z",
+                                             "armyName":  "Carthaginian Alliance",
+                                             "armyId":  "army-p2-001"
+                                         }
+                                     ],
+                         "lobbyControls":  {
+                                               "readyToggle":  {
+                                                                   "enabled":  true,
+                                                                   "label":  "Ready / Not Ready"
+                                                               },
+                                               "startGame":  {
+                                                                 "enabled":  true,
+                                                                 "label":  "Start Game",
+                                                                 "condition":  "both-players-ready"
+                                                             },
+                                               "leaveRoom":  {
+                                                                 "enabled":  true,
+                                                                 "label":  "Leave Room"
+                                                             },
+                                               "copyRoomCode":  {
+                                                                    "enabled":  true,
+                                                                    "label":  "Copy Room Code"
+                                                                }
+                                           },
+                         "reconnectStatus":  {
+                                                 "countdownActive":  false,
+                                                 "countdownSecondsRemaining":  0,
+                                                 "reconnectingPlayerId":  null
+                                             },
+                         "timeoutStatus":  {
+                                               "timeoutMinutes":  30,
+                                               "warningIssued":  false,
+                                               "notification":  null
+                                           },
+                         "networkStatus":  {
+                                               "p1":  "connected",
+                                               "p2":  "connected"
+                                           }
+                     },
+    "intent":  {
+                   "playerId":  "p1",
+                   "source":  "GAME_LOBBY",
+                   "intentKind":  "START_GAME",
+                   "trigger":  "btn-start-game",
+                   "payload":  {
+                                   "roomCode":  "ABCD",
+                                   "initiatedBy":  "p1",
+                                   "precondition":  "both-players-ready"
+                               }
+               },
+    "expected":  {
+                     "ruleEvents":  [
+                                        {
+                                            "eventId":  "lobby-game-started",
+                                            "type":  "GAME_STARTED",
+                                            "roomCode":  "ABCD",
+                                            "initiatedBy":  "p1",
+                                            "players":  [
+                                                            "p1",
+                                                            "p2"
+                                                        ],
+                                            "timestamp":  "2026-07-21T10:03:00Z"
+                                        }
+                                    ],
+                     "diagnostics":  [
+
+                                     ],
+                     "roomCreated":  true,
+                     "roomState":  "playing",
+                     "playerCount":  2,
+                     "accepted":  true,
+                     "intentGenerated":  true,
+                     "intentSent":  true,
+                     "allTransitionsValid":  true,
+                     "canonicalStateDelta":  {
+                                                 "screen":  {
+                                                                "previousScreen":  "GAME_LOBBY",
+                                                                "currentScreen":  "BATTLE"
+                                                            },
+                                                 "room":  {
+                                                              "previousRoomState":  "ready",
+                                                              "roomState":  "playing"
+                                                          }
+                                             }
+                 },
+    "expectedRender":  {
+                           "preGameLobby":  {
+                                                "screen":  "GAME_LOBBY",
+                                                "roomCodeDisplay":  {
+                                                                        "value":  "ABCD",
+                                                                        "visible":  true,
+                                                                        "copyEnabled":  true,
+                                                                        "label":  "Room Code"
+                                                                    },
+                                                "playerList":  [
+                                                                   {
+                                                                       "playerId":  "p1",
+                                                                       "clientId":  "player-host",
+                                                                       "roleBadge":  "HOST",
+                                                                       "readyIndicator":  {
+                                                                                              "status":  "ready",
+                                                                                              "icon":  "check-circle",
+                                                                                              "color":  "#2ecc71"
+                                                                                          },
+                                                                       "armyNameDisplay":  "Punic War Romans",
+                                                                       "connectionStatus":  "connected",
+                                                                       "armyDeclared":  "Punic War Romans (army list declared)"
+                                                                   },
+                                                                   {
+                                                                       "playerId":  "p2",
+                                                                       "clientId":  "player-joiner",
+                                                                       "roleBadge":  "OPPONENT",
+                                                                       "readyIndicator":  {
+                                                                                              "status":  "ready",
+                                                                                              "icon":  "check-circle",
+                                                                                              "color":  "#2ecc71"
+                                                                                          },
+                                                                       "armyNameDisplay":  "Carthaginian Alliance",
+                                                                       "connectionStatus":  "connected",
+                                                                       "armyDeclared":  "Carthaginian Alliance (army list declared)"
+                                                                   }
+                                                               ],
+                                                "startGameButton":  {
+                                                                        "visible":  true,
+                                                                        "enabled":  true,
+                                                                        "label":  "Start Game",
+                                                                        "tooltip":  "Both players are ready. Host may start the game.",
+                                                                        "disabledReason":  null
+                                                                    },
+                                                "readyToggleButton":  {
+                                                                          "visible":  true,
+                                                                          "enabled":  true,
+                                                                          "label":  "Not Ready",
+                                                                          "currentState":  "ready"
+                                                                      },
+                                                "spectatorArea":  {
+                                                                      "visible":  false,
+                                                                      "reason":  "spectators-excluded-v1"
+                                                                  }
+                                            },
+                           "transitionRender":  {
+                                                    "from":  "GAME_LOBBY",
+                                                    "to":  "BATTLE",
+                                                    "transition":  "fade-out-lobby"
+                                                }
+                       },
+    "replayCheck":  {
+                        "requiredForReplayIdentity":  true,
+                        "description":  "Lobby start-game is identity-critical for replay. The game lobby state (roomCode ABCD, both players ready with Punic War Romans and Carthaginian Alliance army names, host p1 initiating start) must be reproducible from the intent log. The transition from GAME_LOBBY to BATTLE screen is deterministic given the START_GAME intent from the host when both players are ready."
+                    }
+}

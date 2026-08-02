@@ -1,0 +1,20 @@
+{
+  "factId": "operational.troop-types.scythed-chariots",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Scythed Chariots (SCh): Protection=0, Cohesion=1. Expendable, Unmanoeuvrable, Impetuous but do NOT benefit from Impact ability. Combat factor 0 against all opponents. In the first melee round (if SCh charges or is charged on its front edge): opponent has combat factor 0 and cannot receive any support; LI, LH, LMI, WWg and elephants retain their combat factor; only Javelin, Missile support, Stakes, elephant Impact abilities, fortifications or obstacles count against SCh; all other special abilities have no effect. If a unit loses the first round to a SCh, Furious charge effects apply. After the first round, opponents revert to their normal combat factor.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "troop-types",
+      "location": "§scythed-chariots",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["troop-types"],
+  "domainTags": ["troop-types", "chariots"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

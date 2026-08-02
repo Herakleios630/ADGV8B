@@ -1,0 +1,15 @@
+﻿{
+  "factId": "operational.army-builder.budget-formula",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Budget-Formel: TotalPoints = Summe über alle Units in allen 3 Corps (profile.points × count + sum(bonus-Kosten)) + CiC-Kosten + Corps-2-Commander-Kosten + Corps-3-Commander-Kosten + Camp-Kosten. Commander-Kosten: Ordinary = 0, Competent = +3, Brilliant = Wert aus Army-JSON. Camp-Kosten: Standard = 0, Fortified = +6, Sacred = 2 (@rule Table_Page_81_Top). Das maximale Gesamtbudget beträgt 200 Punkte.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    { "sourceId": "army-builder", "location": "§5.1", "sourceType": "operation-spec", "version": "1.0" }
+  ],
+  "authorityOrder": ["army-builder"],
+  "domainTags": ["army-builder", "budget", "calculation"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,23 @@
+{
+  "factId": "operational.combat.army-cohesion-points",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Army Cohesion Verlust-Punkte: Disordered = 1 pt, Vom Tisch geflohen = 1 pt, Routed = 2 pts, Commander verloren = 1 pt + Value, Camp verloren = 4 pts, Fortified/Sacred Camp = 6 pts.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "combat-breakdown",
+      "location": "§V4 (Army Cohesion)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["combat-breakdown"],
+  "domainTags": ["combat", "victory"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

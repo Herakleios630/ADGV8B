@@ -1,0 +1,216 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "policy-legality.invalid-policy-profile.error",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "policy-legality",
+  "description": "Error scenario: Unknown policy profile 'reckless' -> rejected with diagnostic POLICY_PROFILE_INVALID. No silent fallback. Valid profiles per operational.ai.evaluator-policy fact are: cautious, balanced, aggressive. 'reckless' is not in this set. The rejection occurs before any AI evaluation: no candidates are evaluated, no intent is generated, no decision trace is produced. The playerProjection and legalActionSet are otherwise valid and well-formed.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ai.evaluator-policy",
+      "operational.ai.policy-priority-order",
+      "operational.ai.legal-action-set"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["policy-legality-v1"],
+    "adrIds": ["015"]
+  },
+  "playerProjection": {
+    "projectionId": "proj-invalid-policy-t3",
+    "projectionHash": "d7e8f9a0-b1c2-4d3e-a5a6-b7c8d9e0f1a2",
+    "viewerId": "player-a",
+    "phase": "movement",
+    "activePlayerId": "player-a",
+    "activeCorps": {
+      "corpsId": "right-wing",
+      "name": "Right Wing",
+      "commander": {
+        "commanderId": "cmd-right-wing",
+        "quality": "Competent",
+        "commandValue": 1,
+        "commandRange": 6,
+        "commandRangeLight": 12,
+        "position": { "x": 10.0, "y": 10.0 },
+        "engagedInCombat": false,
+        "attachedToUnitId": null
+      },
+      "cpBudget": {
+        "d6Roll": 4,
+        "commanderValue": 1,
+        "adjustedTotal": 5,
+        "cpFromRoll": 3,
+        "freeCP": 1,
+        "cpRemaining": 3,
+        "freeCPRemaining": 1
+      },
+      "units": [
+        {
+          "unitId": "right-hi-spear-01",
+          "unitType": "Heavy Spearmen",
+          "unitClass": "HI",
+          "quality": "Ordinary",
+          "cohesion": "Good Order",
+          "position": { "x": 14.0, "y": 10.0 },
+          "orientation": "N",
+          "distanceToCommander": 4.0,
+          "inCommandRange": true,
+          "inEnemyZOC": false,
+          "enemyInChargeRange": false,
+          "enemyDistance": 12.0,
+          "canRally": false,
+          "routCascadeImmune": false
+        },
+        {
+          "unitId": "right-cv-hvy-01",
+          "unitType": "Heavy Cavalry",
+          "unitClass": "Cv",
+          "quality": "Ordinary",
+          "cohesion": "Good Order",
+          "position": { "x": 16.0, "y": 10.0 },
+          "orientation": "N",
+          "distanceToCommander": 6.0,
+          "inCommandRange": true,
+          "inEnemyZOC": false,
+          "enemyInChargeRange": true,
+          "nearestEnemyUnitId": "left-cv-med-03",
+          "enemyDistance": 3.5,
+          "chargeTargetValid": true,
+          "canRally": false,
+          "routCascadeImmune": false
+        },
+        {
+          "unitId": "right-lh-01",
+          "unitType": "Light Cavalry",
+          "unitClass": "LH",
+          "quality": "Ordinary",
+          "cohesion": "Disorder",
+          "position": { "x": 8.0, "y": 16.0 },
+          "orientation": "N",
+          "distanceToCommander": 6.3,
+          "inCommandRange": true,
+          "inEnemyZOC": false,
+          "enemyInChargeRange": false,
+          "enemyDistance": 10.0,
+          "canRally": true,
+          "rallyDifficulty": "auto",
+          "rallyTarget": "3+",
+          "rallyCPCost": 0,
+          "rallyReason": "more than 4 UD from all enemies",
+          "routCascadeImmune": false
+        }
+      ]
+    },
+    "opponentVisibleUnits": [
+      {
+        "unitId": "left-cv-med-03",
+        "unitType": "Medium Cavalry",
+        "unitClass": "Cv",
+        "ownerId": "player-b",
+        "position": { "x": 19.5, "y": 10.0 },
+        "orientation": "S",
+        "cohesion": "Good Order"
+      },
+      {
+        "unitId": "left-mi-spear-01",
+        "unitType": "Medium Spearmen",
+        "unitClass": "MI",
+        "ownerId": "player-b",
+        "position": { "x": 18.0, "y": 10.0 },
+        "orientation": "S",
+        "cohesion": "Good Order"
+      }
+    ]
+  },
+  "legalActionSet": {
+    "legalActionSetHash": "e5f6a7b8-c9d0-4e1f-8a3b-4c5d6e7f8a9b",
+    "phase": "movement",
+    "activeCorpsId": "right-wing",
+    "cpBudget": {
+      "cpRemaining": 3,
+      "freeCPRemaining": 1
+    },
+    "actions": [
+      {
+        "actionId": "advance-right-hi-spear-01",
+        "actionType": "advance",
+        "unitId": "right-hi-spear-01",
+        "cpCost": 1,
+        "description": "Advance Heavy Spearmen forward. In command range. No ZOC restriction.",
+        "legalInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true
+      },
+      {
+        "actionId": "charge-right-cv-hvy-01",
+        "actionType": "declareCharge",
+        "unitId": "right-cv-hvy-01",
+        "targetUnitId": "left-cv-med-03",
+        "cpCost": 1,
+        "description": "Commanded charge with Heavy Cavalry against enemy Medium Cavalry at 3.5 UD.",
+        "legalInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true
+      },
+      {
+        "actionId": "rally-right-lh-01",
+        "actionType": "rally",
+        "unitId": "right-lh-01",
+        "cpCost": 0,
+        "description": "Rally Disordered Light Cavalry. More than 4 UD from all enemies. Automatic rally.",
+        "legalInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true
+      },
+      {
+        "actionId": "end-activation-right-wing",
+        "actionType": "endActivation",
+        "unitId": null,
+        "cpCost": 0,
+        "description": "End activation of Right Wing corps.",
+        "legalInPhase": true,
+        "withinBudget": true,
+        "withinCommandRange": true,
+        "notBlockedByZOC": true
+      }
+    ]
+  },
+  "constraints": {
+    "timeBudgetMs": 5000,
+    "deterministicSeed": "policy-legality-invalid-profile-v1",
+    "tieBreakMode": "deterministic",
+    "policyProfile": "reckless"
+  },
+  "expected": {
+    "diagnostics": [
+      {
+        "code": "POLICY_PROFILE_INVALID",
+        "severity": "error",
+        "message": "Unknown policy profile 'reckless'. Must be one of: cautious, balanced, aggressive.",
+        "ruleRef": { "factId": "operational.ai.evaluator-policy" }
+      }
+    ],
+    "intentGenerated": false,
+    "legalIntentCount": 0,
+    "candidatesEvaluated": 0,
+    "candidatesTotal": 4,
+    "legalActionCount": 4,
+    "decisionTrace": null,
+    "selectedAction": null,
+    "tieBreakApplied": false
+  },
+  "negativeCase": {
+    "description": "Policy profile 'reckless' is not one of the three valid profiles defined in operational.ai.evaluator-policy. Valid profiles are: cautious (higher cohesion_preservation, lower damage_taken_threshold), balanced (equal weights), aggressive (higher damage_dealt, lower position_advantage). Per ADR-015 §4 Policy Profiles: 'Policy is JSON-configurable, not hardcoded.' The config must reference a known profile. 'reckless' is not a recognized profile name. No silent fallback to a default profile (e.g. balanced) is permitted — the system must reject with POLICY_PROFILE_INVALID before any candidate evaluation occurs.",
+    "invalidField": "policyProfile",
+    "invalidValue": "reckless",
+    "validValues": ["cautious", "balanced", "aggressive"],
+    "source": "operational.ai.evaluator-policy"
+  },
+  "replayCheck": {
+    "description": "Invalid policy profile rejection must be deterministic: same projection + same legalActionSet + same invalid profile -> same diagnostic POLICY_PROFILE_INVALID with no intent generated and no state mutation.",
+    "requiredForReplayIdentity": true
+  }
+}

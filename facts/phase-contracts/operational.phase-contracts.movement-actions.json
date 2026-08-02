@@ -1,0 +1,20 @@
+{
+  "factId": "operational.phase-contracts.movement-actions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Movement-Phase hat 11 Actions: SELECT_UNIT (Einheit fuer Bewegung auswaehlen), BEGIN_ADVANCE_PREVIEW (Advance-Vorschau starten), BEGIN_WHEEL_PREVIEW (Wheel-Vorschau starten), BEGIN_SLIDE_PREVIEW (Slide-Vorschau starten, max. 1 pro Einheit), BEGIN_CHARGE (Charge-Kommando starten, leitet in Charge-Subphase ueber), CONFIRM_MOVEMENT (aktuelle Bewegung bestaetigen, CP abziehen), CANCEL_PREVIEW (Vorschau abbrechen), STAY (Einheit bleibt stehen), MOVE_COMMANDER (Commander bewegen), ATTACH_COMMANDER (Commander an Einheit attachieren), END_CORPS_MOVEMENT (Bewegung fuer dieses Corps abschliessen).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "phase-contracts",
+      "location": "§Phase: Movement > Actions",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["phase-contracts"],
+  "domainTags": ["phase-contracts", "movement"],
+  "taskType": { "primary": "reducer", "allowed": ["reducer"] }
+}

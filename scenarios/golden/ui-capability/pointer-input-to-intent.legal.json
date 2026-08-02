@@ -1,0 +1,191 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "ui-capability.pointer-input-to-intent.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "ui-capability",
+  "description": "Pointer-input-to-intent: legal end-to-end flow demonstrating all four pointer actions. (1) Left-click on unit glyph at (100,200) → selected state, legal moves overlay visible. (2) Drag from selected unit to (120,200) → movement ghost preview (green, overlay layer). (3) Click on legal action target → intent generated with {playerId, type, payload}. (4) Right-click deselect → back to idle. All pointer-to-state mappings correct per operational.ui.pointer-to-intent fact. No diagnostics emitted.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ui.pointer-to-intent",
+      "operational.ui.state-machine"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["ui-capability-v1"],
+    "adrIds": ["005"]
+  },
+  "initialState": {
+    "phase": "battle.corps-activation",
+    "phaseGateStatus": "available",
+    "uiState": "idle",
+    "selectedUnitId": null,
+    "playerId": "p1",
+    "units": [
+      {
+        "unitId": "unit-hi-legion-01",
+        "glyphId": "heavy-infantry-legionary",
+        "unitCategory": "HI",
+        "position": { "xUd": 100.0, "yUd": 200.0 },
+        "facingDegrees": 0,
+        "projectionHash": "sha256-a1b2c3d4e5f6"
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "phaseGateStatus": "available",
+    "visibleUnits": ["unit-hi-legion-01"],
+    "canvasLayers": ["background", "terrain", "units", "overlay"],
+    "legalMovesVisible": false,
+    "uiState": "idle",
+    "selectedUnitId": null
+  },
+  "capability": "pointer-input-to-intent",
+  "preconditions": {
+    "phaseGateStatus": "available",
+    "uiState": "idle",
+    "selectedUnitId": null,
+    "unit": {
+      "unitId": "unit-hi-legion-01",
+      "glyphId": "heavy-infantry-legionary",
+      "unitCategory": "HI",
+      "position": { "xUd": 100.0, "yUd": 200.0 },
+      "facingDegrees": 0,
+      "projectionHash": "sha256-a1b2c3d4e5f6"
+    },
+    "glyphRegistryLookup": {
+      "glyphId": "heavy-infantry-legionary",
+      "fill": "red",
+      "overlay": "none",
+      "unitCategory": "HI"
+    },
+    "pointerInteractions": [
+      {
+        "action": "left-click",
+        "target": "unit-glyph",
+        "hitTest": "glyph-bounds",
+        "unitId": "unit-hi-legion-01",
+        "screenPosition": { "xPx": 150, "yPx": 300 },
+        "expectedTransition": "idle-to-selected"
+      },
+      {
+        "action": "drag",
+        "from": { "xUd": 100.0, "yUd": 200.0 },
+        "to": { "xUd": 120.0, "yUd": 200.0 },
+        "expectedTransition": "selected-to-ghost",
+        "expectedGhostColor": "green"
+      },
+      {
+        "action": "left-click",
+        "target": "legal-action-target",
+        "expectedTransition": "ghost-to-intent-generated"
+      },
+      {
+        "action": "right-click",
+        "target": "canvas",
+        "expectedTransition": "deselect-to-idle"
+      }
+    ]
+  },
+  "intent": {
+    "playerId": "p1",
+    "type": "movement-order",
+    "payload": {
+      "unitId": "unit-hi-legion-01",
+      "targetCoordinates": { "xUd": 120.0, "yUd": 200.0 }
+    }
+  },
+  "expected": {
+    "diagnostics": [],
+    "intentGenerated": true,
+    "intentSubmitted": true,
+    "intentSent": true,
+    "accepted": true,
+    "intentRejected": false,
+    "allTransitionsValid": true,
+    "ghostPreview": {
+      "visible": true,
+      "color": "green",
+      "path": [
+        { "xUd": 100.0, "yUd": 200.0 },
+        { "xUd": 120.0, "yUd": 200.0 }
+      ],
+      "style": "solid-line",
+      "canvasLayer": "overlay"
+    },
+    "glyphFound": true,
+    "localOnly": true,
+    "selectedAction": {
+      "type": "movement-order",
+      "unitId": "unit-hi-legion-01",
+      "valid": true
+    },
+    "canonicalStateDelta": {
+      "units": {
+        "unit-hi-legion-01": {
+          "position": { "xUd": 120.0, "yUd": 200.0 }
+        }
+      }
+    },
+    "playerVisibleDelta": {
+      "uiState": "idle",
+      "selectedUnitId": null,
+      "ghostPreview": { "visible": false },
+      "legalMovesOverlay": { "visible": false },
+      "unitPositionUpdated": {
+        "unitId": "unit-hi-legion-01",
+        "position": { "xUd": 120.0, "yUd": 200.0 }
+      }
+    },
+    "udPreserved": true,
+    "pxOnlyInRenderer": true,
+    "layersRendered": ["background", "terrain", "units", "overlay"]
+  },
+  "expectedRender": {
+    "glyphRendering": {
+      "glyphId": "heavy-infantry-legionary",
+      "fill": "red",
+      "overlay": "none",
+      "unitCategory": "HI",
+      "position": { "xUd": 100.0, "yUd": 200.0 },
+      "canvasLayer": "units",
+      "facingDegrees": 0
+    },
+    "ghostPreview": {
+      "visible": true,
+      "color": "green",
+      "canvasLayer": "overlay",
+      "style": "solid-line",
+      "path": [
+        { "xUd": 100.0, "yUd": 200.0 },
+        { "xUd": 120.0, "yUd": 200.0 }
+      ]
+    },
+    "legalMovesOverlay": {
+      "visible": true,
+      "canvasLayer": "overlay",
+      "forUnitId": "unit-hi-legion-01",
+      "highlights": [
+        { "xUd": 110.0, "yUd": 200.0 },
+        { "xUd": 120.0, "yUd": 200.0 },
+        { "xUd": 100.0, "yUd": 210.0 }
+      ]
+    },
+    "selectedUnitHighlight": {
+      "unitId": "unit-hi-legion-01",
+      "canvasLayer": "overlay",
+      "style": "selection-border"
+    },
+    "statusMarkers": {
+      "behindBase": true,
+      "canvasLayer": "units",
+      "markers": []
+    },
+    "canvasLayerOrder": ["background", "terrain", "units", "overlay"],
+    "udCoordinatesOnly": true
+  },
+  "replayCheck": {
+    "description": "Legal UI pointer-input-to-intent: idle->selected (left-click on glyph, hit test bounds, legal moves overlay) -> ghost (drag to 120,200, green preview) -> intent generated {playerId:p1, type:movement-order, payload:{unitId:unit-hi-legion-01, targetCoordinates:{xUd:120.0,yUd:200.0}}} -> idle (right-click deselect). All pointer actions correctly mapped per operational.ui.pointer-to-intent fact: click on unit glyph -> selected state; drag from selected unit -> movement ghost preview; click on legal action target -> intent generated; right-click -> deselect. No diagnostics emitted.",
+    "requiredForReplayIdentity": true
+  }
+}

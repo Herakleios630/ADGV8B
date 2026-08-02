@@ -1,0 +1,20 @@
+{
+  "factId": "operational.rout-and-pursuit.rout-timing",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Routs and pursuits are conducted at the end of the player's sequence, after the resolution of all combats.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rout-and-pursuit",
+      "location": "§routed-units.timing",
+      "sourceType": "operation-spec",
+      "version": "3.0"
+    }
+  ],
+  "authorityOrder": ["rout-and-pursuit"],
+  "domainTags": ["rout-and-pursuit", "routed-units"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

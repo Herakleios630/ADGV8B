@@ -1,0 +1,47 @@
+{
+  "$schema": "../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "geometry-contact.orientation-vocabulary.error",
+  "rulesetReleaseId": "adg-v4-standard-200-foundation-r3",
+  "description": "Error case: Unit orientation with invalid facingDegrees=400 (outside valid range [0,360)). Edge center derivation must reject this with a diagnostic error. Per ADR-006: facingDegrees must be 0 <= value < 360. HI 40x30mm base (widthUd=1.0, depthUd=0.75 at 15mm scale UD=4cm).",
+  "contractKind": "geometry-observation",
+  "recordDependencies": {
+    "factIds": [
+      "operational.geometry.orientation",
+      "operational.units-and-bases.base-profile-schema"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["006"]
+  },
+  "initialState": {
+    "geometryPolicyId": "adr-006-geometry-coordinate-system",
+    "units": [
+      {
+        "unitId": "hi-bad-facing-01",
+        "baseProfileId": "hi-base-40x30",
+        "position": { "xUd": 10.0, "yUd": 10.0 },
+        "facingDegrees": 400
+      }
+    ]
+  },
+  "playerViewPreconditions": {
+    "viewerId": "player-a",
+    "visibleUnitIds": ["hi-bad-facing-01"]
+  },
+  "observationRequest": {
+    "kind": "derive-edge-centers",
+    "unitIds": ["hi-bad-facing-01"]
+  },
+  "expected": {
+    "observationResult": {},
+    "diagnostics": [
+      {
+        "code": "geometry.invalid-facing-degrees",
+        "severity": "error",
+        "sourceUnitId": "hi-bad-facing-01",
+        "message": "facingDegrees=400 outside valid range [0, 360). Edge center derivation requires a valid orientation per ADR-006."
+      }
+    ]
+  }
+}

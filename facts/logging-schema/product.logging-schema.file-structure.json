@@ -1,0 +1,20 @@
+{
+  "factId": "product.logging-schema.file-structure",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "Datei-Struktur Logging-System: NEU: src/engine/core/diagnostics.js (okResult, failResult, diag, Typdefinitionen), src/constants/log-levels.js (LOG_LEVEL-Enum, LOG_LEVEL_NAMES), src/constants/build-mode.js (__DEV__, __LOG_LEVEL__, __TRACE_ENABLED__, __INSPECTOR_ENABLED__), src/state/error-handler.js (withErrorHandling, createErrorState, clearErrorState), src/debug/logging.js (logEntry, JSONL-Writer, Filter-Funktionen), src/debug/inspector.js (Dev-UI: State-Inspektion, Log-Viewer, Trace-Viewer), src/debug/perf-tracer.js (trace, getTraces, clearTraces, Ringbuffer), src/debug/debug-overlay.js (Overlay-Toggle-System, OVERLAY_TYPE-Enum). ANPASSEN: src/ui/overlays.js (vereinheitlichtes Overlay-System), vite.config.js (define-Flags, Tree-Shaking fuer src/debug/).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§7",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "file-structure"],
+  "taskType": { "primary": "persistence", "allowed": ["persistence"] }
+}

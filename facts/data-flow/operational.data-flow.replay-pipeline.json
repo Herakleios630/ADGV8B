@@ -1,0 +1,20 @@
+{
+  "factId": "operational.data-flow.replay-pipeline",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Replay-Pipeline in 5 Stufen: Replay-Datei (JSON) → Replay-Validator (prüft Version, Hash, Korruption) → Replay-Controller (dispatched Aktionen sequenziell) → Snapshot-Stack (alle N Aktionen State sichern, Ringbuffer max 200) → Replay-Player (UI: Zeitstrahl, Controls) → Battlefield im passiven Modus (Animation ohne Interaktion).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "data-flow",
+      "location": "§Replay-Datenfluss (erweitert)",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["data-flow"],
+  "domainTags": ["data-flow", "replay"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

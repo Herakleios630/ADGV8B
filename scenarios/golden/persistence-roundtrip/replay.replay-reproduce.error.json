@@ -1,0 +1,107 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.replay-reproduce.error",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Error scenario: Replay mit inkonsistentem RNG-State. Der inputState enthaelt einen RNG-State (seed, drawSequenceNumber=1, drawLog mit 1 Eintrag) und eine Intent-Sequenz, die zwei RNG-Draws benoetigt (intent-charge benoetigt charge-reaction + adjusted-distance). Der drawLog enthaelt aber nur 1 draw. Beim Replay stoesst der Resolver auf den zweiten benoetigten Draw, findet keinen Eintrag → RNG_DRAW_MISSING. Erwartet: fileExists=false, hashMatches=false, diagnostics=[{code:'RNG_DRAW_MISSING'}], ruleEvents=[].",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.replay-validation",
+      "operational.replay-schema.data-flow"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {
+    "gameMeta": {
+      "gameId": "replay-reproduce-error-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-reproduce-error-01"
+    },
+    "turn": 2,
+    "phase": "charge",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "units": {
+      "unit-a1": { "unitId": "unit-a1", "ownerId": "player-a", "unitType": "Heavy Swordsmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-a", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 24, "facing": "S" }, "routed": false },
+      "unit-b1": { "unitId": "unit-b1", "ownerId": "player-b", "unitType": "Heavy Spearmen", "quality": "Ordinary", "unitClass": "HI", "corpsId": "corps-b", "cohesion": 3, "protection": 1, "abilities": [], "formation": "line", "position": { "x": 12, "y": 56, "facing": "N" }, "routed": false }
+    },
+    "corps": {
+      "corps-a": { "corpsId": "corps-a", "ownerId": "player-a", "name": "Centre A", "commanderId": "cmd-a", "activatedThisTurn": true },
+      "corps-b": { "corpsId": "corps-b", "ownerId": "player-b", "name": "Centre B", "commanderId": "cmd-b", "activatedThisTurn": false }
+    },
+    "commanders": {
+      "cmd-a": { "commanderId": "cmd-a", "ownerId": "player-a", "corpsId": "corps-a", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 26, "facing": "S" } },
+      "cmd-b": { "commanderId": "cmd-b", "ownerId": "player-b", "corpsId": "corps-b", "type": "Competent", "commandValue": 1, "isCic": true, "isEngaged": false, "position": { "x": 15, "y": 54, "facing": "N" } }
+    },
+    "rngState": { "rngSessionId": "rng-session-reproduce-error-01", "seed": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7", "drawSequenceNumber": 1 },
+    "drawLog": [
+      { "drawId": "draw-charge-01", "intentId": "intent-charge-01", "ordinal": 0, "value": 3, "rawDie": "d6" }
+    ]
+  },
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "replay",
+  "inputState": {
+    "replayMeta": {
+      "replayId": "replay-reproduce-error-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "baseSnapshotId": "replay-reproduce-error-01",
+      "replaySource": "server-canonical-checkpoint"
+    },
+    "rngState": { "rngSessionId": "rng-session-reproduce-error-01", "seed": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7", "drawSequenceNumber": 1 },
+    "drawLog": [
+      { "drawId": "draw-charge-01", "intentId": "intent-charge-01", "ordinal": 0, "value": 3, "rawDie": "d6" }
+    ],
+    "intents": [
+      {
+        "intentId": "intent-charge-01",
+        "playerId": "player-a",
+        "corpsId": "corps-a",
+        "phase": "charge",
+        "type": "charge",
+        "unitId": "unit-a1",
+        "targetUnitId": "unit-b1",
+        "formation": "line",
+        "startPosition": { "x": 12, "y": 24, "facing": "S" },
+        "destination": { "x": 12, "y": 54, "facing": "S" },
+        "distance": 30
+      }
+    ]
+  },
+  "expectedOutput": {
+    "artifactType": "replay-log",
+    "fileExists": false,
+    "hashMatches": false,
+    "canonicalStateDelta": {}
+  },
+  "integrityCheck": {
+    "hashAlgorithm": "SHA-256",
+    "hashInput": "snapshot+intents+drawLog",
+    "tamperedInput": false,
+    "expectedDiagnosticCode": "RNG_DRAW_MISSING"
+  },
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "RNG_DRAW_MISSING",
+        "severity": "error",
+        "message": "Intent intent-charge-01 requires 2 RNG draws but drawLog contains only 1 entry. Replay aborted per ADR-014.",
+        "ruleRef": { "factId": "operational.replay-schema.replay-validation" }
+      }
+    ],
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  }
+}

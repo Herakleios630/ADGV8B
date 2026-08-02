@@ -1,0 +1,79 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "network-protocol.transport-malformed.error",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "network-protocol",
+  "description": "Error scenario: A client sends a malformed JSON frame over WebSocket. The frame content is truncated/incomplete JSON that cannot be parsed as valid JSON. Per operational.network.message-transport: 'Message transport: JSON serialization over WebSocket. No binary encoding in v1. Text frames only. Connection is TLS-encrypted in production. Message boundaries are frame boundaries (one message per WebSocket frame). Connection refusal on malformed JSON or oversized messages.' The transport layer must reject the frame before attempting envelope validation. Expected: connectionRejected=true, diagnostics=[ENVELOPE_INVALID], protocolErrors describing the JSON parse failure.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.network.message-transport",
+      "operational.network.message-envelope-fields"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": ["network-protocol-v1"],
+    "adrIds": ["013", "017"]
+  },
+  "serverState": {
+    "sessionActive": false,
+    "connectedClients": 0,
+    "transportProtocol": "wss",
+    "readyToAccept": true,
+    "description": "Server is running, no active session. Awaiting new WebSocket connections."
+  },
+  "messageSequence": [
+    {
+      "frameIndex": 0,
+      "direction": "client-to-server",
+      "frameType": "text",
+      "contentType": "json",
+      "rawContent": "{\"protocolVersion\":\"1.0\",\"messageType\":\"hello\",\"sessionId\"",
+      "validJson": false,
+      "description": "Malformed JSON frame: truncated mid-field after 'sessionId'. The string is cut off — missing the closing double-quote for the sessionId value, the comma-separated fields for requestId, sequence, and payload, and the closing brace. JSON.parse() fails with a SyntaxError. This is a transport-level failure: the frame content cannot be deserialized into a message envelope at all."
+    }
+  ],
+  "expectedResponses": [
+    {
+      "frameIndex": 0,
+      "direction": "server-to-client",
+      "frameType": "close",
+      "closeCode": 1007,
+      "closeReason": "Invalid frame payload: malformed JSON",
+      "description": "Server closes the WebSocket connection with close code 1007 (RFC 6455 Section 7.4.1: 'invalid frame payload data'). The frame contained text that could not be parsed as valid JSON."
+    }
+  ],
+  "expected": {
+    "ruleEvents": [],
+    "diagnostics": [
+      {
+        "code": "ENVELOPE_INVALID",
+        "severity": "error",
+        "message": "Transport layer rejected malformed JSON frame. JSON parser error: unexpected end of input. The frame content is not valid JSON and cannot be deserialized into a message envelope. Per operational.network.message-transport: 'Connection refusal on malformed JSON or oversized messages.'",
+        "ruleRef": {
+          "factId": "operational.network.message-transport"
+        }
+      }
+    ],
+    "protocolErrors": [
+      {
+        "errorType": "JSON_PARSE_ERROR",
+        "errorDetail": "Unexpected end of JSON input at position 64. Frame content is truncated and cannot be parsed as valid JSON. The parser reached end of input while inside a string value for field 'sessionId'. No closing brace, no subsequent required envelope fields (requestId, sequence, payload).",
+        "sourceFactId": "operational.network.message-transport"
+      }
+    ],
+    "responseMessages": [],
+    "connectionRejected": true,
+    "canonicalStateDelta": {},
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true
+  },
+  "negativeCase": {
+    "invalidFrameContent": "{\"protocolVersion\":\"1.0\",\"messageType\":\"hello\",\"sessionId\"",
+    "reason": "The frame payload is truncated JSON: the string is cut off mid-field after 'sessionId'. It lacks the closing double-quote for the sessionId value, the comma-separated required fields (requestId, sequence, payload), and the closing object brace. JSON.parse() would throw a SyntaxError. Per operational.network.message-transport: 'Connection refusal on malformed JSON or oversized messages.' This is a transport-level failure — the JSON cannot even be parsed, so envelope field validation never runs. The server must reject the WebSocket connection immediately.",
+    "expectedDiagnosticCode": "ENVELOPE_INVALID",
+    "failureType": "transport-malformed-json"
+  }
+}

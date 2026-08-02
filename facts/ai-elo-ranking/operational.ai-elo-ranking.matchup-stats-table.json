@@ -1,0 +1,23 @@
+{
+  "factId": "operational.ai-elo-ranking.matchup-stats-table",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "persistence",
+  "statement": "Die Tabelle 'matchup_stats' speichert eine Matchup-Matrix Armee A vs Armee B mit list_a (TEXT) und list_b (TEXT) als Composite Primary Key, sowie games (INTEGER, default 0), wins_a (INTEGER, default 0), wins_b (INTEGER, default 0) und draws (INTEGER, default 0).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-elo-ranking",
+      "location": "§1.1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-elo-ranking"],
+  "domainTags": ["ai-elo-ranking", "elo"],
+  "taskType": {
+    "primary": "persistence",
+    "allowed": ["persistence"]
+  }
+}

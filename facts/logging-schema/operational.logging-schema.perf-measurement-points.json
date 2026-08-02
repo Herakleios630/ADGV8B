@@ -1,0 +1,20 @@
+{
+  "factId": "operational.logging-schema.perf-measurement-points",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Performance-Tracing misst 5 Punkte: (1) Engine-Funktion — Dauer in ms, Input-Groesse (z.B. Einheitenanzahl). (2) Action-Dispatch — Dauer gesamt, Dauer Engine-Teil, Dauer State-Update. (3) Phase-Transition — Dauer, Anzahl geaenderter Einheiten. (4) UI-Rendering — Dauer, Anzahl DOM-Updates. (5) Spatial Grid Query — Dauer, Ergebnisgroesse. TraceEntry Schema: { label: string, durationMs: number, category: 'engine'|'state'|'ui', inputSize?: number, outputSize?: number, timestamp: number }.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "logging-schema",
+      "location": "§4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["logging-schema"],
+  "domainTags": ["logging-schema", "performance", "tracing"],
+  "taskType": { "primary": "runner", "allowed": ["runner"] }
+}

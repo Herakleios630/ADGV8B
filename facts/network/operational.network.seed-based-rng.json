@@ -1,0 +1,20 @@
+{
+  "factId": "operational.network.seed-based-rng",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Seed-basiertes RNG: Der Server generiert alle Zufalls-Seeds. Der Client kann keine Wuerfelergebnisse eigenstaendig berechnen. Alle Zufallsergebnisse (D6-Wuerfe, etc.) werden ausschliesslich serverseitig ermittelt und per STATE_UPDATE an die Clients uebermittelt.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "multiplayer",
+      "location": "§8",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["multiplayer"],
+  "domainTags": ["network", "security", "rng"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

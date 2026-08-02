@@ -1,0 +1,20 @@
+{
+  "factId": "operational.replay-schema.forward-compatibility",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Forward-Compatibility: Neue Felder im Action-Log werden von älteren Playern ignoriert. Beispiel: Ein Action-Log-Eintrag aus V1.1 mit neuem Feld distanceUd im Payload wird von einem V1.0-Player geladen — das unbekannte Feld distanceUd wird ignoriert, die Action ansonsten normal verarbeitet.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "replay-schema",
+      "location": "§10.4",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["replay-schema"],
+  "domainTags": ["replay-schema", "versioning"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

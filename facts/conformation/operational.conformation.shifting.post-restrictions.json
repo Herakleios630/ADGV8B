@@ -1,0 +1,20 @@
+{
+  "factId": "operational.conformation.shifting.post-restrictions",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A friendly unit that has been shifted cannot then move or rally in the rest of the movement phase, unless it is light troops. However, units that have already moved or rallied can still be shifted by the conformation of another unit.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "conformation",
+      "location": "§shifting",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["conformation"],
+  "domainTags": ["conformation", "shifting"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

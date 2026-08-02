@@ -1,0 +1,23 @@
+{
+  "factId": "operational.army-composition.structure",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "An army is composed of exactly three corps: centre, right wing, and left wing. Each corps is a named organisational container that holds its commander and assigned units. No other corps types are permitted — every corps must be assigned to one of these three positions.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "army-composition",
+      "location": "§structure",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["army-composition"],
+  "domainTags": ["army-composition", "structure"],
+  "taskType": {
+    "primary": "usecase",
+    "allowed": ["usecase", "validator"]
+  }
+}

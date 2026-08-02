@@ -1,0 +1,23 @@
+{
+  "factId": "operational.unit-profiles.category-cam-l",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Light Camelry (CAM_L): Base Width 1.0 UD, Base Depth 1.0 UD, Cohesion 2, Protection 1. Movement: Open 5 UD, Rough 4 UD, Difficult 2 UD, Road +1 UD.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "unit-profiles",
+      "location": "§2.2",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["unit-profiles"],
+  "domainTags": ["unit-profiles", "categories", "mounted"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "operational.special-abilities.atlatl",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Atlatl (spear-thrower used by Mesoamerican armies) has a shooting range greater than javelins (1 UD) but less than foot bow. Atlatl provides no bonus (+0) in close combat.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "special-abilities",
+      "location": "§missile-atlatl",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["special-abilities"],
+  "domainTags": ["special-abilities", "missile"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

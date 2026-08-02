@@ -1,0 +1,20 @@
+{
+  "factId": "operational.melee-decision-matrix.ability-stage-mapping",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "Ability→Stage Mapping: Impact=Stage 3 (+1 CF, First Round Front-Edge Charge/Empfang, nicht vs El, nicht Foot vs Mounted wenn Foot charged, nicht Mounted in Rough/Difficult). Javelin=Stage 3 (+1 CF, First Round Front-Edge, nur LI/LH/LMI, nicht wenn Gegner Impact auf Front-Edge, nicht vs Wwg, gilt vs SCh/El). Furious Charge=Stage 6 (−1 Cohesion auf Gegner, First Round nach gewonnener Melee, Front-Edge Charge/Empfang). Polearm=Stage 3+6 (+1 CF erste Runde vs Mounted Front-Empfang; +1 Die-Roll bei Sieg vs Mounted Front, nur vs Mounted ausser El). 2HW=Stage 6 (+1 Die-Roll bei Sieg Front; gewinnt Unentschieden vs Spearmen/Pikemen). Armour=Stage 6 (+1 Die-Roll bei Niederlage, nicht erste Runde wenn Gegner Furious Charge, nicht vs Elephant, nicht gleiche Armour-Klasse). Heavy Armour=Stage 6 (+1 Die-Roll bei Niederlage wenn schwerer als Gegner, stackt Heavy>Armour>None). Missile Support=Stage 6 (+1 Die-Roll bei Niederlage; cancelt Furious Charge von Mounted, nicht Foot; kumulativ mit Armour). Panic=Stage 3 (−1 CF, Einheit in Kontakt mit Camel/Elephant auch Corner, nicht kumulativ, nicht SCh). Impetuous=Compound (Impact+Furious Charge in erster Runde; Impact von Impetuous Foot gecancelt bei Charge auf Non-Impetuous Med/Hvy Swordsmen Front). Stakes=Stage 3+6 (Cancelt Impact+Furious Charge aller Mounted inkl. El; −2 CF fuer Mounted ausser El; kein Effekt auf Foot). Incendiary=Stage 3+Shooting (+1 Shooting & Combat vs El/Wwg; Protection=0 fuer alle Ziele ausser LI; Range 1 UD). Pavise=Schutz (+1 Protection vs Missiles, nicht Artillery/Handgun; stackt NICHT mit Terrain Cover/Fortifications). Expendables=Army-Level (zaehlen nicht fuer Army Cohesion, nicht rallierbar). Mixed Units=Unit-Definition (bewegt wie langsamster Typ, schiesst wie Bowmen, kaempft wie Close-Combat-Typ aber eine Quality-Stufe niedriger; Quality beim Schiessen/Beschossenwerden bleibt original).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "melee-decision-matrix",
+      "location": "§ability-stage-mapping",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["melee-decision-matrix"],
+  "domainTags": ["melee-decision-matrix", "melee", "abilities"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}

@@ -1,0 +1,20 @@
+{
+  "factId": "product.army-builder.screen-flow",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "product",
+  "statement": "Army Builder ist ein eigenständiger Screen außerhalb des New-Game-Flows. Screen-Flow: START → Army Builder Screen mit drei Optionen: [Neue Liste] → Army-Auswahl → Datum → 3 Corps füllen; [Liste laden] → JSON-Datei öffnen; [Zurück] → START. Im New-Game-Flow werden fertige Listen ausgewählt (Premade oder selbst erstellte).",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "army-builder",
+      "location": "§1",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["army-builder"],
+  "domainTags": ["army-builder", "screen-flow"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

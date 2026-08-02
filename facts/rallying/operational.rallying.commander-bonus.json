@@ -1,0 +1,23 @@
+{
+  "factId": "operational.rallying.commander-bonus",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "A commander attached to or included in a rallying unit gives a +1 bonus to the rally die roll. This bonus can be given only once per game-turn per commander and only to the unit the commander is currently attached to or included in.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "rallying",
+      "location": "§commander-bonus",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["rallying"],
+  "domainTags": ["rallying", "command-and-cp"],
+  "taskType": {
+    "primary": "resolver",
+    "allowed": ["resolver"]
+  }
+}

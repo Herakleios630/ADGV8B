@@ -1,0 +1,20 @@
+{
+  "factId": "operational.evade.procedure-steps",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "runtime",
+  "statement": "An evade move can be attempted by a unit or by all or part of a group in which at least one unit would be contacted by the enemy's charge. The procedure consists of 5 sequential steps: (1) Reorientation — unit turns opposite to charge direction; (2) Blocked check — verify evade is not blocked by ZOC or obstacle; (3) Optional direction wheel — wheel to match charge direction; (4) Adjusted evade distance roll — roll 1D6 to modify movement distance; (5) Evade movement — move straight line up to adjusted distance.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "evade",
+      "location": "§procedure",
+      "sourceType": "operation-spec",
+      "version": "2.0"
+    }
+  ],
+  "authorityOrder": ["evade"],
+  "domainTags": ["evade"],
+  "taskType": { "primary": "usecase", "allowed": ["usecase"] }
+}

@@ -1,0 +1,174 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "ui-capability.screen-flow-navigation.legal",
+  "rulesetReleaseId": "adg-v3-operational",
+  "contractKind": "ui-capability",
+  "description": "Screen flow navigation legal scenario: demonstrates valid screen transitions START→SETUP→BATTLE→VICTORY following declared navigation paths only. Replay-Viewer is accessible from START. Per ADR-005 §Screen and Phase Model: START contains New Game, Army Builder, Load, Options, Replay, AI Match. SETUP contains ordered setup sub-states. BATTLE contains Corps Activation → Shooting → Melee → Rout/Pursuit → Victory. All transitions are via declared transitions only — no shortcuts, no bypasses. Per operational.ui.state-machine fact and ADR-005.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.ui.state-machine",
+      "operational.ui.projection-to-view-mapping",
+      "operational.ui.glyph-identity-registry"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "contractIds": [
+      "ui-capability-v1"
+    ],
+    "adrIds": [
+      "005"
+    ]
+  },
+  "initialState": {
+    "screen": {
+      "current": "START",
+      "menuOptions": ["New Game", "Army Builder", "Load", "Options", "Replay", "AI Match"]
+    },
+    "navigationGraph": {
+      "START": {
+        "declaredTargets": {
+          "New Game": "SETUP",
+          "Army Builder": "ARMY_BUILDER",
+          "Load": "LOAD_GAME",
+          "Options": "OPTIONS",
+          "Replay": "REPLAY_VIEWER",
+          "AI Match": "AI_MATCH"
+        }
+      },
+      "SETUP": {
+        "declaredTargets": {
+          "deploymentComplete": "BATTLE"
+        }
+      },
+      "BATTLE": {
+        "declaredTargets": {
+          "victoryConditionMet": "VICTORY"
+        }
+      },
+      "VICTORY": {
+        "declaredTargets": {}
+      },
+      "REPLAY_VIEWER": {
+        "entryPoint": "START",
+        "readOnly": true,
+        "declaredTargets": {}
+      }
+    },
+    "validTransitions": [
+      { "from": "START", "to": "SETUP", "trigger": "New Game" },
+      { "from": "START", "to": "REPLAY_VIEWER", "trigger": "Replay" },
+      { "from": "SETUP", "to": "BATTLE", "trigger": "deploymentComplete" },
+      { "from": "BATTLE", "to": "VICTORY", "trigger": "victoryConditionMet" }
+    ]
+  },
+  "capability": "screen-flow-navigation",
+  "preconditions": {
+    "appState": "launched",
+    "currentScreen": "START",
+    "navigationPolicy": "declared-transitions-only",
+    "validPhases": ["START", "SETUP", "BATTLE", "VICTORY"],
+    "description": "App freshly launched. User is at START screen presenting six options: New Game, Army Builder, Load, Options, Replay, AI Match. Navigation rules enforce declared transitions only per ADR-005. Replay-Viewer is a read-only inspectable screen accessible exclusively from START via the Replay option."
+  },
+  "playerViewPreconditions": {
+    "currentScreen": "START",
+    "visibleOptions": ["New Game", "Army Builder", "Load", "Options", "Replay", "AI Match"],
+    "replayViewerAccessible": true
+  },
+  "intent": {
+    "sequence": [
+      {
+        "step": 1,
+        "action": "navigate",
+        "from": "START",
+        "trigger": "New Game",
+        "to": "SETUP",
+        "description": "User selects 'New Game' from START screen. This is a valid declared transition: START→SETUP per ADR-005 Screen and Phase Model."
+      },
+      {
+        "step": 2,
+        "action": "navigate",
+        "from": "SETUP",
+        "trigger": "deploymentComplete",
+        "to": "BATTLE",
+        "description": "Setup phase deployment is complete. Valid declared transition: SETUP→BATTLE per ADR-005: SETUP contains ordered setup sub-states."
+      },
+      {
+        "step": 3,
+        "action": "navigate",
+        "from": "BATTLE",
+        "trigger": "victoryConditionMet",
+        "to": "VICTORY",
+        "description": "Victory condition triggers end of battle. Valid declared transition: BATTLE→VICTORY per ADR-005: BATTLE → Rout/Pursuit → Victory."
+      },
+      {
+        "step": 4,
+        "action": "navigate",
+        "from": "START",
+        "trigger": "Replay",
+        "to": "REPLAY_VIEWER",
+        "description": "User selects 'Replay' from START screen. Valid declared transition: START→REPLAY_VIEWER per ADR-005. Replay-Viewer is read-only inspectable, accessible from START only."
+      }
+    ]
+  },
+  "expected": {
+    "diagnostics": [],
+    "allTransitionsValid": true,
+    "accepted": true,
+    "projectionUpdated": true
+  },
+  "expectedRender": {
+    "START": {
+      "rendered": true,
+      "elements": {
+        "menuOptions": ["New Game", "Army Builder", "Load", "Options", "Replay", "AI Match"],
+        "replayViewerAccessible": true
+      },
+      "description": "START screen renders all six navigation options. Replay-Viewer accessible via 'Replay' option."
+    },
+    "SETUP": {
+      "rendered": true,
+      "elements": {
+        "deploymentControls": "active",
+        "unitPlacement": "visible",
+        "phaseIndicator": "SETUP"
+      },
+      "description": "SETUP screen renders deployment controls, unit placement grid, and phase indicator. Ordered setup sub-states each separately gated per ADR-005."
+    },
+    "BATTLE": {
+      "rendered": true,
+      "elements": {
+        "battlefieldCanvas": "visible",
+        "corpsActivationControls": "active",
+        "unitGlyphs": "rendered",
+        "statusMarkers": "behind base per operational.ui.projection-to-view-mapping"
+      },
+      "canvasLayerOrder": ["background", "terrain", "units", "overlay"],
+      "description": "BATTLE screen renders 4-layer canvas per operational.ui.projection-to-view-mapping fact: background (static), terrain, units (glyphs + markers), overlay (selections, legal moves, ghosts). Full Corps Activation → Shooting → Melee → Rout/Pursuit → Victory per ADR-005."
+    },
+    "VICTORY": {
+      "rendered": true,
+      "elements": {
+        "victoryAnnouncement": "visible",
+        "gameStats": "visible",
+        "returnToMenu": "enabled"
+      },
+      "description": "VICTORY screen renders victory announcement, game statistics, and return-to-menu option."
+    },
+    "REPLAY_VIEWER": {
+      "rendered": true,
+      "elements": {
+        "replayControls": "active",
+        "readOnlyBadge": "visible",
+        "inspectableIndicator": "displayed"
+      },
+      "accessibleFrom": "START",
+      "readOnly": true,
+      "description": "REPLAY_VIEWER renders replay controls with read-only badge. Accessible from START only. Per ADR-005: inspectable screen, read-only scenario/replay inspection, no intents accepted."
+    }
+  },
+  "replayCheck": {
+    "requiredForReplayIdentity": true,
+    "description": "Screen navigation sequence START→SETUP→BATTLE→VICTORY is deterministic given the same user navigation intents. Replay reproduces the identical screen flow. Replay-Viewer accessible from START for read-only replay inspection. Per ADR-005 Screen and Phase Model and operational.ui.state-machine fact."
+  }
+}

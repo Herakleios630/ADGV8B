@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../data/schemas/scenario-contract.schema.json",
+  "schemaVersion": "1.1",
+  "scenarioId": "replay.patch-chain-missing-base.replay",
+  "rulesetReleaseId": "standard-200-core-r1",
+  "contractKind": "persistence-roundtrip",
+  "description": "Replay scenario: Deterministische Pruefung auf fehlenden Basissnapshot. Ein Save-Artefakt mit patchChain aber ohne baseSnapshot wird zweimal geladen. Beide Lauefe muessen identisch RNG_DRAW_MISSING liefern. Prueft Determinismus der Base-Präsenz-Validierung.",
+  "recordDependencies": {
+    "factIds": [
+      "operational.replay-schema.integrity-check",
+      "operational.replay-schema.snapshot-format"
+    ],
+    "procedureIds": [],
+    "decisionTableIds": [],
+    "adrIds": ["010", "014"]
+  },
+  "initialState": {},
+  "playerViewPreconditions": { "viewerId": "player-a" },
+  "operation": "load",
+  "inputState": {
+    "gameMeta": {
+      "gameId": "patch-chain-missing-replay-01",
+      "rulesetReleaseId": "standard-200-core-r1",
+      "schemaVersion": "1.1",
+      "geometryPolicyId": "standard-table-120x80",
+      "replayId": "replay-patch-chain-missing-replay-01"
+    },
+    "turn": 3,
+    "phase": "combat",
+    "activePlayerId": "player-a",
+    "players": {
+      "player-a": { "playerId": "player-a", "name": "Player A", "role": "attacker", "armyId": "army-a", "armyRouted": false },
+      "player-b": { "playerId": "player-b", "name": "Player B", "role": "defender", "armyId": "army-b", "armyRouted": false }
+    },
+    "patchChain": [
+      {
+        "patchId": "patch-001",
+        "baseHashRef": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sequenceNumber": 1,
+        "operation": "intent",
+        "intent": { "intentId": "intent-001", "playerId": "player-a", "type": "move", "unitId": "unit-a1" },
+        "rngDraws": [{ "drawId": "draw-001", "ordinal": 1, "intentId": "intent-001", "value": 3 }],
+        "canonicalStateDelta": {}
+      }
+    ],
+    "rngState": { "rngSessionId": "rng-session-missing-replay-01", "seed": "f1e2d3c4b5a69788796a5b4c3d2e1f00", "drawSequenceNumber": 5 },
+    "drawLog": [
+      { "drawId": "draw-001", "ordinal": 1, "intentId": "intent-001", "value": 3 },
+      { "drawId": "draw-002", "ordinal": 2, "intentId": "intent-001", "value": 4 },
+      { "drawId": "draw-003", "ordinal": 3, "intentId": "intent-002", "value": 5 },
+      { "drawId": "draw-004", "ordinal": 4, "intentId": "intent-002", "value": 1 },
+      { "drawId": "draw-005", "ordinal": 5, "intentId": "intent-003", "value": 6 }
+    ]
+  },
+  "expectedOutput": { "artifactType": "server-canonical-checkpoint", "fileExists": false, "hashMatches": false, "canonicalStateDelta": {} },
+  "integrityCheck": { "hashAlgorithm": "SHA-256", "hashInput": "snapshot+log", "tamperedInput": true, "expectedDiagnosticCode": "RNG_DRAW_MISSING" },
+  "expected": {
+    "diagnostics": [{ "code": "RNG_DRAW_MISSING", "severity": "error", "message": "Base snapshot missing for patch chain — cannot reconstruct full state.", "ruleRef": { "factId": "operational.replay-schema.integrity-check" } }],
+    "canonicalStateDelta": {},
+    "ruleEvents": [],
+    "playerVisibleDelta": {}
+  },
+  "replayCheck": { "description": "Determinismus: Zwei Loads ohne Basissnapshot muessen identische RNG_DRAW_MISSING liefern.", "requiredForReplayIdentity": true }
+}

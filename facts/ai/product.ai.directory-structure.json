@@ -1,0 +1,20 @@
+{
+  "factId": "product.ai.directory-structure",
+  "ruleset": "adg-v4",
+  "kind": "product",
+  "operationalType": "architecture",
+  "statement": "AI-Quellcode-Verzeichnisstruktur: src/ai/ enthaelt agent-interface.ts, legal-actions.ts, evaluation.ts, cpu/ (scripted-agent.ts, personalities.ts), search/ (mcts.ts, node.ts), training/ (replay-converter.ts, self-play.ts), analysis/ (elo.ts, army-analyzer.ts, replay-analyzer.ts). src/engine/simulation/ enthaelt headless-game.ts und simulator.ts.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    {
+      "sourceId": "ai-architecture",
+      "location": "§8",
+      "sourceType": "operation-spec",
+      "version": "1.0"
+    }
+  ],
+  "authorityOrder": ["ai-architecture"],
+  "domainTags": ["ai", "architecture", "directory"],
+  "taskType": { "primary": "policy", "allowed": ["policy"] }
+}
