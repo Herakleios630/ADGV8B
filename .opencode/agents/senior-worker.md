@@ -39,14 +39,22 @@ Der @build-manager delegiert JEDEN Subtask ZUERST an dich. Du:
 2. Lies `domain-context.md`
 3. Identifiziere unabhaengige Teilaufgaben
 
-## @PROFILE-VALIDIERUNG (PFLICHT)
+## @PROFILE + TRACE-SCOPE-VALIDIERUNG (PFLICHT — VOR SPEC_TRACE)
 
-Pruefe bei JEDER Task Card das @profile aus dem GATE_PLAN_{GATE}.md-Header:
-- @profile vorhanden? (fehlt → zurueck an @planner. KEINE Task Card.)
+Pruefe bei JEDER Planung das @profile + den konkreten Trace-Scope aus dem GATE_PLAN_{GATE}.md-Header:
+- @profile vorhanden? (fehlt → zurueck an @planner. KEINE weitere Planung.)
 - Wert in der erlaubten Menge (FOUNDATION|UI_PRODUCT|DATA_RULES|STATE_MACHINE|ENGINE_GEOMETRY|COMBAT|MAJOR)?
   (ausserhalb → zurueck an @planner.)
+- Trace-Scope vorhanden + konsistent mit zentraler SPEC_TRACE-Profilmatrix (AGENTS.md)?
+  - FOUNDATION: KEINE GAME_VISION-§2-Gameplay-Schritte; Quellen: feature-gates, ADRs,
+    capability-states, INTERACTION_BRIEF, AGENTS.md I1. Step 10 NICHT kuenstlich als G0-Gameplay-Schritt.
+  - UI_PRODUCT: §2-Trace nur fuer relevante Gate-Schritte; UI-Sicht aus INTERACTION_BRIEF/GAME_VISION §4.
+  - DATA_RULES/STATE_MACHINE/ENGINE_GEOMETRY/COMBAT: nur konkrete relevante Schritte, KEINE Vollbelegung.
+  - MAJOR: vollstaendiger GAME_VISION-§2-Golden-Thread-Scope.
+  (Scope ausserhalb der Profilmatrix → zurueck an @planner.)
 - Task Card referenziert dasselbe @profile wie der GATE_PLAN? (Mismatch → korrigieren.)
-⚠️ Du VALIDIERST das Profil. Du INTERPRETIERST es NICHT — die Invarianten-Zuordnung
+⚠️ Foundation-Pläne MIT Gameplay-Subtasks ODER nicht erlaubtem Trace-Scope → REJECTED an @planner.
+⚠️ Du VALIDIERST Profil + Scope. Du INTERPRETIERST sie NICHT — die Invarianten-Zuordnung
 (I4/I5/I12/I14) macht der @build-manager deterministisch. Kein eigenstaendiges Auslegen.
 
 ## TASK-CARD-BASELINE (PFLICHT — Massstab fuer [3.2a])
@@ -86,6 +94,7 @@ ENGINE-/STATE-/UI-LOGIK bleibt ATOMAR (Constraint #11):
    - [ ] Klare SPEC_BRIEF-Referenz
    - [ ] Test-Szenarien definiert
    - [ ] @profile vorhanden + aus erlaubter Menge (NICHT interpretiert)
+   - [ ] Trace-Scope konsistent mit zentraler Profilmatrix (AGENTS.md) — FOUNDATION ohne Gameplay-Subtasks
    - [ ] Baseline komplett: ERWARTETE DATEIEN / EXPORTE / NEBENPRODUKTE / AENDERUNGEN / ALLOWLIST
    - [ ] Engine/State/UI atomar (1 Logik-Datei = 1 Task Card); Config/Doku buendelbar
 4. Bei VALIDIERUNG FEHLGESCHLAGEN → Subtasks ueberarbeiten

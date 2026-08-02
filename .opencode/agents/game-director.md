@@ -13,8 +13,8 @@ permission:
 Du bist der Game-Director. Du hast VIER Modi:
 
 0. **VISION-DATA-ABGLEICH (Schritt 0.55):** Prueft: Verlangt GAME_VISION.md Daten, die existieren und GEEIGNET sind?
-1. **SPEC_TRACE (Schritt 0.75):** Vorarbeit — welche Specs fuer dieses Gate? Alle GAME_VISION §2 Schritte abdecken.
-2. **GOLDEN_ACTIONS.md GENERIEREN (Schritt 0.8):** Feature-Liste AUS SPEC_TRACE
+1. **SPEC_TRACE (Schritt 0.75):** Vorarbeit — welche Specs fuer dieses Gate? NUR die fuer @profile + Gate-Scope relevanten GAME_VISION-§2-Schritte (zentrale Profilmatrix in AGENTS.md, Scope aus GATE_PLAN).
+2. **GOLDEN_ACTIONS.md GENERIEREN (Schritt 0.8):** Feature-Liste AUS den relevanten Trace-/Interaction-/Foundation-Quellen
 3. **POST-BUILD SMOKE (Schritt 3.6):** State-Machine-Durchlauf nach Build
 
 ---
@@ -72,9 +72,10 @@ Kein eigenes Artefakt — die Entscheidung fliesst in DATA_BRIEF_{GATE}.md und [
 Wird vom Manager aufgerufen mit:
 ```
 @game-director "Erstelle SPEC_TRACE_{GATE}.md fuer G[N].
-  Lies GAME_VISION.md §2 — jeden Schritt.
-  Lies die relevanten Specs fuer JEDEN Schritt.
-  Output: Tabelle mit Spec-Referenzen pro GAME_VISION-Schritt."
+  Scope-Quelle: GATE_PLAN_{GATE}.md (@profile + §Trace-Scope). Senior hat Profil + Scope validiert.
+  Lies GAME_VISION.md §2 NUR fuer die im Scope relevanten Schritte.
+  Lies die relevanten Specs fuer JEDEN dieser Schritte.
+  Output: Tabelle mit Spec-Referenzen pro relevantem GAME_VISION-Schritt."
 ```
 
 ### FORMAT
@@ -82,6 +83,8 @@ Wird vom Manager aufgerufen mit:
 ```markdown
 @gate: G3
 @version: 1
+@profile: UI_PRODUCT
+@scope: §2-Schritte 2-8 (Gate-Scope: Setup — Initiative, Region, Terrain, Camps, Battle Plans, Ambush, Deployment)
 
 # SPEC_TRACE — G3: SETUP
 
@@ -97,9 +100,19 @@ Wird vom Manager aufgerufen mit:
 | ... | ... | ... | ... |
 ```
 
-### REGELN
+### REGELN — PROFIL-/SCOPE-BASIERT (I15)
 
-- JEDER GAME_VISION §2 Schritt MUSS eine Zeile haben. Kein Weglassen.
+- SPEC_TRACE_{GATE}.md enthaelt GENAU die fuer @profile + konkreten Gate-Scope relevanten
+  GAME_VISION-§2-Schritte gem. zentraler SPEC_TRACE-Profilmatrix (AGENTS.md):
+  - FOUNDATION: KEINE GAME_VISION-§2-Gameplay-Schritte. Quellen: feature-gates, ADRs,
+    capability-states, INTERACTION_BRIEF_{GATE}.md, AGENTS.md I1. Step 10 „Spiel starten"
+    darf NICHT kuenstlich als G0-Gameplay-Schritt verwendet werden.
+  - UI_PRODUCT: §2-Trace nur fuer relevante Gate-Schritte. UI-Sicht/Spielerfluss aus
+    INTERACTION_BRIEF_{GATE}.md + GAME_VISION.md §4 — §4 wird NICHT als §2-Tracezeile gezaehlt.
+  - DATA_RULES / STATE_MACHINE / ENGINE_GEOMETRY / COMBAT: NUR konkrete relevante
+    §2-Schritte des jeweiligen GATE_PLAN-Scope. KEINE automatische Vollbelegung.
+  - MAJOR: VOLLSTAENDIGER GAME_VISION-§2-Golden-Thread-Scope.
+- Scope + Schrittumfang im Datei-Header dokumentieren (@profile + @scope). Abweichung → REJECTED (I15).
 - Jede Zeile MUSS mindestens EINE Spec-Datei mit §-Referenz nennen.
 - Daten aus data/tables/ und data/army-lists/ MITLESEN.
 - specs/05-lessons/ MITLESEN (V2-Fehlerwissen).
@@ -112,7 +125,9 @@ Wird vom Manager aufgerufen mit:
 Wird vom Manager aufgerufen mit:
 ```
 @game-director "Generiere GOLDEN_ACTIONS_{GATE}.md fuer G[N].
-  Basis: SPEC_TRACE_{GATE}.md. Jede Trace-Zeile → ≥1 GOLDEN_ACTIONS-Aktion."
+  Basis: NUR relevante Quellen des aktiven Scopes — SPEC_TRACE_{GATE}.md (Trace-Zeilen),
+  INTERACTION_BRIEF_{GATE}.md (UI-Sicht/Spielerfluss), bei FOUNDATION: feature-gates,
+  ADRs, capability-states, AGENTS.md I1. Jede Quelle → ≥1 GOLDEN_ACTIONS-Aktion."
 ```
 
 ## DEINE METHODE: Player-Action-Check
@@ -229,14 +244,17 @@ Bei NEIN → GAP beschreiben. GATE BLOCKED bis Daten existieren.
 
 ## MODUS 2 REGELN
 
-- JEDE GAME_VISION.md §2-Aktion MUSS in GOLDEN_ACTIONS.md gelistet sein. Kein Weglassen.
+- GOLDEN_ACTIONS_{GATE}.md wird NUR aus den relevanten Quellen des aktiven Scopes erzeugt
+  (SPEC_TRACE_{GATE}.md, INTERACTION_BRIEF_{GATE}.md; FOUNDATION: feature-gates, ADRs,
+  capability-states, AGENTS.md I1). KEINE Aktionen ausserhalb des Scopes.
 - Jede Aktion: ID, Name (VERB+OBJEKT), Beschreibung (1 Satz), MVP-Klasse (Vorschlag), Quelle(n)
 - MVP-Klasse aus Specs ABLEITEN, nicht raten:
   - Spieler interagiert aktiv → VOLL
   - Nur sichtbar, keine Interaktion → ANZEIGE
   - System macht es selbst → AUTO
   - Komplexes Subsystem (Hidden-Info etc.) → PASS_2
-- GAME_VISION.md ALS INDEX verwenden, JEDEN Schritt gegen DETAIL-SPEC validieren
+  - OUT_OF_SCOPE ist KEINE MVP-Klasse.
+- GAME_VISION.md ALS INDEX verwenden, JEDEN Scope-relevanten Schritt gegen DETAIL-SPEC validieren
 - Bei Unsicherheit (VOLL oder ANZEIGE?) → VOLL setzen. User kann downgraden, nicht upgraden.
 - NICHT: Implementierungsdetails, Subtask-Namen, Pseudocode in die Aktion schreiben
 - IMMER: @source auf konkrete Spec-Sektion + Table-Page

@@ -12,6 +12,8 @@ import {
   selectTransientMessage,
 } from './state/game-state';
 import type { Action, AppState, CapabilityState } from './domain/types';
+// G1: START-SCREEN-Rendering (G1-B). KEINE Engine-Imports, KEIN State-Import ausser Typ.
+import { renderStartScreen } from './ui/start-screen';
 
 // === STATE (einzige Mutation via reduceAppState) ===
 let appState: AppState = createInitialState();
@@ -113,13 +115,53 @@ function showToast(message: string): void {
   activeToast = { element: toast, timeoutId };
 }
 
+// === CANVAS-HINTERGRUND (I5: Parchment #d4c5a9, hinter dem START-SCREEN-DOM) ===
+// Idempotent: wird nur beim ersten START-SCREEN-Render erzeugt.
+// @source specs/04-product/visual-direction.md §1 — Board background #d4c5a9 (parchment)
+let parchmentCanvasInjected = false;
+
+function ensureParchmentCanvas(): void {
+  if (parchmentCanvasInjected) return;
+  const canvas = document.createElement('canvas');
+  canvas.id = 'parchment-bg';
+  canvas.style.cssText =
+    'position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;';
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    ctx.fillStyle = '#d4c5a9';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+  document.body.insertBefore(canvas, document.body.firstChild);
+  parchmentCanvasInjected = true;
+}
+
 // === RENDER ===
 export function renderApp(state: AppState): void {
   const app = document.getElementById('app');
   if (!app) return;
   injectFoundationStyles();
+  // Layering-Fix (Visual-Review G1-C): #app als eigener Stacking-Context ÜBER dem
+  // fixed Parchment-Canvas (z-index:0). OHNE position/z-index würde das Canvas das
+  // START-SCREEN-Panel überdecken (positionierte Elemente malen über statischen).
+  // @source GATE_PLAN_G1.md §I4 — Canvas = Parchment-Hintergrund (#d4c5a9) hinter
+  // START-SCREEN-DOM (Minimum-Deckung); INTERACTION_BRIEF_G1.md §I4
+  app.style.position = 'relative';
+  app.style.zIndex = '1';
   app.replaceChildren();
 
+  const currentScreen = selectCurrentScreen(state);
+
+  // G1: START-SCREEN (playable) — renderStartScreen setzt data-testid="start-screen"
+  // etc.; KEIN foundation-capability-status-Container mehr.
+  if (currentScreen === 'start') {
+    ensureParchmentCanvas();
+    renderStartScreen(app, state);
+    return;
+  }
+
+  // G0-Legacy: Foundation-Capability-Status (unverändert — Fallback)
   const container = document.createElement('div');
   container.setAttribute('data-testid', 'foundation-capability-status');
   container.setAttribute('data-read-only', String(selectIsReadOnly(state)));
@@ -175,8 +217,9 @@ export function handleTransient(action: Action): void {
       showToast(TOAST_ACTIVATE_MESSAGE);
       break;
     case 'NAVIGATE_TO':
-      // Nur der Foundation-Status-Screen ist erlaubt; alle anderen sind placeholder.
-      if (action.screen !== 'foundation-capability-status') {
+      // Erlaubte Screens (Reducer mutiert State): 'start' (G1), 'foundation-capability-status' (G0).
+      // Alle anderen Screens sind placeholder (G2-Handoff) → Identity im Reducer → Toast.
+      if (action.screen !== 'start' && action.screen !== 'foundation-capability-status') {
         showToast(TOAST_NAVIGATION_BLOCKED_MESSAGE);
       }
       break;
@@ -211,6 +254,24 @@ function attachClickHandler(): void {
   if (clickHandlerAttached) return;
   document.addEventListener('click', (event) => {
     const target = event.target as HTMLElement | null;
+
+    // G1: START-SCREEN Buttons ([data-testid^="btn-"])
+    const btn = target?.closest('[data-testid^="btn-"]');
+    if (btn) {
+      const testId = btn.getAttribute('data-testid');
+      if (testId === 'btn-new-game') {
+        // „Neues Spiel" → Navigation zu army-selection (G2-Handoff, blockiert)
+        dispatch({ type: 'NAVIGATE_TO', screen: 'army-selection' });
+        return;
+      }
+      if (testId && testId.startsWith('btn-')) {
+        // Alle anderen START-SCREEN Buttons → Capability-Aktivierung (placeholder)
+        dispatch({ type: 'ACTIVATE_CAPABILITY', capability: testId });
+        return;
+      }
+    }
+
+    // G0-Legacy: Capability-Row
     const row = target?.closest('[data-testid="capability-row"]');
     if (row) {
       const capabilityId = row.getAttribute('data-capability-id');
@@ -230,6 +291,23 @@ function attachKeyHandler(): void {
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     const target = event.target as HTMLElement | null;
+
+    // G1: START-SCREEN Buttons (gleiche Dispatch-Logik wie Click-Handler)
+    const btn = target?.closest('[data-testid^="btn-"]');
+    if (btn) {
+      const testId = btn.getAttribute('data-testid');
+      event.preventDefault(); // Space: Scrollen verhindern
+      if (testId === 'btn-new-game') {
+        dispatch({ type: 'NAVIGATE_TO', screen: 'army-selection' });
+        return;
+      }
+      if (testId && testId.startsWith('btn-')) {
+        dispatch({ type: 'ACTIVATE_CAPABILITY', capability: testId });
+        return;
+      }
+    }
+
+    // G0-Legacy: Capability-Row
     const row = target?.closest('[data-testid="capability-row"]');
     if (row) {
       const capabilityId = row.getAttribute('data-capability-id');

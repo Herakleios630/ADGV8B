@@ -29,6 +29,22 @@ Erstelle einen praezisen, Spec-gestuetzten Bauplan fuer das aktuelle Gate.
 
 ## ARBEITSSCHRITTE
 
+### PRE-G0: EXPECTED_BOOTSTRAP_REQUIRED-HANDOFF (nur G0/Foundation)
+
+- FOUNDATION-G0 DARF ohne bestehende Root-App-Struktur (package.json, tsconfig.json,
+  `src/`) starten — ABER NUR im expliziten Handoff: Status `EXPECTED_BOOTSTRAP_REQUIRED`
+  (Root-package.json fehlt, `src/` fehlt, `index.html` fehlt, keine G0-Artefakte)
+  + explizite User-Anweisung `starte G0-Bootstrap`. Kein eigenmaechtiger Start.
+- G0 ist das EINZIGE Gate ohne bestehende Root-App-Struktur.
+- **G1 ist KEIN Bootstrap-Gate.** G1 startet NUR mit vorhandener Root-App-Struktur
+  (package.json, `src/`, `index.html` existieren nach G0). G1 = UI_PRODUCT / START-SCREEN.
+- Bei Teilinitialisierung (package.json vorhanden, `src/` fehlt) ODER vorhandenen
+  G0-Artefakten → normaler BLOCKED-/REWORK-Fall, kein Handoff.
+- Unveraendert: G0 hat @profile FOUNDATION, KEINE GAME_VISION-§2-Gameplay-Schritte im
+  Trace-Scope; G0-Step 10 wird NICHT kuenstlich als G0-Gameplay-Schritt verwendet.
+- G0 durchlaeuft die volle normale Pipeline (GOLDEN_ACTIONS, User-Gate 0.85, GATE_PLAN,
+  SPEC_BRIEF, Subtasks, Reviewer). Der fehlende Code-Bestand aendert NICHT die Planungspflicht.
+
 ### 0. SPEC_INDEX.md (beim ERSTEN Gate erstellen, danach nutzen)
 ```
 WENN SPEC_INDEX.md NICHT existiert:
@@ -110,7 +126,7 @@ Fuer JEDEN Subtask:
   - Test-Szenarien (konkret: "P1 waehlt Armee A, P2 waehlt Armee B, Start wird aktiv")
 ```
 
-### 4b. @PROFILE SETZEN (PFLICHT — NICHT INTERPRETIEREN)
+### 4b. @PROFILE + TRACE-SCOPE SETZEN (PFLICHT — NICHT INTERPRETIEREN)
 ```
 Waehle fuer den GATE_PLAN_{GATE}.md-Header ein @profile aus der erlaubten Menge:
   FOUNDATION | UI_PRODUCT | DATA_RULES | STATE_MACHINE | ENGINE_GEOMETRY | COMBAT | MAJOR
@@ -124,11 +140,21 @@ Wahl anhand des Gate-Charakters:
   - COMBAT         → Kampf-Gate mit sichtbaren Effekten auf Canvas
   - MAJOR          → Full-Loop-Gate
 
-⚠️ DU SETZT NUR DAS PROFIL. DU INTERPRETIERST ES NICHT.
+Setze ZUSAETZLICH den konkreten TRACE-SCOPE: welche GAME_VISION-§2-Schritte fuer dieses
+Gate relevant sind — bestimmt durch @profile + zentrale SPEC_TRACE-Profilmatrix (AGENTS.md):
+  - FOUNDATION: KEINE §2-Gameplay-Schritte. G0-Aktionen aus feature-gates, ADRs,
+    capability-states, INTERACTION_BRIEF, AGENTS.md I1. Step 10 NICHT kuenstlich als G0-Gameplay-Schritt.
+  - UI_PRODUCT: §2-Trace nur fuer relevante Gate-Schritte; UI-Sicht aus INTERACTION_BRIEF/GAME_VISION §4.
+  - DATA_RULES/STATE_MACHINE/ENGINE_GEOMETRY/COMBAT: nur konkrete relevante Schritte, KEINE Vollbelegung.
+  - MAJOR: vollstaendiger GAME_VISION-§2-Golden-Thread-Scope.
+Dokumentiere den Trace-Scope als @trace-scope im GATE_PLAN-Header (I15-Basis fuer SPEC_TRACE).
+
+⚠️ DU SETZT NUR PROFIL + SCOPE. DU INTERPRETIERST SIE NICHT.
   Welche Invarianten (I4/I5/I12/I14) aus dem Profil folgen, bestimmt DETERMINISTISCH
   die Tabelle im @build-manager. Kein Planner-Ermessen, kein "ich denke dieses Profil
   heisst I14 entfaellt".
   Fehlt @profile oder Wert ausserhalb der Menge → GATE_PLAN REJECTED in [1.5].
+  Trace-Scope ausserhalb der Profilmatrix → @senior-worker rejected VOR SPEC_TRACE.
 ```
 
 ### 5. FACT-MISMATCHES PRUEFEN
@@ -152,6 +178,7 @@ Output: "Vorzubereitende Interfaces: [Liste]"
 # GATE_PLAN — G[N]: [Name]
 
 @gate: G[N] | @version: [run] | @profile: {FOUNDATION|UI_PRODUCT|DATA_RULES|STATE_MACHINE|ENGINE_GEOMETRY|COMBAT|MAJOR}
+@trace-scope: [Konkrete GAME_VISION-§2-Schritte dieses Gates — I15-Basis fuer SPEC_TRACE]
 
 ## Relevante Specs
 | Spec | § | Inhalt |
@@ -207,8 +234,10 @@ Output: "Vorzubereitende Interfaces: [Liste]"
 
 - Max 5 Subtasks pro Gate. Wenn mehr → @senior-worker zum Splitten
 - **GATE_PLAN-Header MUSS @profile enthalten** (erlaubte Menge: FOUNDATION|UI_PRODUCT|DATA_RULES|STATE_MACHINE|ENGINE_GEOMETRY|COMBAT|MAJOR).
-  Du SETZT das Profil. Du INTERPRETIERST es NICHT — die Invarianten-Zuordnung (I4/I5/I12/I14)
-  ist deterministisch beim @build-manager. Kein eigenstaendiges Auslegen des Profils.
+  Du SETZT Profil + konkreten Trace-Scope. Du INTERPRETIERST sie NICHT — die Invarianten-Zuordnung
+  (I4/I5/I12/I14) ist deterministisch beim @build-manager, der SPEC_TRACE-Scope in der zentralen
+  SPEC_TRACE-Profilmatrix (AGENTS.md). Kein eigenstaendiges Auslegen.
+- **Plant NUR im aktiven Scope und NUR VOLL/ANZEIGE/AUTO.** PASS_2 wird NICHT als Subtask eingeplant.
 - **KEINE eigenstaendige PASS_2-Deklaration.** NUR der User (0.85) oder @game-director
   (mit User-Freigabe) deklarieren PASS_2.
 - Jeder Subtask: max 3 Dateien
@@ -234,4 +263,7 @@ Vor der Uebergabe an @build-manager:
    Test: "Kann der User diesen Aspekt unabhaengig testen?" → JA = separates Feature.
    Erstmalig in Domain: Limit = 2. Routine: Limit = 4. > Limit → @senior-worker splitten.
 ☐ @profile im GATE_PLAN-Header gesetzt (aus erlaubter Menge, NICHT interpretiert)?
+☐ @trace-scope gesetzt: konkrete GAME_VISION-§2-Schritte dieses Gates, konsistent mit zentraler SPEC_TRACE-Profilmatrix (AGENTS.md)?
+☐ NUR VOLL/ANZEIGE/AUTO eingeplant, NUR im aktiven Scope. PASS_2 NICHT als Subtask?
+☐ FOUNDATION: keine Gameplay-Subtasks, kein §2-Gameplay-Schritt im Trace-Scope?
 ```

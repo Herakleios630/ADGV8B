@@ -1,0 +1,54 @@
+{
+  "$schema": "https://adg-online.local/schemas/prebuilt-roster.schema.json",
+  "schemaVersion": "1.0",
+  "rosterId": "roster.17-ancient-bedouin.200",
+  "armyListId": "17-ancient-bedouin",
+  "armyName": "Ancient Bedouin",
+  "dateRange": "3000 - 300 BC",
+  "region": "Middle East",
+  "commandValue": 2,
+  "points": 200,
+  "format": "standard-200",
+  "camp": { "type": "standard", "cost": 0 },
+  "corps": [
+    {
+      "corpsId": "left",
+      "name": "Left Wing",
+      "commander": { "quality": "ordinary", "isCic": false, "cost": 0 },
+      "units": [
+        { "entryName": "Warriors on foot", "profileType": "Javelinmen", "category": "LMI", "quality": "ordinary", "points": 7, "count": 3 },
+        { "entryName": "Light infantry javelin", "profileType": "Light infantry javelin", "category": "LI", "quality": "ordinary", "points": 4, "count": 4 },
+        { "entryName": "Scouts on camels", "profileType": "Light camelry bow", "category": "LH", "quality": "mediocre", "points": 5, "count": 2 }
+      ]
+    },
+    {
+      "corpsId": "centre",
+      "name": "Centre",
+      "commander": { "quality": "competent", "isCic": true, "cost": 3 },
+      "units": [
+        { "entryName": "Warriors on foot", "profileType": "Javelinmen", "category": "LMI", "quality": "ordinary", "points": 7, "count": 4 },
+        { "entryName": "Bowmen / Light infantry bow", "profileType": "Bowmen", "category": "LMI", "quality": "ordinary", "points": 7, "count": 4 },
+        { "entryName": "Bowmen with tethered camels", "profileType": "Bowmen", "category": "LMI", "quality": "ordinary", "points": 7, "count": 2 }
+      ]
+    },
+    {
+      "corpsId": "right",
+      "name": "Right Wing",
+      "commander": { "quality": "ordinary", "isCic": false, "cost": 0 },
+      "units": [
+        { "entryName": "Warriors on foot", "profileType": "Javelinmen", "category": "LMI", "quality": "ordinary", "points": 7, "count": 2 },
+        { "entryName": "Warriors with swords", "profileType": "Medium swordsmen impetuous", "category": "MI", "quality": "ordinary", "points": 6, "count": 4 },
+        { "entryName": "Warriors on camels (after 1000 BC)", "profileType": "Medium camelry", "category": "Cv", "quality": "ordinary", "points": 8, "count": 4 },
+        { "entryName": "Scouts on camels", "profileType": "Light camelry bow", "category": "LH", "quality": "mediocre", "points": 5, "count": 2 }
+      ]
+    }
+  ],
+  "pointBreakdown": { "units": 197, "commanders": 3, "camp": 0, "total": 200 },
+  "sources": [
+    { "sourceId": "army-lists/17-ancient-bedouin", "location": "all troops[].profiles[].points", "sourceType": "army-list" },
+    { "sourceId": "Table_Page_81_Top", "location": "rows 'Ordinary Commander' (0) / 'Competent Commander' (3 at 200 pts)", "sourceType": "data-table" },
+    { "sourceId": "army-composition", "location": "§structure (3 corps), §budget (200 pts), §corps-composition, §commander-in-chief", "sourceType": "operation-spec" },
+    { "sourceId": "standard-200", "location": "§project-default (200 pts, 3 corps, mandatory camp, standard camp free)", "sourceType": "operation-spec" },
+    { "sourceId": "troop-type-category-mapping", "location": "entries 'Javelinmen', 'Light infantry javelin', 'Light camelry bow', 'Bowmen', 'Medium swordsmen impetuous', 'Medium camelry'", "sourceType": "data" }
+  ]
+}

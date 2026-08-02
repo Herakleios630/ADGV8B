@@ -12,12 +12,12 @@ import {
 import type { Action, AppState } from '../../domain/types';
 
 describe('createInitialState', () => {
-  it('setzt currentScreen auf foundation-capability-status', () => {
-    expect(createInitialState().ui.currentScreen).toBe('foundation-capability-status');
+  it('setzt currentScreen auf start (G1: START playable)', () => {
+    expect(createInitialState().ui.currentScreen).toBe('start');
   });
 
-  it('setzt readOnly auf true', () => {
-    expect(createInitialState().ui.readOnly).toBe(true);
+  it('setzt readOnly auf false (START ist playable)', () => {
+    expect(createInitialState().ui.readOnly).toBe(false);
   });
 
   it('setzt game auf null', () => {
@@ -76,19 +76,33 @@ describe('reduceAppState', () => {
     expect(nextState).toBe(initialState);
   });
 
-  it('NAVIGATE_TO("battle") -> Identity (Screen ist placeholder)', () => {
+  it('NAVIGATE_TO("battle") -> Identity (Screen ist placeholder, G2-Handoff)', () => {
     const initialState = createInitialState();
     const nextState = reduceAppState(initialState, { type: 'NAVIGATE_TO', screen: 'battle' });
     expect(nextState).toBe(initialState);
   });
 
-  it('NAVIGATE_TO("start") -> Identity (Screen ist placeholder)', () => {
+  it('NAVIGATE_TO("army-selection") -> Identity (G2-Handoff)', () => {
     const initialState = createInitialState();
-    const nextState = reduceAppState(initialState, { type: 'NAVIGATE_TO', screen: 'start' });
+    const nextState = reduceAppState(initialState, { type: 'NAVIGATE_TO', screen: 'army-selection' });
     expect(nextState).toBe(initialState);
   });
 
-  it('NAVIGATE_TO("foundation-capability-status") ist erlaubt', () => {
+  it('NAVIGATE_TO("setup") -> Identity (G2-Handoff)', () => {
+    const initialState = createInitialState();
+    const nextState = reduceAppState(initialState, { type: 'NAVIGATE_TO', screen: 'setup' });
+    expect(nextState).toBe(initialState);
+  });
+
+  it('NAVIGATE_TO("start") -> neue State-Referenz, currentScreen start, readOnly false', () => {
+    const initialState = createInitialState();
+    const nextState = reduceAppState(initialState, { type: 'NAVIGATE_TO', screen: 'start' });
+    expect(nextState).not.toBe(initialState);
+    expect(nextState.ui.currentScreen).toBe('start');
+    expect(nextState.ui.readOnly).toBe(false);
+  });
+
+  it('NAVIGATE_TO("foundation-capability-status") ist erlaubt (Legacy)', () => {
     const initialState = createInitialState();
     const nextState = reduceAppState(initialState, {
       type: 'NAVIGATE_TO',
@@ -119,8 +133,8 @@ describe('selectCapabilityState', () => {
     expect(selectCapabilityState(createInitialState(), 'battle.corps-activation')).toBe('placeholder');
   });
 
-  it('liefert placeholder fuer start', () => {
-    expect(selectCapabilityState(createInitialState(), 'start')).toBe('placeholder');
+  it('liefert playable fuer start', () => {
+    expect(selectCapabilityState(createInitialState(), 'start')).toBe('playable');
   });
 
   it('faellt fuer unbekannte IDs auf placeholder zurueck', () => {
@@ -129,12 +143,17 @@ describe('selectCapabilityState', () => {
 });
 
 describe('Weitere Selectors', () => {
-  it('selectIsReadOnly(initialState) ist true', () => {
-    expect(selectIsReadOnly(createInitialState())).toBe(true);
+  it('selectIsReadOnly(initialState) ist false (START playable)', () => {
+    expect(selectIsReadOnly(createInitialState())).toBe(false);
   });
 
-  it('selectCurrentScreen(initialState) ist foundation-capability-status', () => {
-    expect(selectCurrentScreen(createInitialState())).toBe('foundation-capability-status');
+  it('selectIsReadOnly nach NAVIGATE_TO("start") ist false', () => {
+    const nextState = reduceAppState(createInitialState(), { type: 'NAVIGATE_TO', screen: 'start' });
+    expect(selectIsReadOnly(nextState)).toBe(false);
+  });
+
+  it('selectCurrentScreen(initialState) ist start', () => {
+    expect(selectCurrentScreen(createInitialState())).toBe('start');
   });
 
   it('selectTransientMessage(initialState) ist null', () => {
@@ -143,10 +162,13 @@ describe('Weitere Selectors', () => {
 });
 
 describe('CAPABILITY_MANIFEST', () => {
-  it('enthaelt exakt 13 Capabilities, alle placeholder', () => {
+  it('enthaelt exakt 13 Capabilities: start playable, 12 placeholder', () => {
     const capabilities = CAPABILITY_MANIFEST.capabilities;
     expect(Object.keys(capabilities)).toHaveLength(13);
-    for (const state of Object.values(capabilities)) {
+    expect(capabilities['start']).toBe('playable');
+    const otherEntries = Object.entries(capabilities).filter(([id]) => id !== 'start');
+    expect(otherEntries).toHaveLength(12);
+    for (const [, state] of otherEntries) {
       expect(state).toBe('placeholder');
     }
   });

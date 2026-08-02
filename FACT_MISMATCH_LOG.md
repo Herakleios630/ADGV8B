@@ -46,3 +46,21 @@
   → @source: `tests/visual/capability-status.spec.ts` (Playwright-Test syntaktisch korrekt)
   → @source: `temp/subtask-G0-E-ui.md` Z. 218–223 (Allowlist: KEIN playwright.config.ts)
 
+## G1-A | @rules-reviewer | 2026-08-02
+- **Keine Fact-Mismatches gefunden.** Alle 19 Feld-Prüfungen (CAPABILITY_MANIFEST, createInitialState, NAVIGATE_TO-Reducer, @rule-Docstrings, main.test.ts-Brückenfix) stimmen mit autoritativen Quellen überein (ADR-005, capability-states.md §2–§3, DATA_BRIEF_G1.md §4–§5, SPEC_BRIEF_G1.md §G1-A, Facts F01/F05/F06/F07). 9 Cross-Field-Constraints (Manifest-Größe, Identity-Cases, readOnly-Konsistenz, Dateigrößen) alle im Soll. Status: PASS, 0 Blocker.
+  → @source: `src/state/game-state.ts` (124 Z.)
+  → @source: `src/state/__tests__/game-state.test.ts` (179 Z.)
+  → @source: `src/__tests__/main.test.ts` (166 Z.)
+  → @source: `architecture/adrs/ADR-005-progressive-ui-shell-and-feature-gates.md` §Required Capability Manifest
+   → @source: `specs/04-product/capability-states.md` §2–§3
+
+## G1-C | @code-reviewer | 2026-08-02
+- **Keine technischen Mismatches gefunden.** typecheck clean, 133/133 Tests, 5/5 visual,
+  0 Zirkel-Imports, kein innerHTML, alle @source-Docstrings vorhanden, keine fehlenden
+  @rule-factIds in G1-C-Code, alle Dateigrößen innerhalb Limits, ALLOWLIST eingehalten
+  (game-state.ts + game-state.test.ts sind G1-A-Änderungen, uncommitted, nicht von G1-C).
+  Status: PASS.
+  → @source: `src/main.ts` (338 Z.)
+  → @source: `src/__tests__/main.test.ts` (181 Z.)
+  → @source: `tests/visual/capability-status.spec.ts` (71 Z.)
+  → @source: `temp/subtask-G1-C-app-wiring.md` (Baseline)
