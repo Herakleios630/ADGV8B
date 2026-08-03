@@ -1,0 +1,18 @@
+{
+  "factId": "operational.prebuilt-armies.roster-phoenician-200",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "data",
+  "statement": "Prebuilt-Roster 'roster.32-phoenicians-of-cyprus.200' (data/prebuilt-armies/32-phoenicians-of-cyprus.200pt.json): 200 Punkte, 3 Corps, Standard-Camp (0), 29 Einheiten. Left (cmd ordinary 0): Heavy chariot impact x2 (22), Medium cavalry x2 (14). Centre (cmd competent/CiC 3): Medium swordsmen x3 (18), Medium spearmen x3 (21), Heavy spearmen mediocre x3 (18), Bowmen x3 (21), Heavy spearmen ordinary x2 (16). Right (cmd ordinary 0): Heavy chariot impact x2 (22), Medium swordsmen x2 (12), Medium swordsmen impetuous x1 (6), Medium cavalry x1 (7), Light infantry sling x2 (8), Light infantry javelin x2 (8), Light infantry bow x1 (4). Units 197 + Commanders 3 + Camp 0 = 200. Alle sharedPools erfuellt (Heavy chariot impact 4/0-6, Warriors 6/6-16, Bowmen/LI bow 4/2-6, LI javelin 2/0-3, LI sling 2/0-3, Heavy artillery 0/0-2, Medium cavalry 3/0-3, Sardinian/Spanish mercenaries 3/0-4, Spanish cavalry 1/0-2, Warriors after 680 BC 3/0-16, Greek mercenaries 2/2-4). Implizites Datum 353-330 BC (Griechische Soeldner). Heavy chariot impact ersetzt leichte 2-Pferde-Streitwagen (Option 'After 900 BC').",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    { "sourceId": "army-lists/32-phoenicians-of-cyprus", "location": "alle troops[].profiles[].points + sharedPool", "sourceType": "army-list" },
+    { "sourceId": "Table_Page_81_Top", "location": "Ordinary 0 / Competent 3 (200 pts)", "sourceType": "data-table", "status": "user-transcribed" },
+    { "sourceId": "army-composition", "location": "§structure, §budget", "sourceType": "operation-spec", "version": "1.0" },
+    { "sourceId": "troop-type-category-mapping", "location": "data/troop-type-category-mapping.json", "sourceType": "data" }
+  ],
+  "authorityOrder": ["army-lists/32-phoenicians-of-cyprus", "Table_Page_81_Top"],
+  "domainTags": ["prebuilt-armies", "roster", "phoenician"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

@@ -9,7 +9,185 @@
   "commandValue": 6,
   "points": 200,
   "format": "standard-200",
+  "contractVersion": "1.0",
+  "generatedBy": "prebuilt",
+  "generatedAt": "2026-08-03T00:00:00Z",
+  "releaseId": "standard-200-core-r1",
+  "isReadOnly": true,
+  "effectiveDate": {
+    "year": -745,
+    "month": null,
+    "day": null
+  },
   "camp": { "type": "standard", "cost": 0 },
+  "rosterOptions": [
+    {
+      "mode": "upgrade",
+      "sourceProfile": { "type": "Heavy chariot impact", "quality": "ordinary", "points": 11 },
+      "targetProfile": { "type": "Heavy chariot impact", "quality": "elite", "points": 13 },
+      "appliedCount": 0,
+      "allowedMax": 4,
+      "pointsDelta": 2,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/09-assyrian-empire-sargonid.json troops[0].abilities[0]"
+    },
+    {
+      "mode": "upgrade",
+      "sourceProfile": { "type": "Medium cavalry bow", "quality": "ordinary", "points": 9 },
+      "targetProfile": { "type": "Medium cavalry bow", "quality": "elite", "points": 11 },
+      "appliedCount": 0,
+      "allowedMax": 2,
+      "pointsDelta": 2,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/09-assyrian-empire-sargonid.json troops[1].abilities[0]"
+    },
+    {
+      "mode": "profile-choice",
+      "sourceProfile": { "type": "Medium cavalry bow", "quality": "ordinary", "points": 9 },
+      "targetProfile": { "type": "Heavy cavalry bow", "quality": "ordinary", "points": 11 },
+      "appliedCount": 2,
+      "allowedMax": 4,
+      "pointsDelta": 2,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/09-assyrian-empire-sargonid.json troops[1].profiles[1].note"
+    },
+    {
+      "mode": "profile-choice",
+      "sourceProfile": { "type": "Medium swordsmen", "quality": "elite", "points": 8 },
+      "targetProfile": { "type": "Medium swordsmen", "quality": "elite", "points": 8 },
+      "appliedCount": 0,
+      "allowedMax": 2,
+      "pointsDelta": 0,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/09-assyrian-empire-sargonid.json troops[4]"
+    },
+    {
+      "mode": "add-support",
+      "sourceProfile": { "type": "Medium swordsmen", "quality": "elite", "points": 8 },
+      "targetProfile": { "type": "Medium swordsmen", "quality": "elite", "points": 9 },
+      "appliedCount": 0,
+      "allowedMax": null,
+      "pointsDelta": 1,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/09-assyrian-empire-sargonid.json troops[4].abilities[0]"
+    },
+    {
+      "mode": "add-armour",
+      "sourceProfile": { "type": "Heavy swordsmen", "quality": "elite", "points": 10 },
+      "targetProfile": { "type": "Heavy swordsmen", "quality": "elite", "points": 12 },
+      "appliedCount": 0,
+      "allowedMax": null,
+      "pointsDelta": 2,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/09-assyrian-empire-sargonid.json troops[4].profiles[1].note"
+    },
+    {
+      "mode": "add-support",
+      "sourceProfile": { "type": "Heavy swordsmen", "quality": "ordinary", "points": 8 },
+      "targetProfile": { "type": "Heavy swordsmen", "quality": "ordinary", "points": 9 },
+      "appliedCount": 0,
+      "allowedMax": null,
+      "pointsDelta": 1,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/09-assyrian-empire-sargonid.json troops[5].abilities[0]"
+    },
+    {
+      "mode": "profile-choice",
+      "sourceProfile": { "type": "Heavy swordsmen", "quality": "ordinary", "points": 8 },
+      "targetProfile": { "type": "Mixed unit (1/2 Heavy swordsmen + 1/2 Bowmen)", "quality": "ordinary", "points": 10 },
+      "appliedCount": 0,
+      "allowedMax": null,
+      "pointsDelta": 2,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/09-assyrian-empire-sargonid.json troops[5].profiles[2]+[3]"
+    },
+    {
+      "mode": "profile-choice",
+      "sourceProfile": { "type": "Medium swordsmen", "quality": "mediocre", "points": 4 },
+      "targetProfile": { "type": "Medium swordsmen", "quality": "mediocre", "points": 4 },
+      "appliedCount": 0,
+      "allowedMax": 4,
+      "pointsDelta": 0,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/09-assyrian-empire-sargonid.json troops[6]"
+    },
+    {
+      "mode": "add-support",
+      "sourceProfile": { "type": "Medium swordsmen", "quality": "mediocre", "points": 4 },
+      "targetProfile": { "type": "Medium swordsmen", "quality": "mediocre", "points": 5 },
+      "appliedCount": 0,
+      "allowedMax": null,
+      "pointsDelta": 1,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/09-assyrian-empire-sargonid.json troops[6].abilities[0]"
+    },
+    {
+      "mode": "downgrade",
+      "sourceProfile": { "type": "Bowmen", "quality": "ordinary", "points": 7 },
+      "targetProfile": { "type": "Bowmen", "quality": "mediocre", "points": 5 },
+      "appliedCount": 0,
+      "allowedMax": null,
+      "pointsDelta": -2,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/09-assyrian-empire-sargonid.json troops[7].abilities[0]"
+    },
+    {
+      "mode": "profile-choice",
+      "sourceProfile": { "type": "Medium swordsmen", "quality": "ordinary", "points": 6 },
+      "targetProfile": { "type": "Heavy swordsmen", "quality": "ordinary", "points": 8 },
+      "appliedCount": 6,
+      "allowedMax": null,
+      "pointsDelta": 2,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/09-assyrian-empire-sargonid.json troops[5].profiles[0]+[1]"
+    },
+    {
+      "mode": "profile-choice",
+      "sourcePool": {
+        "sourceId": "data/army-lists/09-assyrian-empire-sargonid.json",
+        "entry": "troops[9]",
+        "min": 0,
+        "max": 2
+      },
+      "sourceProfile": { "type": "Light infantry javelin", "quality": "ordinary", "points": 4 },
+      "targetProfile": { "type": "Javelinmen", "quality": "ordinary", "points": 7 },
+      "appliedCount": 1,
+      "allowedMax": 2,
+      "pointsDelta": 3,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/09-assyrian-empire-sargonid.json troops[9].profiles[0]+[1]"
+    },
+    {
+      "mode": "profile-choice",
+      "sourcePool": {
+        "sourceId": "data/army-lists/09-assyrian-empire-sargonid.json",
+        "entry": "troops[5]",
+        "min": 2,
+        "max": 8
+      },
+      "sourceProfile": { "type": "Medium swordsmen", "quality": "ordinary", "points": 6 },
+      "targetProfile": { "type": "Medium swordsmen", "quality": "ordinary", "points": 6 },
+      "appliedCount": 2,
+      "allowedMax": 8,
+      "pointsDelta": 0,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/09-assyrian-empire-sargonid.json troops[5].profiles[0]"
+    }
+  ],
   "corps": [
     {
       "corpsId": "left",

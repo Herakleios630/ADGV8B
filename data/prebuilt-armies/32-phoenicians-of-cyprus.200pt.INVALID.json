@@ -1,0 +1,63 @@
+{
+  "$schema": "https://adg-online.local/schemas/prebuilt-roster.schema.json",
+  "schemaVersion": "1.0",
+  "rosterId": "roster.32-phoenicians-of-cyprus.200",
+  "armyListId": "32-phoenicians-of-cyprus",
+  "armyName": "Phoenicians of Cyprus",
+  "dateRange": "1000 - 330 BC",
+  "region": "Early Europe",
+  "commandValue": 3,
+  "points": 200,
+  "format": "standard-200",
+  "contractVersion": "1.0",
+  "generatedBy": "prebuilt",
+  "generatedAt": "2026-08-03T00:00:00Z",
+  "releaseId": "standard-200-core-r1",
+  "isReadOnly": true,
+  "camp": { "type": "standard", "cost": 0 },
+  "corps": [
+    {
+      "corpsId": "left",
+      "name": "Left Wing",
+      "commander": { "quality": "ordinary", "isCic": false, "cost": 0 },
+      "units": [
+        { "entryName": "Heavy chariot impact (after 900 BC)", "profileType": "Heavy chariot impact", "category": "HCh", "quality": "ordinary", "points": 11, "count": 2 },
+        { "entryName": "Medium cavalry (after 900 BC)", "profileType": "Medium cavalry", "category": "Cv", "quality": "ordinary", "points": 7, "count": 2 }
+      ]
+    },
+    {
+      "corpsId": "centre",
+      "name": "Centre",
+      "commander": { "quality": "competent", "isCic": true, "cost": 3 },
+      "units": [
+        { "entryName": "Warriors", "profileType": "Medium swordsmen", "category": "MI", "quality": "ordinary", "points": 6, "count": 3 },
+        { "entryName": "Warriors", "profileType": "Medium spearmen", "category": "MI", "quality": "ordinary", "points": 7, "count": 3 },
+        { "entryName": "Warriors after 680 BC", "profileType": "Heavy spearmen", "category": "HI", "quality": "mediocre", "points": 6, "count": 3 },
+        { "entryName": "Bowmen / Light infantry bow", "profileType": "Bowmen", "category": "LMI", "quality": "ordinary", "points": 7, "count": 3 },
+        { "entryName": "Greek mercenaries from Egypt (353 BC)", "profileType": "Heavy spearmen", "category": "HI", "quality": "ordinary", "points": 8, "count": 2 }
+      ]
+    },
+    {
+      "corpsId": "right",
+      "name": "Right Wing",
+      "commander": { "quality": "ordinary", "isCic": false, "cost": 0 },
+      "units": [
+        { "entryName": "Heavy chariot impact (after 900 BC)", "profileType": "Heavy chariot impact", "category": "HCh", "quality": "ordinary", "points": 11, "count": 2 },
+        { "entryName": "Sardinian and Spanish mercenaries (800-550 BC)", "profileType": "Medium swordsmen", "category": "MI", "quality": "ordinary", "points": 6, "count": 2 },
+        { "entryName": "Sardinian and Spanish mercenaries (800-550 BC)", "profileType": "Medium swordsmen impetuous", "category": "MI", "quality": "ordinary", "points": 6, "count": 1 },
+        { "entryName": "Spanish cavalry (800-550 BC)", "profileType": "Medium cavalry", "category": "Cv", "quality": "ordinary", "points": 7, "count": 1 },
+        { "entryName": "Light infantry sling", "profileType": "Light infantry sling", "category": "LI", "quality": "ordinary", "points": 4, "count": 2 },
+        { "entryName": "Light infantry javelin", "profileType": "Light infantry javelin", "category": "LI", "quality": "ordinary", "points": 4, "count": 2 },
+        { "entryName": "Bowmen / Light infantry bow", "profileType": "Light infantry bow", "category": "LI", "quality": "ordinary", "points": 4, "count": 1 }
+      ]
+    }
+  ],
+  "pointBreakdown": { "units": 197, "commanders": 3, "camp": 0, "total": 200 },
+  "sources": [
+    { "sourceId": "army-lists/32-phoenicians-of-cyprus", "location": "all troops[].profiles[].points", "sourceType": "army-list" },
+    { "sourceId": "Table_Page_81_Top", "location": "rows 'Ordinary Commander' (0) / 'Competent Commander' (3 at 200 pts)", "sourceType": "data-table" },
+    { "sourceId": "army-composition", "location": "§structure (3 corps), §budget (200 pts), §corps-composition, §commander-in-chief", "sourceType": "operation-spec" },
+    { "sourceId": "standard-200", "location": "§project-default (200 pts, 3 corps, mandatory camp, standard camp free)", "sourceType": "operation-spec" },
+    { "sourceId": "troop-type-category-mapping", "location": "entries 'Heavy chariot impact', 'Medium cavalry', 'Medium swordsmen', 'Medium spearmen', 'Heavy spearmen', 'Bowmen', 'Light infantry bow', 'Light infantry sling', 'Light infantry javelin', 'Medium swordsmen impetuous'", "sourceType": "data" }
+  ]
+}

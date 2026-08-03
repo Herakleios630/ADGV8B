@@ -1,0 +1,18 @@
+{
+  "factId": "operational.prebuilt-armies.roster-indus-valley-200",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "data",
+  "statement": "Prebuilt-Roster 'roster.34-indus-valley.200' (data/prebuilt-armies/34-indus-valley.200pt.json): 200 Punkte, 3 Corps, Standard-Camp (0), 30 Einheiten. Left (cmd ordinary 0): Medium swordsmen x2 (12), Medium spearmen x2 (14), Bowmen x3 (21), Light infantry javelin x1 (4), Light infantry sling x2 (8). Centre (cmd competent/CiC 3): Elephant x1 (13), Medium swordsmen 2HW elite x2 (18), Medium spearmen elite x2 (18), Bowmen x3 (21), Light infantry bow x1 (4). Right (cmd ordinary 0): Medium swordsmen x1 (6), Medium spearmen x1 (7), Bowmen x3 (21), Javelinmen x2 (14), Light infantry sling x2 (8), Light infantry bow x2 (8). Units 197 + Commanders 3 + Camp 0 = 200. Alle sharedPools erfuellt (Elephant 1/0-1, Guardsmen 4/0-4, Core infantry 6/4-12, Bowmen 9/4-12, Hill tribesmen 3/0-4, LI sling/bow 7/0-8). Reinste Infanterie-Armee ohne Kavallerie/Streitwagen.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    { "sourceId": "army-lists/34-indus-valley", "location": "alle troops[].profiles[].points + sharedPool", "sourceType": "army-list" },
+    { "sourceId": "Table_Page_81_Top", "location": "Ordinary 0 / Competent 3 (200 pts)", "sourceType": "data-table", "status": "user-transcribed" },
+    { "sourceId": "army-composition", "location": "§structure, §budget", "sourceType": "operation-spec", "version": "1.0" },
+    { "sourceId": "troop-type-category-mapping", "location": "data/troop-type-category-mapping.json", "sourceType": "data" }
+  ],
+  "authorityOrder": ["army-lists/34-indus-valley", "Table_Page_81_Top"],
+  "domainTags": ["prebuilt-armies", "roster", "indus-valley"],
+  "taskType": { "primary": "adapter", "allowed": ["adapter"] }
+}

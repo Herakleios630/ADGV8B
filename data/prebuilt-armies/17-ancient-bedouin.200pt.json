@@ -9,7 +9,87 @@
   "commandValue": 2,
   "points": 200,
   "format": "standard-200",
+  "contractVersion": "1.0",
+  "generatedBy": "prebuilt",
+  "generatedAt": "2026-08-03T00:00:00Z",
+  "releaseId": "standard-200-core-r1",
+  "isReadOnly": true,
+  "effectiveDate": {
+    "year": -999,
+    "month": null,
+    "day": null
+  },
   "camp": { "type": "standard", "cost": 0 },
+  "rosterOptions": [
+    {
+      "mode": "replace-some",
+      "sourceEntry": "Warriors on foot",
+      "sourcePool": { "min": 8, "max": 32 },
+      "sourceProfile": { "type": "Javelinmen", "quality": "ordinary", "points": 7 },
+      "targetProfile": { "type": "Medium camelry", "quality": "ordinary", "points": 8 },
+      "appliedCount": 4,
+      "allowedMax": 16,
+      "pointsDelta": 1,
+      "dateCondition": { "after": -1000 },
+      "exclusions": [],
+      "exactSource": "data/army-lists/17-ancient-bedouin.json troops[0]+troops[5], options[0]"
+    },
+    {
+      "mode": "downgrade",
+      "sourceProfile": { "type": "Javelinmen", "quality": "ordinary", "points": 7 },
+      "targetProfile": { "type": "Javelinmen", "quality": "mediocre", "points": 5 },
+      "appliedCount": 0,
+      "allowedMax": 8,
+      "pointsDelta": -2,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/17-ancient-bedouin.json troops[0].abilities[0]"
+    },
+    {
+      "mode": "downgrade",
+      "sourceProfile": { "type": "Bowmen", "quality": "ordinary", "points": 7 },
+      "targetProfile": { "type": "Bowmen", "quality": "mediocre", "points": 5 },
+      "appliedCount": 0,
+      "allowedMax": null,
+      "pointsDelta": -2,
+      "dateCondition": null,
+      "exclusions": ["Light infantry bow"],
+      "exactSource": "data/army-lists/17-ancient-bedouin.json troops[3].abilities[0]"
+    },
+    {
+      "mode": "profile-choice",
+      "sourceProfile": { "type": "Medium swordsmen", "quality": "ordinary", "points": 6 },
+      "targetProfile": { "type": "Javelinmen", "quality": "ordinary", "points": 7 },
+      "appliedCount": 9,
+      "allowedMax": null,
+      "pointsDelta": 1,
+      "dateCondition": { "from": -2500 },
+      "exclusions": [],
+      "exactSource": "data/army-lists/17-ancient-bedouin.json troops[0].profiles[0]+[1]"
+    },
+    {
+      "mode": "add-stakes",
+      "sourceProfile": { "type": "Bowmen", "quality": "ordinary", "points": 7 },
+      "targetProfile": { "type": "Bowmen", "quality": "ordinary", "points": 8 },
+      "appliedCount": 0,
+      "allowedMax": null,
+      "pointsDelta": 1,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/17-ancient-bedouin.json troops[7].abilities[1]"
+    },
+    {
+      "mode": "downgrade",
+      "sourceProfile": { "type": "Bowmen", "quality": "ordinary", "points": 7 },
+      "targetProfile": { "type": "Bowmen", "quality": "mediocre", "points": 5 },
+      "appliedCount": 0,
+      "allowedMax": null,
+      "pointsDelta": -2,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/17-ancient-bedouin.json troops[7].abilities[0]"
+    }
+  ],
   "corps": [
     {
       "corpsId": "left",
