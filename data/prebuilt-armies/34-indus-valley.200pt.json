@@ -1,0 +1,161 @@
+{
+  "$schema": "https://adg-online.local/schemas/prebuilt-roster.schema.json",
+  "schemaVersion": "1.0",
+  "rosterId": "roster.34-indus-valley.200",
+  "armyListId": "34-indus-valley",
+  "armyName": "Indus Valley",
+  "dateRange": "2700 - 1500 BC",
+  "region": "Early Asia, Indian",
+  "commandValue": 3,
+  "points": 200,
+  "format": "standard-200",
+  "contractVersion": "1.0",
+  "generatedBy": "prebuilt",
+  "generatedAt": "2026-08-03T00:00:00Z",
+  "releaseId": "standard-200-core-r1",
+  "isReadOnly": true,
+  "effectiveDate": {
+    "year": -2700,
+    "month": null,
+    "day": null
+  },
+  "camp": { "type": "standard", "cost": 0 },
+  "rosterOptions": [
+    {
+      "mode": "downgrade",
+      "sourceProfile": { "type": "Medium swordsmen", "quality": "ordinary", "points": 6 },
+      "targetProfile": { "type": "Medium swordsmen", "quality": "mediocre", "points": 4 },
+      "appliedCount": 0,
+      "allowedMax": null,
+      "pointsDelta": -2,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/34-indus-valley.json troops[2].abilities[0]"
+    },
+    {
+      "mode": "downgrade",
+      "sourceProfile": { "type": "Medium spearmen", "quality": "ordinary", "points": 7 },
+      "targetProfile": { "type": "Medium spearmen", "quality": "mediocre", "points": 5 },
+      "appliedCount": 0,
+      "allowedMax": null,
+      "pointsDelta": -2,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/34-indus-valley.json troops[2].abilities[0]"
+    },
+    {
+      "mode": "downgrade",
+      "sourceProfile": { "type": "Bowmen", "quality": "ordinary", "points": 7 },
+      "targetProfile": { "type": "Bowmen", "quality": "mediocre", "points": 5 },
+      "appliedCount": 0,
+      "allowedMax": null,
+      "pointsDelta": -2,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/34-indus-valley.json troops[3].abilities[0]"
+    },
+    {
+      "mode": "downgrade",
+      "sourceProfile": { "type": "Javelinmen", "quality": "ordinary", "points": 7 },
+      "targetProfile": { "type": "Javelinmen", "quality": "mediocre", "points": 5 },
+      "appliedCount": 0,
+      "allowedMax": null,
+      "pointsDelta": -2,
+      "dateCondition": null,
+      "exclusions": ["Light infantry javelin"],
+      "exactSource": "data/army-lists/34-indus-valley.json troops[4].abilities[0]"
+    },
+    {
+      "mode": "profile-choice",
+      "sourceProfile": { "type": "Light infantry javelin", "quality": "ordinary", "points": 4 },
+      "targetProfile": { "type": "Javelinmen", "quality": "ordinary", "points": 7 },
+      "appliedCount": 2,
+      "allowedMax": null,
+      "pointsDelta": 3,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/34-indus-valley.json troops[4].profiles[0]+[1]"
+    },
+    {
+      "mode": "profile-choice",
+      "sourcePool": {
+        "sourceId": "data/army-lists/34-indus-valley.json",
+        "entry": "troops[1]",
+        "min": 0,
+        "max": 4
+      },
+      "sourceProfile": { "type": "Medium swordsmen 2HW", "quality": "elite", "points": 9 },
+      "targetProfile": { "type": "Medium swordsmen 2HW", "quality": "elite", "points": 9 },
+      "appliedCount": 2,
+      "allowedMax": 4,
+      "pointsDelta": 0,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/34-indus-valley.json troops[1].profiles[0]"
+    },
+    {
+      "mode": "profile-choice",
+      "sourcePool": {
+        "sourceId": "data/army-lists/34-indus-valley.json",
+        "entry": "troops[1]",
+        "min": 0,
+        "max": 4
+      },
+      "sourceProfile": { "type": "Medium spearmen", "quality": "elite", "points": 9 },
+      "targetProfile": { "type": "Medium spearmen", "quality": "elite", "points": 9 },
+      "appliedCount": 2,
+      "allowedMax": 4,
+      "pointsDelta": 0,
+      "dateCondition": null,
+      "exclusions": [],
+      "exactSource": "data/army-lists/34-indus-valley.json troops[1].profiles[1]"
+    }
+  ],
+  "corps": [
+    {
+      "corpsId": "left",
+      "name": "Left Wing",
+      "commander": { "quality": "ordinary", "isCic": false, "cost": 0 },
+      "units": [
+        { "entryName": "Core infantry", "profileType": "Medium swordsmen", "category": "MI", "quality": "ordinary", "points": 6, "count": 2 },
+        { "entryName": "Core infantry", "profileType": "Medium spearmen", "category": "MI", "quality": "ordinary", "points": 7, "count": 2 },
+        { "entryName": "Bowmen", "profileType": "Bowmen", "category": "LMI", "quality": "ordinary", "points": 7, "count": 3 },
+        { "entryName": "Hill tribesmen", "profileType": "Light infantry javelin", "category": "LI", "quality": "ordinary", "points": 4, "count": 1 },
+        { "entryName": "Light infantry sling / Light infantry bow", "profileType": "Light infantry sling", "category": "LI", "quality": "ordinary", "points": 4, "count": 2 }
+      ]
+    },
+    {
+      "corpsId": "centre",
+      "name": "Centre",
+      "commander": { "quality": "competent", "isCic": true, "cost": 3 },
+      "units": [
+        { "entryName": "Elephant", "profileType": "Elephant", "category": "El", "quality": "ordinary", "points": 13, "count": 1 },
+        { "entryName": "Guardsmen", "profileType": "Medium swordsmen 2HW", "category": "MI", "quality": "elite", "points": 9, "count": 2 },
+        { "entryName": "Guardsmen", "profileType": "Medium spearmen", "category": "MI", "quality": "elite", "points": 9, "count": 2 },
+        { "entryName": "Bowmen", "profileType": "Bowmen", "category": "LMI", "quality": "ordinary", "points": 7, "count": 3 },
+        { "entryName": "Light infantry sling / Light infantry bow", "profileType": "Light infantry bow", "category": "LI", "quality": "ordinary", "points": 4, "count": 1 }
+      ]
+    },
+    {
+      "corpsId": "right",
+      "name": "Right Wing",
+      "commander": { "quality": "ordinary", "isCic": false, "cost": 0 },
+      "units": [
+        { "entryName": "Core infantry", "profileType": "Medium swordsmen", "category": "MI", "quality": "ordinary", "points": 6, "count": 1 },
+        { "entryName": "Core infantry", "profileType": "Medium spearmen", "category": "MI", "quality": "ordinary", "points": 7, "count": 1 },
+        { "entryName": "Bowmen", "profileType": "Bowmen", "category": "LMI", "quality": "ordinary", "points": 7, "count": 3 },
+        { "entryName": "Hill tribesmen", "profileType": "Javelinmen", "category": "LMI", "quality": "ordinary", "points": 7, "count": 2 },
+        { "entryName": "Light infantry sling / Light infantry bow", "profileType": "Light infantry sling", "category": "LI", "quality": "ordinary", "points": 4, "count": 2 },
+        { "entryName": "Light infantry sling / Light infantry bow", "profileType": "Light infantry bow", "category": "LI", "quality": "ordinary", "points": 4, "count": 2 }
+      ]
+    }
+  ],
+  "pointBreakdown": { "units": 197, "commanders": 3, "camp": 0, "total": 200 },
+  "sources": [
+    { "sourceId": "army-lists/34-indus-valley", "location": "all troops[].profiles[].points", "sourceType": "army-list" },
+    { "sourceId": "Table_Page_81_Top", "location": "rows 'Ordinary Commander' (0) / 'Competent Commander' (3 at 200 pts)", "sourceType": "data-table" },
+    { "sourceId": "army-composition", "location": "§structure (3 corps), §budget (200 pts), §corps-composition, §commander-in-chief", "sourceType": "operation-spec" },
+    { "sourceId": "standard-200", "location": "§project-default (200 pts, 3 corps, mandatory camp, standard camp free)", "sourceType": "operation-spec" },
+    { "sourceId": "troop-type-category-mapping", "location": "entries 'Elephant', 'Medium swordsmen 2HW', 'Medium spearmen', 'Medium swordsmen', 'Bowmen', 'Javelinmen', 'Light infantry javelin', 'Light infantry sling', 'Light infantry bow'", "sourceType": "data" }
+  ]
+}

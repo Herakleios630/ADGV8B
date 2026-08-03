@@ -1,0 +1,102 @@
+{
+  "$schema": "https://adg-online.local/schemas/prebuilt-roster.schema.json",
+  "schemaVersion": "1.0",
+  "rosterId": "roster.32-phoenicians-of-cyprus-early.200",
+  "armyListId": "32-phoenicians-of-cyprus",
+  "armyName": "Phoenicians of Cyprus (Early)",
+  "dateRange": "1000 - 330 BC",
+  "region": "Early Europe",
+  "commandValue": 3,
+  "points": 200,
+  "format": "standard-200",
+  "contractVersion": "1.0",
+  "generatedBy": "prebuilt",
+  "generatedAt": "2026-08-03T00:00:00Z",
+  "releaseId": "standard-200-core-r1",
+  "isReadOnly": true,
+  "effectiveDate": { "year": -935, "month": null, "day": null },
+  "camp": { "type": "standard", "cost": 0 },
+  "rosterOptions": [
+    { "mode": "replace-all", "sourceEntry": "Chariots with 2 horses",
+      "sourcePool": { "min": 2, "max": 6 },
+      "sourceProfile": { "type": "Light chariot bow", "quality": "ordinary", "points": 9 },
+      "targetProfile": { "type": "Heavy chariot impact", "quality": "ordinary", "points": 11 },
+      "appliedCount": 0, "allowedMax": 6, "pointsDelta": 2, "dateCondition": { "after": -900 }, "exclusions": [],
+      "exactSource": "data/army-lists/32-phoenicians-of-cyprus.json troops[0]+troops[6], options[0]" },
+    { "mode": "upgrade",
+      "sourceProfile": { "type": "Light chariot bow", "quality": "ordinary", "points": 9 },
+      "targetProfile": { "type": "Light chariot bow", "quality": "elite", "points": 11 },
+      "appliedCount": 0, "allowedMax": 4, "pointsDelta": 2, "dateCondition": null, "exclusions": [],
+      "exactSource": "data/army-lists/32-phoenicians-of-cyprus.json troops[0].abilities[1]" },
+    { "mode": "add-armour",
+      "sourceProfile": { "type": "Light chariot bow", "quality": "ordinary", "points": 9 },
+      "targetProfile": { "type": "Light chariot bow", "quality": "ordinary", "points": 11 },
+      "appliedCount": 0, "allowedMax": null, "pointsDelta": 2, "dateCondition": null, "exclusions": [],
+      "exactSource": "data/army-lists/32-phoenicians-of-cyprus.json troops[0].abilities[0]" },
+    { "mode": "profile-choice", "sourceEntry": "Warriors",
+      "sourcePool": { "min": 6, "max": 16 },
+      "sourceProfile": { "type": "Medium swordsmen", "quality": "ordinary", "points": 6 },
+      "targetProfile": { "type": "Medium spearmen", "quality": "ordinary", "points": 7 },
+      "appliedCount": 9, "allowedMax": 16, "pointsDelta": 1, "dateCondition": null, "exclusions": [],
+      "exactSource": "data/army-lists/32-phoenicians-of-cyprus.json troops[1].profiles[0]+[1]" },
+    { "mode": "profile-choice", "sourceEntry": "Bowmen / Light infantry bow",
+      "sourcePool": { "min": 2, "max": 6 },
+      "sourceProfile": { "type": "Bowmen", "quality": "ordinary", "points": 7 },
+      "targetProfile": { "type": "Light infantry bow", "quality": "ordinary", "points": 4 },
+      "appliedCount": 1, "allowedMax": 6, "pointsDelta": -3, "dateCondition": null, "exclusions": [],
+      "exactSource": "data/army-lists/32-phoenicians-of-cyprus.json troops[2].profiles[0]+[1]" },
+    { "mode": "replace-some", "sourceEntry": "Warriors",
+      "sourcePool": { "min": 6, "max": 16 },
+      "sourceProfile": { "type": "Medium swordsmen", "quality": "ordinary", "points": 6 },
+      "targetProfile": { "type": "Heavy spearmen", "quality": "mediocre", "points": 6 },
+      "appliedCount": 0, "allowedMax": 16, "pointsDelta": 0, "dateCondition": { "after": -680 }, "exclusions": [],
+      "exactSource": "data/army-lists/32-phoenicians-of-cyprus.json troops[1]+troops[10]" },
+    { "mode": "profile-choice", "sourceEntry": "Sardinian and Spanish mercenaries (800-550 BC)",
+      "sourcePool": { "min": 0, "max": 4 },
+      "sourceProfile": { "type": "Medium swordsmen", "quality": "ordinary", "points": 6 },
+      "targetProfile": { "type": "Medium swordsmen impetuous", "quality": "ordinary", "points": 6 },
+      "appliedCount": 0, "allowedMax": 4, "pointsDelta": 0, "dateCondition": { "from": -800, "to": -550 }, "exclusions": [],
+      "exactSource": "data/army-lists/32-phoenicians-of-cyprus.json troops[8].profiles[0]+[1]" }
+  ],
+  "corps": [
+    {
+      "corpsId": "left", "name": "Left Wing",
+      "commander": { "quality": "ordinary", "isCic": false, "cost": 0 },
+      "units": [
+        { "entryName": "Chariots with 2 horses", "profileType": "Light chariot bow", "category": "Cv", "quality": "ordinary", "points": 9, "count": 2 },
+        { "entryName": "Warriors", "profileType": "Medium spearmen", "category": "MI", "quality": "ordinary", "points": 7, "count": 3 },
+        { "entryName": "Bowmen / Light infantry bow", "profileType": "Bowmen", "category": "LMI", "quality": "ordinary", "points": 7, "count": 2 },
+        { "entryName": "Light infantry javelin", "profileType": "Light infantry javelin", "category": "LI", "quality": "ordinary", "points": 4, "count": 1 }
+      ]
+    },
+    {
+      "corpsId": "centre", "name": "Centre",
+      "commander": { "quality": "competent", "isCic": true, "cost": 3 },
+      "units": [
+        { "entryName": "Chariots with 2 horses", "profileType": "Light chariot bow", "category": "Cv", "quality": "ordinary", "points": 9, "count": 2 },
+        { "entryName": "Warriors", "profileType": "Medium swordsmen", "category": "MI", "quality": "ordinary", "points": 6, "count": 3 },
+        { "entryName": "Warriors", "profileType": "Medium spearmen", "category": "MI", "quality": "ordinary", "points": 7, "count": 3 }
+      ]
+    },
+    {
+      "corpsId": "right", "name": "Right Wing",
+      "commander": { "quality": "ordinary", "isCic": false, "cost": 0 },
+      "units": [
+        { "entryName": "Chariots with 2 horses", "profileType": "Light chariot bow", "category": "Cv", "quality": "ordinary", "points": 9, "count": 2 },
+        { "entryName": "Warriors", "profileType": "Medium swordsmen", "category": "MI", "quality": "ordinary", "points": 6, "count": 3 },
+        { "entryName": "Warriors", "profileType": "Medium spearmen", "category": "MI", "quality": "ordinary", "points": 7, "count": 3 },
+        { "entryName": "Bowmen / Light infantry bow", "profileType": "Bowmen", "category": "LMI", "quality": "ordinary", "points": 7, "count": 2 },
+        { "entryName": "Bowmen / Light infantry bow", "profileType": "Light infantry bow", "category": "LI", "quality": "ordinary", "points": 4, "count": 1 },
+        { "entryName": "Light infantry javelin", "profileType": "Light infantry javelin", "category": "LI", "quality": "ordinary", "points": 4, "count": 2 }
+      ]
+    }
+  ],
+  "pointBreakdown": { "units": 197, "commanders": 3, "camp": 0, "total": 200 },
+  "sources": [
+    { "sourceId": "army-lists/32-phoenicians-of-cyprus", "location": "all troops[].profiles[].points", "sourceType": "army-list" },
+    { "sourceId": "Table_Page_81_Top", "location": "rows 'Ordinary Commander' (0) / 'Competent Commander' (3 at 200 pts)", "sourceType": "data-table" },
+    { "sourceId": "army-composition", "location": "§structure (3 corps), §budget (200 pts), §corps-composition, §commander-in-chief", "sourceType": "operation-spec" },
+    { "sourceId": "standard-200", "location": "§project-default (200 pts, 3 corps, mandatory camp, standard camp free)", "sourceType": "operation-spec" },
+    { "sourceId": "troop-type-category-mapping", "location": "entries 'Light chariot bow', 'Medium swordsmen', 'Medium spearmen', 'Bowmen', 'Light infantry bow', 'Light infantry javelin', 'Light infantry sling'", "sourceType": "data" }
+  ]
+}
