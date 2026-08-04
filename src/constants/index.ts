@@ -18,3 +18,5 @@ export {
   GEOMETRY_TOLERANCE_UD,
   FACING_CONVENTION,
 } from './geometry';
+// Re-Export Period/SubPeriod-Modell (G2-V5-A1)
+export { PERIODS, SUB_PERIODS, ROSTER_PERIOD_MAP, type PeriodName } from './period-model';

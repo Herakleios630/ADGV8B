@@ -6,6 +6,8 @@ import {
   CAPABILITY_MANIFEST,
   createInitialState,
   reduceAppState,
+  selectActivePlayer,
+  selectArmyValidation,
   selectCapabilityState,
   selectCurrentScreen,
   selectIsReadOnly,
@@ -14,6 +16,18 @@ import {
 import type { Action, AppState, CapabilityState } from './domain/types';
 // G1: START-SCREEN-Rendering (G1-B). KEINE Engine-Imports, KEIN State-Import ausser Typ.
 import { renderStartScreen } from './ui/start-screen';
+// G2-E: ARMY-SELECTION-Rendering (G2-D). Routing + Event-Delegation in main.ts (G2-E).
+// @source specs/02-architektur/data-flow.md §1, §3 — dispatch → Reducer → State → UI
+import { renderArmySelection } from './ui/army-selection';
+// G2-REWORK-A: Event-Handler-Extraktion (Event-Delegation auf document, idempotent).
+import { attachAllEventHandlers } from './ui/event-handlers';
+// G2-REWORK-C: Popup-Trigger in Dispatch-Pipeline (BLOCKENDE Guidance-Popups, transienter UI-State).
+// setup-handoff wird NIE von resolvePopupState returned (Option B: event-handler-gesteuert).
+// @source SPEC_BRIEF_G2.md §G2-REWORK-C | INTERACTION_BRIEF_G2.md §POPUP-SPEZIFIKATION
+import { showPopup, closePopup, resolvePopupState, getCurrentPopupType, isPopupOpen } from './ui/popup-manager';
+// G2-REWORK-R1: Ack-Reset bei neuer Auswahl (Zurück/Neues Spiel + Ändern). Transienter UI-State, kein Canonical State.
+// @source temp/subtask-G2-REWORK-R1-popup-acknowledge.md §main.ts
+import { resetPopupAck } from './ui/popup-acknowledge';
 
 // === STATE (einzige Mutation via reduceAppState) ===
 let appState: AppState = createInitialState();
@@ -84,7 +98,9 @@ function injectFoundationStyles(): void {
     '  border-radius: 4px;',
     '  padding: 10px 18px;',
     '  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);',
-    '  z-index: 1000;',
+    // REWORK-C: Toast z-index 50 — UNTER Popup-Overlay (1099) / Dialog (1100),
+    // sichtbar NACH Popup-Schliessung. @source SPEC_BRIEF_G2.md §G2-REWORK-C Z.260–261
+    '  z-index: 50;',
     '}',
   ].join('\n');
   document.head.appendChild(style);
@@ -161,6 +177,15 @@ export function renderApp(state: AppState): void {
     return;
   }
 
+  // G2-E: ARMY-SELECTION (G2-D playable) — Routing, Parchment-Hintergrund bleibt (G1).
+  // @source specs/02-architektur/ui-layout.md §Programm-Flow | specs/04-product/screen-flows.md §1
+  if (currentScreen === 'army-selection') {
+    ensureParchmentCanvas();
+    renderArmySelection(app, state);
+    triggerPopupIfNeeded(state);   // ← REWORK: Popup nach Screen-Render
+    return;
+  }
+
   // G0-Legacy: Foundation-Capability-Status (unverändert — Fallback)
   const container = document.createElement('div');
   container.setAttribute('data-testid', 'foundation-capability-status');
@@ -210,6 +235,31 @@ export function renderApp(state: AppState): void {
   app.appendChild(container);
 }
 
+/** Armee-Name für Toast-Texte: via availableRosters + players[].armyId (State nach Reducer). @source INTERACTION_BRIEF_G2.md §TRANSIENT-EVENTS */
+function getSelectedArmyName(playerId: string): string | null {
+  const state = getAppState();
+  const player = state.players.find((p) => p.id === playerId);
+  return player && player.armyId !== null
+    ? state.availableRosters.find((r) => r.rosterId === player.armyId)?.armyName ?? null
+    : null;
+}
+
+// === POPUP-TRIGGER (G2-REWORK-C: BLOCKENDE Guidance-Popups nach State-Wechsel/Screen-Render) ===
+/** Popup-Trigger nach jedem State-Wechsel und Screen-Render.
+ *  Dedupliziert: gleichen Popup-Typ nicht erneut oeffnen.
+ *  setup-handoff wird NIE von resolvePopupState returned (Option B: transient via event-handler).
+ *  @source SPEC_BRIEF_G2.md §G2-REWORK-C Z.208–219 */
+function triggerPopupIfNeeded(state: AppState): void {
+  const config = resolvePopupState(state);
+  if (!config) {
+    if (isPopupOpen()) closePopup();
+    return;
+  }
+  // Dedup: gleichen Typ nicht erneut oeffnen
+  if (getCurrentPopupType() === config.type) return;
+  showPopup(config);
+}
+
 // === TRANSIENT (Toast: HINWEIS, nicht blockend — kein Canonical State) ===
 export function handleTransient(action: Action): void {
   switch (action.type) {
@@ -217,12 +267,67 @@ export function handleTransient(action: Action): void {
       showToast(TOAST_ACTIVATE_MESSAGE);
       break;
     case 'NAVIGATE_TO':
-      // Erlaubte Screens (Reducer mutiert State): 'start' (G1), 'foundation-capability-status' (G0).
-      // Alle anderen Screens sind placeholder (G2-Handoff) → Identity im Reducer → Toast.
-      if (action.screen !== 'start' && action.screen !== 'foundation-capability-status') {
+      // Erlaubte Screens: 'start' (G1), 'foundation-capability-status' (G0), 'army-selection' (G2).
+      // Alle anderen Screens sind placeholder (G3+-Handoff) → Identity im Reducer → Toast.
+      if (action.screen !== 'start' && action.screen !== 'foundation-capability-status' && action.screen !== 'army-selection') {
         showToast(TOAST_NAVIGATION_BLOCKED_MESSAGE);
       }
       break;
+    case 'SELECT_ARMY': {
+      const playerName = getAppState().players.find((p) => p.id === action.playerId)?.name ?? action.playerId;
+      const armyName = getSelectedArmyName(action.playerId);
+      if (armyName) showToast(`${playerName} wählt ${armyName}`);
+      break;
+    }
+    // G2-V5-C: Period-Wechsel → Toast mit Period-Name (string statt Year, kein Math.abs mehr).
+    // Period-Change-Reset (Reducer setzt transientMessage) → Reset-Toast statt generischer Meldung.
+    // @source INTERACTION_BRIEF_G2.md §TRANSIENT-EVENTS | SPEC_BRIEF_G2.md §G2-V5-C
+    case 'SELECT_PERIOD': {
+      const resetMsg = getAppState().ui.transientMessage;
+      if (resetMsg === 'Auswahl zurückgesetzt — Periode geändert.') {
+        showToast(resetMsg);
+        break;
+      }
+      const p = getAppState().players.find(p => p.id === action.playerId);
+      const playerName = p?.name ?? action.playerId;
+      showToast(`${playerName}: Periode „${action.period}" gewählt.`);
+      break;
+    }
+    // G2-V5-C: SubPeriod-Wechsel → Toast (HINWEIS, nicht blockend).
+    // SubPeriod-Change-Reset (Reducer setzt transientMessage) → Reset-Toast statt generischer Meldung.
+    // @source INTERACTION_BRIEF_G2.md §TRANSIENT-EVENTS | SPEC_BRIEF_G2.md §G2-V5-C
+    case 'SELECT_SUBPERIOD': {
+      const resetMsg = getAppState().ui.transientMessage;
+      if (resetMsg === 'Auswahl zurückgesetzt — Sub-Periode geändert.') {
+        showToast(resetMsg);
+        break;
+      }
+      const p = getAppState().players.find(p => p.id === action.playerId);
+      const playerName = p?.name ?? action.playerId;
+      showToast(`${playerName}: Sub-Periode „${action.subPeriod}" gewählt.`);
+      break;
+    }
+    case 'CONFIRM_ARMY': {
+      const armyName = getSelectedArmyName(action.playerId);
+      if (!armyName) break;
+      showToast(action.playerId === 'P1'
+        ? `Spieler 1 hat ${armyName} gewählt. Spieler 2 ist dran.`
+        : `Spieler 2 hat ${armyName} gewählt.`);
+      break;
+    }
+    case 'EDIT_ARMY': {
+      // G2-E-REWORK-D: Change-Flow-Feedback — Toast nach Dispatch, kein State-Detail im UI.
+      // @source INTERACTION_BRIEF_G2.md §P1-/P2-FLOW UI-FLOW #6, §TRANSIENT-EVENTS (HINWEIS)
+      const playerName = getAppState().players.find((p) => p.id === action.playerId)?.name ?? action.playerId;
+      showToast(`${playerName} ändert seine Auswahl.`);
+      break;
+    }
+    case 'START_SETUP': {
+      const validation = selectArmyValidation(getAppState());
+      if (validation.status === 'valid') showToast('Beide Armeen bestätigt. Setup beginnt.');
+      else if (validation.diagnostics.length > 0) showToast(validation.diagnostics.join('; '));
+      break;
+    }
     case 'DISMISS_TRANSIENT':
       removeActiveToast();
       break;
@@ -233,10 +338,15 @@ export function handleTransient(action: Action): void {
 
 // === DISPATCH ===
 export function dispatch(action: Action): void {
+  // G2-REWORK-R1: Ack-Reset VOR reduceAppState/triggerPopupIfNeeded — Zurück/Neues Spiel (NAVIGATE_TO)
+  // + Ändern (EDIT_ARMY) = neue Auswahl → Guidance-Popup erneut zeigen.
+  // @source temp/subtask-G2-REWORK-R1-popup-acknowledge.md | tests/visual/army-selection-rework.spec.ts T16
+  if (action.type === 'NAVIGATE_TO' || action.type === 'EDIT_ARMY') resetPopupAck();
   const nextState = reduceAppState(appState, action);
   if (nextState !== appState) {
     appState = nextState;
     renderApp(appState);
+    triggerPopupIfNeeded(appState);  // ← REWORK: Popup nach State-Wechsel
   }
   // Transiente Nachrichten auch bei Identity (z.B. ACTIVATE_CAPABILITY auf placeholder).
   handleTransient(action);
@@ -247,87 +357,15 @@ export function getAppState(): AppState {
   return appState;
 }
 
-// === CLICK-HANDLER (Event-Delegation auf document — robust gegen Re-Render) ===
-let clickHandlerAttached = false;
-
-function attachClickHandler(): void {
-  if (clickHandlerAttached) return;
-  document.addEventListener('click', (event) => {
-    const target = event.target as HTMLElement | null;
-
-    // G1: START-SCREEN Buttons ([data-testid^="btn-"])
-    const btn = target?.closest('[data-testid^="btn-"]');
-    if (btn) {
-      const testId = btn.getAttribute('data-testid');
-      if (testId === 'btn-new-game') {
-        // „Neues Spiel" → Navigation zu army-selection (G2-Handoff, blockiert)
-        dispatch({ type: 'NAVIGATE_TO', screen: 'army-selection' });
-        return;
-      }
-      if (testId && testId.startsWith('btn-')) {
-        // Alle anderen START-SCREEN Buttons → Capability-Aktivierung (placeholder)
-        dispatch({ type: 'ACTIVATE_CAPABILITY', capability: testId });
-        return;
-      }
-    }
-
-    // G0-Legacy: Capability-Row
-    const row = target?.closest('[data-testid="capability-row"]');
-    if (row) {
-      const capabilityId = row.getAttribute('data-capability-id');
-      if (capabilityId) {
-        dispatch({ type: 'ACTIVATE_CAPABILITY', capability: capabilityId });
-      }
-    }
-  });
-  clickHandlerAttached = true;
-}
-
-// === KEYBOARD-HANDLER (Keyboard-Parität: Enter/Space auf fokussierbarer Row → Aktivierung) ===
-let keyHandlerAttached = false;
-
-function attachKeyHandler(): void {
-  if (keyHandlerAttached) return;
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    const target = event.target as HTMLElement | null;
-
-    // G1: START-SCREEN Buttons (gleiche Dispatch-Logik wie Click-Handler)
-    const btn = target?.closest('[data-testid^="btn-"]');
-    if (btn) {
-      const testId = btn.getAttribute('data-testid');
-      event.preventDefault(); // Space: Scrollen verhindern
-      if (testId === 'btn-new-game') {
-        dispatch({ type: 'NAVIGATE_TO', screen: 'army-selection' });
-        return;
-      }
-      if (testId && testId.startsWith('btn-')) {
-        dispatch({ type: 'ACTIVATE_CAPABILITY', capability: testId });
-        return;
-      }
-    }
-
-    // G0-Legacy: Capability-Row
-    const row = target?.closest('[data-testid="capability-row"]');
-    if (row) {
-      const capabilityId = row.getAttribute('data-capability-id');
-      if (capabilityId) {
-        event.preventDefault(); // Space: Scrollen verhindern
-        dispatch({ type: 'ACTIVATE_CAPABILITY', capability: capabilityId });
-      }
-    }
-  });
-  keyHandlerAttached = true;
-}
-
 // === START ===
 function startApp(): void {
   const app = document.getElementById('app');
   if (app) {
     renderApp(appState);
   }
-  attachClickHandler();
-  attachKeyHandler();
+  attachAllEventHandlers(dispatch, getAppState, selectActivePlayer);
+  // G2-E: Roster beim App-Start laden (idempotent — LOAD_ROSTERS Reducer macht Identity wenn bereits geladen)
+  dispatch({ type: 'LOAD_ROSTERS' });
 }
 
 // Immer Listener registrieren (auch fuer Tests, die DOMContentLoaded dispatch-en).

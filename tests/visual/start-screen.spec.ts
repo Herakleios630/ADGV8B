@@ -29,14 +29,13 @@ test('G1: START-SCREEN — initialer Render + Titel/Untertitel', async ({ page }
   }
 });
 
-test('G1: "Neues Spiel" klicken → Toast "Capability noch nicht verfügbar"', async ({ page }) => {
-  // G1 UI-FLOW #4 (INTERAKTION): Klick auf btn-new-game → Toast, Screen bleibt start
+test('G2: "Neues Spiel" klicken → Screen wechselt zu army-selection', async ({ page }) => {
+  // G2-E: btn-new-game dispatcht NAVIGATE_TO 'army-selection' → Screen-Wechsel, KEIN Toast.
+  // @source INTERACTION_BRIEF_G2.md §ROSTER-LISTE UI-FLOW #1 | SPEC_BRIEF_G2.md §G2-E Z.365–369
   await page.goto('/');
   await page.click('[data-testid="btn-new-game"]');
-  const toast = page.locator('[data-testid="transient-message"]');
-  await expect(toast).toBeVisible();
-  await expect(toast).toContainText('Capability noch nicht verfügbar');
-  await expect(page.locator('[data-testid="start-screen"]')).toHaveAttribute('data-screen', 'start');
+  await expect(page.locator('[data-screen="army-selection"]')).toBeVisible();
+  await expect(page.locator('[data-testid="transient-message"]')).not.toBeVisible();
 });
 
 test('G1: Platzhalter-Button klicken → Toast "Coming Soon"', async ({ page }) => {
@@ -49,16 +48,15 @@ test('G1: Platzhalter-Button klicken → Toast "Coming Soon"', async ({ page }) 
   await expect(page.locator('[data-testid="start-screen"]')).toHaveAttribute('data-screen', 'start');
 });
 
-test('G1: Keyboard Enter auf "Neues Spiel" → Toast wie Klick (I10/A06)', async ({ page }) => {
-  // G1 UI-FLOW #7 (INTERAKTION — Keyboard-Parität, accessibility.md §1.3)
-  // @source: INTERACTION_BRIEF_G1.md §Erforderliche Interaktions-Tests #4
+test('G2: Keyboard Enter auf "Neues Spiel" → Screen wechselt zu army-selection (I10/A06)', async ({ page }) => {
+  // G2-E: Enter auf btn-new-game dispatcht NAVIGATE_TO 'army-selection' (activateButton in main.ts).
+  // Keyboard-Parität (A06) bleibt erhalten — Enter verhält sich identisch zum Click.
+  // @source INTERACTION_BRIEF_G2.md §ROSTER-LISTE UI-FLOW #1 | SPEC_BRIEF_G2.md §G2-E Z.358–359
   await page.goto('/');
   await page.focus('[data-testid="btn-new-game"]');
   await page.keyboard.press('Enter');
-  const toast = page.locator('[data-testid="transient-message"]');
-  await expect(toast).toBeVisible();
-  await expect(toast).toContainText('Capability noch nicht verfügbar');
-  await expect(page.locator('[data-testid="start-screen"]')).toHaveAttribute('data-screen', 'start');
+  await expect(page.locator('[data-screen="army-selection"]')).toBeVisible();
+  await expect(page.locator('[data-testid="transient-message"]')).not.toBeVisible();
 });
 
 // T3b: btn-load → „Coming Soon" (INTERAKTION)
@@ -110,14 +108,13 @@ test('G1: „Optionen" klicken → Toast "Coming Soon"', async ({ page }) => {
 });
 
 // T5: Keyboard Space → wie Klick (von capability-status.spec.ts migriert)
-test('G1: Keyboard Space auf „Neues Spiel" → Toast wie Klick (A06)', async ({ page }) => {
-  // G1 UI-FLOW #7 (INTERAKTION — Keyboard-Parität, accessibility.md §1.3)
-  // @source: INTERACTION_BRIEF_G1.md §Erforderliche Interaktions-Tests #5 (migriert aus capability-status.spec.ts)
+test('G2: Keyboard Space auf „Neues Spiel" → Screen wechselt zu army-selection (A06)', async ({ page }) => {
+  // G2-E: Space auf btn-new-game dispatcht NAVIGATE_TO 'army-selection' (activateButton in main.ts).
+  // Keyboard-Parität (A06) bleibt erhalten — Space verhält sich identisch zum Click.
+  // @source INTERACTION_BRIEF_G2.md §ROSTER-LISTE UI-FLOW #1 | SPEC_BRIEF_G2.md §G2-E Z.358–359
   await page.goto('/');
   await page.focus('[data-testid="btn-new-game"]');
   await page.keyboard.press('Space');
-  const toast = page.locator('[data-testid="transient-message"]');
-  await expect(toast).toBeVisible();
-  await expect(toast).toContainText('Capability noch nicht verfügbar');
-  await expect(page.locator('[data-testid="start-screen"]')).toHaveAttribute('data-screen', 'start');
+  await expect(page.locator('[data-screen="army-selection"]')).toBeVisible();
+  await expect(page.locator('[data-testid="transient-message"]')).not.toBeVisible();
 });

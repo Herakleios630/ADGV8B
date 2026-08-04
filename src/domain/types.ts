@@ -115,8 +115,18 @@ export type AppState = {
     readonly currentScreen: ScreenId;
     readonly readOnly: boolean;
     readonly transientMessage: string | null;
+    readonly filterPeriodP1: string | null;      // Period-Name (G2-V5-A2, war number = effectiveDate.year)
+    readonly filterPeriodP2: string | null;
+    readonly filterSubPeriodP1: string | null;   // SubPeriod-Name der gewählten Period
+    readonly filterSubPeriodP2: string | null;
+    readonly selectedRosterP1: string | null;
+    readonly selectedRosterP2: string | null;
+    readonly confirmedP1: boolean;
+    readonly confirmedP2: boolean;
+    readonly armyValidation: ArmyValidationStatus;
   };
   readonly players: readonly Player[];
+  readonly availableRosters: readonly PrebuiltRoster[];
   readonly game: null; // null bis G2 (Setup)
 };
 
@@ -125,7 +135,14 @@ export type Action =
   | { readonly type: 'VIEW_CAPABILITY_STATUS' }
   | { readonly type: 'ACTIVATE_CAPABILITY'; readonly capability: string }
   | { readonly type: 'NAVIGATE_TO'; readonly screen: ScreenId }
-  | { readonly type: 'DISMISS_TRANSIENT' };
+  | { readonly type: 'DISMISS_TRANSIENT' }
+  | { readonly type: 'LOAD_ROSTERS' }
+  | { readonly type: 'SELECT_PERIOD'; readonly playerId: string; readonly period: string }
+  | { readonly type: 'SELECT_SUBPERIOD'; readonly playerId: string; readonly subPeriod: string }
+  | { readonly type: 'SELECT_ARMY'; readonly playerId: string; readonly rosterId: string }
+  | { readonly type: 'CONFIRM_ARMY'; readonly playerId: string }
+  | { readonly type: 'START_SETUP' }
+  | { readonly type: 'EDIT_ARMY'; readonly playerId: string };
 
 // === ZUKUNFTS-INTERFACES ===
 /** Phase-Contract (für G2 Setup-Validierung). @see ADR-001 */
@@ -139,4 +156,97 @@ export type PhaseContract = {
 export type Intent = {
   readonly type: string;
   readonly payload?: unknown;
+};
+
+// === PREBUILT-ROSTER (G2 — Datenbasis data/prebuilt-armies) ===
+/** Einheit aus einem Prebuilt-Katalog-Roster. @source schemas/prebuilt-roster.schema.json v1.0 */
+export type PrebuiltUnit = {
+  readonly entryName: string;       // 1:1 Katalog-Eintragsname
+  readonly profileType: string;     // 1:1 Katalog-Profiltyp
+  readonly category: TroopCategory; // aus data/troop-type-category-mapping.json
+  readonly quality: Quality;        // 'mediocre' | 'ordinary' | 'elite'
+  readonly points: number;          // per-unit, aus Katalog-Profil
+  readonly count: number;           // ≥1
+};
+
+/** Kommandant eines Prebuilt-Rosters. @source data/tables/Table_Page_81_Top.json */
+export type PrebuiltCommander = {
+  readonly quality: 'ordinary' | 'competent' | 'brilliant';
+  readonly isCic: boolean;
+  readonly cost: number;  // 0/3/6 aus Table_Page_81_Top.json
+};
+
+/** Feldlager eines Prebuilt-Rosters. @source schemas/prebuilt-roster.schema.json v1.0 */
+export type PrebuiltCamp = {
+  readonly type: 'standard' | 'fortified' | 'sacred';
+  readonly cost: number;
+};
+
+/** Korps eines Prebuilt-Rosters (max. 3: left/centre/right). @source specs/01-regelwerk/army-composition.md §corps-composition */
+export type PrebuiltCorps = {
+  readonly corpsId: 'left' | 'centre' | 'right';
+  readonly name: string;
+  readonly commander: PrebuiltCommander;
+  readonly units: readonly PrebuiltUnit[];
+};
+
+/** Roster-Option (Katalog-Auswahl/Umruestung). @source schemas/prebuilt-roster.schema.json v1.0 §rosterOptions.items */
+export type RosterOption = {
+  readonly mode: 'replace-all' | 'replace-some' | 'upgrade' | 'downgrade' | 'profile-choice' | 'add-support' | 'add-armour' | 'add-stakes'; // Schema required[0]
+  readonly sourceEntry?: string;    // Schema sourceEntry (Bedouin/Phoenician real)
+  readonly sourcePool?: {           // Schema sourcePool (Assyrian troops[9], Bedouin troops[0]+troops[5] real)
+    readonly sourceId?: string;
+    readonly entry?: string;
+    readonly min?: number;
+    readonly max?: number;
+  };
+  readonly sourceProfile?: { readonly type: string; readonly quality: Quality; readonly points: number }; // Schema sourceProfile (alle 6 Roster real)
+  readonly targetProfile: { readonly type: string; readonly quality: Quality; readonly points: number }; // Schema required[1]
+  readonly appliedCount: number;    // Schema required[2], minimum 0
+  readonly allowedMax?: number | null; // Schema allowedMax, null = unbeschränkt
+  readonly pointsDelta: number;     // Schema required[3]
+  readonly dateCondition?: { readonly after?: number; readonly from?: number; readonly to?: number } | null; // Schema dateCondition (Assyrian: null; Bedouin: {"after":-1000})
+  readonly exclusions?: readonly string[]; // Schema exclusions (leere Arrays real)
+  readonly exactSource: string;     // Schema required[4]
+};
+
+/** Effektives Datum (BC-Jahr als negative Integer). @source specs/01-regelwerk/army-composition.md §commander-in-chief */
+export type EffectiveDate = {
+  readonly year: number;         // negative Integer (BC)
+  readonly month: number | null;
+  readonly day: number | null;
+};
+
+/** Prebuilt-Roster aus data/prebuilt-armies (read-only Datenbasis). @source schemas/prebuilt-roster.schema.json v1.0 */
+export type PrebuiltRoster = {
+  readonly rosterId: string;                    // Pattern roster.{armyListId}.{points}
+  readonly armyListId: string;
+  readonly armyName: string;
+  readonly dateRange: string;
+  readonly region: string;
+  readonly commandValue: number;
+  readonly points: 200;
+  readonly format: 'standard-200';
+  readonly corps: readonly PrebuiltCorps[];
+  readonly camp: PrebuiltCamp;
+  readonly pointBreakdown: {
+    readonly units: number;
+    readonly commanders: number;
+    readonly camp: number;
+    readonly total: 200;
+  };
+  readonly sources: readonly { sourceId: string; location?: string; sourceType: string }[];
+  readonly effectiveDate?: EffectiveDate;
+  readonly rosterOptions?: readonly RosterOption[];
+  readonly contractVersion?: string;
+  readonly generatedBy?: 'prebuilt' | 'army-builder';
+  readonly generatedAt?: string;
+  readonly releaseId?: string;
+  readonly isReadOnly?: boolean;
+};
+
+/** Validierungs-Ergebnis der Armee-Auswahl (G2-C Reducer). @source specs/04-product/capability-states.md §1 */
+export type ArmyValidationStatus = {
+  readonly status: 'valid' | 'invalid';
+  readonly diagnostics: readonly string[];
 };
