@@ -55,16 +55,18 @@ describe('START-SCREEN Initialer Render (G1-C)', () => {
 });
 
 describe('Dispatch + Transiente Events (G1-C)', () => {
-  it('T4: Klick btn-new-game → Toast "Capability noch nicht verfügbar", State-Identität', () => {
+  it('T4: Klick btn-new-game → Screen wechselt zu army-selection, KEIN Toast (G2-E)', () => {
     const before = getAppState();
     document.querySelector('[data-testid="btn-new-game"]')!.dispatchEvent(
       new MouseEvent('click', { bubbles: true }),
     );
-    expect(getAppState()).toBe(before);
-    const toast = document.querySelector('[data-testid="transient-message"]');
-    expect(toast).not.toBeNull();
-    expect(toast?.textContent).toBe('Capability noch nicht verfügbar');
-    expect(document.querySelector('[data-testid="start-screen"]')?.getAttribute('data-screen')).toBe('start');
+    // G2-C-A: NAVIGATE_TO('army-selection') ist KEIN Identity mehr — State mutiert
+    expect(getAppState()).not.toBe(before);
+    expect(getAppState().ui.currentScreen).toBe('army-selection');
+    // G2-E: 'army-selection' ist in handleTransient (main.ts Z.244) als erlaubter
+    // Screen geführt → dispatch(NAVIGATE_TO 'army-selection') zeigt KEINEN Toast.
+    // (G1 erwartete hier Toast "Capability noch nicht verfügbar"; G2-E stellt um auf kein Toast.)
+    expect(document.querySelector('[data-testid="transient-message"]')).toBeNull();
   });
 
   it('T5: Klick btn-army-builder → Toast "Coming Soon", State-Identität', () => {
@@ -119,15 +121,17 @@ describe('Dispatch + Transiente Events (G1-C)', () => {
 });
 
 describe('Keyboard-Parität (A06 — START-SCREEN Buttons)', () => {
-  it('T6: Enter auf btn-new-game → Toast wie Klick, State-Identität', () => {
+  it('T6: Enter auf btn-new-game → Screen wechselt zu army-selection, KEIN Toast (G2-E)', () => {
     const before = getAppState();
     document.querySelector('[data-testid="btn-new-game"]')!.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),
     );
-    expect(getAppState()).toBe(before);
-    const toast = document.querySelector('[data-testid="transient-message"]');
-    expect(toast).not.toBeNull();
-    expect(toast?.textContent).toBe('Capability noch nicht verfügbar');
+    // G2-C-A: State mutiert, KEIN Identity mehr
+    expect(getAppState()).not.toBe(before);
+    expect(getAppState().ui.currentScreen).toBe('army-selection');
+    // G2-E: 'army-selection' erlaubter Screen → kein Toast
+    // (Keyboard Enter verhält sich identisch zum Click — handleTransient-Allowlist Check)
+    expect(document.querySelector('[data-testid="transient-message"]')).toBeNull();
   });
 
   it('Space auf btn-army-builder → Toast "Coming Soon", State-Identität', () => {

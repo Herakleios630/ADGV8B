@@ -1,5 +1,67 @@
 # FACT_MISMATCH_LOG
 
+## G2-V5-A2 — Vollständige Consumer-Migration (Final Review) | @code-reviewer | 2026-08-04
+- **RESOLVED:** Vorherige 40 typecheck-Fehler + 31 Test-Failures (Zwischenstand G2-V5-A2-REWORK) sind nach Abschluss der Consumer-Migration (G2-V5-B/C/E1-E3) vollständig behoben. Aktuell: `npm run typecheck` clean, `npm test` 24 Files / 287 Tests / 100% green.
+- **SIZE-WARNING:** `src/state/game-state.ts` = 293/300 Z (97.7%). Nächster Subtask mit Reducer-Logik MUSS in Feature-Reducer auslagern oder SubPeriod-Case extrahieren.
+- **Alle acht G2-V5-A2-Allowlist-Dateien innerhalb Limits.** Period-Migration von number→string vollständig rückstandsfrei. Keine `parseInt`-Reste, keine `-745`/`-999`-Leichen im Quellcode.
+- **Madge:** Keine zirkulären Imports.
+- **Immutability:** Reducer konsequent mit Spread/New-Object — kein state[key] = value.
+- **Debris:** Kein TODO/FIXME/XXX/console.log im Produktionscode.
+
+## G2-V5-A2-REWORK-TEST-SYNC | @code-reviewer | 2026-08-04
+- **typecheck (repo-weit):** 40 Fehler — ALLE in Dateien ausserhalb der Allowlist (`src/main.ts`, `src/ui/army-selection.ts`, `src/ui/event-handlers.ts`, `src/ui/__tests__/*`). Ursache: G2-V5-A2 BREAKING CHANGE (filterPeriod number→string). Diese Fehler sind VORBESTANDENE GAPS, nicht durch diesen REWORK verursacht.
+  → Folgesubtasks: G2-V5-B (three-level UI), G2-V5-C (integration), G2-V5-E1/E2/E3 (unit test updates)
+- **npm test (repo-weit):** 31 Failures — ALLE in UI-Testdateien ausserhalb der Allowlist. Gleiche Ursache wie oben (BREAKING CHANGE aus G2-V5-A2).
+- **Allowlist-Tests isoliert:** 35/35 gruen (3 Dateien, 0 Failures). `npx vitest run src/domain/__tests__/types.test.ts src/domain/__tests__/period-subperiod-types.test.ts src/state/__tests__/game-state.p2-period-sequencing.test.ts`
+- **Dateigrössen:** types.test.ts=198/200 Z (99%), period-subperiod-types.test.ts=71/200 Z (36%), p2-period-sequencing.test.ts=116/200 Z (58%). Alle innerhalb Limits.
+- **SIZE-WARNING:** types.test.ts=198/200 (99% des 200-Zeilen-Limits). Task Card erwartete ~196 Z, IST=198 Z. Naechster Subtask mit zusätzlichen Domain-Typ-Tests MUSS in neue Datei auslagern.
+  → @source: `src/domain/__tests__/types.test.ts` (198 Zeilen)
+  → @source: `temp/subtask-G2-V5-A2-REWORK-test-period-subperiod-sync.md` Z.28 (Prognose ~196 Z.)
+- **period-subperiod-types.test.ts:** 71 Zeilen statt erwarteter ~35 Z. Task-Card-Spec war nur der Code-Block ohne imports/describe/it-Struktur. 71 Z innerhalb 200-Limit — akzeptabel.
+  → @source: `src/domain/__tests__/period-subperiod-types.test.ts` (71 Zeilen)
+- **p2-period-sequencing.test.ts:** 116/200 Z (58%). Numerische Period-Werte (-745, -999) vollständig auf String-Literale migriert. SELECT_SUBPERIOD-Testsuite (2 Tests) hinzugefügt. filterSubPeriod-Assertions in Period-Change-Reset-Tests ergänzt.
+- **Debris:** Kein TODO/FIXME/XXX/console.log in den 3 Allowlist-Dateien.
+- **Circulare Imports:** `npx madge --circular src/` = clean.
+- **git status:** types.test.ts (modified) + period-subperiod-types.test.ts (new) + p2-period-sequencing.test.ts (new) — KEINE Fremddateien innerhalb des REWORK-Scopes. `src/domain/types.ts`, `src/state/game-state.ts`, `src/main.ts` wurden durch G2-V5-A2 (Vorgängersubtask) modifiziert, NICHT durch diesen REWORK.
+
+## G2-REWORK-R2 | @code-reviewer | 2026-08-04
+- **Dateigröße**: `src/ui/army-selection.ts` = 199/200 Zeilen (99.5% des 200-Zeilen-Limits für Engine/UI). Nächster Subtask MUSS auslagern — kein Platz für weitere Features.
+  → @source: `temp/subtask-G2-REWORK-R2-army-selection-a11y-status.md` (Task Card erwartet ≤200 Z)
+- **Dateigröße**: `src/ui/__tests__/army-selection.test.ts` = 169/200 Zeilen (84.5%). Annäherung ans Limit — nächster Subtask mit zusätzlichen Tests wird Split benötigen.
+
+## G2-REWORK-R2C | @code-reviewer | 2026-08-04
+- **SIZE-WARNING**: `tests/visual/army-selection.spec.ts` = 200/200 Zeilen (100% des 200-Zeilen-Limits). Datei am exakten Limit — Kein Platz fuer weitere Playwright-Tests. Task Card erwartete ~200 Z, IST = 200 Z. Status: AM LIMIT (nicht >Limit, daher kein BLOCK).
+  → @source: `tests/visual/army-selection.spec.ts` (200 Zeilen)
+  → @source: `temp/subtask-G2-REWORK-R2C-playwright-status-sync.md` Z.28 (Prognose ~200 Z.)
+- **SIZE-WARNING**: `tests/visual/army-selection-rework.spec.ts` = 200/200 Zeilen (100% des 200-Zeilen-Limits). Datei am exakten Limit — Task Card erwartete ~165 Z, IST = 200 Z (+35 ueber Prognose). T17-T19 wurden entgegen Task-Card-Plan im rework-spec statt army-selection-spec platziert. Naechster Subtask MUSS auslagern.
+  → @source: `tests/visual/army-selection-rework.spec.ts` (200 Zeilen)
+  → @source: `temp/subtask-G2-REWORK-R2C-playwright-status-sync.md` Z.29 (Prognose ~165 Z.)
+- **Test-Verteilung**: R2C-T17, T18, T19 in `army-selection-rework.spec.ts` statt wie in Task Card geplant in `army-selection.spec.ts`. Keine funktionale Abweichung — alle 7 neuen Tests (R2C-T13–T19) sind implementiert und verwenden native `page.selectOption` mit Value-Strings. T14-Extension (P2-Dropdown enabled nach P1-Confirm) korrekt in Z.75-76. Status: AKZEPTIERT (Pragmatische Umverteilung wegen 200-Z-Limit).
+- **R2C-T19 data-testid**: Verwendet `btn-change-roster-p1` statt Task-Card-Vorgabe `btn-change-p1`. Beide IDs sind in `event-handlers.ts` Z.48 als Alias registriert — kein funktionaler Unterschied. Status: AKZEPTIERT.
+- **native selectOption**: Alle Period/Roster-Wahlen verwenden `page.selectOption(data-testid, value)`. Werte sind native Option-Values (-745, -999, roster.*.200). Keine Label-basierte Selektion. Status: BESTANDEN.
+- **I10/I11/I13**: Alle Tests click+expect / selectOption+expect (I10). Kein test.only/skip, keine timeouts/sleeps (I11). Alle Elemente via data-testid (I13, 100+ Instanzen). Status: BESTANDEN.
+- **Sonstige Checks**: `npm run typecheck` clean, `npm test` 274/274 gruen, `npx madge --circular src/` clean. Kein TODO/FIXME/XXX. Kein console.log. Keine Produktionscode-Aenderungen (nur die zwei Allowlist-Dateien). Status: BESTANDEN.
+
+## G2-REWORK-R2B | @code-reviewer | 2026-08-04
+- **SIZE-WARNING**: `src/ui/__tests__/army-selection.test.ts` = 200/200 Zeilen (100% des 200-Zeilen-Limits). Datei am exakten Limit — Nächster Subtask mit Test-Erweiterungen MUSS Tests auslagern. Task Card erwartete ~188 Z. (+8 Z), IST = 200 Z. (+12 Z über Prognose durch kumulative R2A+R2B-Änderungen).
+  → @source: `src/ui/__tests__/army-selection.test.ts` (200 Zeilen)
+  → @source: `temp/subtask-G2-REWORK-R2B-option-data-attrs.md` Z.33 (Prognose ~188 Z.)
+- **data-option-source / data-option-target**: Attribute korrekt hinzugefügt in `src/ui/army-detail-card.ts` Z.67–68 mit vollen Display-Strings `"{type} ({quality}, {points}pts)"`. T11b validiert 3 Optionen mit exakten Werten. `data-option-source-type`/`data-option-target-type` erhalten (Rückwärtskompatibilität). Keine Regression in `army-selection-datecondition.test.ts` (6/6 Tests grün). Status: BESTANDEN.
+  → @source: `src/ui/army-detail-card.ts` Z.54–55 (srcLabel/tgtLabel), Z.67–68 (data-Attribute)
+  → @source: `src/ui/__tests__/army-selection.test.ts` Z.173–184 (T11b)
+- **State Guard + Test Sync**: `npm run typecheck` clean, `npm test` 274/274 gruen, madge clean. P2 Reducer Guard korrekt in SELECT_PERIOD (Z.150), SELECT_ARMY (Z.173), CONFIRM_ARMY (Z.194) — alle drei geben Identity zurück wenn `!confirmedP1`. Period-Change Reset Signal via `transientMessage`: `"Auswahl zurückgesetzt — Periode geändert."` bei `hadPriorSelection`, sonst unverändert. Spiegelmatch explizit erlaubt (Z.176, Z.279–280). 8 neue Tests in `game-state.p2-period-sequencing.test.ts` (91 Z). 8 Tests synchronisiert in `game-state.selection.test.ts` (191 Z) + `game-state.validation.test.ts` (199 Z). Status: BESTANDEN.
+  → @source: `src/state/game-state.ts` Z.150, Z.173, Z.194 (P2-Guard), Z.154/Z.161–163 (Period-Reset)
+  → @source: `temp/subtask-G2-REWORK-R2B-state-p2-guard-period-reset.md`
+  → @source: `temp/subtask-G2-REWORK-R2B-test-sync-selection-validation.md`
+- **SIZE-WARNING**: `src/state/__tests__/game-state.selection.test.ts` = 191/200 Zeilen (96%). Nächster Subtask MUSS auslagern.
+  → @source: `src/state/__tests__/game-state.selection.test.ts` (191 Zeilen)
+- **SIZE-WARNING**: `src/state/__tests__/game-state.validation.test.ts` = 199/200 Zeilen (99.5%). Kritisches Limit — nächster Subtask MUSS splitten.
+  → @source: `src/state/__tests__/game-state.validation.test.ts` (199 Zeilen)
+
+## G2-V3-E | @code-reviewer | 2026-08-04
+- **Dateigröße**: `src/ui/__tests__/popup-manager.test.ts` = 200/200 Zeilen (100% des 200-Zeilen-Limits fuer UI-Komponenten). Kein Platz fuer weitere Tests. Naechster Subtask MUSS auslagern.
+  → @source: `temp/subtask-G2-V3-E-unit-test-consolidation.md` (Popup-Manager-Tests 1–16 alle enthalten)
+
 ## G0-C2 | @rules-reviewer | 2026-08-02
 - **factId `operational.geometry.orientation`**: Task Card (`temp/subtask-G0-C2-facing.md` Z. 75) und `SPEC_BRIEF_G0.md` (Z. 423–424) enthalten falsche `rightVector`-Beispiele: `0°→(0,-1), 90°→(1,0)`. Die korrekte ADR-006-Formel `(-sin θ, cos θ)` ergibt `0°→(0,1), 90°→(-1,0)`. Der Code `facing.ts` implementiert die Formel korrekt. **Entscheidung:** ADR-006 (Level 4) gewinnt. Code bleibt unverändert. Task Card und SPEC_BRIEF müssen korrigiert werden.
   → @source: ADR-006 §Decision (`right-lateral vector = (-sin θ, cos θ)`)
@@ -394,4 +456,161 @@ Die Katalog-JSONs wurden mit `sharedPool{min,max}` pro Entry transkribiert. Die 
   eindeutig troops[9].
   → **Entscheidung:** Katalog (Stufe 2) gewinnt. Alle neuen @source-Verweise (JSON exactSource,
     DATA_RULES_G2.md §9.2 #13, dieser Log) verwenden troops[9].
-  → @source: `data/army-lists/09-assyrian-empire-sargonid.json` troops[8] vs. troops[9] (0-basierte Indizes)
+  →   @source: `data/army-lists/09-assyrian-empire-sargonid.json` troops[8] vs. troops[9] (0-basierte Indizes)
+
+## [G2-B] | @code-reviewer | 2026-08-03
+- [ALLOWLIST-VIOLATION] src/engine/army/domain-context.md (27 Zeilen) ist nicht in der
+  Task-Card-ALLOWLIST (die nur roster-loader.ts + __tests__/ erlaubt). → Muss gelöscht werden.
+  → Datei: src/engine/army/domain-context.md
+- [ALLOWLIST-VIOLATION] src/domain/types.ts:125,135 — G2-B fügte `LOAD_ROSTERS`-Action und
+  `availableRosters`-Feld hinzu, obwohl das Task-Card-ALLOWLIST explizit sagt:
+  "src/domain/types.ts (G2-A — bereits fertig, UNVERÄNDERT lassen)".
+  → Datei: src/domain/types.ts:125,135
+- [SIZE-WARNING] src/engine/army/__tests__/roster-loader.test.ts = 177/200 Zeilen (88.5%).
+  Über 80%-Schwelle, nächster Subtask MUSS auslagern.
+
+## [G2-C-A + REWORK1 + REWORK2] | @code-reviewer | 2026-08-03
+
+### STATUS: BESTANDEN (2 Minor-Findings, 0 Blocker)
+
+- **F1 (SCOPE-ÜBERSCHREITUNG) — REWORK1 game-state.test.ts:**
+  Task Card `subtask-G2-C-A-REWORK1-test-state-sync.md` spezifiziert "NUR Zeile 88–92 ersetzen"
+  und "git diff bestätigt ≤5 Zeilen". Tatsächlicher Diff: 23 Zeilen in 3 Blöcken:
+  - Zeile 36-40: players-Assertion `[]`→`[{id:'P1',...},{id:'P2',...}]` (G2-A-Folgeänderung)
+  - Zeile 88-95: NAVIGATE_TO army-selection → Mutation (REWORK1-Scope, korrekt)
+  - Zeile 171-182: CAPABILITY_MANIFEST 12→11 placeholders + army-selection: playable (G2-A-Folgeänderung)
+  Die Extra-Änderungen sind fachlich KORREKT (G2-A-Änderungen an createInitialState/CAPABILITY_MANIFEST
+  brechen sonst die Tests; 163/163 Tests grün). Der Worker überschritt jedoch den expliziten REWORK1-Scope
+  ohne separaten Rework oder dokumentierte Scope-Erweiterung im Report.
+  → @source: `temp/subtask-G2-C-A-REWORK1-test-state-sync.md` Z.10 (Scope "NUR Zeile 88–92")
+  → @source: `src/state/__tests__/game-state.test.ts` Z.36-40, Z.88-95, Z.171-182 (3 Änderungsblöcke)
+  → @source: `git diff src/state/__tests__/game-state.test.ts` (23 Zeilen Diff)
+
+- **F2 (MINOR) — game-state.selection.test.ts Test 4 nur 2 Assertions:**
+  Test "SELECT_ARMY('P2', valid) setzt selectedRosterP2 + players[1].armyId" (Z.51-56)
+  hat nur 2 expect()-Aufrufe. Reviewer-Checkliste verlangt ≥3 Assertions pro Test.
+  Empfehlung: `expect(nextState).not.toBe(base)` für Immutability-Prüfung ergänzen.
+  → @source: `src/state/__tests__/game-state.selection.test.ts` Z.51-56
+  → @source: `temp/subtask-G2-C-A-state-selection.md` Z.196 (Immutability-Check gefordert)
+
+### VERIFIZIERTE CHECKS
+- `npm run typecheck`: clean ✅
+- `npm test`: 163/163 gruen (10 files) ✅
+- `npx madge --circular src/`: 0 Zirkel ✅
+- Dateigrößen: game-state.ts 235/300, selection.test.ts 120/200, game-state.test.ts 188/200, main.test.ts 189/200 ✅
+- Immutability: SELECT_ARMY/CONFIRM_ARMY/NAVIGATE_TO army-selection geben neue Objekte via Spread ✅
+- ALLOWLIST: G2-C-A (game-state.ts + selection.test.ts), REWORK1 (game-state.test.ts), REWORK2 (main.test.ts) ✅
+- types.ts/types.test.ts-Änderungen stammen aus G2-A (Vorgänger-Task), nicht G2-C-A/REWORKs ✅
+- Keine TODO/FIXME/console.log in State-Dateien ✅
+- Keine zirkulären Imports ✅
+
+## [G2-C-A Re-Review (Spiegelmatch-Erlaubnis)] | @code-reviewer | 2026-08-03
+- [BESTANDEN] Re-Review nach User-Entscheidung "Spiegelmatches erlaubt".
+  - Spiegelmatch: EXPLIZIT erlaubt in Reducer (game-state.ts:140), Test (selection.test.ts:71-80), SPEC_BRIEF_G2.md:173 und C-B-Plan (Task Card:109-110, :269) ✅
+  - Defensive-Rejection: Invalid player (P3 → Identity), invalid roster (nonexistent → Identity), CONFIRM_ARMY ohne Auswahl (→ Identity) alle getestet ✅
+  - Tests: 12 Tests in selection.test.ts, ≥3 Assertions pro Test (REWORK3 F2 behoben) ✅
+  - Allowlist: game-state.ts + selection.test.ts modifiziert; game-state.test.ts + main.test.ts via REWORK1/2 ✅
+  - C-B-Plan-Konsistenz: validateArmies-Stub forward-kompatibel, Spiegelmatch-Regel identisch ✅
+  - WARNUNG: game-state.test.ts 188/200 (94%), main.test.ts 189/200 (94.5%) >80%-Schwelle
+  - Keine neuen Blocker.
+
+## [G2-TYPES-REWORK + G2-D-REWORK] | @code-reviewer | 2026-08-03
+- [BESTANDEN] Beide Reworks technisch sauber integriert.
+  - typecheck: 0 Fehler ✅
+  - Tests: 198/198 gruen ✅
+  - Zirkel: 0 ✅
+  - RosterOption-Type: schema-konform (sourceProfile/targetProfile-Objekte, dateCondition Objekt|null), keine alten source/target-Strings ✅
+  - UI: verwendet echten RosterOption-Type ohne Assertion/any (DOM-Style-Workaround `as unknown as Record<string,string>` in army-selection.ts:24 betrifft CSSStyleDeclaration, nicht RosterOption) ✅
+  - Textmarker (F4): data-selection-marker mit "✓ Ausgewählt"/"✓ Bestätigt"/display:none ✅
+  - Kontrast (F5a/F5b): 18.66px bold #c0392b + #1a1a3e Hintergrund statt opacity ✅
+  - Kein dispatch/keydown im UI-Modul (F6) ✅
+  - Allowlist G2-TYPES-REWORK: types.ts, types.test.ts, roster-option-types.test.ts ✅
+  - Allowlist G2-D-REWORK: army-selection.ts, army-selection.test.ts ✅
+  - WARNUNG: army-selection.ts 184/200 (92%), types.test.ts 181/200 (90.5%) >80%-Schwelle. Naechster Subtask MUSS auslagern.
+   - Keine Regression, keine Blocker.
+
+## G2-REWORK-A + G2-REWORK-B | @code-reviewer | 2026-08-04
+- **BESTANDEN — 0 Blocker.** Kombinierter technischer Review nach vollständiger Forward-Dependency-Resolution.
+
+### VERIFIZIERTE CHECKS
+- `npm run typecheck`: clean (Forward-Dep A→B vollständig aufgelöst) ✅
+- `npm test`: 17/17 Dateien, 228/228 Tests gruen ✅
+- `npx madge --circular src/`: 0 Zirkel ✅
+- `src/main.ts`: 317/400 (79.3%) — Event-Handler-Block (Z.299–380) vollständig entfernt ✅
+- `src/ui/event-handlers.ts`: 146/200 (73%) — Popup-Button-Stubs (btn-popup-ok/change/confirm) implementiert ✅
+- `src/ui/popup-manager.ts`: 189/200 (94.5%) — alle 7 Exports + 5 Popup-Typen ✅
+- `src/ui/__tests__/popup-manager.test.ts`: 149/200 (74.5%) — 13/13 Testfälle ✅
+
+### SIZE-WARNINGS
+- ⚠️ **F1 — popup-manager.ts: 189/200 (94.5%)**: Naechster Subtask (G2-REWORK-C) MUSS auf Limit achten. Bereits knapp unter 200.
+  → @source: `src/ui/popup-manager.ts` (189 Zeilen)
+  → @source: `temp/subtask-G2-REWORK-B-popup-manager.md` Z.22 (Limit 200)
+- ⚠️ **F2 — game-state.ts: 298/300 (99.3%)**: Extern zu REWORK-A/B. Bereits dokumentiert in G2-E-REWORK-B F1.
+  → @source: `src/state/game-state.ts` (298 Zeilen)
+- ⚠️ **F3 — army-selection.ts: 198/200 (99%)**: Extern zu REWORK-A/B. Bereits dokumentiert in G2-D-REWORK.
+  → @source: `src/ui/army-selection.ts` (198 Zeilen)
+
+### ARCHITEKTUR-ENTSCHEIDUNGEN (bestätigt)
+- Popup-State ist transient (Modul-Variable `currentPopup`), KEIN Canonical State ✅
+- `resolvePopupState` ist Pure Function, gibt NIE `setup-handoff` zurück ✅
+- `setup-handoff` wird NUR via event-handler nach Summary-Confirm erzeugt (Option B) ✅
+- Focus-Trapping: Escape=close, Tab zirkuliert, Fokus-Rückkehr nach close ✅
+- Keine innerHTML in Produktionscode (nur createElement + textContent) ✅
+- Keine Funktion >4 Parameter (activateButton=4, restliche ≤3) ✅
+- Popup-manager importiert NICHTS aus army-selection.ts ✅
+- window.__popupManager__ Export für Playwright-Tests ✅
+
+## [G2-V3-B] | @code-reviewer | 2026-08-04
+- **SIZE-WARNING**: `src/ui/army-selection.ts`: 200/200 Zeilen (100% des 200-Zeilen-Limits fuer UI-Komponenten). Datei am exakten Limit — kein Platz fuer Erweiterungen. Naechster Subtask, der army-selection.ts aendert, MUSS auslagern oder splitten.
+  → @source: `src/ui/army-selection.ts` (200 Zeilen)
+  → @source: `temp/subtask-G2-V3-B-one-page-ui.md` Z.20 (Limit 200)
+- **SIZE-WARNING**: `src/ui/__tests__/army-selection.test.ts`: 168/200 Zeilen (84%). Ueber 80%-Schwelle. Naechster Test-Subtask MUSS Tests auslagern.
+  → @source: `src/ui/__tests__/army-selection.test.ts` (168 Zeilen)
+  → @source: `temp/subtask-G2-V3-B-one-page-ui.md` Z.21 (Limit 200)
+- **Keine technischen Mismatches**: typecheck clean, 252/252 Tests gruen, 0 Zirkel-Imports, kein innerHTML/insertAdjacentHTML, kein dispatch() im UI-Modul, alle I13-DOM/data-testid-Attribute vorhanden (teils via Template-Literals), One-Page-Layout mit `data-selection-layout="one-page-period-roster"`, 6 Period-Werte aus echten Roster-Daten, max-height+overflow:hidden gegen Page-Scroll, ALLOWLIST eingehalten. Status: BESTANDEN.
+  → @source: `src/ui/army-selection.ts` (200 Z.)
+  → @source: `src/ui/__tests__/army-selection.test.ts` (168 Z.)
+  → @source: `src/ui/__tests__/army-selection-rework.test.ts` (62 Z.)
+  → @source: `temp/subtask-G2-V3-B-one-page-ui.md` (Baseline)
+
+## G2-E-REWORK-B | @code-reviewer | 2026-08-03
+- **F1 — SIZE-WARNING**: `src/state/game-state.ts`: 298/300 Zeilen (99.3%). Naechster Subtask MUSS auslagern.
+  → @source: `temp/subtask-G2-E-REWORK-B-state-edit-confirmed.md` Z.22 (Limit 300)
+- **F2 — ALLOWLIST-ABWEICHUNG**: 8 Dateien im working tree, nur 3 in Original-Allowlist. Betroffene Dateien ausserhalb: FACT_MISMATCH_LOG.md, src/__tests__/main.test.ts, src/domain/__tests__/types.test.ts, src/domain/types.ts, src/main.ts, src/state/__tests__/game-state.test.ts, tests/visual/start-screen.spec.ts. Aenderungen plausibel aus Sibling-Cards (A/C/D/E). User spricht von „amended Allowlist".
+  → @source: `temp/subtask-G2-E-REWORK-B-state-edit-confirmed.md` Z.247–258 (Original-Allowlist)
+- **F3 — SPEC-ABWEICHUNG (EDIT_ARMY-Guard)**: `src/state/game-state.ts:191` hat Guard `if (state.ui[field] === null) return state`. Task-Card-Spec Z.80–98 hat diesen Guard NICHT. Guard ist KORREKT (ermoeglicht `toBe`-Identity fuer unselektierten Spieler). Verbesserung ggü. Spec.
+  → @source: `temp/subtask-G2-E-REWORK-B-state-edit-confirmed.md` Z.80–98 (Spec ohne Guard)
+  → @source: `src/state/game-state.ts` Z.191 (tatsaechliche Guard-Implementierung)
+
+## G2-REWORK-C | @code-reviewer | 2026-08-04
+- **F1 — DOPPELTER triggerPopupIfNeeded-Aufruf (army-selection)**: `dispatch()` Z.314 + `renderApp()` Z.182 rufen beide `triggerPopupIfNeeded` auf. Bei `army-selection`-State-Änderungen doppelter Call. Dedup (Z.256) fängt ab, aber redundanter DOM-Zugriff + Resolver-Aufruf. Task Card verlangt BEIDE Aufrufpunkte explizit → by-design, kein Bug. Kein Blocker.
+  → @source: `src/main.ts` Z.182 (renderApp-Aufruf)
+  → @source: `src/main.ts` Z.314 (dispatch-Aufruf)
+  → @source: `temp/subtask-G2-REWORK-C-popup-integration.md` Z.99–117, 119–144 (Task Card fordert beide)
+
+- **F2 — STALER KOMMENTAR in popup-manager.ts**: Z.30-31 referenziert "Toast=1000 (src/main.ts Z.94)". Toast ist jetzt z-index:50 (main.ts Z.100). popup-manager.ts NICHT in G2-REWORK-C-Allowlist → hier nicht korrigierbar. Kein funktionaler Einfluss.
+  → @source: `src/ui/popup-manager.ts` Z.30-31 (stale comment)
+  → @source: `src/main.ts` Z.100 (aktueller Toast z-index: 50)
+
+- **F3 — SPEC_BRIEF-Z-Index vs. popup-manager.ts-Z-Index**: SPEC_BRIEF_G2.md Z.260-261 sagt Popup-Overlay=99, Dialog=100. popup-manager.ts (G2-REWORK-B) verwendet 1099/1100. Funktionale Anforderung (Toast 50 < Popup) ist erfüllt. popup-manager.ts nicht in C-Allowlist.
+  → @source: `SPEC_BRIEF_G2.md` Z.260–261 (Spezifikation 99/100)
+  → @source: `src/ui/popup-manager.ts` Z.31–32 (Implementierung 1099/1100)
+
+- **G2-REWORK-C-Status: BESTANDEN.** typecheck clean, 235/235 Tests, 0 Zirkel, main.ts 341 Z (90.8% von 400), army-selection.ts unverändert 198 Z, Toast z-index 50 korrekt, triggerPopupIfNeeded korrekt integriert, Setup-Handoff-Flow korrekt (Option B). 3 kosmetische Findings (kein Blocker).
+
+## G2-REWORK-REVIEWER-B | @code-reviewer | 2026-08-04
+- **SIZE-WARNING**: `src/ui/__tests__/popup-focus.test.ts` = 175/200 Zeilen (87.5%). Über 80%-Schwelle. Baseline-Ziel war ~137 Zeilen (+38 Z durch zusätzliche restoreFocusAfterPopup/focusCurrentScreen-Tests). Nächster Subtask, der popup-focus-Tests erweitert, MUSS auslagern. KEIN BLOCKER — unter 200-Limit.
+  → @source: `src/ui/__tests__/popup-focus.test.ts` (175 Zeilen)
+  → @source: `temp/subtask-G2-REWORK-REVIEWER-B-popup-focus-v3-selectors.md` Z.49 (Prognose ~137 Z.)
+- **G2-REWORK-REVIEWER-B-Status: BESTANDEN.** typecheck clean, 284/284 Tests, 0 Zirkel, v3-Fokus-Priorität korrekt (period-select-p1 → p2 → army-roster-select-p1 → p2 → v2-Legacy → Screen), `:not([disabled])`-Filterung korrekt, `visibleEnabled`-Konstante als DRY-Verbesserung gegenüber Baseline, 18 Tests mit guter Randfallabdeckung, popup-focus.ts 72 Z (36%), Allowlist eingehalten.
+
+## G2-V5-B | @code-reviewer | 2026-08-04
+- **SIZE-WARNING (F1):** `src/ui/army-selection.ts`: 195/200 Zeilen (97.5%). Weit über 80%-Schwelle. Nächster Subtask, der army-selection.ts erweitert, MUSS auslagern (z.B. createStatusLine oder emptyStateReason in eigenen Helper extrahieren).
+  → @source: `src/ui/army-selection.ts` (195 Zeilen)
+- **LINE-COUNT-DELTA (F2):** `src/ui/popup-focus.ts`: 79 Zeilen (Plan ~76). +3 Z durch erweiterte v5-Prioritäts-Kommentare (subperiod-select). Weit unter 200-Limit, kein Handlungsbedarf.
+  → @source: `src/ui/popup-focus.ts` (79 Zeilen)
+- **DOCSTRING-CODE-DISKREPANZ (F3):** `emptyStateReason`-Docstring (Z.81) listet „No-Match" als behandelten Zustand, aber die Implementierung hat keinen `return 'Kein Roster für diese Auswahl gefunden.'`-Pfad. Task Card stuft „No-Match" als „Defensiv" ein — in aktuellen Codepfaden unreachable. Kein funktionaler Impact.
+  → @source: `src/ui/army-selection.ts` Z.81 vs Z.84–95
+- **G2-V5-B-Status: BESTANDEN.** typecheck clean, 287/287 Tests, 0 Zirkel, Dreistufen-Hierarchie (Period→SubPeriod→Roster) korrekt implementiert, native `<select>`-Elemente mit dynamischen Counts, 5 Leer-Zustands-Texte, `data-selected-period`/`data-selected-subperiod` statt `data-filter-period`, Popup-Fokus-Gap behoben (subperiod-select Priorität 2), alle I13-DOM-Attribute vorhanden, kein innerHTML/insertAdjacentHTML, kein dispatch()/addEventListener() im UI-Modul, Allowlist eingehalten.
+
+
