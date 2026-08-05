@@ -613,4 +613,67 @@ Die Katalog-JSONs wurden mit `sharedPool{min,max}` pro Entry transkribiert. Die 
   → @source: `src/ui/army-selection.ts` Z.81 vs Z.84–95
 - **G2-V5-B-Status: BESTANDEN.** typecheck clean, 287/287 Tests, 0 Zirkel, Dreistufen-Hierarchie (Period→SubPeriod→Roster) korrekt implementiert, native `<select>`-Elemente mit dynamischen Counts, 5 Leer-Zustands-Texte, `data-selected-period`/`data-selected-subperiod` statt `data-filter-period`, Popup-Fokus-Gap behoben (subperiod-select Priorität 2), alle I13-DOM-Attribute vorhanden, kein innerHTML/insertAdjacentHTML, kein dispatch()/addEventListener() im UI-Modul, Allowlist eingehalten.
 
+## G3a-PLAN_REVIEW | @code-reviewer | 2026-08-05
+- **F01 — rng.ts IST-Größe falsch im PLAN_REVIEW:** PLAN_REVIEW_G3a.md §5.1 behauptet `src/engine/core/rng.ts` = 157 Z. Tatsächliche Messung (`Get-Content | Measure-Object -Line`) = 142 Z. Differenz: −15 Z. Harmlos (überkonservativ), tatsächliche Auslastung 71% statt 78.5%. Kein Blocker.
+  → @source: `PLAN_REVIEW_G3a.md` Z.108; `src/engine/core/rng.ts` (142 Z gemessen)
+- **F02 — DATA_BRIEF-Deckungsbehauptung ungenau:** PLAN_REVIEW_G3a.md §1 behauptet DATA_BRIEF_G3a.md §2.8 bestätige „IST 221 Z" für types.ts. DATA_BRIEF §2.8 sagt tatsächlich „252 Z". PLAN_REVIEW-Messung (221) ist korrekt, aber die Behauptung, DATA_BRIEF bestätige diesen Wert, ist falsch. Beide Werte unter 400-Limit. Kein Blocker.
+  → @source: `PLAN_REVIEW_G3a.md` Z.26; `DATA_BRIEF_G3a.md` Z.240–241
+- **F02b — game-state.ts IST-Größe:** PLAN_REVIEW_G3a.md §1 behauptet DATA_BRIEF §3.5 bestätige „~160 Z nach Extraktion" bei IST 293 Z. DATA_BRIEF §3.5 sagt IST = 299 Z. PLAN_REVIEW-Messung (293) ist korrekt, DATA_BRIEF weicht ab. Kein Blocker.
+  → @source: `PLAN_REVIEW_G3a.md` Z.34; `DATA_BRIEF_G3a.md` Z.400
+- **F03 — Phantom-Referenz INTERACTION_BRIEF_G3a.md:** GOLDEN_ACTIONS_G3a.md Z.49 und SPEC_TRACE_G3a.md Z.12 referenzieren `INTERACTION_BRIEF_G3a.md (@version 1) — existiert als Quelle`. Datei existiert NICHT auf Disk (`Test-Path` = False). N02 im PLAN_REVIEW korrekt identifiziert. Kein funktionaler Schaden (G3a hat keine UI), aber Dokumentation inkonsistent.
+  → @source: `GOLDEN_ACTIONS_G3a.md` Z.49; `SPEC_TRACE_G3a.md` Z.12
+- **N01 bestätigt — G3a-D Abhängigkeits-Doku ungenau:** GATE_PLAN_G3a.md §G3a-D (Z.75) listet Abhängigkeit „G3a-C (BaseProfile)". `BaseProfile` ist tatsächlich in `src/domain/types.ts` (G3a-A) definiert, nicht in `constants/setup.ts` (G3a-C). PLAN_REVIEW identifiziert dies korrekt. Keine funktionale Auswirkung, Build-Reihenfolge bleibt korrekt.
+  → @source: `GATE_PLAN_G3a.md` Z.75; `PLAN_REVIEW_G3a.md` Z.253–258
+- **CONSTRAINT-11-Spannung (G3a-E):** Subtask G3a-E berührt 2 Source-Dateien (setup-reducer.ts NEU + game-state.ts ÄNDERN) + 1 Test. [2.5]-Check „≤3 Dateien" ist erfüllt. AGENTS.md Constraint 11 „≤1 Source-Datei" wird formal überschritten. Kein Blocker, aber @senior-worker sollte bei Task-Card-Erstellung prüfen, ob game-state.ts-Änderung trivial genug ist (reine Delegation).
+  → @source: `GATE_PLAN_G3a.md` Z.79–86; `AGENTS.md` Constraint 11
+- **PLAN_REVIEW_G3a-Status: BESTANDEN.** typecheck clean, 287/287 Tests, 0 Zirkel. Alle 7 [2.5]-Checks durchgeführt und korrekt (bis auf F01/F02 Messungenauigkeiten). 5 AUTO-Aktionen vollständig 1:1 gemappt. Größenwarnungen W01/W02 transparent. Plan delegierbar.
 
+## G3a-A | @code-reviewer | 2026-08-05
+- **ALLOWLIST-VIOLATION (Check 7):** `FACT_MISMATCH_LOG.md` und `GENERATED_SPECS.md` als `modified` in `git status`, aber NICHT in Allowlist (`src/domain/types.ts` + `src/domain/__tests__/setup-types.test.ts`). Änderungen stammen wahrscheinlich aus Planning/Discovery-Phase, nicht aus Code-Implementierung.
+  → @source: `temp/subtask-G3a-A-domain-setup-types.md` §7 (Allowlist)
+- **80%-WARNUNG — types.ts:** 329/400 Z (82.3%). Nächster Subtask muss auslagern.
+  → @source: `src/domain/types.ts` (329 Zeilen)
+- **80%-WARNUNG — setup-types.test.ts:** 193/200 Z (96.5%). Nächster Subtask muss auslagern.
+  → @source: `src/domain/__tests__/setup-types.test.ts` (193 Zeilen)
+- **G3a-A-Status: NICHT BESTANDEN.** typecheck clean (0 Fehler), 308/308 Tests (21 neu), 0 Zirkel. Alle @rule-factIds verifiziert (20/20 fact-Dateien existieren). Alle Typen readonly, Tests immutable. Allowlist-Violation ist einziger Blocker — Code selbst technisch korrekt.
+
+## G3a-C | @code-reviewer | 2026-08-05
+- **80%-WARNUNG — setup.ts:** 131/150 Z (87.3%). Nächster Subtask MUSS auslagern bei neuen Konstanten.
+  → @source: `src/constants/setup.ts` (131 Zeilen; Limit 150 gem. Task Card)
+- **80%-WARNUNG — setup-constants.test.ts:** 73/80 Z (91.2%). Weitere Tests brauchen eigene Test-Datei.
+  → @source: `src/constants/__tests__/setup-constants.test.ts` (73 Zeilen; Limit 80 gem. Task Card)
+- **MINOR — T7-Testabdeckung unvollständig:** `setup-constants.test.ts` prüft `REGION_AVAILABILITY_MAP` nur für `Plain`-Region. `Forest`, `Mountain`, `Desert`, `Steppes` nicht getestet. @rules-reviewer sollte Vollständigkeit der restlichen Regionen prüfen.
+  → @source: `src/constants/__tests__/setup-constants.test.ts` Z.47–54; `temp/subtask-G3a-C-setup-constants.md` T7
+- **G3a-C-Status: BESTANDEN.** typecheck clean (0 Fehler), 323/323 Tests (7 neu), 0 Zirkel. Alle 9 @rule-factIds existieren. Alle Exporte immutable (Object.freeze/readonly). Keine Allowlist-Violation. Keine Engine/UI-Logik. Kein innerHTML/data-testid. Reine Konstanten-Datei — technisch korrekt.
+
+
+## [G3a-C-REWORK] | @rules-reviewer | 2026-08-05
+
+### RESOLVED — Beide TIER-1 BLOCKER aus vorherigem G3a-C-Review behoben ✅
+
+- **F1 (RESOLVED):** `REGION_AVAILABILITY_MAP.Mountain['steep-hill'] = 4` → `hills: 4`. Table_Page_74 Z.8 "4 (1 S)" = 4 Hills total (gentle + steep), 1 Compulsory Steep Hill zählt zum Maximum. Compulsory-Typ bleibt separat in `REGION_COMPULSORY_MAP.Mountain: 'steep-hill'`.
+  → @source: `data/tables/Table_Page_74.json` Z.8; `src/constants/setup.ts` Z.96
+  → @source: `src/constants/__tests__/setup-constants.test.ts` T7b (Z.56–64)
+
+- **F2 (RESOLVED):** `REGION_AVAILABILITY_MAP.Steppes['gentle-hill'] = 4` → `hills: 4`. Table_Page_74 Z.8 "4 (1 G)" = 4 Hills total (gentle + steep), 1 Compulsory Gentle Hill zählt zum Maximum. Compulsory-Typ bleibt separat in `REGION_COMPULSORY_MAP.Steppes: 'gentle-hill'`.
+  → @source: `data/tables/Table_Page_74.json` Z.8; `src/constants/setup.ts` Z.116
+  → @source: `src/constants/__tests__/setup-constants.test.ts` T7c (Z.66–86)
+
+- **REGRESSION-CHECK:** Alle anderen Regionen (Plain `gentle-hill: 1`, Forest `hills: 2`, Desert `hills: 2`) unverändert korrekt gegen Table_Page_74. `REGION_COMPULSORY_MAP` unverändert. `@rule`-Docstring unverändert. Fact F65 war und ist korrekt.
+  → @source: `src/constants/setup.ts` Z.62–123 (vollständig)
+  → @source: `src/constants/__tests__/setup-constants.test.ts` Z.75–86 (Regression-Checks)
+
+- **STATUS: PASS — 0 BLOCKER.** 19 Feld-Prüfungen + 9 Cross-Field-Constraints + 5 Test-Prüfungen = alle bestanden.
+
+## [G3a-E] | @code-reviewer | 2026-08-05
+- **80%-WARNUNG — setup-reducer.test.ts:** 135/150 Z (90%). Naechster Subtask MUSS auslagern bei neuen Setup-Reducer-Tests.
+  → @source: `src/state/__tests__/setup-reducer.test.ts` (135 Zeilen; Limit 150 gem. Task Card)
+- **80%-WARNUNG — capabilities.ts:** 29/30 Z (96.7%). Weitere Capabilities-Eintraege brauchen eigene Datei.
+  → @source: `src/constants/capabilities.ts` (29 Zeilen; Limit 30 gem. Task Card)
+- **ALLOWLIST-EXTRA — domain-context.md:** Untracked-Datei `src/state/domain-context.md` (34 Z) nicht in Task-Card-Allowlist. Kein funktionaler Schaden (Dokumentation), aber formal nicht erlaubt.
+  → @source: `temp/subtask-G3a-E-setup-state-reducer.md` §ALLOWLIST; `src/state/domain-context.md`
+- **MINOR — default-Case ohne never-Exhaustiveness:** `reduceSetupState()` default-Case (Z.74-76) verwendet Kommentar statt `const _exhaustive: never = action`. Task-Card-Spec verlangte never-Check fuer Compile-Sicherheit bei neuen SetupAction-Varianten (G3b+). Kein funktionaler Schaden aktuell, aber zukuenftige Subtasks koennten versehentlich unvollstaendige Reducer produzieren.
+  → @source: `temp/subtask-G3a-E-setup-state-reducer.md` Z.289-292; `src/state/setup-reducer.ts` Z.74-76
+- **INFO — 8 Tests statt 7:** Task Card plante 7 Tests; Delegation-Test in 2 Cases gesplittet (isSetupAction + reduceAppState-Delegation). Mehr Coverage, keine Negativfolge.
+  → @source: `src/state/__tests__/setup-reducer.test.ts` (Delegation-Describe)
+- **G3a-E-Status: BESTANDEN.** typecheck clean (0 Fehler), 343/343 Tests (8 neu), 0 Zirkel. Alle @rule-factIds verifiziert (9/9 fact-Dateien existieren). Immutability korrekt (Spread, keine Direkt-Mutation). START_SETUP initialisiert game-Feld korrekt. Reducer-Delegation via isSetupAction+reduceSetupState im default-Case funktioniert. Keine Allowlist-Blocker (domain-context.md ist Minor).

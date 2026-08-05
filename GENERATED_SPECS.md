@@ -294,3 +294,76 @@
   - `statement`: Roster-Metadaten (Name, Einheitenzahl, Budget-Verteilung, Pool-Abdeckung)
   - `sources[]`: Katalog, T81T, AC, S200, Mapping
   - `status: "source-locked"`, `provenance: "adr-and-operation-spec"` (identisch mit F43/F44)
+
+---
+
+## §Protection-Cohesion-Mapping — profileType → Protection/Cohesion (G3)
+
+- **Typ:** Daten + Schema + Design-Entscheidung (Mapping)
+- **Erstellt in:** Gate G3 (AUTO-RESOLVE [0.55] — VISION-DATA-ABGLEICH, GAP #2 aus `DATA_BRIEF_G3.md`)
+- **Grund:** `DATA_BRIEF_G3.md` Gap 🔴2: `profileType`-Strings der Army-List-Kataloge sind nicht auf
+  Table_Page_22-Zeilen abbildbar → `UnitInstance.protection`/`.cohesion` können nicht befüllt werden.
+  Analog zu `data/troop-type-category-mapping.json` (G1) wurde ein deterministisches Mapping-Artefakt gebaut.
+- **Erstellt:**
+  - `data/profile-protection-cohesion-mapping.json` (25 Kampf-Profile → T22-Zeile + protection/cohesion)
+  - `schemas/profile-protection-cohesion-mapping.schema.json` (schemaVersion 1.0)
+  - `facts/troop-types/operational.troop-types.protection-cohesion-mapping.json`
+- **Verwendet von:** G3 (Roster→UnitInstance-Resolver: protection/cohesion/maxCohesion), alle späteren Engine-Gates
+- **Constraints:**
+  - 25/25 combatUnit-Profile aus `data/troop-type-category-mapping.json` abgedeckt; Fortifications/Fortified camp excludiert
+  - `protection` als reine Zahl 0/1/2/3 (Fußnoten geparst; Klammer-Wert = Armour bereits eingerechnet, T22 Fußnote 6)
+  - Modifier (bow, impetuous, 2HW, camelry, mixed unit) ändern Protection/Cohesion NICHT (@source TT §type-and-combat-factor)
+  - Maschinell verifiziert: alle protection/cohesion == Table_Page_22-Zellenwerte; 21/21 Roster-profileType-Paare abgedeckt
+- **Facts:** `operational.troop-types.protection-cohesion-mapping`
+- **Schema:** `schemas/profile-protection-cohesion-mapping.schema.json`
+- **Design-Entscheidungen (TIER 2, dokumentiert):**
+  - `table22Row` enthält den exakten T22-Zeilen-Label inkl. Fußnoten-Marker (Traceability); `table22RawProtection` ist die verbatim-Zelle
+  - Gemischte Einheiten (Mixed units) erben Protection/Cohesion ihrer Nahkampf-Basis-Komponente (MI/HI swordsmen)
+  - Das Mapping ist deterministisch (exakter String-Match); neue Katalog-Strings müssen explizit ergänzt werden
+
+---
+
+## §Terrain-Region-Modell — Strukturiertes Terrain-Datenmodell (G3)
+
+- **Typ:** Daten + Schema
+- **Erstellt in:** Gate G3 (AUTO-RESOLVE [0.55] — VISION-DATA-ABGLEICH, GAP #6 aus `DATA_BRIEF_G3.md`)
+- **Grund:** Terrain-Typen existierten nur als Spec-Prosa/Facts — kein JSON/Schema für Kategorien,
+  Typ-Eigenschaften, Region→Compulsory und Region→Verfügbarkeits-Matrix.
+- **Erstellt:**
+  - `data/terrain-region-model.json` (4 Kategorien, 14 Terrain-Typen, 5 Regionen, 12×5 Verfügbarkeits-Matrix)
+  - `schemas/terrain-region-model.schema.json` (schemaVersion 1.0)
+  - `facts/terrain-and-setup/operational.terrain-and-setup.terrain-region-model.json`
+- **Verwendet von:** G3 (Terrain-Auswahl/Platzierung, Region-Resolver), alle späteren Terrain-Gates
+- **Constraints:**
+  - Werte 1:1 aus Table_Page_72/73/74 (Stufe 2) — maschinell verifiziert (12/12, 5/5, 14/14)
+  - Größen-Constraint 6-UD-Kreis / 2×3-UD-Rechteck aus `terrain-and-setup.md` §terrain-size-and-shape
+  - Felder/Plantagen/Dörfer = rechteckig; alle anderen Elemente irregular
+- **Dokumentierte Abweichungen (Table vs. höhere Autorität):**
+  - Road-Ambush: T72-Zelle "Not possible" → Errata (Stufe 1) `errata.terrain.roads-ambush` = "Depending on terrain" (Spec §terrain-table @errata + Fact F93)
+  - Village-Ambush: T72-Zelle "All except elephants" → Spec §village + Fact F95 = "All except elephants & WWg"
+- **Facts:** `operational.terrain-and-setup.terrain-region-model`
+- **Schema:** `schemas/terrain-region-model.schema.json`
+
+---
+
+## §Army-List-Region-Mapping — Katalog-Region → Gameplay-Region (G3, MVP)
+
+- **Typ:** Daten + Schema + Design-Entscheidung (TIER 2, MVP)
+- **Erstellt in:** Gate G3 (AUTO-RESOLVE [0.55] — FACT_AUDIT_G3 GAP-02, 🔴 DATEN-GAP)
+- **Grund:** Katalog-Region-Strings ("Ancient Period", "Middle East", "Early Europe", "Early Asia, Indian")
+  korrespondieren NICHT 1:1 mit den fünf Gameplay-Regionen (Plain/Forest/Mountain/Desert/Steppes) aus
+  `terrain-and-setup.md` §terrain-selection. Ohne Mapping kann der Region-Selection-Schritt (GAME_VISION §2
+  Schritt 3) nicht regelkonform implementiert werden.
+- **Erstellt:**
+  - `data/army-list-region-mapping.json` (4 Army-List-IDs → 1 Gameplay-Region je Liste)
+  - `schemas/army-list-region-mapping.schema.json` (schemaVersion 1.0)
+  - `facts/terrain-and-setup/operational.terrain-and-setup.army-list-region-mapping.json`
+- **Verwendet von:** G3 (Region-Selection nach Initiative), späteres volles Region-Mapping (PASS_2)
+- **Constraints:**
+  - `catalogRegion` = verbatim `region`-Feld der Army-List (Stufe 2, verifiziert 4/4)
+  - MVP: genau EINE Gameplay-Region ("Plain") je Armee — @source `DATA_BRIEF_G3.md` §2.6 und
+    `FACT_AUDIT_G3.md` §7 Empfehlung Option 3 ("alle Rosters auf Plain für den ersten Golden-Thread-Durchlauf")
+  - Keine historische Quelle mappt die Katalog-Regionen auf die 5 Gameplay-Regionen → Entscheidung ist
+    explizit TIER-2; volles historisches Mapping folgt in PASS_2 (@planner kann in GATE_PLAN_G3 verfeinern)
+- **Facts:** `operational.terrain-and-setup.army-list-region-mapping`
+- **Schema:** `schemas/army-list-region-mapping.schema.json`

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adg-online.local/schemas/profile-protection-cohesion-mapping.schema.json",
+  "title": "ADG V5 Profile→Protection/Cohesion Mapping",
+  "description": "Deterministic mapping from army-list profile type strings to Table_Page_22 Protection + Cohesion values. Consumed by the G3 Roster→UnitInstance resolver to fill UnitInstance.protection / .cohesion / .maxCohesion. Field-to-source mapping documented in DATA_RULES_G3.md.",
+  "schemaVersion": "1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["mappingId", "schemaVersion", "status", "description", "authorities", "parseRule", "entries", "coverage", "sources"],
+  "properties": {
+    "mappingId": { "const": "profile-type-to-protection-cohesion" },
+    "schemaVersion": { "const": "1.0" },
+    "status": { "const": "source-locked" },
+    "description": { "type": "string" },
+    "authorities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sourceId", "location", "sourceType"],
+        "properties": {
+          "sourceId": { "type": "string" },
+          "location": { "type": "string" },
+          "sourceType": { "enum": ["data-table", "data", "operation-spec", "gate-artifact"] },
+          "status": { "type": "string" }
+        }
+      }
+    },
+    "parseRule": { "type": "string", "description": "Footnote-parsing rule for Table_Page_22 protection values ([1]^6→1 etc.). @source DATA_BRIEF_G3.md §8 Fallstrick 2" },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["typeString", "category", "table22Row", "table22RawProtection", "protection", "cohesion", "decision", "rationale", "sources"],
+        "properties": {
+          "typeString": { "type": "string", "description": "Exact army-list profile type string. @source data/troop-type-category-mapping.json" },
+          "category": { "enum": ["LI", "LMI", "MI", "HI", "WWg", "Art", "LH", "Cv", "HCh", "Ct", "Kn", "SCh", "El"], "description": "TroopCategory from troop-type-category-mapping.json" },
+          "table22Row": { "type": "string", "description": "Exact Table_Page_22 row label matched for this type (including footnote markers in the label)" },
+          "table22RawProtection": { "type": "string", "description": "Verbatim protection cell from Table_Page_22 (may include footnote marker, e.g. '[1]⁶')" },
+          "protection": { "enum": [0, 1, 2, 3], "description": "Parsed Protection value (footnotes removed). @source src/domain/types.ts Protection type 0|1|2|3" },
+          "cohesion": { "type": "integer", "minimum": 1, "maximum": 4, "description": "Max cohesion value from Table_Page_22 row" },
+          "decision": { "enum": ["authoritative", "ambiguous-resolved"], "description": "authoritative = literal row match; ambiguous-resolved = interpretation required (same vocabulary as troop-type-category-mapping.json)" },
+          "rationale": { "type": "string" },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["sourceId", "location"],
+              "properties": {
+                "sourceId": { "type": "string" },
+                "location": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["totalCatalogCombatTypes", "mappedEntries", "excludedEntries", "excluded"],
+      "properties": {
+        "totalCatalogCombatTypes": { "const": 25 },
+        "mappedEntries": { "const": 25 },
+        "excludedEntries": { "const": 2 },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["typeString", "reason"],
+            "properties": {
+              "typeString": { "type": "string" },
+              "reason": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sourceId", "location"],
+        "properties": {
+          "sourceId": { "type": "string" },
+          "location": { "type": "string" },
+          "sourceType": { "enum": ["data-table", "data", "operation-spec", "gate-artifact"] }
+        }
+      }
+    }
+  }
+}

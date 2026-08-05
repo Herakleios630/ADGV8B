@@ -1,0 +1,390 @@
+{
+  "mappingId": "profile-type-to-protection-cohesion",
+  "schemaVersion": "1.0",
+  "status": "source-locked",
+  "description": "Deterministic mapping of army-list profile type strings to the Table_Page_22 unit-characteristics rows (Protection + Cohesion). Key field of the G3 Roster→UnitInstance resolver: profileType → { protection, cohesion }. Analogous to data/troop-type-category-mapping.json (G1). Footnote markers in Table_Page_22 protection values (e.g. '[1]^6' = Armour/Heavy Armour already included, footnote 6) are parsed to plain numbers 0/1/2/3; bracket notation means the value is already final, no further armour addition.",
+  "authorities": [
+    { "sourceId": "Table_Page_22", "location": "Unit Characteristics: Protection, Cohesion, and Combat Factors (sections Foot Units / Mounted Units, footnotes 1-6)", "sourceType": "data-table", "status": "user-transcribed" },
+    { "sourceId": "troop-type-category-mapping", "location": "data/troop-type-category-mapping.json entries (25 combatUnit=true)", "sourceType": "data" },
+    { "sourceId": "DATA_BRIEF_G3", "location": "§2.2 Entscheidungs-Spielraum (profileType → Table_Page_22-Subtyp-Zeile)", "sourceType": "gate-artifact" },
+    { "sourceId": "troop-types", "location": "§type-and-combat-factor (Modifier aendern die Kategorie NICHT)", "sourceType": "operation-spec" }
+  ],
+  "parseRule": "Table_Page_22 protection values with footnote markers: '[1]^6' -> 1, '[2]^6' -> 2, '[3]^6' -> 3 (brackets indicate Armour/Heavy Armour already included, footnote 6). Plain numbers are taken verbatim. Footnote 2/5/13 markers in the row labels are rule references (Impact-cancel / Panic / Charge-bonus), NOT part of protection or cohesion.",
+  "entries": [
+    {
+      "typeString": "Heavy chariot impact",
+      "category": "HCh",
+      "table22Row": "HCh (Heavy Chariot)",
+      "table22RawProtection": "[1]⁶",
+      "protection": 1,
+      "cohesion": 3,
+      "decision": "authoritative",
+      "rationale": "Literal HCh row in Table_Page_22. 'Impact' is an ability, not a base-value change. Protection in brackets (footnote 6) already includes Heavy Armour. DATA_BRIEF_G3 §2.2: 'Heavy chariot impact → HCh (Heavy Chariot) (protection: [1], cohesion: 3)'.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Mounted Units row 'HCh (Heavy Chariot)' (protection [1]⁶, cohesion 3)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Heavy chariot impact' (category HCh)" },
+        { "sourceId": "DATA_BRIEF_G3", "location": "§2.2 Entscheidungs-Spielraum, Zeile 'Heavy chariot impact'" }
+      ]
+    },
+    {
+      "typeString": "Light chariot bow",
+      "category": "Cv",
+      "table22Row": "Cv (Light Chariot)",
+      "table22RawProtection": "0",
+      "protection": 0,
+      "cohesion": 3,
+      "decision": "authoritative",
+      "rationale": "Table_Page_22 has an explicit 'Cv (Light Chariot)' row (two-horse shooting chariot, protection 0, cohesion 3). 'Bow' is standard equipment for light chariots, no value change.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Mounted Units row 'Cv (Light Chariot)' (protection 0, cohesion 3)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Light chariot bow' (category Cv)" }
+      ]
+    },
+    {
+      "typeString": "Medium cavalry bow",
+      "category": "Cv",
+      "table22Row": "Cv (Medium Cavalry)",
+      "table22RawProtection": "0",
+      "protection": 0,
+      "cohesion": 3,
+      "decision": "authoritative",
+      "rationale": "DATA_BRIEF_G3 §2.2: 'Medium cavalry bow → Cv (Medium Cavalry) (protection: 0, cohesion: 3) — bow is priced option, changes not Protection/Cohesion'. Literal Cv (Medium Cavalry) row.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Mounted Units row 'Cv (Medium Cavalry)' (protection 0, cohesion 3)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Medium cavalry bow' (category Cv)" },
+        { "sourceId": "DATA_BRIEF_G3", "location": "§2.2 Entscheidungs-Spielraum, Zeile 'Medium cavalry bow'" }
+      ]
+    },
+    {
+      "typeString": "Heavy cavalry bow",
+      "category": "Cv",
+      "table22Row": "Cv (Heavy Cavalry)",
+      "table22RawProtection": "[1]⁶",
+      "protection": 1,
+      "cohesion": 3,
+      "decision": "authoritative",
+      "rationale": "Literal 'Cv (Heavy Cavalry)' row. Protection in brackets (footnote 6) includes Heavy Armour → 1. 'Bow' is a priced option, does not change Protection/Cohesion.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Mounted Units row 'Cv (Heavy Cavalry)' (protection [1]⁶, cohesion 3)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Heavy cavalry bow' (category Cv)" }
+      ]
+    },
+    {
+      "typeString": "Medium cavalry",
+      "category": "Cv",
+      "table22Row": "Cv (Medium Cavalry)",
+      "table22RawProtection": "0",
+      "protection": 0,
+      "cohesion": 3,
+      "decision": "authoritative",
+      "rationale": "Literal 'Cv (Medium Cavalry)' row, protection 0, cohesion 3.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Mounted Units row 'Cv (Medium Cavalry)' (protection 0, cohesion 3)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Medium cavalry' (category Cv)" }
+      ]
+    },
+    {
+      "typeString": "Light cavalry bow",
+      "category": "LH",
+      "table22Row": "LH (Light Cavalry)",
+      "table22RawProtection": "1",
+      "protection": 1,
+      "cohesion": 2,
+      "decision": "authoritative",
+      "rationale": "DATA_BRIEF_G3 §2.2: 'Light cavalry bow → LH (Light Cavalry) (protection: 1, cohesion: 2) — the bow-Suffix does not change LH values (LH has fixed Protection/Cohesion independent of armament)'. Literal 'LH (Light Cavalry)' row.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Mounted Units row 'LH (Light Cavalry)' (protection 1, cohesion 2)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Light cavalry bow' (category LH)" },
+        { "sourceId": "DATA_BRIEF_G3", "location": "§2.2 Entscheidungs-Spielraum, Zeile 'Light cavalry bow'" }
+      ]
+    },
+    {
+      "typeString": "Light camelry bow",
+      "category": "LH",
+      "table22Row": "LH (Light Camelry)⁵",
+      "table22RawProtection": "1",
+      "protection": 1,
+      "cohesion": 2,
+      "decision": "authoritative",
+      "rationale": "Table_Page_22 has an explicit 'LH (Light Camelry)⁵' row (footnote 5: Panic on mounted units with horses(camels)) with the same values as LH. 'Bow' is standard, no value change.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Mounted Units row 'LH (Light Camelry)⁵' (protection 1, cohesion 2)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Light camelry bow' (category LH)" }
+      ]
+    },
+    {
+      "typeString": "Medium camelry",
+      "category": "Cv",
+      "table22Row": "Cv (Medium Camelry)⁵",
+      "table22RawProtection": "0",
+      "protection": 0,
+      "cohesion": 3,
+      "decision": "authoritative",
+      "rationale": "Table_Page_22 has an explicit 'Cv (Medium Camelry)⁵' row (footnote 5: Panic), protection 0, cohesion 3 — identical to Cv (Medium Cavalry).",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Mounted Units row 'Cv (Medium Camelry)⁵' (protection 0, cohesion 3)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Medium camelry' (category Cv)" }
+      ]
+    },
+    {
+      "typeString": "Medium camelry bow",
+      "category": "Cv",
+      "table22Row": "Cv (Medium Camelry)⁵",
+      "table22RawProtection": "0",
+      "protection": 0,
+      "cohesion": 3,
+      "decision": "authoritative",
+      "rationale": "Same row as Medium camelry; 'Bow' is a priced option (like Medium cavalry bow), does not change Protection/Cohesion.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Mounted Units row 'Cv (Medium Camelry)⁵' (protection 0, cohesion 3)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Medium camelry bow' (category Cv)" }
+      ]
+    },
+    {
+      "typeString": "Medium swordsmen",
+      "category": "MI",
+      "table22Row": "MI (Medium Swordsmen)²",
+      "table22RawProtection": "1",
+      "protection": 1,
+      "cohesion": 3,
+      "decision": "authoritative",
+      "rationale": "Literal 'MI (Medium Swordsmen)²' row (footnote 2: cancels Impact of Impetuous swordsmen), protection 1, cohesion 3.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Foot Units row 'MI (Medium Swordsmen)²' (protection 1, cohesion 3)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Medium swordsmen' (category MI)" }
+      ]
+    },
+    {
+      "typeString": "Medium swordsmen impetuous",
+      "category": "MI",
+      "table22Row": "MI (Medium Swordsmen)²",
+      "table22RawProtection": "1",
+      "protection": 1,
+      "cohesion": 3,
+      "decision": "ambiguous-resolved",
+      "rationale": "'Impetuous' is a behaviour ability (uncontrolled charges), not a value modifier — base subtype stays MI (Medium Swordsmen). Same protection/cohesion as Medium swordsmen. Analog to troop-type-category-mapping decision for 'Medium swordsmen impetuous'.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Foot Units row 'MI (Medium Swordsmen)²' (protection 1, cohesion 3)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Medium swordsmen impetuous' (category MI, ambiguous-resolved)" },
+        { "sourceId": "troop-types", "location": "§type-and-combat-factor (Modifier aendern die Kategorie NICHT)" }
+      ]
+    },
+    {
+      "typeString": "Medium swordsmen 2HW",
+      "category": "MI",
+      "table22Row": "MI (Medium Swordsmen)²",
+      "table22RawProtection": "1",
+      "protection": 1,
+      "cohesion": 3,
+      "decision": "ambiguous-resolved",
+      "rationale": "'2HW' (Two-Handed Weapon) is a priced equipment option, not a value modifier — base subtype stays MI (Medium Swordsmen). Same protection/cohesion as Medium swordsmen.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Foot Units row 'MI (Medium Swordsmen)²' (protection 1, cohesion 3)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Medium swordsmen 2HW' (category MI, ambiguous-resolved)" },
+        { "sourceId": "troop-types", "location": "§type-and-combat-factor (Modifier aendern die Kategorie NICHT)" }
+      ]
+    },
+    {
+      "typeString": "Heavy swordsmen",
+      "category": "HI",
+      "table22Row": "HI (Heavy Swordsmen)²",
+      "table22RawProtection": "1",
+      "protection": 1,
+      "cohesion": 4,
+      "decision": "authoritative",
+      "rationale": "DATA_BRIEF_G3 §2.2: 'Heavy swordsmen → HI (Heavy Swordsmen)² (protection: 1, cohesion: 4) — eindeutig'. Literal 'HI (Heavy Swordsmen)²' row.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Foot Units row 'HI (Heavy Swordsmen)²' (protection 1, cohesion 4)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Heavy swordsmen' (category HI)" },
+        { "sourceId": "DATA_BRIEF_G3", "location": "§2.2 Entscheidungs-Spielraum, Zeile 'Heavy swordsmen'" }
+      ]
+    },
+    {
+      "typeString": "Medium spearmen",
+      "category": "MI",
+      "table22Row": "MI (Medium Spearmen)¹³",
+      "table22RawProtection": "1",
+      "protection": 1,
+      "cohesion": 3,
+      "decision": "authoritative",
+      "rationale": "Literal 'MI (Medium Spearmen)¹³' row (footnotes 1+3: cancels mounted Impact / +1 1st round vs mounted), protection 1, cohesion 3.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Foot Units row 'MI (Medium Spearmen)¹³' (protection 1, cohesion 3)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Medium spearmen' (category MI)" }
+      ]
+    },
+    {
+      "typeString": "Heavy spearmen",
+      "category": "HI",
+      "table22Row": "HI (Heavy Spearmen)¹³",
+      "table22RawProtection": "1",
+      "protection": 1,
+      "cohesion": 4,
+      "decision": "authoritative",
+      "rationale": "Literal 'HI (Heavy Spearmen)¹³' row (footnotes 1+3), protection 1, cohesion 4.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Foot Units row 'HI (Heavy Spearmen)¹³' (protection 1, cohesion 4)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Heavy spearmen' (category HI)" }
+      ]
+    },
+    {
+      "typeString": "Mixed unit (1/2 Medium swordsmen + 1/2 Bowmen)",
+      "category": "MI",
+      "table22Row": "MI (Medium Swordsmen)²",
+      "table22RawProtection": "1",
+      "protection": 1,
+      "cohesion": 3,
+      "decision": "ambiguous-resolved",
+      "rationale": "Mixed units have no own Table_Page_22 row. Base category is the close-combat swordsmen component = MI (Medium Swordsmen) — same base-value rule as troop-type-category-mapping ('Basis = MS-Komponente').",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Foot Units row 'MI (Medium Swordsmen)²' (protection 1, cohesion 3)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Mixed unit (1/2 Medium swordsmen + 1/2 Bowmen)' (category MI, ambiguous-resolved)" },
+        { "sourceId": "units-and-bases", "location": "§mixed-units-formation (Basis-Komponente MI)" }
+      ]
+    },
+    {
+      "typeString": "Mixed unit (1/2 Heavy swordsmen + 1/2 Bowmen)",
+      "category": "HI",
+      "table22Row": "HI (Heavy Swordsmen)²",
+      "table22RawProtection": "1",
+      "protection": 1,
+      "cohesion": 4,
+      "decision": "ambiguous-resolved",
+      "rationale": "Mixed unit with heavy base component → HI (Heavy Swordsmen). Same base-value rule as troop-type-category-mapping ('Basis = HS-Komponente').",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Foot Units row 'HI (Heavy Swordsmen)²' (protection 1, cohesion 4)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Mixed unit (1/2 Heavy swordsmen + 1/2 Bowmen)' (category HI, ambiguous-resolved)" },
+        { "sourceId": "units-and-bases", "location": "§mixed-units-formation (Basis-Komponente HI)" }
+      ]
+    },
+    {
+      "typeString": "Bowmen",
+      "category": "LMI",
+      "table22Row": "LMI (Bowmen)",
+      "table22RawProtection": "0",
+      "protection": 0,
+      "cohesion": 3,
+      "decision": "authoritative",
+      "rationale": "DATA_BRIEF_G3 §2.2: 'Bowmen → LMI (Bowmen) (protection: 0, cohesion: 3) — eindeutig'. Literal 'LMI (Bowmen)' row.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Foot Units row 'LMI (Bowmen)' (protection 0, cohesion 3)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Bowmen' (category LMI)" },
+        { "sourceId": "DATA_BRIEF_G3", "location": "§2.2 Entscheidungs-Spielraum, Zeile 'Bowmen'" }
+      ]
+    },
+    {
+      "typeString": "Light infantry bow",
+      "category": "LI",
+      "table22Row": "LI (Light Infantry)",
+      "table22RawProtection": "1",
+      "protection": 1,
+      "cohesion": 2,
+      "decision": "authoritative",
+      "rationale": "Literal 'LI (Light Infantry)' row (all LI weapon variants share one row), protection 1, cohesion 2.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Foot Units row 'LI (Light Infantry)' (protection 1, cohesion 2)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Light infantry bow' (category LI)" }
+      ]
+    },
+    {
+      "typeString": "Light infantry sling",
+      "category": "LI",
+      "table22Row": "LI (Light Infantry)",
+      "table22RawProtection": "1",
+      "protection": 1,
+      "cohesion": 2,
+      "decision": "authoritative",
+      "rationale": "Same 'LI (Light Infantry)' row as all LI weapon variants (javelins, bows, slings, crossbows or firearms), protection 1, cohesion 2.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Foot Units row 'LI (Light Infantry)' (protection 1, cohesion 2)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Light infantry sling' (category LI)" }
+      ]
+    },
+    {
+      "typeString": "Light infantry javelin",
+      "category": "LI",
+      "table22Row": "LI (Light Infantry)",
+      "table22RawProtection": "1",
+      "protection": 1,
+      "cohesion": 2,
+      "decision": "authoritative",
+      "rationale": "Same 'LI (Light Infantry)' row as all LI weapon variants, protection 1, cohesion 2.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Foot Units row 'LI (Light Infantry)' (protection 1, cohesion 2)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Light infantry javelin' (category LI)" }
+      ]
+    },
+    {
+      "typeString": "Javelinmen",
+      "category": "LMI",
+      "table22Row": "LMI (Javelinmen)",
+      "table22RawProtection": "1",
+      "protection": 1,
+      "cohesion": 3,
+      "decision": "authoritative",
+      "rationale": "Literal 'LMI (Javelinmen)' row, protection 1, cohesion 3. Distinct from LI (Light Infantry).",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Foot Units row 'LMI (Javelinmen)' (protection 1, cohesion 3)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Javelinmen' (category LMI)" }
+      ]
+    },
+    {
+      "typeString": "Levy",
+      "category": "HI",
+      "table22Row": "HI (Levies)",
+      "table22RawProtection": "1",
+      "protection": 1,
+      "cohesion": 3,
+      "decision": "authoritative",
+      "rationale": "Table_Page_22 has an explicit 'HI (Levies)' row with protection 1 and cohesion 3 (lower than other HI — Levies are unmanoeuvrable close-order troops).",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Foot Units row 'HI (Levies)' (protection 1, cohesion 3)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Levy' (category HI, ambiguous-resolved → HI Levy)" }
+      ]
+    },
+    {
+      "typeString": "Elephant",
+      "category": "El",
+      "table22Row": "El (Elephant)⁵",
+      "table22RawProtection": "0",
+      "protection": 0,
+      "cohesion": 3,
+      "decision": "authoritative",
+      "rationale": "Literal 'El (Elephant)⁵' row (footnote 5: Panic), protection 0, cohesion 3.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Mounted Units row 'El (Elephant)⁵' (protection 0, cohesion 3)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Elephant' (category El)" }
+      ]
+    },
+    {
+      "typeString": "Heavy artillery",
+      "category": "Art",
+      "table22Row": "Art (Artillery)",
+      "table22RawProtection": "1",
+      "protection": 1,
+      "cohesion": 2,
+      "decision": "authoritative",
+      "rationale": "Literal 'Art (Artillery)' row, protection 1, cohesion 2.",
+      "sources": [
+        { "sourceId": "Table_Page_22", "location": "Foot Units row 'Art (Artillery)' (protection 1, cohesion 2)" },
+        { "sourceId": "troop-type-category-mapping", "location": "entry 'Heavy artillery' (category Art)" }
+      ]
+    }
+  ],
+  "coverage": {
+    "totalCatalogCombatTypes": 25,
+    "mappedEntries": 25,
+    "excludedEntries": 2,
+    "excluded": [
+      { "typeString": "Fortifications", "reason": "Struktur, keine Kampftruppe — keine Protection/Cohesion (troop-type-category-mapping excluded)" },
+      { "typeString": "Fortified camp", "reason": "Camp-Struktur, keine Kampftruppe — keine Protection/Cohesion (troop-type-category-mapping excluded)" }
+    ]
+  },
+  "sources": [
+    { "sourceId": "Table_Page_22", "location": "all rows (Foot Units + Mounted Units)", "sourceType": "data-table" },
+    { "sourceId": "troop-type-category-mapping", "location": "all 27 entries", "sourceType": "data" },
+    { "sourceId": "DATA_BRIEF_G3", "location": "§2.2, §8 Fallstrick 2 (Fußnoten-Parsing), §7 Critical Path #1", "sourceType": "gate-artifact" },
+    { "sourceId": "troop-types", "location": "§type-and-combat-factor", "sourceType": "operation-spec" },
+    { "sourceId": "units-and-bases", "location": "§mixed-units-formation", "sourceType": "operation-spec" }
+  ]
+}

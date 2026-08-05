@@ -1,0 +1,58 @@
+{
+  "mappingId": "army-list-region-to-gameplay-region",
+  "schemaVersion": "1.0",
+  "status": "source-locked",
+  "description": "Mapping from army-list catalog region strings (roster.region / army-list.region) to the five gameplay regions used for terrain selection (Plain, Forest, Mountain, Desert, Steppes). Resolves FACT_AUDIT_G3 GAP-02 ('Army-List-Region → Gameplay-Region Mapping'). The GAME_VISION §2 step 3 and terrain-and-setup.md §terrain-selection require the region to determine compulsory terrain and available optional terrain. Catalog region strings ('Ancient Period', 'Middle East', 'Early Europe', 'Early Asia, Indian') do not correspond 1:1 to the gameplay regions — no historical source maps them, so this is a TIER-2 MVP decision: each army list maps to exactly ONE gameplay region (Plain) for the first golden-thread run, per DATA_BRIEF_G3 §2.6 and FACT_AUDIT_G3 §7 recommendation 3. The full historical region selection is PASS_2.",
+  "decisionLevel": "tier2-mvp-default",
+  "authorities": [
+    { "sourceId": "DATA_BRIEF_G3", "location": "§2.6 ('Für MVP: Ancient Period → Plain (häufigster Default)')", "sourceType": "gate-artifact" },
+    { "sourceId": "FACT_AUDIT_G3", "location": "GAP-02 (🔴 Daten-Gap), §7 Empfehlung Option 3 (MVP: alle Rosters auf 'Plain' für den ersten Golden-Thread-Durchlauf)", "sourceType": "gate-artifact" },
+    { "sourceId": "terrain-and-setup", "location": "§terrain-selection (5 Regionen: Plain/Forest/Mountain/Desert/Steppes; Wahl aus der Armeeliste)", "sourceType": "operation-spec" },
+    { "sourceId": "GAME_VISION", "location": "§2 Schritt 3 (Region wählen), §3", "sourceType": "gate-artifact" }
+  ],
+  "entries": [
+    {
+      "armyListId": "09-assyrian-empire-sargonid",
+      "catalogRegion": "Ancient Period",
+      "gameplayRegions": ["Plain"],
+      "decision": "tier2-mvp-default",
+      "rationale": "MVP-Default Plain (DATA_BRIEF_G3 §2.6 nennt 'Ancient Period' → Plain explizit). Keine historische Quelle mappt 'Ancient Period' auf eine der 5 Gameplay-Regionen.",
+      "source": { "sourceId": "data/army-lists/09-assyrian-empire-sargonid.json", "location": "region field" }
+    },
+    {
+      "armyListId": "17-ancient-bedouin",
+      "catalogRegion": "Middle East",
+      "gameplayRegions": ["Plain"],
+      "decision": "tier2-mvp-default",
+      "rationale": "MVP-Default Plain (FACT_AUDIT_G3 §7 Option 3: alle Rosters auf Plain). Keine historische Quelle mappt 'Middle East'.",
+      "source": { "sourceId": "data/army-lists/17-ancient-bedouin.json", "location": "region field" }
+    },
+    {
+      "armyListId": "32-phoenicians-of-cyprus",
+      "catalogRegion": "Early Europe",
+      "gameplayRegions": ["Plain"],
+      "decision": "tier2-mvp-default",
+      "rationale": "MVP-Default Plain. Gilt für alle drei datierten Phoenician-Roster (early/middle/late), die dieselbe armyListId tragen.",
+      "source": { "sourceId": "data/army-lists/32-phoenicians-of-cyprus.json", "location": "region field" }
+    },
+    {
+      "armyListId": "34-indus-valley",
+      "catalogRegion": "Early Asia, Indian",
+      "gameplayRegions": ["Plain"],
+      "decision": "tier2-mvp-default",
+      "rationale": "MVP-Default Plain. Keine historische Quelle mappt 'Early Asia, Indian'.",
+      "source": { "sourceId": "data/army-lists/34-indus-valley.json", "location": "region field" }
+    }
+  ],
+  "notes": [
+    "MVP-Klasse: VOLL für G3 (ein Region-Default pro Armee). Volle Region-Auswahl (alle legalen Gameplay-Regionen pro Armee-Liste) folgt in PASS_2.",
+    "GAME_VISION.md §2 Schritt 3: 'Gewinner wählt Region → bestimmt Compulsory Terrain und verfügbare optionale Gelaendestücke.'",
+    "terrain-and-setup.md §terrain-selection: 'If the player chooses to be the attacker, they select a region from the defender's army list. If they are the defender, they select a region from their own list.'"
+  ],
+  "sources": [
+    { "sourceId": "DATA_BRIEF_G3", "location": "§2.6 Region-Metadaten", "sourceType": "gate-artifact" },
+    { "sourceId": "FACT_AUDIT_G3", "location": "GAP-02, §7", "sourceType": "gate-artifact" },
+    { "sourceId": "terrain-and-setup", "location": "§terrain-selection", "sourceType": "operation-spec" },
+    { "sourceId": "army-lists", "location": "data/army-lists/*.json region fields", "sourceType": "army-list" }
+  ]
+}

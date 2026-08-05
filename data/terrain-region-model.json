@@ -1,0 +1,87 @@
+{
+  "modelId": "terrain-region-model",
+  "schemaVersion": "1.0",
+  "status": "source-locked",
+  "description": "Structured terrain data model for G3 Setup. Contains (a) the four terrain categories, (b) per-terrain-type properties (category, ambush permission, cover) from Table_Page_72, (c) region→compulsory-terrain from Table_Page_73, and (d) the region terrain-availability matrix from Table_Page_74. This resolves the DATA_BRIEF_G3 gap 'Kein strukturiertes Terrain-Datenmodell' (GAP #6). All values verbatim from their authoritative table unless an errata (Stufe 1) overrides them (documented per entry).",
+  "authorities": [
+    { "sourceId": "Table_Page_72", "location": "Terrain by Category, Ambush Permission, and Cover (14 rows)", "sourceType": "data-table", "status": "user-transcribed" },
+    { "sourceId": "Table_Page_73", "location": "Compulsory Terrain by Region (5 rows)", "sourceType": "data-table", "status": "user-transcribed" },
+    { "sourceId": "Table_Page_74", "location": "Terrain Availability by Topographic Setting (12 rows × 5 regions)", "sourceType": "data-table", "status": "user-transcribed" },
+    { "sourceId": "terrain-and-setup", "location": "§terrain-categories, §terrain-size-and-shape, §terrain-table, §terrain-selection", "sourceType": "operation-spec", "version": "2.0" }
+  ],
+  "sizeConstraint": "A valid terrain element must fit inside a circle of 6 UD diameter and must enclose a rectangle of 2 UD × 3 UD. Fields, plantations and villages must be rectangular; all other elements are irregular with rounded corners. @source specs/01-regelwerk/terrain-and-setup.md §terrain-size-and-shape",
+  "categories": [
+    {
+      "category": "Open",
+      "movementEffect": "No effect",
+      "description": "Clear, flat or gently sloping terrain. Any part of the table not covered by terrain elements is considered open terrain.",
+      "source": { "sourceId": "terrain-and-setup", "location": "§terrain-categories" }
+    },
+    {
+      "category": "Rough",
+      "movementEffect": "Impedes most troops except light and medium infantry",
+      "description": "Flat or gently sloping terrain covered with brush, scrub, rocks, gullies, orchards or cultivated fields with hedges or irrigation ditches.",
+      "source": { "sourceId": "terrain-and-setup", "location": "§terrain-categories" }
+    },
+    {
+      "category": "Difficult",
+      "movementEffect": "Only light infantry can move without penalty",
+      "description": "Dense woods, marshes, sand dunes, steep hills, villages.",
+      "source": { "sourceId": "terrain-and-setup", "location": "§terrain-categories" }
+    },
+    {
+      "category": "Impassable",
+      "movementEffect": "Cannot be crossed or occupied by any troops",
+      "description": "Small lake, canyon. Does not block visibility or shooting or lines of command.",
+      "source": { "sourceId": "terrain-and-setup", "location": "§terrain-categories" }
+    }
+  ],
+  "terrainTypes": [
+    { "terrainKey": "river", "name": "River", "category": "Variable (1D6)", "ambush": "Not possible", "cover": null, "shape": "irregular", "source": { "sourceId": "Table_Page_72", "location": "row 'River'" } },
+    { "terrainKey": "coastal-zone", "name": "Coastal Zone", "category": "Impassable", "ambush": "Not possible", "cover": null, "shape": "irregular", "source": { "sourceId": "Table_Page_72", "location": "row 'Coastal Zone'" } },
+    { "terrainKey": "gentle-hill", "name": "Hill (Gentle)", "category": "Open (variable with vegetation)", "ambush": "Behind the horizon line", "cover": "Variable", "shape": "irregular", "source": { "sourceId": "Table_Page_72", "location": "row 'Hill'" } },
+    { "terrainKey": "steep-hill", "name": "Steep Hill", "category": "Difficult", "ambush": "Behind the horizon or crest line", "cover": "Variable", "shape": "irregular", "source": { "sourceId": "Table_Page_72", "location": "row 'Steep Hill'" } },
+    { "terrainKey": "brush", "name": "Brush", "category": "Rough", "ambush": "Only LI", "cover": null, "shape": "irregular", "source": { "sourceId": "Table_Page_72", "location": "row 'Brush'" } },
+    { "terrainKey": "field", "name": "Field", "category": "Rough", "ambush": "Only LI", "cover": null, "shape": "rectangular", "source": { "sourceId": "Table_Page_72", "location": "row 'Field'" }, "shapeSource": { "sourceId": "terrain-and-setup", "location": "§terrain-size-and-shape (fields must be rectangular)" } },
+    { "terrainKey": "plantation", "name": "Plantation", "category": "Rough", "ambush": "All except elephants", "cover": "Yes, −1 if shooting", "shape": "rectangular", "source": { "sourceId": "Table_Page_72", "location": "row 'Plantation'" }, "shapeSource": { "sourceId": "terrain-and-setup", "location": "§terrain-size-and-shape (plantations must be rectangular)" } },
+    { "terrainKey": "wood", "name": "Wood", "category": "Difficult", "ambush": "All", "cover": "Yes, −1 if shooting", "shape": "irregular", "source": { "sourceId": "Table_Page_72", "location": "row 'Wood'" } },
+    { "terrainKey": "marsh", "name": "Marsh", "category": "Difficult", "ambush": "Only LI", "cover": null, "shape": "irregular", "source": { "sourceId": "Table_Page_72", "location": "row 'Marsh'" } },
+    { "terrainKey": "sand-dune", "name": "Sand Dune", "category": "Difficult", "ambush": "Only LI", "cover": null, "shape": "irregular", "source": { "sourceId": "Table_Page_72", "location": "row 'Sand Dune'" } },
+    { "terrainKey": "gully", "name": "Gully", "category": "Rough", "ambush": "All except elephants", "cover": null, "shape": "irregular", "source": { "sourceId": "Table_Page_72", "location": "row 'Gully'" } },
+    { "terrainKey": "road", "name": "Road", "category": "Same as terrain crossed", "ambush": "Depending on terrain", "cover": null, "shape": "irregular", "errataApplied": true, "source": { "sourceId": "Table_Page_72", "location": "row 'Road' (table: 'Not possible')", "errata": "errata.terrain.roads-ambush — Errata ersetzt 'Not possible' durch 'Depending on terrain' (terrain-and-setup.md §terrain-table @errata; fact operational.terrain-and-setup.road-ambush)" } },
+    { "terrainKey": "village", "name": "Village", "category": "Difficult", "ambush": "All except elephants & WWg", "cover": "Yes, −1 if shooting", "shape": "rectangular", "divergenceNote": "Table_Page_72 lists ambush 'All except elephants'; the detail section terrain-and-setup.md §village states 'All troops except elephants and WWg may ambush inside a village' and fact operational.terrain-and-setup.village confirms 'Ambush ausser Elefanten/WWg'. The spec detail + fact override the summary table cell (WWg cannot ambush in a village).", "source": { "sourceId": "Table_Page_72", "location": "row 'Village'" }, "overrideSource": { "sourceId": "terrain-and-setup", "location": "§village (Ambush: All except elephants and WWg)" } },
+    { "terrainKey": "impassable", "name": "Impassable", "category": "Impassable", "ambush": "Not possible", "cover": null, "shape": "irregular", "source": { "sourceId": "Table_Page_72", "location": "row 'Impassable'" } }
+  ],
+  "regions": [
+    { "regionKey": "plain", "name": "Plain", "compulsoryTerrain": "Field", "source": { "sourceId": "Table_Page_73", "location": "row 'Plain'" } },
+    { "regionKey": "forest", "name": "Forest", "compulsoryTerrain": "Wood", "source": { "sourceId": "Table_Page_73", "location": "row 'Forest'" } },
+    { "regionKey": "mountain", "name": "Mountain", "compulsoryTerrain": "Steep Hill", "source": { "sourceId": "Table_Page_73", "location": "row 'Mountain'" } },
+    { "regionKey": "desert", "name": "Desert", "compulsoryTerrain": "Sand Dune", "source": { "sourceId": "Table_Page_73", "location": "row 'Desert'" } },
+    { "regionKey": "steppes", "name": "Steppes", "compulsoryTerrain": "Gentle Hill", "source": { "sourceId": "Table_Page_73", "location": "row 'Steppes'" } }
+  ],
+  "availability": [
+    { "rowKey": "River or Coastal Zone", "plain": "1", "forest": "1", "mountain": "1", "desert": null, "steppes": "1 River only" },
+    { "rowKey": "Gentle Hill (G) or Steep Hill (S)", "plain": "1 G", "forest": "2", "mountain": "4 (1 S)", "desert": "2", "steppes": "4 (1 G)" },
+    { "rowKey": "Field", "plain": "4 (1)", "forest": null, "mountain": null, "desert": null, "steppes": null },
+    { "rowKey": "Brush", "plain": null, "forest": "3", "mountain": "2", "desert": "2", "steppes": "3" },
+    { "rowKey": "Plantation", "plain": "2", "forest": null, "mountain": null, "desert": "1", "steppes": null },
+    { "rowKey": "Wood", "plain": null, "forest": "4 (1)", "mountain": "2", "desert": null, "steppes": null },
+    { "rowKey": "Marsh", "plain": "1", "forest": "2", "mountain": "1", "desert": null, "steppes": "1" },
+    { "rowKey": "Sand Dune", "plain": null, "forest": null, "mountain": null, "desert": "4 (1)", "steppes": null },
+    { "rowKey": "Gully", "plain": "1", "forest": "1", "mountain": "2", "desert": "1", "steppes": "1" },
+    { "rowKey": "Road", "plain": "1", "forest": "1", "mountain": "1", "desert": "1", "steppes": "1" },
+    { "rowKey": "Village", "plain": "1", "forest": "1", "mountain": "1", "desert": null, "steppes": null },
+    { "rowKey": "Impassable", "plain": null, "forest": "1", "mountain": "1", "desert": "1", "steppes": null }
+  ],
+  "availabilityNotes": [
+    "In Steppes, only a single hill may be completely covered with brush and be Rough Terrain.",
+    "Numbers in parentheses = Maximum per player (where not otherwise stated: both players share the pool).",
+    "Numbers in parentheses also indicate the compulsory piece counts towards the maximum (terrain-and-setup.md §terrain-selection)."
+  ],
+  "sources": [
+    { "sourceId": "Table_Page_72", "location": "all 14 rows", "sourceType": "data-table" },
+    { "sourceId": "Table_Page_73", "location": "all 5 rows", "sourceType": "data-table" },
+    { "sourceId": "Table_Page_74", "location": "all 12 rows", "sourceType": "data-table" },
+    { "sourceId": "terrain-and-setup", "location": "§terrain-categories, §terrain-size-and-shape, §terrain-table, §terrain-selection", "sourceType": "operation-spec" }
+  ]
+}

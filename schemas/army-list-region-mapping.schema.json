@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adg-online.local/schemas/army-list-region-mapping.schema.json",
+  "title": "ADG V5 Army-List Region Mapping",
+  "description": "Mapping from army-list catalog region strings to the five gameplay regions (Plain/Forest/Mountain/Desert/Steppes) used for G3 terrain selection. MVP default: exactly one gameplay region per army list. Field-to-source mapping documented in DATA_RULES_G3.md.",
+  "schemaVersion": "1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["mappingId", "schemaVersion", "status", "description", "decisionLevel", "authorities", "entries", "notes", "sources"],
+  "properties": {
+    "mappingId": { "const": "army-list-region-to-gameplay-region" },
+    "schemaVersion": { "const": "1.0" },
+    "status": { "const": "source-locked" },
+    "description": { "type": "string" },
+    "decisionLevel": { "const": "tier2-mvp-default", "description": "TIER-2 design decision (MVP single-region default). Full historical region selection is PASS_2." },
+    "authorities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sourceId", "location", "sourceType"],
+        "properties": {
+          "sourceId": { "type": "string" },
+          "location": { "type": "string" },
+          "sourceType": { "enum": ["data-table", "data", "operation-spec", "gate-artifact"] }
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["armyListId", "catalogRegion", "gameplayRegions", "decision", "rationale", "source"],
+        "properties": {
+          "armyListId": { "type": "string", "pattern": "^[0-9][a-z0-9.-]*$", "description": "Army-list file slug. @source data/army-lists/<armyListId>.json" },
+          "catalogRegion": { "type": "string", "description": "Verbatim region field of the army list / prebuilt roster. @source data/army-lists/*.json region" },
+          "gameplayRegions": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "enum": ["Plain", "Forest", "Mountain", "Desert", "Steppes"] }
+          },
+          "decision": { "const": "tier2-mvp-default" },
+          "rationale": { "type": "string" },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sourceId", "location"],
+            "properties": { "sourceId": { "type": "string" }, "location": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sourceId", "location"],
+        "properties": {
+          "sourceId": { "type": "string" },
+          "location": { "type": "string" },
+          "sourceType": { "enum": ["data-table", "data", "operation-spec", "gate-artifact", "army-list"] }
+        }
+      }
+    }
+  }
+}

@@ -127,7 +127,84 @@ export type AppState = {
   };
   readonly players: readonly Player[];
   readonly availableRosters: readonly PrebuiltRoster[];
-  readonly game: null; // null bis G2 (Setup)
+  readonly game: GameSetupState | null; // null vor START_SETUP, GameSetupState während Setup
+};
+
+// === SETUP (G3) ===
+/** 11 Setup-Phasen in fester Reihenfolge. @rule operational.setup.sequence-order (F48) @rule operational.standard-200.setup-sequence (F25) */
+export const SETUP_PHASES = [
+  'initiative', 'region', 'terrain-selection', 'terrain-placement',
+  'terrain-adjustment', 'camps', 'battle-plans', 'ambush',
+  'deployment', 'dismounting', 'complete',
+] as const;
+export type SetupPhase = (typeof SETUP_PHASES)[number];
+
+/** Initiative: berechnete Werte (Summe CV/2 + Scouting), Wurf, Gewinner, Rollenwahl. @rule operational.setup.initiative-calculation (F49) @rule operational.setup.initiative-flow (F50) @rule operational.setup.initiative-actions (F51) @rule operational.setup.attacker-defender-roles (F52) */
+export type InitiativeState = {
+  readonly initiativeP1: number;        // berechneter Wert (Summe CV/2 + Scouting)
+  readonly initiativeP2: number;
+  readonly diceRollP1: number | null;   // null vor Wurf
+  readonly diceRollP2: number | null;
+  readonly winner: string | null;       // playerId des Gewinners
+  readonly chosenRole: 'attacker' | 'defender' | null;
+  readonly locked: boolean;             // true nach ROLL_INITIATIVE + CHOOSE_ROLE
+};
+
+/** Platziertes Terrain-Stück. @rule operational.setup.terrain-selection (F56) @rule operational.terrain-and-setup.selection-rules (F66) */
+export type TerrainPiece = {
+  readonly terrainKey: string;          // z.B. "field", "hill", "wood" — Key aus terrain-region-model.json
+  readonly category: string;            // Terrain-Kategorie (z.B. "open", "broken", "rough", "difficult")
+  readonly position: Position;          // {xUd, yUd} Mittelpunkt
+  readonly dimensions: { readonly widthUd: number; readonly depthUd: number };
+  readonly rotation: number;            // degrees (0–359)
+  readonly placedBy: string;            // playerId
+};
+
+/** Privater Battle-Plan pro Spieler (canonical state). @rule operational.setup.battle-plans (F110) @rule operational.terrain-and-setup.battle-plan (F111) @rule operational.setup.flank-march (F150) */
+export type BattlePlan = {
+  readonly corpsPositions: Record<string, 'left' | 'center' | 'right' | 'flank-march'>; // corpsId → field
+  readonly flankMarchEdge: 'left' | 'right' | null; // nur gesetzt wenn flank-march existiert
+  readonly ambushCorpsMap: Record<string, string>;   // markerId → corpsId (PRIVAT)
+};
+
+/** Privater Ambush-Marker (canonical state). @rule operational.setup.ambush-marker-placement (F112) @rule operational.hidden-info.ambush-marker-state-fields (F151) @rule operational.hidden-info.ambush-marker-visibility-model (F152) */
+export type AmbushMarker = {
+  readonly owner: string;               // playerId (PRIVAT — im canonical state)
+  readonly position: Position;          // {xUd, yUd} Marker-Footprint-Mittelpunkt
+  readonly corpsId: string | null;      // PRIVAT — corpsId (null = kein Corps zugewiesen)
+  readonly isFake: boolean;             // PASS_2 vorbereitet (Default: false)
+};
+
+/** Deployment-Fortschritt. @rule operational.setup.deployment-zones (F126) @rule operational.setup.deployment-order (F127) @rule operational.setup.deployment-actions (F128) */
+export type DeploymentState = {
+  readonly deployedCorps: readonly string[];      // corpsIds die bereits deployt wurden
+  readonly boundingBox: {                         // nur aus platzierten Einheiten + öffentlichen Objekten
+    readonly minX: number;
+    readonly minY: number;
+    readonly maxX: number;
+    readonly maxY: number;
+  } | null;                                       // null = keine Einheiten platziert
+};
+
+/** Dismounting-Entscheidungen eines Spielers. @rule operational.setup.dismounting-rules (F135) */
+export type DismountingState = {
+  readonly dismountedUnits: Record<string, boolean>; // unitId → true wenn dismounted
+  readonly confirmed: boolean;
+};
+
+/** Zentraler Setup-State (G3). @rule operational.setup.sequence-order (F48) @rule operational.setup.end-condition (F54) @rule operational.setup.hidden-info-transition (F55) */
+export type GameSetupState = {
+  readonly phase: SetupPhase;
+  readonly initiative: InitiativeState;
+  readonly roles: Record<string, 'attacker' | 'defender'>; // playerId → role
+  readonly region: string | null;                // gewählte Gameplay-Region (MVP: "Plain")
+  readonly terrainPieces: readonly TerrainPiece[];
+  readonly camps: Record<string, Camp>;           // playerId → Camp
+  readonly battlePlans: Record<string, BattlePlan>; // playerId → BattlePlan (PRIVAT im canonical state!)
+  readonly ambushMarkers: readonly AmbushMarker[];  // (PRIVAT im canonical state!)
+  readonly deployment: DeploymentState;
+  readonly dismounting: Record<string, DismountingState>; // playerId → DismountingState
+  readonly confirmed: Record<string, boolean>;    // playerId → true nach CONFIRM_SETUP
 };
 
 // === ACTIONS (Discriminated Union) ===

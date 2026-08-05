@@ -1,0 +1,18 @@
+{
+  "factId": "operational.troop-types.protection-cohesion-mapping",
+  "ruleset": "adg-v4",
+  "kind": "operational",
+  "operationalType": "data-model",
+  "statement": "Deterministisches Mapping profileType → Protection/Cohesion aus Table_Page_22 (Unit Characteristics): 25 Kampf-Profile der Army-List-Kataloge (aus troop-type-category-mapping, combatUnit=true) sind auf Table_Page_22-Zeilen abgebildet. Beispiel: Heavy swordsmen → HI (Heavy Swordsmen) protection 1 cohesion 4; Bowmen → LMI (Bowmen) protection 0 cohesion 3; Light cavalry bow → LH (Light Cavalry) protection 1 cohesion 2; Medium cavalry bow → Cv (Medium Cavalry) protection 0 cohesion 3; Heavy chariot impact → HCh (Heavy Chariot) protection 1 cohesion 3. Fußnoten-Marker in Protection-Werten ('[1]⁶' etc.) werden zu reinen Zahlen geparst (Klammer = Armour/Heavy Armour bereits eingerechnet). 2 Strukturen (Fortifications, Fortified camp) sind excludiert (keine Kampftruppe). Gilt als Basis für Roster→UnitInstance-Resolver (G3) und UnitInstance.protection/.cohesion/.maxCohesion.",
+  "status": "source-locked",
+  "provenance": "adr-and-operation-spec",
+  "sources": [
+    { "sourceId": "Table_Page_22", "location": "Unit Characteristics (Foot Units + Mounted Units, Fußnoten 1-6)", "sourceType": "data-table", "status": "user-transcribed" },
+    { "sourceId": "troop-type-category-mapping", "location": "data/troop-type-category-mapping.json (25 combatUnit=true)", "sourceType": "data" },
+    { "sourceId": "DATA_BRIEF_G3", "location": "§2.2 Entscheidungs-Spielraum, §8 Fallstrick 2", "sourceType": "gate-artifact" },
+    { "sourceId": "troop-types", "location": "§type-and-combat-factor", "sourceType": "operation-spec" }
+  ],
+  "authorityOrder": ["Table_Page_22", "troop-type-category-mapping", "DATA_BRIEF_G3"],
+  "domainTags": ["troop-types", "setup", "unit-instance", "protection", "cohesion"],
+  "taskType": { "primary": "resolver", "allowed": ["resolver"] }
+}
