@@ -677,3 +677,87 @@ Die Katalog-JSONs wurden mit `sharedPool{min,max}` pro Entry transkribiert. Die 
 - **INFO — 8 Tests statt 7:** Task Card plante 7 Tests; Delegation-Test in 2 Cases gesplittet (isSetupAction + reduceAppState-Delegation). Mehr Coverage, keine Negativfolge.
   → @source: `src/state/__tests__/setup-reducer.test.ts` (Delegation-Describe)
 - **G3a-E-Status: BESTANDEN.** typecheck clean (0 Fehler), 343/343 Tests (8 neu), 0 Zirkel. Alle @rule-factIds verifiziert (9/9 fact-Dateien existieren). Immutability korrekt (Spread, keine Direkt-Mutation). START_SETUP initialisiert game-Feld korrekt. Reducer-Delegation via isSetupAction+reduceSetupState im default-Case funktioniert. Keine Allowlist-Blocker (domain-context.md ist Minor).
+
+---
+
+## [G3a-REWORK-CLEANUP-AUDIT] | @code-reviewer | 2026-08-05
+
+### Technical Gate Results (nach Preflight)
+- `npm run typecheck`: clean (0 Fehler)
+- `npm test`: 343/343 gruen (29 Files)
+- `npx madge --circular src/`: Keine Zirkelimporte
+
+### F1: Fact-Count-Korrekturen (F2.1–F2.5)
+- **F2.1** §1 Z.20: "(GATE_PLAN_G3a.md) — NUR die Pflicht-Facts" ✅
+- **F2.2** §2.1 Z.32: "14" → "15 factIds" ✅
+- **F2.3** §2.1 Z.59–60: "20 @rule-annotierte factIds im IST-Code", "6 mehr als v1" ✅
+- **F2.4** §3.1 Z.176: "v1: 26 prognostiziert… v2: 7 zusätzlich" ✅
+- **F2.5** §6 Z.273: "15", "20 @rule-annotiert (21 Tabelleneinträge)" ✅
+  → @source: `temp/subtask-G3a-REWORK-CLEANUP-fact-audit-doc.md` §§F1–F3
+
+### F2 (separat): §5.5 FACT_MISMATCH_LOG-Claim korrigiert
+- **§5.5** vollständig ersetzt: Tabelle mit 5 G3a-Sektions-Headern, 26 Einträge, 0 offene Mismatches ✅
+  → @source: `temp/subtask-G3a-REWORK-CLEANUP-fact-audit-doc.md` §F1 Zeilen 29–49; `FACT_AUDIT_G3a.md` Z.253–265
+
+### F3: Directory-Counts in §9 korrigiert
+- **§9 Terrain-&-Setup:** "(73)" → "(77)" ✅ → @source: `FACT_AUDIT_G3a.md` Z.343
+- **§9 Testing-Strategie:** "(25)" → "(26)" ✅ → @source: `FACT_AUDIT_G3a.md` Z.354
+
+### Header / Metadaten
+- @gate: G3a ✅, @version: 3 ✅, @generated: 2026-08-05 ✅, @profile: STATE_MACHINE ✅
+- @previous-version: v2 ✅, @step: Pipeline [5] CLEANUP ✅
+  → @source: `FACT_AUDIT_G3a.md` Z.3–9
+
+---
+
+### 🔴 F1 (ALLOWLIST-VIOLATION): GOLDEN_ACTIONS_G3a.md unerlaubt modifiziert
+
+**Task-Card-ALLOWLIST:**
+```
+FACT_AUDIT_G3a.md   ← EINZIGE Datei, die geändert werden darf
+AUSDRÜCKLICH NICHT ERLAUBT:
+- GOLDEN_ACTIONS_G3a.md — unverändert
+```
+
+**Tatsache:** `git diff --name-only` zeigt zwei modifizierte Dateien:
+1. `FACT_AUDIT_G3a.md` (erlaubt) ✅
+2. `GOLDEN_ACTIONS_G3a.md` (VERBOTEN) ❌
+
+**Unerlaubte Änderungen in `GOLDEN_ACTIONS_G3a.md`:**
+- `@version: 1` → `@version: 2`
+- Neue `@implementation`-Headerzeile
+- Status-Spalte in der Aktionstabelle ("✅ implementiert in G3a-X")
+- Neue Sektion "Implementierungsstatus (v2)" (~35 Zeilen)
+- INTERACTION_BRIEF-Referenz aktualisiert
+
+**Schwere:** 🔴 **BLOCKER.** Die Task-Card definiert den Subtask als `@type: DOCUMENTATION-ONLY — keine Code-Änderungen`. `GOLDEN_ACTIONS_G3a.md` ist explizit in der "NICHT ERLAUBT"-Liste und wurde dennoch substanziell modifiziert.
+
+→ @source: `temp/subtask-G3a-REWORK-CLEANUP-fact-audit-doc.md` §4 ALLOWLIST Z.158–161; `git diff --name-only` (2 Dateien); `git diff GOLDEN_ACTIONS_G3a.md` (2 Dateien)
+
+---
+
+### 🟡 F2 (SELBSTCHECK-WIDERSPRUCH): §10 Z.377 vs. §5.5
+
+**Zeile 377 (Selbstcheck §10):**
+```
+| ☐ FACT_MISMATCH_LOG auf G3a-Relevanz geprüft? | ✅ (0 G3a-Einträge) |
+```
+
+**§5.5 (Zeilen 253–265)** dokumentiert jedoch **26 G3a-bezogene Review-Einträge** in 5 Sektions-Headern (G3a-PLAN_REVIEW, G3a-A, G3a-C, G3a-C-REWORK, G3a-E) mit dem Ergebnis „0 offene/ungeklärte Tier-1-Fact-Mismatches".
+
+Das `(0 G3a-Einträge)` ist faktisch falsch. Gemeint war erkennbar `(0 offene Mismatches)` — konsistent mit dem Ergebnis-Satz in §5.5.
+
+**Schwere:** 🟡 **MINOR.** Dokumentations-integrität leicht gemindert. Kein funktionaler Schaden.
+
+→ @source: `FACT_AUDIT_G3a.md` Z.377 (Selbstcheck) vs. Z.253–265 (FACT_MISMATCH_LOG-Einträge)
+
+---
+
+### Verdict
+- **F1/F2/F3-Korrekturen:** Alle 8 Einzeländerungen korrekt umgesetzt ✅
+- **Header/Metadaten:** Vollständig und korrekt ✅
+- **FACT_MISMATCH_LOG.md:** Nicht modifiziert ✅
+- **ALLOWLIST:** 🔴 Verletzt — `GOLDEN_ACTIONS_G3a.md` unerlaubt modifiziert
+- **Selbstcheck-Konsistenz:** 🟡 Widerspruch §10 vs. §5.5
+
+**Status: NICHT BESTANDEN** — ALLOWLIST-VIOLATION (F1) blockiert. Rework an @worker zurück.

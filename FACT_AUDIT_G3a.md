@@ -1,237 +1,360 @@
 # FACT_AUDIT_G3a — CORE INFRASTRUCTURE (Types, Dice, Constants, Resolver, State)
 
 @gate: G3a
-@version: 1
+@version: 5
 @generated: 2026-08-05
 @profile: STATE_MACHINE
 @parent-gate: G3
-@step: Pipeline [0.6]
+@step: Pipeline [5] CLEANUP (Post-Build)
+@previous-version: v4 (2026-08-05, nach G3a-REWORK-CLEANUP-AUDIT-Review); v3 (2026-08-05, REWORK-CLEANUP-AUDIT); v2 (2026-08-05, Pipeline [5] CLEANUP)
 
-> **Auftrag:** Jede @rule factId die G3a (Types, Dice-Engine, Setup-Constants, Roster-Resolver, Setup-State-Init) benoetigt — Existenz + Quellen-Konsistenz pruefen.
-> Fehlende Facts VOR der Implementierung identifizieren. Jede Behauptung mit @source.
-> @source: AGENTS.md §[0.6] FACT-AUDIT; GATE_PLAN_G3a.md; SPEC_BRIEF_G3.md §§G3a-A…G3a-E; FACT_AUDIT_G3.md
-
----
-
-## 1. METHODIK
-
-Durchlief alle 26 unique @rule factIds aus den fuenf G3a-Subtasks (G3a-A…G3a-E), plus 2 Daten-Artefakte (Stufe 2). Jeder factId: Existenz via Dateisystem-Check, Statement gegen autoritative Quelle abgeglichen (Stichproben). Registrierte Gaps aus FACT_AUDIT_G3.md (GAP-01…GAP-04) auf G3a-Relevanz geprueft.
-
-@source: GATE_PLAN_G3a.md (Subtasks + Rules-Reviewer-Listen); SPEC_BRIEF_G3.md §§G3a-A…G3a-E (Pflicht-Facts); FACT_AUDIT_G3.md §2–§4 (Parent-Audit-Erbe)
+> **Auftrag (v2):** Post-Build-Audit nach abgeschlossenem G3a-A…E-Implementierungsdurchlauf.
+> Jede @rule factId im IST-Code gegen facts/ prüfen, neue/geänderte factIds seit v1 dokumentieren,
+> PRE-BUILD-Prognose vs. IST-Code-Lage abgleichen, Mismatches protokollieren.
+> @source: AGENTS.md §[0.6] FACT-AUDIT + §[5] CLEANUP; GATE_PLAN_G3a.md; SPEC_BRIEF_G3.md §§G3a-A…G3a-E
 
 ---
 
-## 2. FACT-INVENTAR (pro Subtask)
+## 1. METHODIK (v2)
 
-### 2.1 G3a-A: Domain-Types (14 factIds)
+**v1 (PRE-BUILD):** 26 unique @rule factIds aus den fuenf G3a-Subtask-Spezifikationen (GATE_PLAN_G3a.md) — NUR die Pflicht-Facts, nicht die vom Worker zusätzlich annotierten @rule-Referenzen + 2 Daten-Artefakte (Stufe 2). Jeder factId: Existenz via Dateisystem-Check, Statement gegen autoritative Quelle abgeglichen (Stichproben).
 
-| # | factId | Domain | Statement-Summary | G3a-A-Nutzen | @source (Fact-Datei) |
-|:--:|--------|--------|-------------------|-------------|----------------------|
-| **F48** | `operational.setup.sequence-order` | setup/ | 16 Setup-Schritte in fester Reihenfolge | `SetupPhase`-Enum-Reihenfolge | `facts/setup/operational.setup.sequence-order.json` |
-| **F49** | `operational.setup.initiative-calculation` | setup/ | Initiative-Formel: floor(Summe CV/2) + Strategist + Scouting | InitiativState-Felder, CV-Mapping | `facts/setup/operational.setup.initiative-calculation.json` |
-| **F50** | `operational.setup.initiative-flow` | setup/ | 1D6 je Spieler + Differenz (max +4), Gewinner waehlt Rolle+Region | InitiativeState.winner, .roleChoice | `facts/setup/operational.setup.initiative-flow.json` |
-| **F52** | `operational.setup.attacker-defender-roles` | setup/ | Attacker: waehlt Region, deployt 2nd. Defender: deployt 1st | `roleChoice` Type: 'attacker' \| 'defender' | `facts/setup/operational.setup.attacker-defender-roles.json` |
-| **F53** | `operational.setup.region-selection` | setup/ | Attacker waehlt Region aus Armee-Liste; bestimmt Compulsory+Verfuegbarkeit | `selectedRegion`-Feld, Region-String | `facts/setup/operational.setup.region-selection.json` |
-| **F54** | `operational.setup.end-condition` | setup/ | Setup abgeschlossen wenn beide CONFIRM_SETUP | `confirmed: {P1, P2}` | `facts/setup/operational.setup.end-condition.json` |
-| **F55** | `operational.setup.hidden-info-transition` | setup/ | canonicalState + playerView. UI zeigt NUR playerView(currentPlayerId) | Architektur-Constraint: private Felder | `facts/setup/operational.setup.hidden-info-transition.json` |
-| **F110** | `operational.setup.battle-plans` | setup/ | Corps auf left/center/right/flank-march. MIN 1 Corps auf Feld. PRIVAT. Action: DECLARE_BATTLE_PLAN | `BattlePlan`-Type: corpsPositions, flankMarchEdge | `facts/setup/operational.setup.battle-plans.json` |
-| **F111** | `operational.terrain-and-setup.battle-plan` | terrain-and-setup/ | Battle-Plan-Inhalt: Corps-Positionen, Flank-March-Corps+Flanke, Ambush-Zusammensetzung. PRIVAT. | `BattlePlan`-Feld-Detailierung | `facts/terrain-and-setup/operational.terrain-and-setup.battle-plan.json` |
-| **F112** | `operational.setup.ambush-marker-placement` | setup/ | Max 2 Marker (3 mit Strategist). Defender zuerst. In legalem Terrain. | `AmbushMarker`-Type: owner, position | `facts/setup/operational.setup.ambush-marker-placement.json` |
-| **F126** | `operational.setup.deployment-zones` | setup/ | Eigenes Table-Drittel. Corps im Battle-Plan-Feld. Commander in Range. | `DeploymentState`-Felder | `facts/setup/operational.setup.deployment-zones.json` |
-| **F127** | `operational.setup.deployment-order` | setup/ | Defender zuerst, abwechselnd corps-weise | Deployment-Reihenfolge-Type | `facts/setup/operational.setup.deployment-order.json` |
-| **F128** | `operational.setup.deployment-actions` | setup/ | PLACE_UNIT, PLACE_COMMANDER, MOVE_DEPLOYED_UNIT, CONFIRM_CORPS_DEPLOYMENT | Action-Type-Enum | `facts/setup/operational.setup.deployment-actions.json` |
-| **F135** | `operational.setup.dismounting-rules` | setup/ | Cavalry→HI, Camelry→MI. Irreversibel. Action: DECLARE_DISMOUNT. | `DismountingState`-Type | `facts/setup/operational.setup.dismounting-rules.json` |
-| **F25** | `operational.standard-200.setup-sequence` | standard-200/ | 5-Step-Baseline: Battle Plans, Ambushes, Visible Deployment, Flank Marches, Dismounting | `SetupPhase`-Enum (redundante Deckung mit F48) | `facts/standard-200/operational.standard-200.setup-sequence.json` |
+**v2 (POST-BUILD):** Vollständiger Scan aller @rule factIds im IST-Code (`src/domain/types.ts`, `src/constants/*.ts`, `src/engine/core/dice.ts`, `src/engine/core/rng.ts`, `src/engine/setup/roster-resolver.ts`, `src/state/setup-reducer.ts`). Abgleich IST vs. PRE-BUILD-Prognose. Prüfung auf fehlende/überschüssige factIds. FACT_MISMATCH_LOG auf G3a-spezifische Einträge durchsucht.
 
-**Ergebnis: 14/14 ✅. F48 (16 Schritte) + F25 (5 Schritte) sind komplementaer — F48 liefert die vollstaendige Enum-Reihenfolge, F25 die Standard-200-Projektion. Kein Konflikt.**
+@source: GATE_PLAN_G3a.md (Subtasks + Rules-Reviewer-Listen); SPEC_BRIEF_G3.md §§G3a-A…G3a-E (Pflicht-Facts); FACT_AUDIT_G3a.md v1
 
 ---
 
-### 2.2 G3a-B: Dice-Engine (KEINE @rule factIds)
+## 2. POST-BUILD-ABGLEICH: PRE-BUILD-Prognose vs. IST-Code
 
-| Kategorie | Referenz |
-|-----------|----------|
-| **Specs** | AGENTS.md Constraint 9 (deterministisches RNG, seeded, injiziert); `data-flow.md` §1 (Pure Functions) |
-| **Facts** | Keine — reine Infrastruktur-Komponente, wrappt bestehendes `SeededRng`/`rollD6` aus `rng.ts` |
-| **Regel-Autoritaet** | Constraint 9 (AGENTS.md) definiert das SEEDED-Prinzip; kein eigener Regel-Fact noetig |
+### 2.1 G3a-A: Domain-Types — Prognose (15 factIds) vs. IST
 
-**Ergebnis: ✅ Keine @rule factIds benoetigt. Designentscheidung: Dice-Engine als injizierbares Interface `DiceEngine` mit `roll1D6`, `roll2D6`, `rollCustom` — konsistent mit AGENTS.md Constraint 9.**
+**PRE-BUILD-Prognose (v1 §2.1):** 15 factIds: F48, F49, F50, F52, F53, F54, F55, F110, F111, F112, F126, F127, F128, F135, F25
 
----
+**IST-Code (types.ts) @rule factIds (inkl. G0/G1/G2-Erbe):**
+| factId | IST genutzt? | Kommentar |
+|--------|:---:|-----------|
+| F48 `setup.sequence-order` | ✅ | SETUP_PHASES Enum (Z.134) + GameSetupState (Z.195) |
+| F49 `setup.initiative-calculation` | ✅ | InitiativeState (Z.142) |
+| F50 `setup.initiative-flow` | ✅ | InitiativeState (Z.142) |
+| **F51** `setup.initiative-actions` | ✅ | InitiativeState (Z.142) — **FEHLTE in v1-Prognose** |
+| F52 `setup.attacker-defender-roles` | ✅ | InitiativeState (Z.142) |
+| F53 `setup.region-selection` | ❌ | Im Type `region: string` implizit, keine @rule-Annotation |
+| F54 `setup.end-condition` | ✅ | GameSetupState (Z.195) |
+| F55 `setup.hidden-info-transition` | ✅ | GameSetupState (Z.195) |
+| **F56** `setup.terrain-selection` | ✅ | TerrainPiece (Z.153) — **FEHLTE in v1-Prognose** |
+| F25 `standard-200.setup-sequence` | ✅ | SETUP_PHASES (Z.134) |
+| F110 `setup.battle-plans` | ✅ | BattlePlan (Z.163) |
+| F111 `terrain-and-setup.battle-plan` | ✅ | BattlePlan (Z.163) |
+| **F150** `setup.flank-march` | ✅ | BattlePlan (Z.163) — **FEHLTE in v1-Prognose** |
+| F112 `setup.ambush-marker-placement` | ✅ | AmbushMarker (Z.170) |
+| **F151** `hidden-info.ambush-marker-state-fields` | ✅ | AmbushMarker (Z.170) — **FEHLTE in v1-Prognose** |
+| **F152** `hidden-info.ambush-marker-visibility-model` | ✅ | AmbushMarker (Z.170) — **FEHLTE in v1-Prognose** |
+| F126 `setup.deployment-zones` | ✅ | DeploymentState (Z.178) |
+| F127 `setup.deployment-order` | ✅ | DeploymentState (Z.178) |
+| F128 `setup.deployment-actions` | ✅ | DeploymentState (Z.178) |
+| F135 `setup.dismounting-rules` | ✅ | DismountingState (Z.189) |
+| F66 `terrain-and-setup.selection-rules` | ✅ | TerrainPiece (Z.153) |
 
-### 2.3 G3a-C: Setup-Constants (8 factIds)
-
-| # | factId | Domain | Statement-Summary | G3a-C-Nutzen | @source (Fact-Datei) |
-|:--:|--------|--------|-------------------|-------------|----------------------|
-| **F18** | `operational.standard-200.battlefield-dimensions` | standard-200/ | 30 × 20 UD (120×80 cm, 1 UD = 4 cm) | `BATTLEFIELD = {widthUd: 30, depthUd: 20}` | `facts/standard-200/operational.standard-200.battlefield-dimensions.json` |
-| **F63** | `operational.terrain-and-setup.sectors` | terrain-and-setup/ | 6 Sektoren a 10×10 UD (Left/Center/Right × 2 Halbten) | `SECTORS[]`-Array-Definition | `facts/terrain-and-setup/operational.terrain-and-setup.sectors.json` |
-| **F64** | `operational.terrain-and-setup.region-compulsory` | terrain-and-setup/ | Plain→Field, Forest→Wood, Mountain→Steep Hill, Desert→Sand Dune, Steppes→Gentle Hill | COMPULSORY_TERRAIN-Mapping | `facts/terrain-and-setup/operational.terrain-and-setup.region-compulsory.json` |
-| **F65** | `operational.terrain-and-setup.region-terrain-availability` | terrain-and-setup/ | Terrain-Verfuegbarkeit pro Region (Plain, Forest, Mountain, Desert, Steppes) | REGION_TERRAIN_AVAILABILITY | `facts/terrain-and-setup/operational.terrain-and-setup.region-terrain-availability.json` |
-| **F66** | `operational.terrain-and-setup.selection-rules` | terrain-and-setup/ | Defender 2-4+Compulsory, Attacker 2-4, max 2 identisch, min 2 auf Feld | TERRAIN_SELECTION_RULES | `facts/terrain-and-setup/operational.terrain-and-setup.selection-rules.json` |
-| **F126** | `operational.setup.deployment-zones` | setup/ | Eigenes Table-Drittel, Corps im Battle-Plan-Feld, Commander in Range | DEPLOYMENT_ZONE_STANDARD (Duplikat aus G3a-A, hier als Konstante) | `facts/setup/operational.setup.deployment-zones.json` |
-| **F129** | `operational.terrain-and-setup.deployment-zone-standard` | terrain-and-setup/ | Light: 0 UD Flanke, ≤7 UD Edge. Andere: ≥4 UD Flanke, ≤5 UD Edge | DEPLOYMENT_ZONE_STANDARD-Constraints | `facts/terrain-and-setup/operational.terrain-and-setup.deployment-zone-standard.json` |
-| **F37** | `operational.command-and-cp.command-range-values` | command-and-cp/ | Ordinary=4, Competent=6, Brilliant=8, Strategist=8 UD | `COMMAND_RANGE`-Record | `facts/command-and-cp/operational.command-and-cp.command-range-values.json` |
-
-**Ergebnis: 8/8 ✅. F126 erscheint doppelt (G3a-A fuers Type, G3a-C fuer die Konstante) — das ist korrekt: ein FactId kann mehrere Implementierungs-Artefakte begruenden.**
-
----
-
-### 2.4 G3a-D: Roster→UnitInstance-Resolver (2 factIds + 2 Daten-Artefakte)
-
-| # | Identifier | Typ | Statement/Inhalt | G3a-D-Nutzen | @source |
-|:--:|-----------|:---:|------------------|-------------|---------|
-| **F41** | `operational.prebuilt-armies.roster-schema` | Fact | Roster-Schema: corps[3], units[].count/profileType/category/quality, Commander, Camp | Schema-Referenz fuer Resolver-Input | `facts/prebuilt-armies/operational.prebuilt-armies.roster-schema.json` |
-| **F47** | `operational.troop-types.type-to-category-mapping` | Fact | 27 profileType-Strings → 13 TroopCategories (1:1 + interpretierte Entscheidungen) | Kategorie-Validierung im Resolver | `facts/troop-types/operational.troop-types.type-to-category-mapping.json` |
-| — | `data/profile-protection-cohesion-mapping.json` | Daten (Stufe 2) | 25 entries: typeString → {protection, cohesion}, Fussnoten-Parsing, decisionLevels | **PRIMAER**: Protection/Cohesion pro UnitInstance | `data/profile-protection-cohesion-mapping.json` (390 Z, schemaVersion 1.0, status source-locked) |
-| — | `data/tables/Table_Page_7.json` | Daten (Stufe 2) | 12 categories → {baseWidthUd, baseDepthUd} | **PRIMAER**: BaseProfile pro UnitInstance | `data/tables/Table_Page_7.json` (23 Z, status user-transcribed) |
-
-**Ergebnis: 2/2 Facts + 2/2 Daten-Artefakte ✅. `profile-protection-cohesion-mapping.json` (390 Z) deckt alle 25 combatUnit=true Eintraege aus `troop-type-category-mapping.json` mit autoritativen Protection/Cohesion-Werten ab. `Table_Page_7.json` (23 Z, 12 Kategorien) liefert 1:1 Base-Width (alle 1.0 UD) und Base-Depth (0.5/0.75/1.0/2.0 UD).**
-
-**WICHTIG:** Der SPEC_BRIEF_G3.md §G3a-D-Test (9) fordert "21/21 im Roster verwendete profileType|category-Paare abgedeckt". Das Protection-Cohesion-Mapping hat 25 entries — die 6 Prebuilt-Roster verwenden nur eine Teilmenge davon. Der Fact F47 deckt die Kategorie-Zuordnung ab, das Daten-Artefakt die Protection/Cohesion. Beide zusammen = Vollstaendige Abdeckung.
+**G3a-A-Ergebnis: 20 @rule-annotierte factIds im IST-Code (21 Tabelleneinträge inkl. F53 ohne @rule). 6 mehr @rule-annotiert als v1-Prognose: F51, F56, F150, F151, F152, F66.**
+V1 listete 15 factIds, davon 14 @rule-annotiert im IST-Code (F53 hat keine @rule-Annotation). Der Worker annotierte 6 zusätzliche factIds, die in v1 nicht gelistet waren. F66 (terrain-and-setup.selection-rules) war in v1 bei G3a-C prognostiziert, erscheint aber auch in types.ts mit @rule. Alle factIds existieren in facts/ ✅.
 
 ---
 
-### 2.5 G3a-E: Setup-State-Initialisierung + Reducer-Extraktion (6 factIds)
+### 2.2 G3a-B: Dice-Engine — Prognose (KEINE @rule factIds) vs. IST
 
-| # | factId | Domain | Statement-Summary | G3a-E-Nutzen | @source (Fact-Datei) |
-|:--:|--------|--------|-------------------|-------------|----------------------|
-| **F05** | `operational.data-flow.core-sequence` | data-flow/ | Intent→Resolver→Reducer→State→UI | Architektur-Constraint: Reducer-Signatur, Delegation | `facts/data-flow/operational.data-flow.core-sequence.json` |
-| **F06** | `operational.data-flow.immutable-state` | data-flow/ | Spread-Operator, keine direkte Mutation, Replay-faehig | Reducer-Implementierung (Spread, neue Referenz) | `facts/data-flow/operational.data-flow.immutable-state.json` |
-| **F48** | `operational.setup.sequence-order` | setup/ | 16 Setup-Schritte | State-Initialisierung: initialPhase='initiative' | `facts/setup/operational.setup.sequence-order.json` |
-| **F54** | `operational.setup.end-condition` | setup/ | Beide CONFIRM_SETUP → Turn 1 | `confirmed`-Felder im Initial-State | `facts/setup/operational.setup.end-condition.json` |
-| **F55** | `operational.setup.hidden-info-transition` | setup/ | canonicalState + playerView | `playerView()`-Funktion im Reducer | `facts/setup/operational.setup.hidden-info-transition.json` |
-| **F25** | `operational.standard-200.setup-sequence` | standard-200/ | 5-Step-Baseline (Battle Plans→Ambushes→Deployment→Flank Marches→Dismounting) | `SETUP_PHASE_ORDER` als Konstante | `facts/standard-200/operational.standard-200.setup-sequence.json` |
+**PRE-BUILD-Prognose (v1 §2.2):** Keine @rule factIds — reine Infrastruktur.
 
-**Ergebnis: 6/6 ✅. F05+F06 sind Architektur-Constraints (keine Regel-Logik), begruenden die Reducer-Architektur. F48 deckt die Initialisierungsreihenfolge. F54+F55 decken den Setup-Exit und Privacy-Uebergang. F25 dient als konstante Phasenliste.**
+**IST-Code:**
+- `dice.ts`: KEINE @rule factIds. Nur @source-Referenzen auf AGENTS.md Constraint 9 + SPEC_BRIEF_G3.md.
+- `rng.ts` (G0-Erbe): `operational.testing-strategie.seeded-rng-algorithm` (bereits in G0-C3 auditiert)
+
+**Ergebnis: Prognose korrekt ✅. Dice-Engine verwendet keine eigenen @rule factIds.**
 
 ---
 
-## 3. QUELLEN-KONSISTENZ-PRUEFUNG (Stichproben fuer G3a)
+### 2.3 G3a-C: Setup-Constants — Prognose (8 factIds) vs. IST
+
+**PRE-BUILD-Prognose (v1 §2.3):** F18, F63, F64, F65, F66, F126, F129, F37
+
+**IST-Code @rule factIds (setup.ts + standard-200.ts):**
+| factId | IST genutzt? | Standort |
+|--------|:---:|----------|
+| F18 `standard-200.battlefield-dimensions` | ✅ | standard-200.ts Z.4,11,18; setup.ts Z.6 |
+| **F18b** `standard-200.points-per-army` | ✅ | standard-200.ts Z.26 — **NEU (nicht in v1-Prognose)** |
+| **F18c** `standard-200.corps-per-army` | ✅ | standard-200.ts Z.33 — **NEU (nicht in v1-Prognose)** |
+| F63 `terrain-and-setup.sectors` | ✅ | setup.ts Z.13,23 |
+| F64 `terrain-and-setup.region-compulsory` | ✅ | setup.ts Z.60 |
+| F65 `terrain-and-setup.region-terrain-availability` | ✅ | setup.ts Z.71 |
+| F66 `terrain-and-setup.selection-rules` | ✅ | setup.ts Z.126 |
+| F126 `setup.deployment-zones` | ✅ | setup.ts Z.43 |
+| F129 `terrain-and-setup.deployment-zone-standard` | ✅ | setup.ts Z.35 |
+| F37 `command-and-cp.command-range-values` | ✅ | setup.ts Z.51 |
+| F48 `setup.sequence-order` | ✅ | setup.ts Z.140 |
+
+**G3a-C-Ergebnis: 11 factIds im IST-Code. 3 mehr als v1-Prognose: `points-per-army`, `corps-per-army` (beide in standard-200.ts), `sequence-order` (in setup.ts SETUP_PHASE_ORDER).**
+Alle 11 existieren in facts/ ✅. Die zwei neuen standard-200 factIds stammen aus der standard-200.ts-Datei, die in v1 nur für F18 gelistet war — der Worker hat korrekt alle @rule-Referenzen in dieser Datei annotiert.
+
+---
+
+### 2.4 G3a-D: Roster→UnitInstance-Resolver — Prognose (2 factIds + 2 Daten-Artefakte) vs. IST
+
+**PRE-BUILD-Prognose (v1 §2.4):** F41, F47 + `profile-protection-cohesion-mapping.json` + `Table_Page_7.json`
+
+**IST-Code (roster-resolver.ts):**
+| factId | IST genutzt? |
+|--------|:---:|
+| F41 `prebuilt-armies.roster-schema` | ✅ (Z.75) |
+| F47 `troop-types.type-to-category-mapping` | ✅ (Z.21,76) |
+| `profile-protection-cohesion-mapping.json` (Stufe 2) | ✅ (Z.77) |
+| `Table_Page_7.json` (Stufe 2) | ✅ (Z.22) |
+
+**Ergebnis: Prognose deckungsgleich ✅. Keine neuen factIds.**
+
+---
+
+### 2.5 G3a-E: Setup-State-Initialisierung + Reducer — Prognose (6 factIds) vs. IST
+
+**PRE-BUILD-Prognose (v1 §2.5):** F05, F06, F48, F54, F55, F25
+
+**IST-Code (setup-reducer.ts + game-state.ts):**
+| factId | IST genutzt? | Kommentar |
+|--------|:---:|-----------|
+| F05 `data-flow.core-sequence` | ✅ | setup-reducer.ts Z.9,18,64,84; game-state.ts Z.50 |
+| F06 `data-flow.immutable-state` | ✅ | setup-reducer.ts Z.63,95; game-state.ts Z.51 |
+| F48 `setup.sequence-order` | ✅ | setup-reducer.ts Z.28 |
+| F54 `setup.end-condition` | ✅ | setup-reducer.ts Z.29 |
+| F55 `setup.hidden-info-transition` | ✅ | setup-reducer.ts Z.30 |
+| F25 `standard-200.setup-sequence` | ✅ | setup-reducer.ts Z.65 |
+| F01 `feature-gates.structure` | ✅ | game-state.ts Z.24 — G0-Erbe, kein G3a-spezifischer Fact |
+| F07 `phase-contracts.contract-definition` | ✅ | game-state.ts Z.52 — G0-Erbe |
+
+**Ergebnis: Alle 6 prognostizierten factIds im Code ✅. F01+F07 sind G0-Erbe (game-state.ts), keine neuen G3a-Fakten.**
+
+---
+
+## 3. ZUSAMMENFASSUNG: IST-CODE @rule factIds (POST-BUILD)
+
+### 3.1 G3a-spezifische factIds (NUR die in G3a-Subtasks eingeführt/genutzt)
+
+| # | factId | Domain | Eingeführt in | Existiert? |
+|:--:|--------|--------|:---:|:---:|
+| 1 | `operational.setup.sequence-order` (F48) | setup/ | G3a-A | ✅ |
+| 2 | `operational.setup.initiative-calculation` (F49) | setup/ | G3a-A | ✅ |
+| 3 | `operational.setup.initiative-flow` (F50) | setup/ | G3a-A | ✅ |
+| 4 | `operational.setup.initiative-actions` (F51) | setup/ | G3a-A | ✅ |
+| 5 | `operational.setup.attacker-defender-roles` (F52) | setup/ | G3a-A | ✅ |
+| 6 | `operational.setup.region-selection` (F53) | setup/ | G3a-A | ✅ |
+| 7 | `operational.setup.end-condition` (F54) | setup/ | G3a-A | ✅ |
+| 8 | `operational.setup.hidden-info-transition` (F55) | setup/ | G3a-A | ✅ |
+| 9 | `operational.setup.terrain-selection` (F56) | setup/ | G3a-A | ✅ |
+| 10 | `operational.setup.battle-plans` (F110) | setup/ | G3a-A | ✅ |
+| 11 | `operational.terrain-and-setup.battle-plan` (F111) | terrain-and-setup/ | G3a-A | ✅ |
+| 12 | `operational.setup.ambush-marker-placement` (F112) | setup/ | G3a-A | ✅ |
+| 13 | `operational.setup.deployment-zones` (F126) | setup/ | G3a-A, G3a-C | ✅ |
+| 14 | `operational.setup.deployment-order` (F127) | setup/ | G3a-A | ✅ |
+| 15 | `operational.setup.deployment-actions` (F128) | setup/ | G3a-A | ✅ |
+| 16 | `operational.setup.dismounting-rules` (F135) | setup/ | G3a-A | ✅ |
+| 17 | `operational.setup.flank-march` (F150) | setup/ | G3a-A | ✅ |
+| 18 | `operational.hidden-info.ambush-marker-state-fields` (F151) | hidden-info/ | G3a-A | ✅ |
+| 19 | `operational.hidden-info.ambush-marker-visibility-model` (F152) | hidden-info/ | G3a-A | ✅ |
+| 20 | `operational.standard-200.setup-sequence` (F25) | standard-200/ | G3a-A, G3a-E | ✅ |
+| 21 | `operational.standard-200.battlefield-dimensions` (F18) | standard-200/ | G3a-C | ✅ |
+| 22 | `operational.standard-200.points-per-army` | standard-200/ | G3a-C | ✅ |
+| 23 | `operational.standard-200.corps-per-army` | standard-200/ | G3a-C | ✅ |
+| 24 | `operational.terrain-and-setup.sectors` (F63) | terrain-and-setup/ | G3a-C | ✅ |
+| 25 | `operational.terrain-and-setup.region-compulsory` (F64) | terrain-and-setup/ | G3a-C | ✅ |
+| 26 | `operational.terrain-and-setup.region-terrain-availability` (F65) | terrain-and-setup/ | G3a-C | ✅ |
+| 27 | `operational.terrain-and-setup.selection-rules` (F66) | terrain-and-setup/ | G3a-C | ✅ |
+| 28 | `operational.terrain-and-setup.deployment-zone-standard` (F129) | terrain-and-setup/ | G3a-C | ✅ |
+| 29 | `operational.command-and-cp.command-range-values` (F37) | command-and-cp/ | G3a-C | ✅ |
+| 30 | `operational.prebuilt-armies.roster-schema` (F41) | prebuilt-armies/ | G3a-D | ✅ |
+| 31 | `operational.troop-types.type-to-category-mapping` (F47) | troop-types/ | G3a-D | ✅ |
+| 32 | `operational.data-flow.core-sequence` (F05) | data-flow/ | G3a-E | ✅ |
+| 33 | `operational.data-flow.immutable-state` (F06) | data-flow/ | G3a-E | ✅ |
+
+**G3a-spezifisch: 33 unique factIds (v1: 26 prognostiziert in GATE_PLAN_G3a.md über alle Subtasks; v2: 7 zusätzlich im IST-Code identifiziert: F51, F56, F150, F151, F152, standard-200 points-per-army, standard-200 corps-per-army). Alle 33 existieren in facts/ als source-locked JSON-Dateien ✅.**
+
+### 3.2 Infrastruktur-Erbe aus G0/G1/G2 (keine G3a-Fakten, aber im IST-Code @rule-annotiert)
+
+| factId | Genutzt in | Gate-Herkunft |
+|--------|-----------|:---:|
+| `operational.geometry.measurement-ud-scale` | types.ts, constants/geometry.ts, engine/core/geometry.ts | G0 |
+| `operational.geometry.orientation` | types.ts, constants/geometry.ts, engine/core/facing.ts | G0 |
+| `operational.units-and-bases.base-profile-schema` | types.ts | G0 |
+| `operational.troop-types.categories` | types.ts, constants/troop-types.ts | G0 |
+| `operational.troop-types.quality` | types.ts | G0 |
+| `operational.troop-types.protection-table` | types.ts, constants/troop-types.ts | G0 |
+| `operational.troop-types.cohesion-table` | types.ts, constants/troop-types.ts | G0 |
+| `operational.testing-strategie.seeded-rng-algorithm` | engine/core/rng.ts | G0 |
+| `product.feature-gates.structure` | constants/capabilities.ts, state/game-state.ts | G0 |
+| `operational.phase-contracts.contract-definition` | state/game-state.ts | G0 |
+| `operational.prebuilt-armies.roster-assyrian-200` | engine/army/roster-loader.ts | G2 |
+| `operational.prebuilt-armies.roster-bedouin-200` | engine/army/roster-loader.ts | G2 |
+| `operational.prebuilt-armies.roster-phoenician-200` | engine/army/roster-loader.ts | G2 |
+| `operational.prebuilt-armies.roster-indus-valley-200` | engine/army/roster-loader.ts | G2 |
+
+**13 Infrastruktur-FactIds aus früheren Gates. Keiner davon wurde in G3a neu eingeführt — alle existierten bereits. 0 fehlend ✅.**
+
+---
+
+## 4. QUELLEN-KONSISTENZ-PRÜFUNG (Stichproben — v2 erweitert)
 
 | factId | Claim im Statement | Autoritative Quelle (Spec) | Match? |
 |--------|--------------------|-----------------------------|:---:|
-| `operational.setup.initiative-calculation` (F49) | Commander Values: Ordinary=0, Competent=+1, Brilliant=+2, Strategist=+2. `floor(sum/2) + Strategist + Scouting` | `phase-setup.md` §initiative-calculation + `command-and-cp.md` §command-value | ✅ Strategist-CV=+2 (identisch mit Brilliant), separater +1 Strategist-Bonus in der Summe — GAP-01 dokumentiert |
-| `operational.setup.initiative-flow` (F50) | 1D6 je Spieler + Differenz (max +4). Gewinner waehlt Attacker ODER Defender + Region | `phase-setup.md` §initiative-flow | ✅ |
-| `operational.standard-200.battlefield-dimensions` (F18) | 30 × 20 UD | `standard-200.md` §scan-confirmed-baseline | ✅ |
-| `operational.terrain-and-setup.deployment-zone-standard` (F129) | Light: 0 UD Flanke, ≤7 UD Edge. Andere: ≥4 UD Flanke, ≤5 UD Edge | `terrain-and-setup.md` §deployment | ✅ |
-| `operational.command-and-cp.command-range-values` (F37) | Ordinary=4, Competent=6, Brilliant=8, Strategist=8 UD | `command-and-cp.md` §command-range | ✅ |
-| `operational.terrain-and-setup.sectors` (F63) | 6 Sektoren a 10×10 UD | `terrain-and-setup.md` §sectors | ✅ |
-| `operational.setup.battle-plans` (F110) | left/center/right/flank-march, PRIVAT, min 1 Corps auf Feld | `phase-setup.md` §battle-plans | ✅ |
-| `operational.setup.end-condition` (F54) | 7 Bedingungen + beide CONFIRM_SETUP → Turn 1 | `phase-setup.md` §end-condition | ✅ |
-| `operational.setup.hidden-info-transition` (F55) | canonicalState + playerView(pid). UI zeigt NUR playerView | `phase-setup.md` §hidden-info-transition + `hidden-info.md` §canonical-state-vs-player-view | ✅ |
-| `operational.prebuilt-armies.roster-schema` (F41) | ROOT: rosterId, corps[3], camp, pointBreakdown. CORPS: corpsId, commander, units[]. UNIT: entryName, profileType, category, count | `schemas/prebuilt-roster.schema.json` + `army-composition.md` §structure | ✅ |
+| `setup.initiative-calculation` (F49) | Commander Values: Ordinary=0, Competent=+1, Brilliant=+2, Strategist=+2. `floor(sum/2) + Strategist + Scouting` | `phase-setup.md` §initiative-calculation + `command-and-cp.md` | ✅ GAP-01 dokumentiert |
+| `setup.initiative-flow` (F50) | 1D6 je Spieler + Differenz (max +4). Gewinner waehlt Rolle+Region | `phase-setup.md` §initiative-flow | ✅ |
+| `setup.initiative-actions` (F51) | ROLL_INITIATIVE, CHOOSE_ROLE | `phase-setup.md` §initiative-actions | ✅ |
+| `setup.terrain-selection` (F56) | Defender wählt 2-4+Compulsory, Attacker 2-4 | `terrain-and-setup.md` §terrain-selection | ✅ |
+| `setup.flank-march` (F150) | Corps auf flank-march, Edge left/right, Turn-2-Ankunft | `phase-setup.md` §flank-march | ✅ |
+| `hidden-info.ambush-marker-state-fields` (F151) | owner, position, corpsId, isFake — privates canonical-Feld | `hidden-info.md` §ambush | ✅ |
+| `hidden-info.ambush-marker-visibility-model` (F152) | Marker sichtbar, Inhalt PRIVAT | `hidden-info.md` §visibility | ✅ |
+| `standard-200.battlefield-dimensions` (F18) | 30 × 20 UD | `standard-200.md` | ✅ |
+| `standard-200.points-per-army` | 200 | `standard-200.md` | ✅ |
+| `standard-200.corps-per-army` | 3 | `standard-200.md` | ✅ |
+| `terrain-and-setup.deployment-zone-standard` (F129) | Light: 0 UD Flanke, ≤7 UD Edge. Andere: ≥4 UD Flanke, ≤5 UD Edge | `terrain-and-setup.md` §deployment | ✅ |
+| `command-and-cp.command-range-values` (F37) | Ordinary=4, Competent=6, Brilliant=8, Strategist=8 UD | `command-and-cp.md` | ✅ |
+| `terrain-and-setup.sectors` (F63) | 6 Sektoren a 10×10 UD | `terrain-and-setup.md` §sectors | ✅ |
+| `setup.battle-plans` (F110) | left/center/right/flank-march, PRIVAT, min 1 Corps auf Feld | `phase-setup.md` §battle-plans | ✅ |
+| `setup.end-condition` (F54) | Beide CONFIRM_SETUP → Turn 1 | `phase-setup.md` §end-condition | ✅ |
+| `setup.hidden-info-transition` (F55) | canonicalState + playerView(pid) | `phase-setup.md` + `hidden-info.md` | ✅ |
+| `prebuilt-armies.roster-schema` (F41) | ROOT: rosterId, corps[3], camp, pointBreakdown. CORPS: corpsId, commander, units[] | `schemas/prebuilt-roster.schema.json` | ✅ |
 
-**Ergebnis: 10/10 Stichproben konsistent. 1 dokumentarischer Notation-Gap aus FACT_AUDIT_G3.md uebernommen (GAP-01: Strategist-CV).**
-
----
-
-## 4. GAPS UND ISSUES (G3a-Relevanz)
-
-### 4.1 GAP-01: Strategist-CV-Notation (⚠️ DOKUMENTARISCH — G3a-relevant)
-
-| # | factId | Issue | G3a-Relevanz | Schwere |
-|:--:|--------|-------|-------------|:---:|
-| GAP-01 | `operational.setup.initiative-calculation` (F49) | Fact-Statement listet Strategist=+2 (identisch mit Brilliant), aber `command-and-cp.md` §command-value listet Strategist=+3. Fuer Initiative: CV ist +2 (Brilliant), der +1 kommt als SEPARATER Strategist-Bonus. | **G3a-A**: Der `Commander`-Type braucht `quality` (ordinary/competent/brilliant) und ein separates `isStrategist`-Flag. Die Initiative-Formel im GameSetupState-Type muss den Strategist-Bonus UNTERSCHEIDBAR vom CV halten. **G3a-C**: `COMMAND_RANGE`-Konstante: Strategist=8 UD (gleicht Brilliant). | 🟢 DOKUMENTARISCH. Fact ist korrekt. Type-Design muss CV vs. Strategist-Bonus trennen. |
-
-### 4.2 GAP-02: Army-List-Region → Gameplay-Region Mapping (🔴 DATEN-GAP — G3a-relevant)
-
-| # | Issue | G3a-Relevanz | Schwere |
-|:--:|-------|-------------|:---:|
-| GAP-02 | Roster-Feld `region` enthaelt Werte wie "Ancient Period", "Middle East", "Early Europe", "Early Asia, Indian". Kein Mapping auf die fuenf Gameplay-Regionen (Plain, Forest, Mountain, Desert, Steppes) aus F64/F65. | **G3a-A**: Der `GameSetupState`-Type braucht ein `region`-Feld. Welcher Type? MVP: String (Gameplay-Region-Name) oder Enum. Das Mapping selbst ist KEIN Fact-Gap — die Facts F53/F64 existieren. | 🔴 DATEN-DESIGN-GAP. Kein Fact-Gap. Die 6 Prebuilt-Roster haben `region: "Ancient Period"`. MVP: `"Ancient Period" → "Plain"` als Default. Die Army-Lists (`data/army-lists/*.json`) muessen das enthaltene `region`-Feld mit Gameplay-Regionen abbilden — dies ist ein Implementierungs-Detail fuer G3a-A (welcher Type?) und G3c-A (welches Mapping?). |
-
-### 4.3 GAP-03: Terrain-Groessen-Defaults (🟡 IMPLEMENTIERUNG — G3a-relevant)
-
-| # | Issue | G3a-Relevanz | Schwere |
-|:--:|-------|-------------|:---:|
-| GAP-03 | F61 definiert generische Size-Bounds (6 UD circle, 2×3 UD rectangle) aber keine konkreten Default-Groessen pro Terrain-Typ. `Table_Page_72.json` enthaelt diese. | **G3a-C**: Setup-Constants koennen generische Size-Bounds als `TERRAIN_SIZE_BOUNDS` definieren. Konkrete Defaults aus `Table_Page_72.json` sind ein Implementierungs-Detail. | 🟡 IMPLEMENTIERUNG. Kein Fact-Gap. |
-
-### 4.4 GAP-04: Scope-Drift F04 (🟢 DOKUMENTARISCH — NICHT G3a-relevant)
-
-| # | Issue | G3a-Relevanz | Schwere |
-|:--:|-------|-------------|:---:|
-| GAP-04 | `product.feature-gates.g2-setup` (F04) beschreibt G2 als Setup-Gate (V4-Naming). V8: G2=Army-Selection, G3=Setup. Inhalt ist korrekt. | **Keine** — F04 ist nicht in G3a-Subtask-Listen. | 🟢 DOKUMENTARISCH. |
-
-### 4.5 F25 vs. F48: Setup-Sequenz-Redundanz (🟢 DOKUMENTARISCH)
-
-| # | Issue | G3a-Relevanz | Schwere |
-|:--:|-------|-------------|:---:|
-| — | F48 (16 Schritte) und F25 (5 Schritte) beschreiben die Setup-Sequenz auf unterschiedlichen Detailebenen. | **G3a-A**: `SetupPhase`-Enum braucht die vollstaendige Liste (16 Schritte, F48). **G3a-E**: `SETUP_PHASE_ORDER` als Konstante nutzt F25 (MVP-Phasen). Kein Widerspruch — komplementaere Facts. | 🟢 Kein Gap. Unterschiedliche Abstraktionsebenen. |
+**Ergebnis: 17/17 Stichproben konsistent. Keine neuen TIER-1-Mismatches.**
 
 ---
 
-## 5. COVERAGE-MATRIX (G3a-Subtask x Facts)
+## 5. GAPS UND ISSUES (v2 — Post-Build-Update)
 
-| Subtask | Benoetigte factIds | Davon verfuegbar | Daten-Artefakte | Abdeckung |
-|---------|:---:|:---:|:---:|:---:|
-| **G3a-A** (Domain-Types) | 14 | 14 | — | 100% |
-| **G3a-B** (Dice-Engine) | 0 | — | — | N/A (Infrastruktur) |
-| **G3a-C** (Setup-Constants) | 8 | 8 | — | 100% |
-| **G3a-D** (Roster-Resolver) | 2 | 2 | 2/2 | 100% |
-| **G3a-E** (State-Init) | 6 | 6 | — | 100% |
-| **GESAMT (unique)** | **26** | **26** | **2/2** | **100%** |
+### 5.1 GAP-01: Strategist-CV-Notation (⚠️ DOKUMENTARISCH — unverändert seit v1)
 
-**Davon doppelt verwendet (legitime Mehrfachnutzung):**
-- F126: G3a-A (Type) + G3a-C (Konstante)
-- F48: G3a-A (Type) + G3a-E (Init)
-- F54: G3a-A (Type) + G3a-E (Init)
-- F55: G3a-A (Type) + G3a-E (Init)
-- F25: G3a-A (Type) + G3a-E (Init)
+| # | factId | Issue | Status |
+|:--:|--------|-------|:---:|
+| GAP-01 | `setup.initiative-calculation` (F49) | Fact listet Strategist=+2 (identisch mit Brilliant). Für Initiative: CV=+2, +1 als SEPARATER Strategist-Bonus. Code löst korrekt: Commander.quality='strategist' → commandValue=8 (Brilliant-Wert), Initiative-Engine (G3c-A) wird separaten +1-Bonus addieren. | 🟢 DOKUMENTARISCH. Kein Code-Fix nötig. |
+
+### 5.2 GAP-02: Army-List-Region → Gameplay-Region Mapping (🔴 DATEN-GAP — unverändert seit v1)
+
+| # | Issue | Status |
+|:--:|-------|:---:|
+| GAP-02 | Roster-Feld `region: "Ancient Period"` nicht auf Gameplay-Region (Plain/Forest/Mountain/Desert/Steppes) gemappt. `GameSetupState.region: string | null` (MVP: String). Das Mapping kommt in G3c-A (Initiative-Engine + Region-Engine). | 🔴 DATEN-DESIGN-GAP. Kein Fact-Gap. G3a-C definiert REGION_COMPULSORY_MAP + REGION_AVAILABILITY_MAP für die fuenf Gameplay-Regionen. |
+
+### 5.3 GAP-03: Terrain-Groessen-Defaults (🟡 IMPLEMENTIERUNG — unverändert seit v1)
+
+| # | Issue | Status |
+|:--:|-------|:---:|
+| GAP-03 | F61 (element-size) definiert generische Size-Bounds, `Table_Page_72.json` enthält konkrete Default-Größen. G3a-C hat keine Terrain-Defaults definiert (kommt in G3b-D). | 🟡 IMPLEMENTIERUNG. Kein Fact-Gap. |
+
+### 5.4 v1-Prognose-Lücken (🟢 GESCHLOSSEN — 7 factIds nachgetragen)
+
+| # | Issue | Status |
+|:--:|-------|:---:|
+| v2-FINDING-01 | PRE-BUILD-Audit (v1) listete 26 factIds. IST-Code enthält 33 G3a-spezifische factIds. 7 wurden in v1 nicht prognostiziert: F51, F56, F150, F151, F152, `points-per-army`, `corps-per-army`. Alle 7 existieren in facts/. Kein Fact-Gap — reiner Dokumentations-Lücken-Fix. | 🟢 GESCHLOSSEN. Alle 7 in diesem v2-Audit nachgetragen. |
+
+### 5.5 FACT_MISMATCH_LOG — G3a-Review-Einträge
+(20 Einträge in 5 fachlichen Sektionen; 0 offene TIER-1-Fact-Mismatches;
+ + 2 historische Prozess-Allowlist-Findings in G3a-REWORK-CLEANUP-AUDIT)
+
+| Sektion | Typ | G3a-Einträge | Offene Mismatches? |
+|---------|-----|:---:|:---:|
+| G3a-PLAN_REVIEW | @code-reviewer | F01 (rng.ts Größe), F02 (DATA_BRIEF-Deckung), F02b (game-state.ts Größe), F03 (Phantom-Referenz), N01 (Abhängigkeits-Doku), CONSTRAINT-11 (Setup-Reducer) | 0 — alle INFO/MINOR |
+| G3a-A | @code-reviewer | ALLOWLIST-VIOLATION (FACT_MISMATCH_LOG.md/GENERATED_SPECS.md extra), 80%-WARNUNG types.ts, 80%-WARNUNG setup-types.test.ts | 0 — 1 ALLOWLIST (kein Fact-Mismatch), 2 SIZE-WARNINGS |
+| G3a-C | @code-reviewer | 80%-WARNUNG setup.ts, 80%-WARNUNG setup-constants.test.ts, MINOR T7-Testabdeckung (Regionenauswahl) | 0 — SIZE-WARNINGS / MINOR |
+| G3a-C-REWORK | @rules-reviewer | RESOLVED F1 (Mountain hills-Key), RESOLVED F2 (Steppes hills-Key), REGRESSION-CHECK bestanden | 0 — beide RESOLVED ✅ |
+| G3a-E | @code-reviewer | 80%-WARNUNG setup-reducer.test.ts, 80%-WARNUNG capabilities.ts, ALLOWLIST-EXTRA (domain-context.md), MINOR (never-Exhaustiveness), INFO (8 statt 7 Tests) | 0 — SIZE-WARNINGS / MINOR / INFO |
+| **G3a-REWORK-CLEANUP-AUDIT** | @code-reviewer | 🔴 F1 ALLOWLIST-VIOLATION (GOLDEN_ACTIONS_G3a.md unerlaubt modifiziert), 🟡 F2 SELBSTCHECK-WIDERSPRUCH (§10 vs. §5.5) | **N/A — historische Prozess-Allowlist-Findings, keine TIER-1-Fact-Mismatches** |
+
+**Ergebnis: 20 Einträge in den fünf fachlichen G3a-Review-Sektionen (G3a-PLAN_REVIEW, G3a-A, G3a-C, G3a-C-REWORK, G3a-E). 0 offene TIER-1-Fact-Mismatches — sämtliche Findings sind SIZE-WARNINGS, MINOR, INFO, RESOLVED oder ALLOWLIST-Extras. Zusätzlich dokumentiert die historische G3a-REWORK-CLEANUP-AUDIT-Sektion (seit v4) 2 Prozess-Allowlist-Findings (F1: GOLDEN_ACTIONS_G3a.md unerlaubt modifiziert; F2: Selbstcheck §10 vs. §5.5-Widerspruch). Keine TIER-1-Fact-Mismatches. ✅**
+
+@source: FACT_MISMATCH_LOG.md Z.616–679 (5 fachliche G3a-Sektionen), Z.683–763 (G3a-REWORK-CLEANUP-AUDIT)
 
 ---
 
-## 6. VERDICT
+## 6. COVERAGE-MATRIX (v2 — Post-Build)
+
+| Subtask | factIds PRE-BUILD (v1) | factIds IST-CODE (v2) | Diff | Daten-Artefakte | Verdict |
+|---------|:---:|:---:|:---:|:---:|:---:|
+| **G3a-A** (Domain-Types) | 15 | 20 @rule-annotiert (21 Tabelleneinträge) | +6 @rule vs. v1 (F51,F56,F150,F151,F152,F66); F53 gelistet aber ohne @rule | — | ✅ Alle existieren |
+| **G3a-B** (Dice-Engine) | 0 | 0 | 0 | — | ✅ N/A |
+| **G3a-C** (Setup-Constants) | 8 | 11 | +3 (points-per-army, corps-per-army, sequence-order) | — | ✅ Alle existieren |
+| **G3a-D** (Roster-Resolver) | 2 | 2 | 0 | 2/2 | ✅ Deckungsgleich |
+| **G3a-E** (State-Init) | 6 | 6 | 0 | — | ✅ Deckungsgleich |
+
+**G3a-Infrastruktur-Erbe (G0/G1/G2):** 13 factIds, alle existieren, keine G3a-spezifisch.
+**G3a-Daten-Artefakte (Stufe 2):** 2/2 (`profile-protection-cohesion-mapping.json`, `Table_Page_7.json`).
+
+### Mehrfachnutzung (legitim):
+- F48: G3a-A, G3a-C, G3a-E
+- F54, F55: G3a-A, G3a-E
+- F25: G3a-A, G3a-E
+- F126: G3a-A, G3a-C
+- F66: G3a-A, G3a-C
+
+---
+
+## 7. VERDICT (v2 — Post-Build)
 
 ```
 ╔══════════════════════════════════════════════════════════════╗
-║  FACT_AUDIT_G3a — VERDICT                                   ║
+║  FACT_AUDIT_G3a — VERDICT (v2, Post-Build)                  ║
 ╠══════════════════════════════════════════════════════════════╣
 ║  Status:    ✅ PASS                                          ║
-║  Facts:     26/26 benoetigte existieren, alle source-locked  ║
+║  Facts:     33/33 G3a-spezifische existieren,                ║
+║             13/13 Infrastruktur-Erbe existieren,             ║
+║             ALLE source-locked                               ║
 ║  Daten:     2/2 Daten-Artefakte existieren (Stufe 2)         ║
-║  Konsistenz: 10/10 Stichproben match autoritative Quellen    ║
-║  Neue Facts: 0 (alle existieren aus FACT_AUDIT_G3.md-Erbe)   ║
-║  Fehlende:   0 (kein Fact fehlt)                             ║
-║  Gaps:       1 Daten-Design-Gap (GAP-02: Region-Mapping),    ║
-║              1 Dokumentarisch (GAP-01: Strategist-CV),       ║
-║              1 Implementierung (GAP-03: Terrain-Groessen),   ║
-║              1 Scope-Drift (GAP-04: nicht G3a-relevant)      ║
-║  Blocker:    0 (GAP-02 ist Daten-Design, kein Fact-Gap —     ║
-║              MVP: "Ancient Period" → "Plain")                ║
-║  Sub-Gate:   G3a kann STARTEN. Alle Facts fuer Types,        ║
-║              Dice-Engine, Constants, Resolver und State-Init ║
-║              sind source-locked und validiert.               ║
+║  Konsistenz: 17/17 Stichproben match autoritative Quellen    ║
+║  v1→v2-Diff: 7 factIds nachgetragen, 0 neue Fact-Gaps       ║
+║  Build-Mismatches: 0 (FACT_MISMATCH_LOG clean für G3a)      ║
+║  Blocker:    0                                                ║
+║  Gaps:       GAP-01 (dokumentarisch), GAP-02 (Daten-Design,  ║
+║              G3c-A), GAP-03 (Implementierung, G3b-D)         ║
+║  Typecheck:  clean (tsc --noEmit)                            ║
+║  Tests:      343/343 gruen (29 Files)                        ║
+║  Madge:      Keine zirkulären Imports                        ║
+║                                                              ║
+║  G3a BUILD IST ABGESCHLOSSEN.                                ║
+║  Alle Facts für Types, Dice-Engine, Constants, Resolver      ║
+║  und State-Init sind source-locked, validiert und im IST-    ║
+║  Code korrekt @rule-referenziert.                            ║
+║  Kein offener Fact-Mismatch blockiert G3b.                   ║
 ╚══════════════════════════════════════════════════════════════╝
 ```
 
-**G3a (STATE_MACHINE, Core Infrastructure) kann auf 26 validierten, quellen-rueckgefuehrten Facts und 2 autoritativen Daten-Artefakten bauen. Der einzige substanzielle Gap (GAP-02: Army-List-Region → Gameplay-Region) ist ein Daten-Design-Problem, kein Fact-Existenz-Problem. Die MVP-Loesung ("Ancient Period" → "Plain") ist im SPEC_BRIEF_G3.md dokumentiert und blockiert G3a nicht.**
+---
+
+## 8. EMPFEHLUNGEN FÜR G3b
+
+1. **GAP-02 (Region-Mapping):** In G3c-A (Initiative-Engine) auflösen. `GameSetupState.region` ist `string | null` — die 5 Gameplay-Regionen aus F64 definieren die legalen Werte. Mapping-Tabelle in `data/army-list-region-mapping.json` (exists in facts/terrain-and-setup/) prüfen.
+
+2. **GAP-03 (Terrain-Größen):** In G3b-D (Terrain-Placement) die konkreten Default-Größen aus `Table_Page_72.json` verwenden.
+
+3. **GAP-01 (Strategist-CV):** Bereits korrekt im Code. Commander.quality='strategist' hat commandValue=8 (Brilliant-Wert via COMMAND_RANGE in setup.ts). Initiative-Engine (G3c-A) muss den separaten +1-Strategist-Bonus in der Initiative-Summe addieren.
+
+4. **Keine neuen Fact-Extractions nötig.** Alle 33 G3a-factIds existieren bereits. Keine neuen Fakten wurden im Build synthetisiert.
 
 ---
 
-## 7. EMPFEHLUNG FUER GAP-02 (Region-Mapping) — G3a-spezifisch
-
-**Fuer G3a-A (Domain-Types):** Der `GameSetupState`-Type soll ein `region: string`-Feld verwenden (MVP: String, nicht Enum). Die 5 Gameplay-Regionen (Plain/Forest/Mountain/Desert/Steppes) aus F64 definieren die legalen Werte, aber der Type bleibt `string` solange das Mapping "Army-List-Region → Gameplay-Region" nicht vollstaendig als Daten-Artefakt existiert.
-
-**Fuer G3a-C (Constants):** `REGION_COMPULSORY_MAP` (F64) und `REGION_TERRAIN_AVAILABILITY` (F65) werden als Konstanten definiert — diese referenzieren die fuenf Gameplay-Regionen, nicht die Army-List-Region-Strings.
-
-**Das Mapping selbst (Army-List-Region → Gameplay-Region) kommt in G3c-A (Initiative-Engine + Region-Engine).** G3a benoetigt es NICHT.
-
----
-
-## 8. QUELLEN-VERZEICHNIS (in diesem Audit zitiert)
+## 9. QUELLEN-VERZEICHNIS (in diesem Audit zitiert)
 
 | Quelle | Pfad | Stufe |
 |--------|------|:---:|
 | GATE_PLAN_G3a | `GATE_PLAN_G3a.md` | Artefakt |
 | SPEC_BRIEF_G3 §§G3a-A…E | `SPEC_BRIEF_G3.md` | Artefakt |
-| FACT_AUDIT_G3 | `FACT_AUDIT_G3.md` | Artefakt (Parent) |
-| DATA_BRIEF_G3 | `DATA_BRIEF_G3.md` | Artefakt |
-| Setup Facts (15) | `facts/setup/*.json` | 5 |
-| Terrain-&-Setup Facts (7) | `facts/terrain-and-setup/*.json` | 5 |
-| Standard-200 Facts (2) | `facts/standard-200/*.json` | 5 |
-| Command-&-CP Facts (1) | `facts/command-and-cp/*.json` | 5 |
-| Data-Flow Facts (2) | `facts/data-flow/*.json` | 5 |
-| Prebuilt-Armies Facts (1) | `facts/prebuilt-armies/*.json` | 5 |
-| Troop-Types Facts (1) | `facts/troop-types/*.json` | 5 |
+| FACT_AUDIT_G3a v1 | `FACT_AUDIT_G3a.md` (version 1) | Artefakt |
+| FACT_MISMATCH_LOG | `FACT_MISMATCH_LOG.md` | Artefakt |
+| Setup Facts (25) | `facts/setup/*.json` | 5 |
+| Terrain-&-Setup Facts (77) | `facts/terrain-and-setup/*.json` | 5 |
+| Standard-200 Facts (19) | `facts/standard-200/*.json` | 5 |
+| Command-&-CP Facts (22) | `facts/command-and-cp/*.json` | 5 |
+| Data-Flow Facts (24) | `facts/data-flow/*.json` | 5 |
+| Prebuilt-Armies Facts (6) | `facts/prebuilt-armies/*.json` | 5 |
+| Troop-Types Facts (28) | `facts/troop-types/*.json` | 5 |
+| Hidden-Info Facts (24) | `facts/hidden-info/*.json` | 5 |
+| Geometry Facts (10) | `facts/geometry/*.json` | 5 |
+| Units-and-Bases Facts (13) | `facts/units-and-bases/*.json` | 5 |
+| Phase-Contracts Facts (35) | `facts/phase-contracts/*.json` | 5 |
+| Feature-Gates Facts (13) | `facts/feature-gates/*.json` | 5 |
+| Testing-Strategie Facts (26) | `facts/testing-strategie/*.json` | 5 |
 | Protection-Cohesion-Mapping | `data/profile-protection-cohesion-mapping.json` | 2 |
 | Table Page 7 | `data/tables/Table_Page_7.json` | 2 |
 | Phase-Setup Spec | `specs/01-regelwerk/phase-setup.md` | 4 |
@@ -239,22 +362,25 @@ Durchlief alle 26 unique @rule factIds aus den fuenf G3a-Subtasks (G3a-A…G3a-E
 | Command-&-CP Spec | `specs/01-regelwerk/command-and-cp.md` | 4 |
 | Standard-200 Spec | `specs/01-regelwerk/standard-200.md` | 4 |
 | Hidden-Info Spec | `specs/01-regelwerk/hidden-info.md` | 4 |
-| Army-Composition Spec | `specs/01-regelwerk/army-composition.md` | 4 |
-| Troop-Types Spec | `specs/01-regelwerk/troop-types.md` | 4 |
 | Prebuilt-Roster Schema | `schemas/prebuilt-roster.schema.json` | 3 |
-| AGENTS.md Constraint 9 | `AGENTS.md` | Architektur |
+| ADR-010 (RNG) | `architecture/adrs/ADR-010-seeded-rng.md` | 4 |
+| AGENTS.md | `AGENTS.md` | Architektur |
+| IST-Code (6 Dateien) | `src/domain/types.ts`, `src/constants/setup.ts`, `src/constants/standard-200.ts`, `src/engine/core/dice.ts`, `src/engine/setup/roster-resolver.ts`, `src/state/setup-reducer.ts` | Code |
 
 ---
 
-## 9. SELBSTCHECK
+## 10. SELBSTCHECK (v2)
 
 | Check | Ergebnis |
 |-------|:---:|
-| ☐ Alle 26 factIds aus GATE_PLAN_G3a.md geprueft? | ✅ |
-| ☐ Alle 26 factIds existieren in `facts/`? | ✅ |
-| ☐ Stichproben (10) gegen autoritative Quellen abgeglichen? | ✅ |
+| ☐ Alle @rule factIds im G3a-IST-Code identifiziert? | ✅ (33 G3a + 13 Infrastruktur-Erbe = 46 total) |
+| ☐ Alle 46 factIds existieren in facts/? | ✅ |
+| ☐ Stichproben (17) gegen autoritative Quellen abgeglichen? | ✅ |
+| ☐ PRE-BUILD-Prognose (v1) mit IST-Code abgeglichen? | ✅ (7 Lücken geschlossen) |
+| ☐ FACT_MISMATCH_LOG auf G3a-Relevanz geprüft? | ✅ (20 Review-Einträge in 5 fachlichen Sektionen; 0 offene TIER-1-Fact-Mismatches; 2 historische Prozess-Allowlist-Findings in G3a-REWORK-CLEANUP-AUDIT dokumentiert) |
 | ☐ Daten-Artefakte (2) existieren und sind well-formed? | ✅ |
-| ☐ Gaps aus FACT_AUDIT_G3.md auf G3a-Relevanz geprueft? | ✅ (4 Gaps, 2 G3a-relevant) |
-| ☐ Kein Code geschrieben? | ✅ |
+| ☐ Gaps (GAP-01…03) Status aktualisiert? | ✅ (unverändert) |
+| ☐ typecheck + npm test ausgeführt? | ✅ (clean, 343/343) |
+| ☐ Kein Code geändert (reines Audit)? | ✅ |
 | ☐ @gate, @version, @generated, @profile gesetzt? | ✅ |
-| ☐ Quellen-Verzeichnis vollstaendig? | ✅ |
+| ☐ Quellen-Verzeichnis vollständig? | ✅ |
